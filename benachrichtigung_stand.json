@@ -1069,11 +1069,23 @@
 "mannschaft": "AFK 5",
 "text": "Runde 2 gegen SF Deisenhofen 3"
 },
+"AFK 5|16|3": {
+"ergebnis": "3,5 : 2,5",
+"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-5.html",
+"mannschaft": "AFK 5",
+"text": "Runde 3 bei MSA Zugzwang 82 5"
+},
 "AFK 6|16|1": {
 "ergebnis": "1 : 3",
 "link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-6.html",
 "mannschaft": "AFK 6",
 "text": "Runde 1 bei 1. SK Neuperlach 3"
+},
+"AFK 6|16|2": {
+"ergebnis": "2 : 2",
+"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-6.html",
+"mannschaft": "AFK 6",
+"text": "Runde 2 gegen Schachfreunde München 5"
 },
 "Senioren|16|1": {
 "ergebnis": "2,5 : 1,5",
@@ -1100,7 +1112,7 @@
 "text": "Runde 1 gegen FC Bayern München"
 }
 },
-"stand": "2026-11-28T04:52",
+"stand": "2026-11-28T17:32",
 "termine": {
 "2026-11-29|Jugend": {
 "datum": "2026-11-29",
