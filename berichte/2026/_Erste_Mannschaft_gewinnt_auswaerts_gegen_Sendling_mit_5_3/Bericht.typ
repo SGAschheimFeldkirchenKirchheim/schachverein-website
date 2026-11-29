@@ -5,7 +5,6 @@
 #author[Arthur Krumm]
 #kategorie[afk 1]
 
-// gast
 
 // Über die Website geschrieben, zuletzt geändert am 29.11.2026 21:13
 
