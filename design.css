@@ -961,3 +961,34 @@ span.uf-rz { cursor: default; }
 .geb-banner .geb-zu:hover { color: var(--text); }
 @keyframes geb-rein { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .geb-banner { animation: none; } }
+
+/* Taktikaufgaben in Berichten (aufgabe.js) */
+.ta-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .9rem; margin-bottom: .8rem; }
+.ta-titel { font-size: 1.08rem; }
+.ta-am { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; }
+.ta-zahl { margin-left: auto; font-size: .85rem; color: var(--muted); }
+.ta-frage { flex-basis: 100%; margin: .1rem 0 0; }
+.ta-rumpf { display: grid; grid-template-columns: minmax(0, 3fr) minmax(13rem, 2fr); gap: 1.2rem; align-items: start; }
+.ta-status { min-height: 1.5em; margin: 0 0 .7rem; font-weight: 600; }
+.ta-status.gut { color: #2e8b57; } .ta-status.schlecht { color: #c0392b; } .ta-status.info { font-weight: 400; color: var(--muted); }
+:root[data-theme="dark"] .ta-status.gut { color: #7fd0a0; } :root[data-theme="dark"] .ta-status.schlecht { color: #ff8a7a; }
+.ta-knoepfe { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ta-knoepfe [hidden] { display: none; }
+.ta-knoepfe button[data-a] { font: inherit; font-size: .92rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--text); cursor: pointer; }
+.ta-knoepfe button[data-a]:hover { border-color: var(--link-c); }
+.ta-loesung { margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .93rem; line-height: 1.7; }
+.ta-loesung p { margin: 0 0 .5rem; }
+.ta-erkl { color: var(--text); }
+.ta-loesung .pz-li { font-size: .82rem; }
+.ta-fehler { color: var(--muted); }
+.ta .pz-brett cg-board square.move-dest { background: radial-gradient(rgba(20, 85, 30, .45) 19%, rgba(0, 0, 0, 0) 20%); }
+.ta .pz-brett cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, transparent 79%, rgba(20, 85, 30, .35) 80%); }
+.ta .pz-brett cg-board square.selected { background-color: rgba(20, 85, 30, .4); }
+.ta.ta-jubel { animation: ta-jubel 1s ease-out; }
+@keyframes ta-jubel { 0% { box-shadow: 0 0 0 0 rgba(46, 139, 87, .55); } 100% { box-shadow: 0 0 0 14px rgba(46, 139, 87, 0); } }
+@media (prefers-reduced-motion: reduce) { .ta.ta-jubel { animation: none; } }
+@container (max-width: 620px) { .ta-rumpf { grid-template-columns: 1fr; } .ta-zahl { margin-left: 0; flex-basis: 100%; } }
+.be-dlg input.be-feld { width: 100%; box-sizing: border-box; font: inherit; font-weight: 400; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .6rem; }
+.be-dlg input.be-fen { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+.be-dlg .be-amzug { margin: .4rem 0 .2rem; }
+.be-dlg-vorschau .ta { margin: 1rem 0 0; }

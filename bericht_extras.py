@@ -9,6 +9,9 @@ In Bericht.typ (schreibt der Editor auf der Website, geht aber auch von Hand):
   #partien("partie1.pgn", ergebnis: "ende")    mehrere Partien in einer PGN-Datei: eine Tabelle, ein Brett
         (z. B. Mannschaftskampf; mit [WhiteTeam]/[BlackTeam] in der PGN gibt es den Endstand dazu)
   #tabelle("https://chess-results.com/tnr1171232.aspx")   Endtabelle bzw. aktueller Stand
+  #aufgabe("aufgabe1.pgn")                     Taktikaufgabe zum Lösen auf dem Brett (aufgabe.js)
+        PGN mit [FEN "…"], optional [Aufgabe "Frage"] und [Erklaerung "…"]; die Züge sind die Lösung,
+        Varianten in Klammern sind ebenfalls richtig.
 
 Im Browser: partie.js (Brett: lib/partien/chessground, Regeln: lib/partien/chess.js).
 """
@@ -32,6 +35,7 @@ CACHE_MINUTEN = 60
 
 SAMMLUNG_RE = re.compile(r'^#partien\(\s*"([^"]+)"\s*((?:,\s*\w+\s*:\s*(?:"[^"]*"|-?\d+)\s*)*)\)\s*$')
 PARTIE_RE = re.compile(r'^#partie\(\s*"([^"]+)"\s*((?:,\s*\w+\s*:\s*(?:"[^"]*"|-?\d+)\s*)*)\)\s*$')
+AUFGABE_RE = re.compile(r'^#aufgabe\(\s*"([^"]+)"\s*\)\s*$')
 TABELLE_RE = re.compile(r'^#tabelle\(\s*"([^"]+)"\s*\)\s*$')
 TNR_RE = re.compile(r'^https?://(?:[\w-]+\.)?chess-results\.com/(?:\w+/)?tnr(\d+)\.aspx', re.I)
 
@@ -45,6 +49,35 @@ def kopf_html():
 
 
 SKRIPT = '<script type="module" src="../partie.js"></script>'
+AUFGABE_SKRIPT = '<script type="module" src="../aufgabe.js"></script>'
+
+
+# ==========================================
+# TAKTIKAUFGABE
+# ==========================================
+def aufgabe_html(ordner, zeile, warnung):
+    m = AUFGABE_RE.match(zeile)
+    if not m:
+        return None
+    name = m.group(1)
+    if os.path.basename(name) != name or not name.lower().endswith(".pgn"):
+        warnung(f"Aufgabe '{name}' ungültig (nur .pgn-Datei aus demselben Ordner).")
+        return ""
+    try:
+        with open(os.path.join(ordner, name), encoding="utf-8-sig") as f:
+            pgn = f.read().strip()
+    except OSError:
+        warnung(f"Aufgabe '{name}' nicht gefunden.")
+        return ""
+    if not re.search(r'^\s*\[FEN\s+"', pgn, re.M):
+        warnung(f"Aufgabe '{name}': Stellung ([FEN \"…\"]) fehlt.")
+        return ""
+    # Kennung für die Lösungen auf dem Server: Jahr/Ordner/Datei (Entwurfs-Unterstrich zählt nicht mit)
+    teile = os.path.normpath(ordner).split(os.sep)
+    kennung = "/".join([teile[-2] if len(teile) > 1 else "", teile[-1].lstrip("_"), name[:-4]]).strip("/")
+    kennung = re.sub(r"[^\w/.-]", "-", kennung)[:150]
+    daten = {"id": kennung, "pgn": pgn}
+    return f'<figure class="pz ta" data-aufgabe="{esc(json.dumps(daten, ensure_ascii=False))}"><noscript>Zum Lösen der Aufgabe bitte JavaScript einschalten.</noscript></figure>'
 
 
 # ==========================================
@@ -182,8 +215,15 @@ def handler(ordner, berichtsdatum, warnung):
             if out:
                 h.partien += 1
             return out
+        if zeile.startswith("#aufgabe("):
+            out = aufgabe_html(ordner, zeile, warnung)
+            if out:
+                h.partien += 1
+                h.aufgaben += 1
+            return out
         if zeile.startswith("#tabelle("):
             return tabelle_html(zeile, berichtsdatum, warnung)
         return None
     h.partien = 0
+    h.aufgaben = 0
     return h

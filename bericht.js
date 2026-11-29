@@ -9,11 +9,12 @@
   var KATEGORIEN = JSON.parse(APP.getAttribute("data-kat") || "[]");
   var SPEICHER = "afk-bericht-entwurf2", MAX_BILDER = 12, BILD_PX = 1600;
   var ICH = null;                              // angemeldetes Mitglied (aus konto.js) oder null
-  var Z = { id: null, bilder: [], titelbild: 0, kat: [], partien: [], eintrag: null };
-  var MAX_PARTIEN = 10;
+  var Z = { id: null, bilder: [], titelbild: 0, kat: [], partien: [], aufgaben: [], eintrag: null };
+  var MAX_PARTIEN = 10, MAX_AUFGABEN = 10;
   var ICON = {          // kleine Symbole für die Kacheln unter dem Text
     foto: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="19" rx="3"/><circle cx="16" cy="17.5" r="5"/><path d="M11 8l2-3h6l2 3"/></svg>',
     partie: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="2"/><path class="v" d="M4 4h6v6H4zM16 4h6v6h-6zM10 10h6v6h-6zM22 10h6v6h-6zM4 16h6v6H4zM16 16h6v6h-6zM10 22h6v6h-6zM22 22h6v6h-6z"/></svg>',
+    aufgabe: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="2"/><path class="v" d="M4 4h6v6H4zM16 4h6v6h-6zM10 10h6v6h-6zM22 10h6v6h-6z" opacity=".35"/><circle cx="21" cy="21" r="5.5"/><path d="M25 25l3.5 3.5"/></svg>',
     tabelle: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="5" width="24" height="22" rx="2"/><path d="M4 11h24M4 16.5h24M4 22h24M11 5v22"/><path class="v" d="M4 11h24v5.5H4z" opacity=".35"/></svg>'
   };
   var BASIS = (document.currentScript && document.currentScript.src || "").replace(/[^\/]*$/, "");
@@ -27,6 +28,8 @@
     }
     return MODUL;
   }
+  var A_MODUL = null;
+  function aufgabeModul() { if (!A_MODUL) A_MODUL = partieModul().then(function () { return import(BASIS + "aufgabe.js"); }); return A_MODUL; }
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(sel) { return APP.querySelector(sel); }
@@ -79,6 +82,11 @@
         else if (p) out.push('<figure class="pz" data-partie="' + esc(JSON.stringify(p)) + '"></figure>');
         return;
       }
+      if ((m = l.match(/^\[Aufgabe (\d+)\]$/))) {
+        flush(); var a = Z.aufgaben[+m[1] - 1];
+        if (a) out.push('<figure class="pz ta" data-vorschau data-aufgabe="' + esc(JSON.stringify({ id: "vorschau", pgn: a.pgn })) + '"></figure>');
+        return;
+      }
       if ((m = l.match(/^\[Tabelle (\S+)\]$/))) {
         flush(); out.push('<p class="cr-platzhalter">Tabelle von chess-results – wird beim nächsten Build geladen.<br><a href="' + esc(m[1]) + '" target="_blank" rel="noopener">' + esc(m[1]) + "</a></p>");
         return;
@@ -94,7 +102,7 @@
 
   // ---------- Typst (vorhandener Bericht) -> Editor-Schreibweise ----------
   function ausTypst(typ, dateien, pgnDateien) {
-    var partien = [];
+    var partien = [], aufgaben = [];
     function meta(n) { var m = typ.match(new RegExp("#" + n + "\\[(.*?)\\]")); return m ? m[1].trim() : ""; }
     var tb = (typ.match(/^\/\/\s*titelbild:\s*(\S+)/m) || [])[1] || "";
     var bilder = [], namen = {};
@@ -128,6 +136,13 @@
           ergebnis: /ergebnis:\s*"ende"/.test(pm[2]) ? "ende" : "" });
         zeilen.push("[Partie " + partien.length + "]"); return;
       }
+      var am = l.trim().match(/^#aufgabe\(\s*"([^"]+)"\s*\)\s*$/);
+      if (am) {
+        var adat = (pgnDateien || []).filter(function (x) { return x.name === am[1]; })[0];
+        if (!adat) { fehlt = true; return; }
+        aufgaben.push({ pgn: adat.pgn.trim() });
+        zeilen.push("[Aufgabe " + aufgaben.length + "]"); return;
+      }
       var tm = l.trim().match(/^#tabelle\(\s*"([^"]+)"\s*\)\s*$/);
       if (tm) { zeilen.push("[Tabelle " + tm[1] + "]"); return; }
       l = l.replace(/\s*\\$/, "");
@@ -141,7 +156,7 @@
       ok: !fehlt, titel: meta("title"), datum: meta("date"), autor: meta("author"),
       kat: kat ? kat.split(",").map(function (k) { return k.trim().toLowerCase(); }) : [],
       text: zeilen.join("\n").replace(/^\n+|\n+$/g, "").replace(/\n{3,}/g, "\n\n"),
-      bilder: bilder, titelbild: Math.max(0, tb ? bilder.map(function (b) { return b.name; }).indexOf(tb) : 0), partien: partien
+      bilder: bilder, titelbild: Math.max(0, tb ? bilder.map(function (b) { return b.name; }).indexOf(tb) : 0), partien: partien, aufgaben: aufgaben
     };
   }
 
@@ -197,6 +212,7 @@
     }).join("") + (Z.bilder.length < MAX_BILDER ? '<label class="be-drop">' + ICON.foto + "<b>Fotos</b><span>hierher ziehen oder antippen</span>" +
       '<input type="file" accept="image/*" multiple hidden></label>' : "") +
       '<button type="button" class="be-drop be-kachel" data-k="partie">' + ICON.partie + "<b>Schachpartie</b><span>PGN einfügen – zum Nachspielen im Bericht</span></button>" +
+      '<button type="button" class="be-drop be-kachel" data-k="aufgabe">' + ICON.aufgabe + "<b>Taktikaufgabe</b><span>Stellung + Lösung – Mitglieder lösen auf dem Brett</span></button>" +
       '<button type="button" class="be-drop be-kachel" data-k="tabelle">' + ICON.tabelle + "<b>Turniertabelle</b><span>Link von chess-results.com</span></button>";
     [].forEach.call(box.querySelectorAll(".be-bild"), function (el) {
       var i = +el.getAttribute("data-i");
@@ -215,7 +231,7 @@
       });
     });
     [].forEach.call(box.querySelectorAll("[data-k]"), function (k) {
-      k.addEventListener("click", function () { if (k.getAttribute("data-k") === "partie") partieDialog(null); else tabelleDialog(); });
+      k.addEventListener("click", function () { var w = k.getAttribute("data-k"); if (w === "partie") partieDialog(null); else if (w === "aufgabe") aufgabeDialog(null); else tabelleDialog(); });
     });
     var drop = box.querySelector("label.be-drop");
     if (drop) {
@@ -496,6 +512,116 @@
     }).catch(function () { el.querySelector(".be-erkannt").textContent = "Das Schachbrett konnte nicht geladen werden."; });
   }
 
+  // ---------- Taktikaufgaben ----------
+  // gespeichert als PGN: [FEN], [Aufgabe] (Frage), [Erklaerung]; Züge = Lösung, Varianten in Klammern = auch richtig
+  function kopfWert(s) { return String(s || "").replace(/[\r\n]+/g, " ").replace(/\\/g, "/").replace(/"/g, "”").trim(); }
+  function aufgabePgn(a) {
+    return '[SetUp "1"]\n[FEN "' + kopfWert(a.fen) + '"]\n' + (a.frage ? '[Aufgabe "' + kopfWert(a.frage) + '"]\n' : "") +
+      (a.erkl ? '[Erklaerung "' + kopfWert(a.erkl) + '"]\n' : "") + "\n" + String(a.loesung || "").replace(/\s*\*\s*$/, "").trim() + " *";
+  }
+  function aufgabeTeile(pgn) {
+    var k = {};
+    String(pgn || "").replace(/^\s*\[(\w+)\s+"([^"]*)"\]\s*$/gm, function (m, a, b) { k[a] = b; return ""; });
+    return { fen: k.FEN || "", frage: k.Aufgabe || "", erkl: k.Erklaerung || "",
+      loesung: String(pgn || "").replace(/^\s*\[[^\]]*\]\s*$/gm, "").replace(/\s*\*\s*$/, "").trim() };
+  }
+  function aufgabenZeichnen() {
+    var box = $(".be-aufgaben");
+    if (!box) return;
+    if (!Z.aufgaben.length) { box.innerHTML = ""; return; }
+    box.innerHTML = "<h4>Taktikaufgaben</h4>" + Z.aufgaben.map(function (a, i) {
+      var t = aufgabeTeile(a.pgn), am = /\sb(\s|$)/.test(t.fen) ? "Schwarz am Zug" : "Weiß am Zug";
+      return '<div class="be-partie" data-i="' + i + '"><span class="be-nr">' + (i + 1) + '</span><span class="be-p-text"><b>' + esc(t.frage || "Aufgabe " + (i + 1)) +
+        '</b> <span class="klein">' + esc(am) + " · Lösung: " + esc(t.loesung.slice(0, 40)) + (t.loesung.length > 40 ? " …" : "") + "</span></span>" +
+        '<span class="be-p-akt"><button type="button" data-a="ein">Einfügen</button><button type="button" data-a="bearb">Bearbeiten</button>' +
+        '<button type="button" class="rot" data-a="weg">Weg</button></span></div>';
+    }).join("");
+    [].forEach.call(box.querySelectorAll("[data-a]"), function (k) {
+      k.addEventListener("click", function () {
+        var i = +k.closest(".be-partie").getAttribute("data-i"), was = k.getAttribute("data-a");
+        if (was === "ein") return einfuegen("[Aufgabe " + (i + 1) + "]");
+        if (was === "bearb") return aufgabeDialog(i);
+        if (!confirm("Aufgabe " + (i + 1) + " entfernen?")) return;
+        var t = $(".be-text");
+        t.value = t.value.split("\n").filter(function (z) { return z.trim() !== "[Aufgabe " + (i + 1) + "]"; }).join("\n")
+          .replace(/\[Aufgabe (\d+)\]/g, function (a, n) { return +n > i + 1 ? "[Aufgabe " + (n - 1) + "]" : a; });
+        Z.aufgaben.splice(i, 1); aufgabenZeichnen(); merken();
+      });
+    });
+  }
+  function aufgabeDialog(index) {
+    if (index === null && Z.aufgaben.length >= MAX_AUFGABEN) return meldung("Höchstens " + MAX_AUFGABEN + " Aufgaben pro Bericht.", "fehler");
+    var alt = index === null ? null : aufgabeTeile(Z.aufgaben[index].pgn);
+    var nummer = index === null ? Z.aufgaben.length + 1 : index + 1;
+    var d = dialog('<h3>' + (alt ? "Aufgabe " + nummer + " bearbeiten" : "Taktikaufgabe einfügen") + '</h3>' +
+      '<label>Stellung (FEN) – z. B. auf Lichess im Analysebrett unten kopieren<input type="text" class="be-feld be-fen" spellcheck="false" placeholder="r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4"></label>' +
+      '<div class="be-kat be-amzug"><button type="button" data-z="w">Weiß am Zug</button><button type="button" data-z="b">Schwarz am Zug</button></div>' +
+      '<label>Frage (optional)<input type="text" class="be-feld be-frage" maxlength="200" placeholder="z. B. Weiß setzt in 3 Zügen matt"></label>' +
+      '<label>Lösung – Züge wie in einer Partie, auch die Antworten des Gegners<textarea class="be-pgn be-loesung" spellcheck="false" placeholder="1. Txe5 Dxe5 2. Dh7+ Kf8 3. Dh8#"></textarea></label>' +
+      '<p class="klein">Andere richtige Züge in Klammern direkt hinter den Zug, den sie ersetzen: <code>1. Txe5 Dxe5 2. Dh7+ (2. Sf6+ gxf6 3. Dg4#) Kf8 3. Dh8#</code>. ' +
+      'Beim Gegnerzug spielt die Seite die Hauptvariante. Deutsche (S, L, T, D) und englische Figurenbuchstaben gehen beide.</p>' +
+      '<label>Erklärung (optional, steht unter der Lösung)<textarea class="be-erkl" maxlength="1500" rows="3"></textarea></label>' +
+      '<p class="be-erkannt klein"></p><div class="be-dlg-vorschau"></div>' +
+      '<div class="be-dlg-fuss"><button type="button" class="btn leise" data-zu>Abbrechen</button><button type="button" class="btn be-ok" disabled>' +
+      (alt ? "Übernehmen" : "Als [Aufgabe " + nummer + "] einfügen") + "</button></div>");
+    var el = d.el, f = { fen: el.querySelector(".be-fen"), frage: el.querySelector(".be-frage"), loesung: el.querySelector(".be-loesung"), erkl: el.querySelector(".be-erkl") };
+    if (alt) { f.fen.value = alt.fen; f.frage.value = alt.frage; f.loesung.value = alt.loesung; f.erkl.value = alt.erkl; }
+    var S = { fen: "", ok: false };
+    aufgabeModul().then(function (A) {
+      return partieModul().then(function (P) {
+        function fenLesen() {                       // nur die Figurenstellung reicht; fehlende Felder ergänzen
+          var t = f.fen.value.trim().split(/\s+/);
+          if (!t[0]) return "";
+          var z = S.zug || t[1] || "w";
+          return [t[0], z, t[2] || "-", t[3] || "-", t[4] || "0", t[5] || "1"].join(" ");
+        }
+        function pruefen() {
+          var e = el.querySelector(".be-erkannt"), v = el.querySelector(".be-dlg-vorschau");
+          S.fen = fenLesen(); S.ok = false;
+          [].forEach.call(el.querySelectorAll(".be-amzug button"), function (b) { b.classList.toggle("an", S.fen.split(" ")[1] === b.getAttribute("data-z")); });
+          var gueltig = !!S.fen && !!P.lesen('[SetUp "1"]\n[FEN "' + S.fen + '"]\n\n*');
+          var text = f.loesung.value.trim(), haupt = [], gezaehlt = 0, varianten = 0;
+          if (gueltig && text) {
+            haupt = P.baum(text, S.fen).haupt;
+            (function zaehle(l) { l.forEach(function (z) { gezaehlt++; z.varianten.forEach(function (x) { varianten++; zaehle(x.zuege); }); }); })(haupt);
+          }
+          // Züge im Text (ohne Kommentare, Zugnummern, Ergebnis) – passt alles zur Stellung?
+          var imText = text.replace(/\{[^}]*\}/g, " ").replace(/[()]/g, " ").split(/\s+/)
+            .filter(function (t) { return t && !/^\d+\.+$/.test(t) && !/^(\*|1-0|0-1|1\/2-1\/2|\$\d+)$/.test(t); }).length;
+          function sag(t, art) { e.textContent = t; e.className = "be-erkannt klein " + (art || ""); }
+          if (!S.fen) sag("");
+          else if (!gueltig) sag("Die Stellung ist nicht gültig – bitte die FEN prüfen.", "fehler");
+          else if (!text) sag("Jetzt die Lösung eintragen.");
+          else if (!haupt.length) sag("Der erste Zug passt nicht zur Stellung – stimmt, wer am Zug ist?", "fehler");
+          else if (gezaehlt < imText) sag("Ein Zug passt nicht zur Stellung. Erkannt bis: " + haupt.map(function (z) { return P.zeigeSan(z.san); }).join(" ") + " …", "fehler");
+          else {
+            S.ok = true;
+            sag("Erkannt: " + haupt.length + " Halbzüge" + (varianten ? ", " + varianten + " Variante" + (varianten > 1 ? "n" : "") : "") + " – unten ausprobieren.", "gut");
+          }
+          el.querySelector(".be-ok").disabled = !S.ok;
+          if (gueltig) {
+            v.innerHTML = '<figure class="pz ta" data-vorschau data-aufgabe="' + esc(JSON.stringify({ id: "vorschau", pgn: aufgabePgn({ fen: S.fen, frage: f.frage.value, erkl: f.erkl.value, loesung: text }) })) + '"></figure>';
+            A.aufgabe(v.firstChild, { vorschau: true });
+          } else v.innerHTML = "";
+        }
+        var timer = null;
+        function spaeter() { clearTimeout(timer); timer = setTimeout(pruefen, 350); }
+        f.fen.addEventListener("input", function () { S.zug = null; spaeter(); });
+        [f.frage, f.loesung, f.erkl].forEach(function (x) { x.addEventListener("input", spaeter); });
+        el.querySelector(".be-amzug").addEventListener("click", function (ev) { var b = ev.target.closest("[data-z]"); if (b) { S.zug = b.getAttribute("data-z"); pruefen(); } });
+        el.querySelector(".be-ok").addEventListener("click", function () {
+          if (!S.ok) return;
+          var neu = { pgn: aufgabePgn({ fen: S.fen, frage: f.frage.value, erkl: f.erkl.value, loesung: f.loesung.value }) };
+          if (alt) Z.aufgaben[index] = neu;
+          else { Z.aufgaben.push(neu); einfuegen("[Aufgabe " + Z.aufgaben.length + "]"); }
+          d.zu(); aufgabenZeichnen(); merken();
+        });
+        pruefen();
+        (alt ? f.loesung : f.fen).focus();
+      });
+    }).catch(function () { el.querySelector(".be-erkannt").textContent = "Das Schachbrett konnte nicht geladen werden."; });
+  }
+
   function tabelleDialog() {
     var d = dialog('<h3>Tabelle von chess-results einfügen</h3>' +
       '<label>Link zum Turnier<input type="url" class="be-crurl" placeholder="https://chess-results.com/tnr1171232.aspx"></label>' +
@@ -537,6 +663,7 @@
     }
     if (was === "partie") return partieDialog(null);
     if (was === "tabelle") return tabelleDialog();
+    if (was === "aufgabe") return aufgabeDialog(null);
     if (was === "bild") {
       var genutzt = ($(".be-text").value.match(/\[Bild (\d+)\]/g) || []).map(function (x) { return +x.match(/\d+/)[0]; });
       for (var i = 0; i < Z.bilder.length; i++) if (genutzt.indexOf(i + 1) < 0) return einfuegen("[Bild " + (i + 1) + "]");
@@ -554,7 +681,7 @@
     if (Z.id) return;                                // beim Bearbeiten nichts im Browser speichern
     clearTimeout(merkTimer);
     merkTimer = setTimeout(function () {
-      var w = felder(); w.bilder = Z.bilder; w.titelbild = Z.titelbild; w.partien = Z.partien;
+      var w = felder(); w.bilder = Z.bilder; w.titelbild = Z.titelbild; w.partien = Z.partien; w.aufgaben = Z.aufgaben;
       try { localStorage.setItem(SPEICHER, JSON.stringify(w)); }
       catch (e) { try { w.bilder = []; localStorage.setItem(SPEICHER, JSON.stringify(w)); } catch (e2) {} }
       var s = $(".be-gespeichert"); if (s) { var d = new Date(); s.textContent = "Entwurf im Browser gespeichert · " + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
@@ -587,11 +714,11 @@
       '<div class="be-tabs"><button type="button" class="an" data-tab="schreiben">Schreiben</button><button type="button" data-tab="vorschau">Vorschau</button></div>' +
       '<div class="be-schreiben"><div class="be-leiste"><button type="button" data-l="fett" title="Fett"><b>B</b></button><button type="button" data-l="kursiv" title="Kursiv"><i>I</i></button>' +
       '<button type="button" data-l="ueber">Überschrift</button><i class="tr"></i><button type="button" data-l="liste">• Liste</button>' +
-      '<button type="button" data-l="link">Link</button><button type="button" data-l="bild">Bild</button><i class="tr"></i><button type="button" data-l="partie">Partie</button><button type="button" data-l="tabelle">Tabelle</button></div>' +
+      '<button type="button" data-l="link">Link</button><button type="button" data-l="bild">Bild</button><i class="tr"></i><button type="button" data-l="partie">Partie</button><button type="button" data-l="aufgabe">Aufgabe</button><button type="button" data-l="tabelle">Tabelle</button></div>' +
       '<textarea class="be-text" maxlength="' + MAX + '" placeholder="Leere Zeile = neuer Absatz"></textarea>' +
-      '<p class="be-hilfe"><code>*fett*</code> <code>_kursiv_</code> <code>= Überschrift</code> <code>- Punkt</code> <code>[Text](https://…)</code> <code>[Bild 2]</code> – oder einfach die Knöpfe benutzen.</p></div>' +
+      '<p class="be-hilfe"><code>*fett*</code> <code>_kursiv_</code> <code>= Überschrift</code> <code>- Punkt</code> <code>[Text](https://…)</code> <code>[Bild 2]</code> <code>[Aufgabe 1]</code> – oder einfach die Knöpfe benutzen.</p></div>' +
       '<div class="be-vorschau" hidden></div>' +
-      '<div class="be-partien"></div><div class="be-bilder"></div>' +
+      '<div class="be-partien"></div><div class="be-aufgaben"></div><div class="be-bilder"></div>' +
       '<label class="be-falle" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>' +
       '<div class="be-fuss"><span class="klein be-gespeichert"></span><span><button type="button" class="btn leise be-abbrechen" hidden>Abbrechen</button> ' +
       '<button type="button" class="btn be-senden">Einreichen</button></span></div><p class="be-meldung" hidden role="status"></p>' +
@@ -611,6 +738,9 @@
         $(".be-schreiben").hidden = v; $(".be-vorschau").hidden = !v;
         if (v) $(".be-vorschau").innerHTML = "<h1>" + inline($("[name=titel]").value || "Ohne Titel") + '</h1><p class="news-meta">' +
           esc($("[name=datum]").value) + ($("[name=autor]").value ? " · von " + esc($("[name=autor]").value) : "") + "</p>" + vorschauHtml($(".be-text").value);
+        if (v && $(".be-vorschau [data-aufgabe]")) aufgabeModul().then(function (A) {
+          [].forEach.call(APP.querySelectorAll(".be-vorschau [data-aufgabe]"), function (x) { A.aufgabe(x, { vorschau: true }); });
+        });
         if (v && $(".be-vorschau [data-partie], .be-vorschau [data-sammlung]")) partieModul().then(function (P) {
           [].forEach.call(APP.querySelectorAll(".be-vorschau [data-partie]"), P.viewer);
           [].forEach.call(APP.querySelectorAll(".be-vorschau [data-sammlung]"), P.sammlung);
@@ -625,9 +755,9 @@
   function befuellen(w) {
     $("[name=titel]").value = w.titel || ""; $("[name=autor]").value = w.autor || ""; $("[name=datum]").value = w.datum || heute();
     $(".be-text").value = w.text || ""; if ($("[name=mail]")) $("[name=mail]").value = w.mail || "";
-    Z.kat = (w.kat || []).slice(); Z.bilder = (w.bilder || []).slice(); Z.titelbild = w.titelbild || 0; Z.partien = (w.partien || []).slice();
+    Z.kat = (w.kat || []).slice(); Z.bilder = (w.bilder || []).slice(); Z.titelbild = w.titelbild || 0; Z.partien = (w.partien || []).slice(); Z.aufgaben = (w.aufgaben || []).slice();
     [].forEach.call(APP.querySelectorAll("[data-kat]"), function (b) { b.classList.toggle("an", Z.kat.indexOf(b.getAttribute("data-kat")) >= 0); });
-    bilderZeichnen(); partienZeichnen(); knopfText();
+    bilderZeichnen(); partienZeichnen(); aufgabenZeichnen(); knopfText();
   }
   function neuAnfangen(leeren) {
     Z.id = null; Z.eintrag = null;
@@ -647,6 +777,7 @@
     var d = { id: Z.id, titel: w.titel, autor: w.autor, datum: datum, text: w.text, mail: w.mail, kategorien: Z.kat,
       titelbild: Z.titelbild, website: $("[name=website]").value,
       partien: Z.partien,
+      aufgaben: Z.aufgaben,
       bilder: Z.bilder.map(function (b) { return b.daten ? { daten: b.daten, unterschrift: b.unterschrift } : { name: b.name, unterschrift: b.unterschrift }; }) };
     var k = $(".be-senden"); k.disabled = true;
     meldung(Z.bilder.some(function (b) { return b.daten; }) ? "Wird hochgeladen – mit Fotos kann das etwas dauern …" : "Wird gesendet …", "");
