@@ -1,0 +1,6 @@
+[SetUp "1"]
+[FEN "4rr1k/pp2q1bp/2p3p1/2P5/1P1N4/1Q2PpPP/P2R1K2/4R3 b - - 3 26"]
+[Aufgabe "Brett 4 Osthoff Vs Krumm"]
+[Erklaerung "Weiß kann seinen Bauern nicht verteidigen und steht Breit !"]
+
+26... Qd7 27. Rh1 Bh6 *
