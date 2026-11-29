@@ -11,11 +11,11 @@ const DEUTSCH = { S: "N", L: "B", T: "R", D: "Q" };
 const ANZEIGE = { N: "S", B: "L", R: "T", Q: "D" };
 const NAG = { 1: "!", 2: "?", 3: "!!", 4: "??", 5: "!?", 6: "?!", 10: "=", 14: "⩲", 15: "⩱", 16: "±", 17: "∓", 18: "+−", 19: "−+" };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const zeigeSan = (san) => san.replace(/[NBRQ]/g, (f) => ANZEIGE[f]);
+export const zeigeSan = (san) => san.replace(/[NBRQ]/g, (f) => ANZEIGE[f]);
 const ERG = { "1/2-1/2": "½–½", "1-0": "1–0", "0-1": "0–1", "*": "" };
 
 // ---------- PGN -> Baum (Hauptvariante + Varianten + Kommentare) ----------
-function kopfDaten(pgn) {
+export function kopfDaten(pgn) {
   const k = {};
   pgn.replace(/^\s*\[(\w+)\s+"([^"]*)"\]\s*$/gm, (m, a, b) => (k[a] = b));
   return k;
@@ -39,7 +39,7 @@ function tokens(text) {
   }
   return t;
 }
-function baum(pgn, startFen) {
+export function baum(pgn, startFen) {
   const koerper = pgn.replace(/^\s*\[[^\]]*\]\s*$/gm, "");
   const tk = tokens(koerper);
   let i = 0, ergebnis = "";

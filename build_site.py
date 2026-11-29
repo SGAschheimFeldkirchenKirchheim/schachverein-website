@@ -2239,7 +2239,7 @@ def report_blocks(body, img=None, extra=None):
         if line.startswith('//') or re.match(r'#(set|show|let|import)\b', line):
             continue
 
-        if extra and re.match(r'#(partien?|tabelle)\(', line):
+        if extra and re.match(r'#(partien?|tabelle|aufgabe)\(', line):
             flush()
             x = extra(line)
             if x:
@@ -2450,6 +2450,7 @@ def build_berichte():
                 'when': when or date_from_filename(slug) or datetime.date.min,
                 'kategorien': kategorien,
                 'partien': extra.partien,
+                'aufgaben': extra.aufgaben,
             })
 
         # Neueste zuerst
@@ -2472,6 +2473,7 @@ def build_berichte():
         <hr style="border:0; border-top:1px solid #eee; margin:1.5rem 0;">
         <div class="article-content">{r['body']}</div>
         {bericht_extras.SKRIPT if r['partien'] else ""}
+        {bericht_extras.AUFGABE_SKRIPT if r['aufgaben'] else ""}
         """
         render_page(r['title'], article_content, os.path.join("berichte", r['filename']),
                     css_path="../", nav_path="../",
