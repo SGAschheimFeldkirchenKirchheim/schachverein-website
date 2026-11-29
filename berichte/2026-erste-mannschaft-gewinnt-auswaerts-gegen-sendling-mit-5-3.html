@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Erste Mannschaft gewinnt auswärts gegen Sendling mit 5:3! | SG AFK</title>
+  <meta name="description" content="Schachverein in Aschheim, Feldkirchen &amp; Kirchheim – Spielabend jeden Freitag.">
+  <meta name="theme-color" content="#1b2a4a">
+  <link rel="icon" href="../Logo.png">
+  <script>
+    /* Farbmodus: gespeicherte Wahl (hell/dunkel) sofort anwenden, damit nichts aufblitzt.
+       Noch keine Wahl gespeichert -> einmalig der Einstellung von Handy/PC folgen. */
+    (function () {
+      var wahl = null;
+      try { wahl = localStorage.getItem("theme"); } catch (e) {}
+      if (wahl !== "hell" && wahl !== "dunkel") {
+        wahl = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dunkel" : "hell";
+      }
+      document.documentElement.dataset.theme = wahl === "dunkel" ? "dark" : "light";
+      document.documentElement.dataset.themeWahl = wahl;
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css?v=c9537c50">
+  <style>
+      /* Skip-Link: erst sichtbar, wenn er per Tastatur (Tab) angesprungen wird */
+      .skip-link { position: absolute; left: -999px; top: 0; background: #fff; color: var(--navy); padding: 0.5rem 1rem; z-index: 200; font-weight: bold; }
+      .skip-link:focus { left: 0; }
+
+      /* Header (Kopf, Menü, Untermenüs, Handy-Menü): steht komplett in design.css */
+
+      .footer-link { color: #aaa; }
+    </style>
+    <script>
+      // Handy-Menü: Pfeil neben "Über uns" / "Mannschaften" klappt die Unterpunkte auf und zu
+      document.addEventListener("click", function (e) {
+        var k = e.target.closest && e.target.closest(".nav-auf");
+        if (!k) return;
+        var g = k.parentNode, offen = g.classList.toggle("offen");
+        k.setAttribute("aria-expanded", offen ? "true" : "false");
+      });
+    </script><link rel="stylesheet" href="../lib/partien/chessground.base.css"><link rel="stylesheet" href="../lib/partien/chessground.cburnett.css"><style>
+      .vergangene-jahre { margin-top: 2.5rem; border-top: 2px solid #e3e6ea; padding-top: 0.5rem; }
+      .vergangene-jahre > summary { cursor: pointer; font-size: 1.4rem; font-weight: bold; color: var(--navy); padding: 0.6rem 0; }
+      .jahr-archiv { margin: 0.5rem 0 0.5rem 1rem; }
+      .jahr-archiv > summary { cursor: pointer; font-size: 1.15rem; font-weight: bold; padding: 0.4rem 0; }
+      .jahr-archiv .grid { margin-top: 0.8rem; }
+      .jahr-titel { margin: 2.2rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 2px solid #e3e6ea; color: var(--navy); }
+      .news-card h3 { margin: 0 0 0.2rem 0; font-size: 1.1rem; }
+      .news-meta { color: #666; font-size: 0.85rem; margin: 0 0 0.6rem; }
+      .news-snippet { margin: 0 0 0.8rem; font-size: 0.95rem; }
+      .news-card a { font-weight: bold; text-decoration: none; }
+      .news-thumb { display: block; width: 100%; height: 180px; object-fit: cover; border-radius: 6px; margin-bottom: 0.8rem; }
+      .news-card { position: relative; }
+      .news-card a::after { content: ""; position: absolute; inset: 0; }
+      .news-card:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+      .news-card:hover h3 { text-decoration: underline; }
+
+      .article-content h2 { margin-top: 2rem; color: var(--navy); }
+      .article-content h3, .article-content h4 { color: var(--navy); }
+      .article-content p, .article-content li { max-width: 70ch; }
+      .article-content li { margin-bottom: 0.3rem; }
+      .report-img { margin: 1.5rem 0; }
+      .report-img img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+      .report-img figcaption { font-size: 0.85rem; color: #666; margin-top: 0.4rem; }
+</style>
+  <link rel="stylesheet" href="../design.css?v=667cbccf">
+  <meta property="og:title" content="Erste Mannschaft gewinnt auswärts gegen Sendling mit 5:3! | SG AFK">
+  <meta property="og:description" content="Schachverein in Aschheim, Feldkirchen &amp; Kirchheim – Spielabend jeden Freitag.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="SG Aschheim / Feldkirchen / Kirchheim">
+  <meta property="og:image" content="https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/Logo.png">
+  <meta property="og:image:alt" content="Wappen der SG Aschheim / Feldkirchen / Kirchheim">
+<style>
+.sprache{position:relative}
+.sprache-knopf{width:auto!important;padding:0 .7rem!important;gap:.25rem;font-weight:700;font-size:.85rem;letter-spacing:.03em;display:inline-flex;align-items:center}
+.sprache-knopf svg{width:.7rem;height:.7rem}
+.sprache-menue{position:absolute;right:0;top:calc(100% + .45rem);background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0006;padding:.35rem;min-width:9.5rem;z-index:50}
+.sprache-menue[hidden]{display:none}
+.sprache-menue a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .7rem;border-radius:8px;color:var(--text);text-decoration:none;font-weight:600}
+.sprache-menue a:hover,.sprache-menue a.an{background:color-mix(in srgb,var(--hell,#6f9fd8) 16%,transparent)}
+.sprache-menue small{color:var(--muted);font-weight:500}
+.sprache-mobil{display:none}
+@media (max-width:900px){.sprache{display:none}.sprache-mobil{display:flex;gap:.4rem;padding:.6rem 1rem .2rem;font-weight:700}
+ .sprache-mobil a{padding:.35rem .8rem;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--text)}
+ .sprache-mobil a.an{background:color-mix(in srgb,var(--hell,#6f9fd8) 22%,transparent);border-color:transparent}}
+.ue-hinweis{position:fixed;right:1.2rem;bottom:1.2rem;max-width:23rem;background:var(--surface);border:1px solid var(--hell,#6f9fd8);border-radius:14px;box-shadow:0 14px 40px #0007;padding:1rem 1.1rem;z-index:9000;font-size:.95rem;line-height:1.45;color:var(--text)}
+.ue-hinweis b{color:var(--head);display:block;margin-bottom:.25rem;font-size:1.02rem}
+.ue-hinweis .k{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+.ue-hinweis button,.ue-hinweis a{font:inherit;font-weight:600;font-size:.88rem;padding:.45rem .8rem;border-radius:8px;border:1px solid var(--line);background:none;color:var(--text);text-decoration:none;cursor:pointer}
+.ue-hinweis button{background:var(--hell,#6f9fd8);color:#0d1730;border-color:transparent}
+@media(max-width:600px){.ue-hinweis{left:.8rem;right:.8rem;bottom:.8rem;max-width:none}}
+</style>
+  <link rel="alternate" hreflang="de" href="2026-erste-mannschaft-gewinnt-auswaerts-gegen-sendling-mit-5-3.html">
+  <link rel="alternate" hreflang="en" href="2026-erste-mannschaft-gewinnt-auswaerts-gegen-sendling-mit-5-3-en.html">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menü öffnen oder schließen">
+    <div class="kopf-oben">
+      <a class="brand" href="../index.html">
+        <img src="../Logo.png" alt="" class="brand-logo">
+        <span class="brand-name"><span class="name-lang">SG Aschheim / Feldkirchen / Kirchheim</span><span class="name-kurz">SG AFK</span></span>
+      </a>
+      <div class="kopf-tools">
+        <div class="sprache" translate="no"><button type="button" class="kopf-knopf sprache-knopf" aria-label="Sprache" aria-haspopup="true">DE<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="sprache-menue" hidden><a href="2026-erste-mannschaft-gewinnt-auswaerts-gegen-sendling-mit-5-3.html" data-sprache="de" class=an>Deutsch <small>✓</small></a><a href="2026-erste-mannschaft-gewinnt-auswaerts-gegen-sendling-mit-5-3-en.html" data-sprache="en">English</a></div></div>
+        
+        <a class="kopf-knopf such-knopf" href="../suche.html" aria-label="Suche" title="Suche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+    <button type="button" class="kopf-knopf konto-knopf" id="konto-knopf" aria-label="Anmelden" title="Anmelden" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c1.4-4 4.5-6 8-6s6.6 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="kopf-knopf theme-schalter" id="theme-schalter" aria-label="Farbmodus wechseln">
+          <svg class="icon-mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="icon-sonne" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+        </button>
+        <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
+      </div>
+    </div>
+    <nav aria-label="Hauptmenü"><div class="sprache-mobil" translate="no"><a href="2026-erste-mannschaft-gewinnt-auswaerts-gegen-sendling-mit-5-3.html" data-sprache="de" class=an>Deutsch</a><a href="2026-erste-mannschaft-gewinnt-auswaerts-gegen-sendling-mit-5-3-en.html" data-sprache="en">English</a></div>
+      <a href="../index.html">Start</a>
+      <div class="nav-gruppe"><a href="../ueber-uns.html">Über uns</a><button type="button" class="nav-auf" aria-expanded="false" aria-label="Über uns aufklappen"></button><div class="nav-unter"><a href="../geschichte.html">Geschichte</a><a href="../dokumente/satzung.pdf">Satzung (PDF)</a></div></div>
+      <div class="nav-gruppe"><a href="../mannschaften.html">Mannschaften</a><button type="button" class="nav-auf" aria-expanded="false" aria-label="Mannschaften aufklappen"></button><div class="nav-unter"><a href="../afk-1.html">AFK 1</a><a href="../afk-2.html">AFK 2</a><a href="../afk-3.html">AFK 3</a><a href="../afk-4.html">AFK 4</a><a href="../afk-5.html">AFK 5</a><a href="../afk-6.html">AFK 6</a><a href="../senioren.html">Senioren</a><a href="../geschichte.html#mannschaften">Historie</a></div></div>
+      <a href="../jugend.html">Jugend</a>
+      <a href="../termine.html">Termine</a>
+      <div class="nav-gruppe offen"><a href="../berichte.html" aria-current="page">Berichte</a><button type="button" class="nav-auf" aria-expanded="true" aria-label="Berichte aufklappen"></button><div class="nav-unter"><a href="../bericht-schreiben.html">Bericht schreiben</a></div></div>
+      <div class="nav-gruppe"><a href="../turniere.html">Turniere</a><button type="button" class="nav-auf" aria-expanded="false" aria-label="Turniere aufklappen"></button><div class="nav-unter"><a href="../oberlandquartett.html">Oberlandquartett</a><a href="../blitzjahreswertung.html">Blitzjahreswertung</a><a href="../vereinsintern.html">Hall of Fame</a><a href="../ausschreibungen.html">Ausschreibungen</a><a href="../turnierkalender.html">Turnierkalender</a><a href="../turnierorte.html">AFK on Tour</a></div></div>
+      <a href="../faq.html">FAQ</a>
+      <a href="../kontakt.html">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    
+        <a href="../berichte.html" style="text-decoration:none;">← Zurück zur Berichte-Übersicht</a>
+        <h1 style="margin-top:1rem;">Erste Mannschaft gewinnt auswärts gegen Sendling mit 5:3!</h1>
+        <p class="news-meta">29.11.2026 · von <a href="../spieler/arthur-krumm.html">Arthur Krumm</a></p>
+        <hr style="border:0; border-top:1px solid #eee; margin:1.5rem 0;">
+        <div class="article-content"><p>Am Donnerstag war unsere erste Mannschaft beim SC Sendling zu Gast. Nach einigen Schwierigkeiten bei der Anreise konnte der Mannschaftskampf schließlich kurz vor 20 Uhr beginnen. Unsere Gastgeber zeigten sich dabei sehr fair und warteten mit dem Beginn, da bei ihnen ohnehin noch ein Spieler fehlte. Die dadurch gewonnene Wartezeit wurde kurzerhand für eine hochkarätige wissenschaftliche Diskussion genutzt: Eine KI soll angeblich die riemannsche Vermutung gelöst haben! Ob die Diskussion zu einem Ergebnis führte, ist leider nicht überliefert – zumindest am Schachbrett sollten an diesem Abend aber noch einige Probleme gelöst werden.</p>
+<p>Am Brett gelang <strong>David</strong> (Brett 1), <strong>Anton</strong> (Brett 3) und <strong>Arthur</strong> (Brett 4) bereits in der Eröffnung eine kleine Überraschung. Sie konnten ihre Gegner auf ungewohntes Terrain führen und sich dadurch einen angenehmen Zeitvorteil erarbeiten. Da <strong>Pierres</strong> Gegner an Brett 5 erst verspätet eintraf, hatte auch <strong>Pierre</strong> zunächst einen kleinen Vorteil auf der Uhr. Man könnte sagen: Zeit ist im Schach bekanntlich Geld und <strong>Pierre</strong> bekam direkt einen kleinen Kredit.</p>
+<p><strong>Ronny</strong> an Brett 8 musste währenddessen zunächst noch einen Parkplatz finden. Nachdem auch dieses Problem gelöst war, konnte er sich seinem Gegner widmen, der eine neue Eröffnung ausprobierte ( <strong>1. e4 nach zug 2 kannte er sich nicht mehr aus ( ; </strong>). Dank seiner größeren Erfahrung gelang es <strong>Ronny</strong>, ihn zu überspielen. Auch <strong>Armin</strong> an Brett 7 kam gut aus der Eröffnung und erreichte eine angenehme Stellung.</p>
+<p>Weniger erfreulich verlief der Start für <strong>Stefans</strong> an Brett 2: Die Zugreihenfolge seines Gegners und dessen passiver Eröffnungsaufbau brachten ihn ordentlich auf die Palme. Besonders bitter gegen die Londoner Eröffnung anzutreten ist ohnehin schon kein Vergnügen wenn der Gegner dann auch noch besonders langsam und unspektakulär spielt, kann man sich schnell fragen, ob man eigentlich Schach spielt oder auf den Feierabend wartet. Oder, wie es die Jugend heute ausdrücken würde: <strong>Stefans</strong> wurde ordentlich geragebaitet.</p>
+<p>Nachdem <strong>Ronny</strong> zwischenzeitlich eine Chance ausgelassen hatte, wickelte er in ein mannschaftsdienliches Remis ab. Auch <strong>Armin</strong> einigte sich mit seinem Gegner auf die Punkteteilung, nachdem dieser seine anfänglichen Probleme lösen konnte. Manchmal ist eben auch ein halber Punkt mehr wert als der Versuch, mit Gewalt den ganzen einzufahren.<br> <strong>Alex Wittko</strong> musste sich an Brett 6 nach einer kämpferischen Partie leider geschlagen geben. Mit den schwarzen Steinen geriet er früh unter Druck und fand trotz Gegenwehr keinen Weg mehr zurück in die Partie.<br> Dafür konnten <strong>Anton</strong> an Brett 3 und <strong>Pierre</strong> an Brett 5 ihre Gegner überspielen und ihre Partien überzeugend gewinnen. Damit stand es zwischenzeitlich 3:2 für Aschheim. Für den Mannschaftssieg fehlten also noch 1,5 Punkte aus den verbleibenden drei Partien.</p>
+<p><strong>Stefans</strong> gelang es an Brett 2, in einer eigentlich schon verlorenen Stellung eine fantasievolle Ressource zu finden, die seinen Gegner sichtlich fassungslos zurückließ. Aus dem Nichts zauberte er eine Rettung aufs Brett und sicherte sich schließlich ein wichtiges Unentschieden. Ein Beweis dafür, dass auch in scheinbar aussichtslosen Situationen noch Hoffnung besteht zumindest solange die Partie nicht vorbei ist.</p>
+<figure class="pz ta" data-aufgabe="{&quot;id&quot;: &quot;2026/Erste_Mannschaft_gewinnt_auswaerts_gegen_Sendling_mit_5_3/aufgabe2&quot;, &quot;pgn&quot;: &quot;[SetUp \&quot;1\&quot;]\n[FEN \&quot;6k1/pp3rp1/4p1Q1/4P3/2P2P1p/q1P3PP/P2R2K1/8 b - - 1 34\&quot;]\n[Aufgabe \&quot;Brett 2 Stalchenko Vs Kasims\&quot;]\n[Erklaerung \&quot;Das dauerschach ist nicht mehr aufzuhalten wenn weiß versucht noch zu gewinnen und den könig raus zulaufen über g4 verliert er\&quot;]\n\n34... Qxc3 35. Rd8+ Rf8 36. Qxe6+ Kh7 37. Rxf8 Qd2+ 38. Kf3 (38. Kf1 Qd1+ 39. Kf2 Qd2+ 40. Kf3 Qd3+ 41. Kg4 Qxg3+) 38... Qd3+ 39. Kf2 (39. Kg4 Qxg3+) *&quot;}"><noscript>Zum Lösen der Aufgabe bitte JavaScript einschalten.</noscript></figure>
+<p>Auch <strong>Arthur</strong> an Brett 4 konnte seinen Vorteil in der Zeitnotphase vor dem 40. Zug leider nicht über die nächste Zeitkorntrolle bringen. Im Endspiel musste er trotz eines Mehrbauern feststellen, dass nicht mehr als ein Remis herauszuholen war. Beweist das ihr es besser könnt in der Partie kam Le5 mit lediglich geringem Vorteil !</p>
+<figure class="pz ta" data-aufgabe="{&quot;id&quot;: &quot;2026/Erste_Mannschaft_gewinnt_auswaerts_gegen_Sendling_mit_5_3/aufgabe1&quot;, &quot;pgn&quot;: &quot;[SetUp \&quot;1\&quot;]\n[FEN \&quot;4rr1k/pp2q1bp/2p3p1/2P5/1P1N4/1Q2PpPP/P2R1K2/4R3 b - - 3 26\&quot;]\n[Aufgabe \&quot;Brett 4 Osthoff Vs Krumm\&quot;]\n[Erklaerung \&quot;Weiß kann seinen Bauern nicht verteidigen und steht Breit !\&quot;]\n\n26... Qd7 27. Rh1 Bh6 *&quot;}"><noscript>Zum Lösen der Aufgabe bitte JavaScript einschalten.</noscript></figure>
+<p>Somit lag es am Geburtstagskind <strong>David</strong> an Brett 1, den Mannschaftssieg endgültig perfekt zu machen. Sein Gegner musste gewinnen, um Sendling noch eine Chance zu geben, stand allerdings bereits völlig auf Verlust. <strong>David</strong> ließ nichts mehr anbrennen, stellte eine klassische Endspieltechnik unter Beweis und baute schließlich eine Brücke zum entscheidenden Punkt damit zum 5:3-Mannschaftssieg für Aschheim!</p>
+<p>Ein rundum erfreuliches Ergebnis und ein weiterer wichtiger Schritt auf dem Weg zur erträumten Meisterschaft! Die KI mag die riemannsche Vermutung gelöst haben die Folgen für die Menschheit bleiben abzuwarten. Dass Aschheim hingegen den Mannschaftskampf gewinnen würde, war am Ende mathematisch eindeutig bewiesen. In zwei Wochen geht es mit einem Heimkampf gegen den SK Tarrasch München weiter. Dort wollen wir natürlich direkt nachlegen!</p>
+<p><a href="https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-1.html" target="_blank" rel="noopener">zur Tabelle</a></p></div>
+        <script type="module" src="../partie.js?v=03c4caab"></script>
+        <script type="module" src="../aufgabe.js?v=3e57d3e2"></script>
+        
+  </main>
+
+  <footer>
+    <div class="footer-spalten">
+      <div>
+        <h2>Spielabend</h2>
+        <p>Jeden Freitag ab 18:00 Uhr</p>
+        <p>Jugend 18:00 – 19:30 Uhr, Erwachsene ab 19:30 Uhr</p>
+        <p>Gymnasium Kirchheim<br>Heimstettner Str. 20, 85551 Kirchheim</p>
+        <p class="spielort-hinweis">Das Gymnasium Kirchheim (GyKi) ist Schachschule und unser Spielort.</p>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <p><a href="mailto:sgafk1952@gmail.com">sgafk1952@gmail.com</a></p>
+        <p><a href="../kontakt.html">Kontaktformular</a></p>
+        <p><a href="../mitgliederantrag.pdf" download>Mitgliedsantrag (PDF)</a></p>
+      </div>
+      <div>
+        <h2>Verein</h2>
+        <p><a href="../ueber-uns.html">Über uns</a></p>
+        <p><a href="../faq.html">Häufige Fragen</a></p>
+        <p><a href="../impressum.html">Impressum &amp; Datenschutz</a></p>
+      </div>
+    </div>
+    <p class="footer-unten">&copy; 2026 SG Aschheim / Feldkirchen / Kirchheim e.V. · Zuletzt aktualisiert: 29.11.2026</p>
+  </footer>
+
+  <script>
+    (function () {
+      var html = document.documentElement, knopf = document.getElementById("theme-schalter");
+      function setze(wahl, speichern) {
+        html.dataset.themeWahl = wahl;
+        html.dataset.theme = wahl === "dunkel" ? "dark" : "light";
+        var text = wahl === "dunkel" ? "Zum hellen Farbmodus wechseln" : "Zum dunklen Farbmodus wechseln";
+        knopf.title = text;
+        knopf.setAttribute("aria-label", text);
+        if (speichern) { try { localStorage.setItem("theme", wahl); } catch (e) {} }
+      }
+      setze(html.dataset.themeWahl === "dunkel" ? "dunkel" : "hell", false);
+      knopf.addEventListener("click", function () { setze(html.dataset.themeWahl === "dunkel" ? "hell" : "dunkel", true); });
+    })();
+  </script>
+  <script src="../konto.js?v=9d88a0c8" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" data-pfad="../" defer></script>
+<script>
+(function () {
+  var en = document.documentElement.lang === "en";
+  var box = document.querySelector(".sprache");
+  if (box) {
+    var k = box.querySelector(".sprache-knopf"), m = box.querySelector(".sprache-menue");
+    k.addEventListener("click", function (e) { e.stopPropagation(); m.hidden = !m.hidden; });
+    document.addEventListener("click", function () { m.hidden = true; });
+  }
+  document.querySelectorAll("[data-sprache]").forEach(function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("afk-sprache", a.dataset.sprache); } catch (e) {} });
+  });
+  var wahl = null; try { wahl = localStorage.getItem("afk-sprache"); } catch (e) {}
+  var alt = document.querySelector('link[rel=alternate][hreflang="en"]');
+  // gemerkte Wahl: deutsche Seite mit englischer Fassung -> dorthin
+  if (!en && wahl === "en" && alt) { location.replace(alt.getAttribute("href") + location.hash); return; }
+  if (en) {
+    var schon = false; try { schon = localStorage.getItem("afk-ue-hinweis") === "1"; } catch (e) {}
+    if (schon) return;
+    var de = document.querySelector('link[rel=alternate][hreflang="de"]');
+    var h = document.createElement("div");
+    h.className = "ue-hinweis"; h.setAttribute("role", "dialog"); h.setAttribute("translate", "no");
+    h.innerHTML = "<b>Automatically translated</b>This English version is translated automatically from German, so some wording may be a little off. Match reports, event titles and documents stay in German." +
+      '<div class="k"><button type="button">Got it</button><a data-sprache="de" href="' + (de ? de.getAttribute("href") : "index.html") + '">Deutsche Version</a></div>';
+    document.body.appendChild(h);
+    function weg() { try { localStorage.setItem("afk-ue-hinweis", "1"); } catch (e) {} h.remove(); }
+    h.querySelector("button").onclick = weg;
+    h.querySelector("a").onclick = function () { try { localStorage.setItem("afk-sprache", "de"); localStorage.setItem("afk-ue-hinweis", "1"); } catch (e) {} };
+  } else if (!wahl && alt && /^en\b/i.test(navigator.language || "")) {
+    // Browser auf Englisch: einmal fragen
+    var gefragt = false; try { gefragt = localStorage.getItem("afk-en-frage") === "1"; } catch (e) {}
+    if (gefragt) return;
+    var f = document.createElement("div");
+    f.className = "ue-hinweis"; f.setAttribute("translate", "no");
+    f.innerHTML = '<b>English version available</b>Parts of this website are available in English.<div class="k"><a data-sprache="en" href="' + alt.getAttribute("href") + '">Switch to English</a><button type="button">Auf Deutsch bleiben</button></div>';
+    document.body.appendChild(f);
+    f.querySelector("button").onclick = function () { try { localStorage.setItem("afk-en-frage", "1"); localStorage.setItem("afk-sprache", "de"); } catch (e) {} f.remove(); };
+    f.querySelector("a").onclick = function () { try { localStorage.setItem("afk-sprache", "en"); } catch (e) {} };
+  }
+})();
+</script>
+</body>
+</html>
