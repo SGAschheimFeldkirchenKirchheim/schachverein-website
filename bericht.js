@@ -712,7 +712,7 @@
       (ICH ? "" : '<label style="margin-bottom:.8rem">E-Mail für Rückfragen (optional, wird nicht veröffentlicht)<input type="email" name="mail" maxlength="120" autocomplete="email"></label>') +
       '<label>Kategorien</label><div class="be-kat">' + KATEGORIEN.map(function (k) { return '<button type="button" data-kat="' + esc(k[0]) + '">' + esc(k[1]) + "</button>"; }).join("") + "</div>" +
       '<div class="be-tabs"><button type="button" class="an" data-tab="schreiben">Schreiben</button><button type="button" data-tab="vorschau">Vorschau</button></div>' +
-      '<div class="be-schreiben"><div class="be-leiste"><button type="button" data-l="fett" title="Fett"><b>B</b></button><button type="button" data-l="kursiv" title="Kursiv"><i>I</i></button>' +
+      '<div class="be-schreiben"><div class="be-leiste"><button type="button" data-l="fett" title="Fett (Strg+B)"><b>B</b></button><button type="button" data-l="kursiv" title="Kursiv (Strg+I)"><i>I</i></button>' +
       '<button type="button" data-l="ueber">Überschrift</button><i class="tr"></i><button type="button" data-l="liste">• Liste</button>' +
       '<button type="button" data-l="link">Link</button><button type="button" data-l="bild">Bild</button><i class="tr"></i><button type="button" data-l="partie">Partie</button><button type="button" data-l="aufgabe">Aufgabe</button><button type="button" data-l="tabelle">Tabelle</button></div>' +
       '<textarea class="be-text" maxlength="' + MAX + '" placeholder="Leere Zeile = neuer Absatz"></textarea>' +
@@ -749,6 +749,12 @@
     });
     [].forEach.call(APP.querySelectorAll("[data-l]"), function (b) { b.addEventListener("click", function () { leiste(b.getAttribute("data-l")); }); });
     APP.addEventListener("input", function (ev) { if (ev.target.name === "autor") knopfText(); if (!ev.target.closest(".be-bild")) merken(); });
+    // Tastenkürzel im Text: Strg+B fett, Strg+I kursiv, Strg+K Link (Mac: Cmd)
+    $(".be-text").addEventListener("keydown", function (ev) {
+      if (!(ev.ctrlKey || ev.metaKey) || ev.altKey || ev.shiftKey) return;
+      var k = { b: "fett", i: "kursiv", k: "link" }[ev.key.toLowerCase()];
+      if (k) { ev.preventDefault(); leiste(k); }
+    });
     $(".be-senden").addEventListener("click", senden);
     $(".be-abbrechen").addEventListener("click", function () { if (confirm("Bearbeiten abbrechen? Ungespeicherte Änderungen gehen verloren.")) neuAnfangen(true); });
   }
