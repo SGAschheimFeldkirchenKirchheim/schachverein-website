@@ -249,6 +249,10 @@
    50.2801792,
    9.3704249
   ],
+  "Baden, Schweiz": [
+   47.4736827,
+   8.3086822
+  ],
   "Baden-Baden, Deutschland": [
    48.757452,
    8.2437384
@@ -570,6 +574,10 @@
    -6.0861242
   ],
   "CENTRO CÍVICO DEL VALLE C/Maestro Gordillo, Spanien": null,
+  "CESAL ALCOSSEBRE, Spanien": [
+   40.2435247,
+   0.2735106
+  ],
   "CNGL - sala CDI, Rumänien": null,
   "CS Micul Print str Dorobantilor colt cu str Franceza, Rumänien": null,
   "CVČ Domino-Chrenová, Topoľova 1, 94901 Nitra, Slowakei": [
@@ -803,6 +811,10 @@
   "College Garden Hotel, 2540 Bad Vöslau, Johann Strauß-Str. 2, Österreich": [
    47.9727366,
    16.166954
+  ],
+  "Colmar, Frankreich": [
+   48.0777517,
+   7.3579641
   ],
   "Col·legi Públic Rico Sapena, Calle Dr. Fleming nº 52, 03420 Castalla., Spanien": [
    38.5664067,
@@ -1247,6 +1259,11 @@
    44.7921673,
    20.5006794
   ],
+  "Graal-Müritz, Deutschland": [
+   54.2552653,
+   12.2517155
+  ],
+  "Grafeia SO Dramas, Griechenland": null,
   "Gran Hotel Bali (Benidorm), Salón Terraza de Cristal, floor/planta +1, Spanien": null,
   "Granada, Spanien": [
    37.1734995,
@@ -1513,6 +1530,10 @@
    46.8266699,
    9.2554863
   ],
+  "Hotel Lido San Bernardino, Strada del Lido 2, CH-6565 Mesocco, Schweiz": [
+   46.4577413,
+   9.1964453
+  ],
   "Hotel Marina Selce, Emila Antića 73, 51266 Selce, Kroatien": [
    45.157389,
    14.7200531
@@ -1615,6 +1636,10 @@
   "J. Basanavičiaus g. 12, Šilalė, 75136 Šilalės r. sav., Litauen": null,
   "Jalə Plaza 1-ci mərtəbi AĞ AT ŞK, Aserbaidschan": null,
   "Jankovcova 23, Praha 7 - Holešovice, Tschechien": [
+   50.1040095,
+   14.4556536
+  ],
+  "Jankovcova 23, Praha 7 Holešovice, Tschechien": [
    50.1040095,
    14.4556536
   ],
@@ -1733,6 +1758,11 @@
   "Kelmės SC, J. Janonio 11 F-1, Kelmė, Litauen": [
    55.6294679,
    22.9313095
+  ],
+  "Keşan Yekta Baydar Ortaokulu, Türkei": null,
+  "Kežmarok, Slowakei": [
+   49.1362088,
+   20.4308701
   ],
   "Khmelnitskiy, Ukraine": null,
   "King Edward VI Camp Hill School for Boys, King's Heath, Birmingham, England": [
@@ -2048,6 +2078,10 @@
    49.841952,
    24.0315921
   ],
+  "Lymm High School, England": [
+   53.3782147,
+   -2.458511
+  ],
   "Lāčplēša iela 21, Aizkraukle, Lettland": [
    56.6004553,
    25.2610877
@@ -2119,6 +2153,7 @@
    50.3038179,
    12.3435494
   ],
+  "Masarykova 1233/82, 415 01 Teplice (1. patro), Tschechien": null,
   "Masarykova 22/3, Zagreb, Kroatien": [
    45.81033,
    15.9713191
@@ -2189,6 +2224,10 @@
    31.7791314,
    35.2200716
   ],
+  "Muzeul Arta Lemnului Câmpulung Moldovenesc, Rumänien": [
+   47.531416,
+   25.553806
+  ],
   "Muş Gençlik Merkezi, Türkei": null,
   "Mykolaiv, Ukraine": [
    46.9758615,
@@ -2250,6 +2289,10 @@
    19.8461665
   ],
   "Nilüfer GSB Gençlik Merkezi, Türkei": null,
+  "Nine Mile Ride School, 430 Finchampstead Road, Finchampstead RG40 3RB, England": [
+   51.3755379,
+   -0.8548252
+  ],
   "Nis - OS Dusan Radovic, Serbien": null,
   "Northumberland, England": [
    55.25,
@@ -2276,6 +2319,10 @@
   "Novi Sad, Svetozara Miletica 28, Serbien": [
    44.8387881,
    20.4015852
+  ],
+  "Novy Jicin, Tschechien": [
+   49.594881,
+   18.0102584
   ],
   "Nuernberg, Deutschland": [
    49.453872,
@@ -2519,6 +2566,10 @@
   "Pforzheim, Deutschland": [
    48.890934,
    8.7025509
+  ],
+  "Piacenza, Italien": [
+   44.8476352,
+   9.6665313
   ],
   "Piazza Chanoux 1, Italien": [
    45.7374874,
@@ -2811,6 +2862,11 @@
    45.3503765,
    13.9098445
   ],
+  "SHKODER, Albanien": [
+   42.0681371,
+   19.5121437
+  ],
+  "SK Mladost Nova Pazova, ul. Kralja Petra I Karadjordjevica 27, Serbien": null,
   "SK OAZA, Jeremenkova 106, Praha 4-Krč, bus zastávka Na Strži, Tschechien": null,
   "SK OAZA, Jeremenkova 1835/106, Praha 4-Krč, stanice autobusu Na Strži, Tschechien": null,
   "SK Rockaden Umeås klubblokal, Moritzvägen 2, Umeå, Schweden": [
@@ -3191,6 +3247,10 @@
    50.1234181,
    14.4604945
   ],
+  "TJ Kobylisy, U školské zahrady 9, Praha 8, Tschechien": [
+   50.1234181,
+   14.4604945
+  ],
   "TLH Carlton Hotel, Falkland Road, Torquay TQ2 5JJ, England": [
    50.4652392,
    -3.5211361
@@ -3316,6 +3376,10 @@
    53.6304232,
    14.0113284
   ],
+  "Torres Novas, Portugal": [
+   39.47962,
+   -8.53955
+  ],
   "Torņakalna iela 15, Privātā pamatskola ''Peripatētika\", Rīga, Lettland": [
    56.9493977,
    24.1051846
@@ -3413,9 +3477,21 @@
    52.2378853,
    -0.8963639
   ],
+  "University of Reading, England": [
+   51.4404358,
+   -0.9417618
+  ],
+  "University of Westminster Harrow Campus, Northwick Park, Harrow, HA1 3TP, England": [
+   51.5776737,
+   -0.3216808
+  ],
   "University of Westminster Marylebone Hall, 35 Marylebone Road, London NW1 5LS, England": [
    51.5263869,
    -0.1611522
+  ],
+  "University of Westmister, Harrow Campus, Northwick Park, HA1 3TP, England": [
+   51.5776737,
+   -0.3216808
   ],
   "Uğur Okulları Turgutreis Kampüsü - Akçaalan, Türkei": null,
   "Užupio kavinė, Užupio g. 2, Vilnius, Litauen": [
@@ -3474,6 +3550,10 @@
   "Vene 29, Estland": [
    59.4394988,
    24.7484591
+  ],
+  "Venice, Italien": [
+   45.4371908,
+   12.3345898
   ],
   "Veranstaltungshalle Ratten, Kirchenviertel 156, 8673 Ratten, Österreich": [
    47.4978118,
@@ -3692,6 +3772,7 @@
    48.31295,
    18.0894593
   ],
+  "ZS sv.Don Bosca Topolcany, Slowakei": null,
   "Zabrze, Polen": [
    50.3142806,
    18.7815763
@@ -3827,6 +3908,7 @@
    52.1408441,
    22.2073273
   ],
+  "Županja, Multikulturni centar, Kroatien": null,
   "Žďár nad Sázavou, Tschechien": [
    49.5629014,
    15.9391924
@@ -3897,6 +3979,10 @@
   "Κρέσνας 80-82, Περιστέρι, Griechenland": [
    38.0045521,
    23.6903842
+  ],
+  "Λεσχη Κομοτηναιων, Griechenland": [
+   41.119779,
+   25.3996783
   ],
   "Μακρυνίτσας 3, κάθετος λεωφόρου Πανόρμου έναντι Αγίου Δημητρίου, Griechenland": null,
   "Πρότυπα Εκπαιδευτήρια Θεσ/νίκης | Ελαιώνων 24, Πυλαία, Griechenland": [
@@ -3979,6 +4065,10 @@
    24.0315921
   ],
   "Львів, вул. Медової Печери, 63 Готель-ресторан \"Медова Печера\", Ukraine": null,
+  "Ліцей №239 (Оболонський проспект, 16-Д), Ukraine": [
+   50.156021,
+   24.033279
+  ],
   "М. КАМ'ЯНЕЦЬ-ПОДІЛЬСЬКИЙ, ВУЛ. ОГІЄНКА 61, Ukraine": [
    48.6751154,
    26.587103
@@ -4020,6 +4110,10 @@
   "Сливен, Bulgarien": [
    42.64169,
    26.2634283
+  ],
+  "София, Парк-хотел Москва, Bulgarien": [
+   42.6736396,
+   23.3487209
   ],
   "Софіївська Борщагівка, Ukraine": [
    50.41188,
