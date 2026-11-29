@@ -129,6 +129,9 @@ export function aufgabe(el, optionen = {}) {
     meldung(T.geloest, "gut");
     el.classList.remove("ta-jubel"); void el.offsetWidth; el.classList.add("ta-jubel");
     el.querySelector("[data-a=nochmal]").hidden = false;
+    // nach dem Lösen Lösung und Erklärung gleich aufklappen
+    el.querySelector(".ta-loesung").hidden = false;
+    el.querySelector("[data-a=loesung]").textContent = T.ausblenden;
     if (!schonGeloest && !gezeigt) melden("geloest", !fehler);
     schonGeloest = true;
   }
