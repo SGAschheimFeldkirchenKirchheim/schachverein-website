@@ -40,45 +40,33 @@
         k.setAttribute("aria-expanded", offen ? "true" : "false");
       });
     </script><style>
-  .trenner { border: 0; border-top: 1px solid #eee; margin: 2rem 0; }
+  .uu-bilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1.6rem 0 0.4rem; }
+  .uu-bilder a { display: block; border-radius: var(--radius, 8px); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
+  .uu-bilder img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+  .uu-bilder a:hover img { transform: scale(1.04); }
+  @media (max-width: 600px) { .uu-bilder { grid-template-columns: 1fr 1fr; gap: 0.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .uu-bilder img { transition: none; } }
 
-  .preis-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-  }
-  .preis-card {
-    padding: 1.8rem;
-    text-align: center;
-    background: #f8f9fa;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-  }
-  .preis-card h3 { margin: 0; font-size: 1.2rem; color: var(--navy); }
-  .preis { font-size: 2rem; font-weight: bold; color: var(--primary); margin: 1rem 0; }
-  .preis small { font-size: 1rem; color: #666; font-weight: normal; }
-  .preis-card p { margin: 0; color: #555; font-size: 0.9rem; }
+  .preis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .preis-card { padding: 1.3rem; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 8px); }
+  .preis-card h3 { margin: 0; font-size: 1.05rem; }
+  .preis { font-size: 1.9rem; font-weight: bold; color: var(--primary); margin: 0.5rem 0; }
+  .preis small { font-size: 0.95rem; color: var(--muted); font-weight: normal; }
+  .preis-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .beitritt { text-align: center; margin-top: 1.2rem; }
+  .beitritt p { margin: 0.4rem auto 1rem; max-width: 620px; }
 
-  .beitritt-box {
-    background: #e8f4f8;
-    border: 1px solid #bce8f1;
-    padding: 1.8rem;
-    border-radius: 8px;
-    text-align: center;
-    margin-top: 2rem;
-  }
-  .beitritt-box h3 { margin-top: 0; color: var(--navy); }
-  .beitritt-box p { max-width: 650px; margin: 0.5rem auto 1.2rem; color: #34495e; font-size: 0.95rem; }
-  .beitritt-box .btn { margin-top: 0; padding: 0.75rem 1.6rem; font-size: 1rem; }
+  .uu-klapp { max-width: var(--text-breite); margin-top: 1rem; }
+  .uu-klapp .faq-antwort a.weiter { font-weight: 600; }
 </style><style>
-      .neu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+      .neu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin: 1.2rem 0 2rem; }
       .neu-card { background: #f8f9fa; border-top: 4px solid #27ae60; border-radius: 6px; padding: 1.2rem 1.4rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
       .neu-card h3 { margin-top: 0; }
       .neu-card ul { padding-left: 1.2rem; }
-      .neu-card a { color: #3498db; font-weight: bold; text-decoration: none; }
+      .neu-card a:not(.btn) { color: #3498db; font-weight: bold; text-decoration: none; }
+      .neu-card .klein { font-size: 0.9rem; color: var(--muted); }
     </style>
-<link href="design.css?v=667cbccf" rel="stylesheet"/>
+<link href="design.css?v=4ff7b8be" rel="stylesheet"/>
 <meta content="About us | SG AFK" property="og:title"/>
 <meta content="Chess club in Aschheim, Feldkirchen &amp; Kirchheim – club night every Friday." property="og:description"/>
 <meta content="website" property="og:type"/>
@@ -145,90 +133,64 @@
 </header>
 <main class="container" id="main">
 <h1>About SG Aschheim / Feldkirchen / Kirchheim</h1>
-<p class="lead">We are the chess club for the eastern outskirts of Munich. With around 100 members – from beginners to seasoned tournament players (DWZ 800 to over 2200) – we offer chess enthusiasts from Kirchheim, Aschheim, Feldkirchen and the surrounding area a sporting and sociable home.</p>
+<p class="lead">We are the chess club for the eastern outskirts of Munich: around 100 members from Kirchheim, Aschheim, Feldkirchen and the surrounding area – from beginners to tournament players (DWZ 800 to over 2200).</p>
+<div class="uu-bilder"><a href="startseite/ueber-uns/01.jpg" rel="noopener" target="_blank"><img alt="Image of the club" decoding="async" loading="lazy" src="startseite/ueber-uns/01.jpg"/></a><a href="startseite/ueber-uns/02.jpg" rel="noopener" target="_blank"><img alt="Image of the club" decoding="async" loading="lazy" src="startseite/ueber-uns/02.jpg"/></a><a href="startseite/ueber-uns/03.jpg" rel="noopener" target="_blank"><img alt="Image of the club" decoding="async" loading="lazy" src="startseite/ueber-uns/03.jpg"/></a><a href="startseite/ueber-uns/04.jpg" rel="noopener" target="_blank"><img alt="Image of the club" decoding="async" loading="lazy" src="startseite/ueber-uns/04.jpg"/></a></div>
 <h2 id="neu-hier">New here? How to visit us</h2>
-<p>Whether you are a beginner, a young player or a tournament player: just drop by on a Friday.</p>
+<p>Just come along on a Friday – whether you're a beginner, a teenager or a tournament player.</p>
 <div class="neu-grid">
 <div class="neu-card">
 <h3>When?</h3>
-<p><strong>Every Friday.</strong> The building is open from 6 pm.</p>
+<p><strong>Every Friday</strong> from 18:00</p>
 <ul>
 <li><strong>Youth training:</strong> 6:00 – 7:30 pm</li>
-<li><strong>Adults &amp; club night:</strong> from 7:30 pm (open end)</li>
+<li><strong>Adults:</strong> from 19:30 (open end)</li>
 </ul>
-<p>The times are flexible: adults may come from 6 pm, and youth players don't have to leave at 7:30 pm.</p>
+<p class="klein">Adults are also allowed to arrive earlier.</p>
 </div>
 <div class="neu-card">
 <h3>Where?</h3>
 <p><strong>Gymnasium Kirchheim</strong><br/>Heimstettner Str. 20<br/>85551 Kirchheim</p>
-<p>Gymnasium Kirchheim (GyKi) is a chess school and our venue.</p>
+<p class="klein">Gymnasium Kirchheim (GyKi) is a chess school and our venue.</p>
 <a class="btn btn-outline" href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" rel="noopener" target="_blank">Open in Google Maps</a>
 </div>
 <div class="neu-card">
 <h3>Who can come?</h3>
 <ul>
-<li><strong>Everyone is welcome – whatever your age.</strong> You don't need to know the rules yet.</li>
-<li><strong>Trying it out is free and without obligation</strong>, as often as you like.</li>
-<li><strong>Sign up?</strong> Not necessary, just drop by. If you like, <a href="kontakt-en.html">let us know beforehand</a>.</li>
+<li><strong>Everyone</strong>, no matter how old – even without knowing the rules.</li>
+<li>Taster sessions are <strong>free</strong> and non-binding.</li>
+<li><strong>No registration</strong> required. If you like, <a href="kontakt-en.html">you can let us know briefly in advance</a>.</li>
 </ul>
 </div>
-<div class="neu-card">
-<h3>What to expect</h3>
-<ul>
-<li><strong>Casual players &amp; beginners:</strong> relaxed friendly games, no tournament pressure</li>
-<li><strong>Children &amp; teenagers:</strong> structured youth training for all ages and levels (<a href="jugend-en.html">more about our youth section</a>)</li>
-<li><strong>Team chess:</strong> teams from the E-Klasse up to the Bezirksliga, for every level</li>
-</ul>
-<a href="mannschaften-en.html">Our teams →</a>
 </div>
-<div class="neu-card">
-<h3>What does it cost?</h3>
-<ul><li><strong>Children, pupils &amp; students:</strong> €24 per year</li><li><strong>Adults:</strong> €75 per year</li></ul>
-<p>Trying it out costs nothing.</p>
+<h2>What we offer</h2>
+<div class="uu-klapp">
+<details class="faq-eintrag"><summary>Casual games for hobby players and beginners</summary>
+<div class="faq-antwort">On games night, you play casual, free games – without the pressure of a tournament.</div></details>
+<details class="faq-eintrag"><summary>Youth training</summary>
+<div class="faq-antwort">Ein Großteil unserer Mitglieder sind Kinder und Jugendliche. Jeden Freitag gibt es strukturiertes Training für alle Alters- und Spielklassen, dazu eigene Nachwuchsteams bis zur U20-Landesliga. <a class="weiter" href="jugend-en.html">More about youth →</a></div></details>
+<details class="faq-eintrag"><summary>Team chess</summary>
+<div class="faq-antwort">Mit 6 Mannschaften spielen wir von der E-Klasse bis in die Bezirksliga – für jedes Spielniveau ist ein Team dabei. Dazu kommen Pokalwettbewerbe. <a class="weiter" href="mannschaften-en.html">Our teams →</a></div></details>
+<details class="faq-eintrag"><summary>Tournaments in the club</summary>
+<div class="faq-antwort">Every year, there is a club championship as well as rapid chess and blitz tournaments. <a class="weiter" href="turniere-en.html">Go to the tournaments →</a></div></details>
+<details class="faq-eintrag"><summary>History and Articles of Association</summary>
+<div class="faq-antwort">You can read about how it all began and what has happened since then in our <a class="weiter" href="geschichte-en.html">club history →</a>. The <a href="dokumente/satzung.pdf">Articles of Association (PDF)</a> are available to read.</div></details>
 </div>
-<div class="neu-card">
-<h3>Become a member</h3>
-<p>Do you like it here? <a href="#mitglied">Membership form further down →</a></p>
-<p style="margin-top:0.8rem;">Questions in advance? <a href="kontakt-en.html">Write to us via the contact page →</a></p>
-</div>
-</div>
-<hr class="trenner"/>
-<h2>What the club offers</h2>
-<div class="grid-3">
-<div class="card">
-<h3>Tournament chess</h3>
-<p>Every year we hold a club championship as well as regular rapid and blitz tournaments.</p>
-<a class="card-link" href="turniere-en.html">To the tournaments →</a>
-</div>
-<div class="card">
-<h3>Teams</h3>
-<p>With 6 teams, we play from the E-Klasse up to the Bezirksliga and take part in cup competitions.</p>
-<a class="card-link" href="mannschaften-en.html">More about the teams →</a>
-</div>
-<div class="card">
-<h3>Youth development</h3>
-<p>A large share of our members are children and teenagers. We field our own youth teams up to the U20 Landesliga.</p>
-<a class="card-link" href="jugend-en.html">To youth training →</a>
-</div>
-</div>
-<hr class="trenner"/>
-<h2>Membership fees (per year)</h2>
-<p>Our matches and youth training are made possible by very fair membership fees:</p>
+<p style="margin-top:1rem;">Any more questions? Many of them are answered in the <a href="faq-en.html">FAQs</a>.</p>
+<h2 id="mitglied">Become a member</h2>
 <div class="preis-grid">
 <div class="preis-card">
 <h3>Children, teenagers &amp; trainees</h3>
 <div class="preis">€24 <small>/ year</small></div>
-<p>For children, teenagers, pupils, apprentices and students.</p>
+<p>Children, pupils, trainees and students</p>
 </div>
 <div class="preis-card">
 <h3>Adults</h3>
 <div class="preis">€75 <small>/ year</small></div>
-<p>For all other adult members.</p>
+<p>All other adult members</p>
 </div>
 </div>
-<div class="beitritt-box" id="mitglied">
-<h3>Would you like to become a member?</h3>
-<p>Simply download our membership form, fill it in and hand it in at a Friday club night or send it to us by email.</p>
+<div class="beitritt">
+<p>Fill out the application form and hand it in on Friday at games night or send it by email. Any questions in advance? <a href="kontakt-en.html">Write to us</a>.</p>
 <a class="btn" download="" href="mitgliederantrag.pdf">Download membership form (PDF)</a>
 </div>
 </main>

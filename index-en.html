@@ -40,6 +40,12 @@
         k.setAttribute("aria-expanded", offen ? "true" : "false");
       });
     </script><style>
+  /* Taktikaufgabe + Rangliste */
+  .st-taktik-raster { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(15rem, 1fr); gap: 1.5rem; align-items: start; }
+  .st-taktik-aufgabe .ta { margin: 0; }
+  .st-taktik-rang { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 8px); padding: 1rem 1.2rem; }
+  .st-taktik-rang h3 { margin: 0 0 .6rem; }
+  @media (max-width: 860px) { .st-taktik-raster { grid-template-columns: 1fr; } }
   /* Startseite: Abschnitte über die volle Bildschirmbreite (main ist sonst schmaler) */
   html, body { overflow-x: clip; }
   main.container { margin-top: 0 !important; }
@@ -175,8 +181,8 @@
   .gb-schnipsel { position: fixed; top: -12px; width: 8px; height: 13px; border-radius: 2px; z-index: 9999;
                   pointer-events: none; animation: gb-fall var(--d) cubic-bezier(.3,.6,.5,1) forwards; }
   @keyframes gb-fall { to { transform: translate(var(--x), 105vh) rotate(var(--r)); opacity: 0.2; } }
-</style>
-<link href="design.css?v=667cbccf" rel="stylesheet"/>
+</style><link href="lib/partien/chessground.base.css" rel="stylesheet"/><link href="lib/partien/chessground.cburnett.css" rel="stylesheet"/>
+<link href="design.css?v=4ff7b8be" rel="stylesheet"/>
 <meta content="Home | SG AFK" property="og:title"/>
 <meta content="Chess club in Aschheim, Feldkirchen &amp; Kirchheim – club night every Friday." property="og:description"/>
 <meta content="website" property="og:type"/>
@@ -285,6 +291,13 @@
 <a class="st-bkarte ohne-bild" href="berichte/2026-saison-25-26-erfolgreich-beendet-en.html"><span class="st-btext"><span class="st-meta">07.06.2026 · by <span translate="no">Pierre Tassell</span></span><b translate="no">Saison 25/26 erfolgreich beendet!</b><span translate="no"><span class="st-auszug">Bezirksliga</span></span> <span class="st-weiter">Read report →</span></span></a></div></div>
 <div class="st-steuer"><button aria-label="Back" class="st-zurueck" type="button">←</button>
 <button aria-label="Next" class="st-vor" type="button">→</button><span class="st-punkte"></span></div>
+</div>
+</section>
+<section class="st-block st-taktik">
+<div class="st-kopfzeile"><h2>Tactic of the week</h2><a href="berichte/2026-erste-mannschaft-gewinnt-auswaerts-gegen-sendling-mit-5-3-en.html">Get the Report</a></div>
+<div class="st-taktik-raster">
+<div class="st-taktik-aufgabe"><figure class="pz ta" data-aufgabe='{"id": "2026/Erste_Mannschaft_gewinnt_auswaerts_gegen_Sendling_mit_5_3/aufgabe2", "pgn": "[SetUp \"1\"]\n[FEN \"6k1/pp3rp1/4p1Q1/4P3/2P2P1p/q1P3PP/P2R2K1/8 b - - 1 34\"]\n[Aufgabe \"Brett 2 Stalchenko Vs Kasims\"]\n[Erklaerung \"Das dauerschach ist nicht mehr aufzuhalten wenn weiß versucht noch zu gewinnen und den könig raus zulaufen über g4 verliert er\"]\n\n34... Qxc3 35. Rd8+ Rf8 36. Qxe6+ Kh7 37. Rxf8 Qd2+ 38. Kf3 (38. Kf1 Qd1+ 39. Kf2 Qd2+ 40. Kf3 Qd3+ 41. Kg4 Qxg3+) 38... Qd3+ 39. Kf2 (39. Kg4 Qxg3+) *"}'><noscript>Zum Lösen der Aufgabe bitte JavaScript einschalten.</noscript></figure></div>
+<aside class="st-taktik-rang"><h3>Standings</h3><div data-rangliste=""></div></aside>
 </div>
 </section>
 <section class="st-split st-voll">
@@ -473,7 +486,7 @@
     }
   }
 })();
-</script>
+</script><script src="aufgabe.js?v=d9871b04" type="module"></script>
 </main>
 <footer>
 <div class="footer-spalten">
