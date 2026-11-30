@@ -9,8 +9,6 @@
   table.header(
     [* Termin *], [* Verein *], [* AFK 1 *], [* AFK 2 *], [* AFK 3 *], [* AFK 4 *], [* AFK 5 *], [* AFK 6 *], [* Senioren *], [* Jugend *]
   ),
-  table.cell(colspan: 10, fill: DeepSkyBlue)[#align(center)[#strong("November")]],
-  [29.11. So, 10:00 Uhr], [], [], [], [], [], [], [], [], [U14/U16 MMM Runde 1-3],
   table.cell(colspan: 10, fill: DeepSkyBlue)[#align(center)[#strong("Dezember")]],
   [05.12. Sa], [], [], [], [], [], [], [], [], [Schulschach EM],
   [05.12. Sa, 10:00 Uhr], [], [], [], [], [], [], [], [], [Landesliga Süd Runde 2+3],
