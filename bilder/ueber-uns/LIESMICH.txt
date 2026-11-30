@@ -1,0 +1,10 @@
+Bilder für die Seite "Über uns"
+================================
+Einfach Fotos hier hineinlegen (jpg, png oder webp), dann "Alles aktualisieren".
+
+- Es werden die ersten 4 Bilder gezeigt, sortiert nach Dateiname: 01-spielabend.jpg, 02-jugendtraining.jpg ...
+- Der Dateiname (ohne Nummer) wird als Bildbeschreibung benutzt -> sprechende Namen wählen.
+- Bitte vorher verkleinern: ca. 1600 Pixel breit, unter 500 KB pro Bild.
+- Nur Fotos, mit denen die abgebildeten Personen einverstanden sind (bei Kindern die Eltern).
+  Bretter, Hände oder Aufnahmen von hinten sind unproblematisch.
+- Solange hier kein Bild liegt, nimmt die Seite die Bilder aus startseite/ueber-uns.

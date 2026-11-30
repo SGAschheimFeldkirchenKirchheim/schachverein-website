@@ -248,7 +248,7 @@ def tabelle_html(d, tabelle, mit_delta=None):
                      f'<span class="delta runter">▼{-v}</span>' if v < 0 else "")
             delta = f"<td>{delta}</td>"
         zeilen.append(
-            f'<tr{cls}><td>{r["platz"]}</td>{delta}<td class="name">{team_knopf(d, r["tlnr"])}</td>'
+            f'<tr{cls}><td>{r["platz"]}</td>{delta}<td class="name">{team_knopf(d, r["tlnr"])}{schnitt_html(d, r["tlnr"])}</td>'
             f'<td>{r["sp"]}</td><td><strong>{r["mp"]}</strong></td><td>{bp(r["bp"])}</td>'
             f'<td class="neben">{r["siege"]}</td><td class="neben">{r["gp"]}</td></tr>')
     delta_kopf = "<th></th>" if mit_delta is not None else ""
@@ -259,6 +259,20 @@ def tabelle_html(d, tabelle, mit_delta=None):
           <th class="neben" title="Mannschaftssiege">Siege</th><th class="neben" title="Gewinnpartien">GewP</th></tr></thead>
         <tbody>{"".join(zeilen)}</tbody>
       </table></div>{auf_ab_legende(d)}"""
+
+
+def dwz_schnitt(d, tlnr):
+    """Ø DWZ wie beim Schachbezirk: alle Stammspieler der Meldeliste mit DWZ (ohne Stamm-Angabe: die ersten Bretter)."""
+    kader = kader_von(d, tlnr)
+    werte = [p["dwz"] for p in kader if p.get("stamm") and p.get("dwz")]
+    if not werte and not any("stamm" in p for p in kader):
+        werte = [p["dwz"] for p in kader[:d.get("bretter") or 8] if p.get("dwz")]
+    return round(sum(werte) / len(werte)) if werte else None
+
+
+def schnitt_html(d, tlnr):
+    w = dwz_schnitt(d, tlnr)
+    return f' <span class="dwz-schnitt" title="Ø DWZ der Stammspieler">({w})</span>' if w else ""
 
 
 def kader_von(d, tlnr):
@@ -1174,6 +1188,7 @@ STYLES = """<style>
 
       .team-knopf { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; border-bottom: 1px dotted #999; }
       .team-knopf:hover { color: var(--link); border-bottom-color: var(--link); }
+      .dwz-schnitt { margin-left: 0.3rem; font-size: 0.85em; font-weight: normal; color: var(--muted, #888); white-space: nowrap; font-variant-numeric: tabular-nums; }
       .auf-dialog { width: min(1240px, 97vw); max-height: 88vh; padding: 1rem 1.2rem 1.2rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface, #fff); color: inherit; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
       .auf-dialog::backdrop { background: rgba(10, 18, 35, 0.6); }
       .auf-dialog h2 { margin: 0 2rem 0.6rem 0; color: var(--navy); font-size: 1.3rem; }

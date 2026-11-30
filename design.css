@@ -992,3 +992,17 @@ span.uf-rz { cursor: default; }
 .be-dlg input.be-fen { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
 .be-dlg .be-amzug { margin: .4rem 0 .2rem; }
 .be-dlg-vorschau .ta { margin: 1rem 0 0; }
+
+/* Rangliste der Taktikaufgaben (aufgabe.js, Startseite) */
+.ta-rang-reiter { display: flex; gap: .3rem; margin-bottom: .6rem; }
+.ta-rang-reiter button { font: inherit; font-size: .85rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); cursor: pointer; }
+.ta-rang-reiter button[aria-selected="true"] { background: var(--link-c); border-color: var(--link-c); color: #fff; }
+.ta-rang-liste { margin: 0; padding-left: 1.6rem; }
+.ta-rang-liste li { padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.ta-rang-liste li:last-child { border-bottom: 0; }
+.ta-rang-liste li > * { vertical-align: middle; }
+.ta-rang-liste li { display: list-item; }
+.ta-rang-liste .ta-rang-wert { float: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; }
+.ta-rang-liste li.ich .ta-rang-name { font-weight: 700; }
+.ta-rang-info, .ta-rang-leer, .ta-rang-gast { font-size: .85rem; color: var(--muted); margin: .6rem 0 0; }
+.ta-rang-gast + .kt-btn { margin-top: .6rem; }

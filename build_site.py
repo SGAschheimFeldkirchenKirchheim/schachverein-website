@@ -1227,69 +1227,71 @@ BEITRAEGE = [
 
 def neu_hier_html():
     """Abschnitt „Neu hier?" – steht auf der Über-uns-Seite (früher eigene Seite neu-hier.html)."""
-    beitraege = "".join(f"<li><strong>{wer}:</strong> {preis} im Jahr</li>" for wer, preis in BEITRAEGE)
     content = f"""
     <h2 id="neu-hier">Neu hier? So kommst du vorbei</h2>
-    <p>Egal ob Einsteiger, Jugendlicher oder Turnierspieler: Komm einfach an einem Freitag bei uns vorbei.</p>
+    <p>Komm einfach an einem Freitag vorbei – egal ob Einsteiger, Jugendlicher oder Turnierspieler.</p>
 
     <div class="neu-grid">
       <div class="neu-card">
         <h3>Wann?</h3>
-        <p><strong>Jeden Freitag.</strong> Das Gebäude ist ab 18:00 Uhr geöffnet.</p>
+        <p><strong>Jeden Freitag</strong> ab 18:00 Uhr</p>
         <ul>
           <li><strong>Jugendtraining:</strong> 18:00 – 19:30 Uhr</li>
-          <li><strong>Erwachsene &amp; Spielabend:</strong> ab 19:30 Uhr (Open End)</li>
+          <li><strong>Erwachsene:</strong> ab 19:30 Uhr (Open End)</li>
         </ul>
-        <p>Die Zeiten sind flexibel: Erwachsene dürfen schon ab 18:00 Uhr kommen, Jugendliche müssen um 19:30 Uhr nicht gehen.</p>
+        <p class="klein">Erwachsene dürfen auch früher kommen.</p>
       </div>
 
       <div class="neu-card">
         <h3>Wo?</h3>
-           <p><strong>Gymnasium Kirchheim</strong><br>Heimstettner Str. 20<br>85551 Kirchheim</p>
-           {f'<p>{SPIELORT_HINWEIS}</p>' if SPIELORT_HINWEIS else ''}
+        <p><strong>Gymnasium Kirchheim</strong><br>Heimstettner Str. 20<br>85551 Kirchheim</p>
+        {f'<p class="klein">{SPIELORT_HINWEIS}</p>' if SPIELORT_HINWEIS else ''}
         <a href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" target="_blank" rel="noopener" class="btn btn-outline">Auf Google Maps öffnen</a>
       </div>
 
       <div class="neu-card">
         <h3>Wer kann kommen?</h3>
         <ul>
-          <li><strong>Alle sind willkommen – egal wie alt.</strong> Die Regeln musst du noch nicht kennen.</li>
-          <li><strong>Schnuppern ist kostenlos und unverbindlich</strong>, so oft du willst.</li>
-          <li><strong>Anmelden?</strong> Nicht nötig, einfach vorbeischauen. Wer mag, <a href="kontakt.html">meldet sich vorher kurz</a>.</li>
+          <li><strong>Alle</strong>, egal wie alt – auch ohne Regelkenntnis.</li>
+          <li>Schnuppern ist <strong>kostenlos</strong> und unverbindlich.</li>
+          <li><strong>Keine Anmeldung</strong> nötig. Wer mag, <a href="kontakt.html">meldet sich vorher kurz</a>.</li>
         </ul>
-      </div>
-
-      <div class="neu-card">
-        <h3>Was erwartet dich?</h3>
-        <ul>
-          <li><strong>Hobbyspieler &amp; Einsteiger:</strong> zwanglos freie Partien, ohne Turnierdruck</li>
-          <li><strong>Kinder &amp; Jugendliche:</strong> strukturiertes Jugendtraining für alle Alters- und Spielklassen (<a href="jugend.html">mehr zur Jugend</a>)</li>
-          <li><strong>Mannschaftsschach:</strong> Teams von der E-Klasse bis zur Bezirksliga, für jedes Spielniveau</li>
-        </ul>
-        <a href="mannschaften.html">Unsere Teams →</a>
-      </div>
-
-      <div class="neu-card">
-        <h3>Was kostet es?</h3>
-        <ul>{beitraege}</ul>
-        <p>Schnuppern kostet nichts.</p>
-      </div>
-
-      <div class="neu-card">
-        <h3>Mitglied werden</h3>
-        <p>Gefällt es dir bei uns? <a href="#mitglied">Mitgliedsantrag weiter unten →</a></p>
-        <p style="margin-top:0.8rem;">Fragen vorab? <a href="kontakt.html">Schreib uns über die Kontaktseite →</a></p>
       </div>
     </div>
     """
     styles = """<style>
-      .neu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+      .neu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin: 1.2rem 0 2rem; }
       .neu-card { background: #f8f9fa; border-top: 4px solid #27ae60; border-radius: 6px; padding: 1.2rem 1.4rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
       .neu-card h3 { margin-top: 0; }
       .neu-card ul { padding-left: 1.2rem; }
-      .neu-card a { color: #3498db; font-weight: bold; text-decoration: none; }
+      .neu-card a:not(.btn) { color: #3498db; font-weight: bold; text-decoration: none; }
+      .neu-card .klein { font-size: 0.9rem; color: var(--muted); }
     </style>"""
     return content, styles
+
+
+# Bilder für „Über uns": einfach in bilder/ueber-uns/ legen (jpg/png/webp, Reihenfolge = Dateiname).
+# Ist der Ordner leer, kommen die ersten Bilder aus startseite/ueber-uns/.
+UEBER_UNS_BILDER = ["bilder/ueber-uns", "startseite/ueber-uns"]
+UEBER_UNS_MAX_BILDER = 4
+
+
+def ueber_uns_bilder_html():
+    for ordner in UEBER_UNS_BILDER:
+        try:
+            namen = sorted(n for n in os.listdir(ordner) if n.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
+        except OSError:
+            continue
+        if not namen:
+            continue
+        bilder = ""
+        for n in namen[:UEBER_UNS_MAX_BILDER]:
+            url = f"{ordner}/{n}"
+            alt = re.sub(r"^\d+[-_ ]*", "", os.path.splitext(n)[0]).replace("-", " ").replace("_", " ").strip() or "Bild vom Verein"
+            bilder += (f'<a href="{htmllib.escape(url)}" target="_blank" rel="noopener">'
+                       f'<img src="{htmllib.escape(url)}" alt="{htmllib.escape(alt)}" loading="lazy" decoding="async"></a>')
+        return f'<div class="uu-bilder">{bilder}</div>'
+    return ""
 
 
 def build_ueber_uns():
@@ -1302,6 +1304,7 @@ def build_ueber_uns():
     text = re.sub(style_re, '', raw, flags=re.DOTALL).strip()
     neu, neu_styles = neu_hier_html()
     text = text.replace("<!-- NEU_HIER -->", neu) if "<!-- NEU_HIER -->" in text else text + neu
+    text = text.replace("<!-- BILDER -->", ueber_uns_bilder_html())
     render_page("Über uns", text, "ueber-uns.html", extra_styles=styles + neu_styles,
                 description="Über die SG Aschheim/Feldkirchen/Kirchheim: wer wir sind, wann und wo wir spielen, "
                             "wie du vorbeikommst und Mitglied wirst.")
@@ -2451,6 +2454,7 @@ def build_berichte():
                 'kategorien': kategorien,
                 'partien': extra.partien,
                 'aufgaben': extra.aufgaben,
+                'aufgaben_daten': extra.aufgaben_daten,
             })
 
         # Neueste zuerst
@@ -3183,9 +3187,11 @@ def build_index(upcoming_events, home_news_snippets, teams=()):
 
     content, styles = startseite.seite(
         events, ALLE_BERICHTE, zeilen, geburtstage, fetch_member_count(), len(teams) or MANNSCHAFTEN_FALLBACK,
-        team_klasse, plain_text, extra_oben=read_hinweis())
-    render_page("Startseite", content + home_js + konfetti, "index.html",
-                extra_styles=styles + "<style>" + HINWEIS_CSS + "</style>" + GEBURTSTAG_CSS)
+        team_klasse, plain_text, extra_oben=read_hinweis(), heute=TODAY, aufgabe_figur=bericht_extras.aufgabe_figur)
+    hat_taktik = 'data-aufgabe=' in content
+    render_page("Startseite", content + home_js + konfetti + (startseite.TAKTIK_SKRIPT if hat_taktik else ""), "index.html",
+                extra_styles=styles + "<style>" + HINWEIS_CSS + "</style>" + GEBURTSTAG_CSS
+                + (bericht_extras.kopf_html("") if hat_taktik else ""))
 
 
 # ==========================================
