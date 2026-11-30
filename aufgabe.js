@@ -20,11 +20,17 @@ const T = EN ? {
   nochmal: "Try again", deinZug: "Your move.", richtig: "Correct – keep going!", falsch: "Not quite – try again.", geloest: "Solved!",
   schon: "You already solved this one.", anmelden: "Log in to solve", gast: "Members can solve the puzzle on the board.",
   vorschau: "Preview – try the solution here.", geloestVon: (n) => `solved by ${n} member${n === 1 ? "" : "s"}`, keine: "no solution entered",
+  rang: "Leaderboard", monat: "This month", gesamt: "All time", rangGast: "Members can see the leaderboard after logging in.",
+  rangLeer: "Nobody has solved a puzzle yet.", punkte: "pts", rangInfo: "1 point per solved puzzle, +1 if solved on the first try.",
+  ichPlatz: (n) => `You are #${n}.`, geloestKurz: (g, e) => `${g} solved · ${e} first try`,
 } : {
   titel: "Taktikaufgabe", weiss: "Weiß am Zug", schwarz: "Schwarz am Zug", loesung: "Lösung zeigen", ausblenden: "Lösung ausblenden",
   nochmal: "Nochmal", deinZug: "Du bist am Zug.", richtig: "Richtig – weiter!", falsch: "Leider nicht – versuch's nochmal.", geloest: "Gelöst!",
   schon: "Die hast du schon gelöst.", anmelden: "Zum Lösen anmelden", gast: "Angemeldete Mitglieder können die Aufgabe direkt auf dem Brett lösen.",
   vorschau: "Vorschau – hier kannst du die Lösung ausprobieren.", geloestVon: (n) => `von ${n} Mitglied${n === 1 ? "" : "ern"} gelöst`, keine: "keine Lösung eingetragen",
+  rang: "Rangliste", monat: "Diesen Monat", gesamt: "Gesamt", rangGast: "Die Rangliste sehen angemeldete Mitglieder.",
+  rangLeer: "Noch hat niemand eine Aufgabe gelöst.", punkte: "Pkt.", rangInfo: "1 Punkt je gelöste Aufgabe, +1 wenn im ersten Versuch richtig.",
+  ichPlatz: (n) => `Du bist auf Platz ${n}.`, geloestKurz: (g, e) => `${g} gelöst · ${e} im 1. Versuch`,
 };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -194,9 +200,42 @@ export function aufgabe(el, optionen = {}) {
     }
     darf = true;
     schonGeloest = !!(s.ich && s.ich.g);
-    melden = (art, fehlerfrei) => k.api("a_ergebnis", { id: cfg.id, art, fehlerfrei }).then((r) => { if (r && r.ok) zeigeZahl(r.n); });
+    melden = (art, fehlerfrei) => k.api("a_ergebnis", { id: cfg.id, art, fehlerfrei }).then((r) => {
+      if (r && r.ok) { zeigeZahl(r.n); if (art === "geloest") document.dispatchEvent(new CustomEvent("afk-aufgabe-geloest")); }
+    });
     neu();
   });
 }
 
+// ---------- Rangliste (Startseite): <div data-rangliste></div> ----------
+export function rangliste(el) {
+  konto().then((k) => {
+    if (!k || !k.token()) {
+      el.innerHTML = `<p class="ta-rang-gast">${T.rangGast}</p>` + (k ? `<button type="button" class="kt-btn ta-anmelden">${T.anmelden}</button>` : "");
+      const b = el.querySelector(".ta-anmelden"); if (b) b.addEventListener("click", () => k.fenster("login"));
+      return;
+    }
+    let art = "monat", daten = null;
+    function zeichnen() {
+      const liste = daten[art] || [];
+      const platz = daten.ich && daten.ich[art];
+      el.innerHTML = `<div class="ta-rang-reiter" role="tablist">
+          <button type="button" role="tab" data-r="monat" aria-selected="${art === "monat"}">${T.monat}</button>
+          <button type="button" role="tab" data-r="gesamt" aria-selected="${art === "gesamt"}">${T.gesamt}</button></div>` +
+        (liste.length ? `<ol class="ta-rang-liste">${liste.map((x) => `<li${x.ich ? ' class="ich"' : ""}>
+            <span class="ta-rang-name" translate="no">${esc(x.name)}</span>
+            <span class="ta-rang-wert" title="${esc(T.geloestKurz(x.g, x.e))}">${x.p} ${T.punkte}</span></li>`).join("")}</ol>`
+          : `<p class="ta-rang-leer">${T.rangLeer}</p>`) +
+        `<p class="ta-rang-info">${platz && platz > liste.length ? T.ichPlatz(platz) + " " : ""}${T.rangInfo}</p>`;
+      el.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => { art = b.dataset.r; zeichnen(); }));
+    }
+    function laden() {
+      k.api("a_rangliste", {}).then((r) => { if (r && r.ok) { daten = r; zeichnen(); } });
+    }
+    laden();
+    document.addEventListener("afk-aufgabe-geloest", () => setTimeout(laden, 500));
+  });
+}
+
 document.querySelectorAll("[data-aufgabe]:not([data-vorschau])").forEach((el) => aufgabe(el));
+document.querySelectorAll("[data-rangliste]").forEach((el) => rangliste(el));

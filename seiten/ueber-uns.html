@@ -1,86 +1,61 @@
 <style>
-  .trenner { border: 0; border-top: 1px solid #eee; margin: 2rem 0; }
+  .uu-bilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem; margin: 1.6rem 0 0.4rem; }
+  .uu-bilder a { display: block; border-radius: var(--radius, 8px); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
+  .uu-bilder img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+  .uu-bilder a:hover img { transform: scale(1.04); }
+  @media (max-width: 600px) { .uu-bilder { grid-template-columns: 1fr 1fr; gap: 0.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .uu-bilder img { transition: none; } }
 
-  .preis-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
-  }
-  .preis-card {
-    padding: 1.8rem;
-    text-align: center;
-    background: #f8f9fa;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-  }
-  .preis-card h3 { margin: 0; font-size: 1.2rem; color: var(--navy); }
-  .preis { font-size: 2rem; font-weight: bold; color: var(--primary); margin: 1rem 0; }
-  .preis small { font-size: 1rem; color: #666; font-weight: normal; }
-  .preis-card p { margin: 0; color: #555; font-size: 0.9rem; }
+  .preis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .preis-card { padding: 1.3rem; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 8px); }
+  .preis-card h3 { margin: 0; font-size: 1.05rem; }
+  .preis { font-size: 1.9rem; font-weight: bold; color: var(--primary); margin: 0.5rem 0; }
+  .preis small { font-size: 0.95rem; color: var(--muted); font-weight: normal; }
+  .preis-card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .beitritt { text-align: center; margin-top: 1.2rem; }
+  .beitritt p { margin: 0.4rem auto 1rem; max-width: 620px; }
 
-  .beitritt-box {
-    background: #e8f4f8;
-    border: 1px solid #bce8f1;
-    padding: 1.8rem;
-    border-radius: 8px;
-    text-align: center;
-    margin-top: 2rem;
-  }
-  .beitritt-box h3 { margin-top: 0; color: var(--navy); }
-  .beitritt-box p { max-width: 650px; margin: 0.5rem auto 1.2rem; color: #34495e; font-size: 0.95rem; }
-  .beitritt-box .btn { margin-top: 0; padding: 0.75rem 1.6rem; font-size: 1rem; }
+  .uu-klapp { max-width: var(--text-breite); margin-top: 1rem; }
+  .uu-klapp .faq-antwort a.weiter { font-weight: 600; }
 </style>
 
 <h1>Über die SG Aschheim / Feldkirchen / Kirchheim</h1>
 
 <p class="lead">
-  Wir sind der Schachverein für das östliche Umland von München. Mit rund 100 Mitgliedern – vom Einsteiger bis zum routinierten Turnierspieler (DWZ 800 bis über 2200) – bieten wir Schachenthusiasten aus Kirchheim, Aschheim, Feldkirchen und Umgebung eine sportliche und gesellige Heimat.
+  Wir sind der Schachverein für das östliche Umland von München: rund 100 Mitglieder aus Kirchheim, Aschheim, Feldkirchen und Umgebung – vom Einsteiger bis zum Turnierspieler (DWZ 800 bis über 2200).
 </p>
+<!-- BILDER -->
 <!-- NEU_HIER -->
 
-<hr class="trenner">
-
-<h2>Spielangebote im Verein</h2>
-<div class="grid-3">
-  <div class="card">
-    <h3>Turnierschach</h3>
-    <p>Wir veranstalten jährlich eine Vereinsmeisterschaft sowie reguläre Schnellschach- und Blitzturniere.</p>
-    <a href="turniere.html" class="card-link">Zu den Turnieren →</a>
-  </div>
-  <div class="card">
-    <h3>Mannschaften</h3>
-    <p>Mit 6 Mannschaften stellen wir Teams von der E-Klasse bis hinauf in die Bezirksliga und nehmen an Pokalwettbewerben teil.</p>
-    <a href="mannschaften.html" class="card-link">Mehr zu den Teams →</a>
-  </div>
-  <div class="card">
-    <h3>Jugendförderung</h3>
-    <p>Ein Großteil unserer Mitglieder sind Kinder und Jugendliche. Wir stellen eigene Nachwuchsteams bis zur U20-Landesliga.</p>
-    <a href="jugend.html" class="card-link">Zum Jugendtraining →</a>
-  </div>
+<h2>Was wir bieten</h2>
+<div class="uu-klapp">
+  <details class="faq-eintrag"><summary>Freie Partien für Hobbyspieler und Einsteiger</summary>
+    <div class="faq-antwort">Am Spielabend spielst du zwanglos freie Partien – ohne Turnierdruck.</div></details>
+  <details class="faq-eintrag"><summary>Jugendtraining</summary>
+    <div class="faq-antwort">Ein Großteil unserer Mitglieder sind Kinder und Jugendliche. Jeden Freitag gibt es strukturiertes Training für alle Alters- und Spielklassen, dazu eigene Nachwuchsteams bis zur U20-Landesliga. <a class="weiter" href="jugend.html">Mehr zur Jugend →</a></div></details>
+  <details class="faq-eintrag"><summary>Mannschaftsschach</summary>
+    <div class="faq-antwort">Mit 6 Mannschaften spielen wir von der E-Klasse bis in die Bezirksliga – für jedes Spielniveau ist ein Team dabei. Dazu kommen Pokalwettbewerbe. <a class="weiter" href="mannschaften.html">Unsere Teams →</a></div></details>
+  <details class="faq-eintrag"><summary>Turniere im Verein</summary>
+    <div class="faq-antwort">Jedes Jahr gibt es eine Vereinsmeisterschaft sowie Schnellschach- und Blitzturniere. <a class="weiter" href="turniere.html">Zu den Turnieren →</a></div></details>
+  <details class="faq-eintrag"><summary>Geschichte und Satzung</summary>
+    <div class="faq-antwort">Wie alles angefangen hat und was seitdem passiert ist, steht in unserer <a class="weiter" href="geschichte.html">Vereinsgeschichte →</a>. Die <a href="dokumente/satzung.pdf">Satzung (PDF)</a> gibt es zum Nachlesen.</div></details>
 </div>
+<p style="margin-top:1rem;">Noch Fragen? Vieles beantworten die <a href="faq.html">häufigen Fragen</a>.</p>
 
-<hr class="trenner">
-
-<h2>Mitgliedsbeiträge (Jahresbeitrag)</h2>
-<p>Unser Spielbetrieb und das Jugendtraining werden durch sehr faire Mitgliedsbeiträge ermöglicht:</p>
-
+<h2 id="mitglied">Mitglied werden</h2>
 <div class="preis-grid">
   <div class="preis-card">
     <h3>Kinder, Jugendliche &amp; in Ausbildung</h3>
     <div class="preis">24 € <small>/ Jahr</small></div>
-    <p>Für Kinder, Jugendliche, Schüler, Azubis und Studenten.</p>
+    <p>Kinder, Schüler, Azubis und Studenten</p>
   </div>
-
   <div class="preis-card">
     <h3>Erwachsene</h3>
     <div class="preis">75 € <small>/ Jahr</small></div>
-    <p>Für alle übrigen volljährigen Mitglieder.</p>
+    <p>alle übrigen volljährigen Mitglieder</p>
   </div>
 </div>
-
-<div class="beitritt-box" id="mitglied">
-  <h3>Du möchtest Mitglied werden?</h3>
-  <p>Lade einfach unseren Mitgliedsantrag herunter, fülle ihn aus und gib ihn freitags beim Spielabend ab oder sende ihn per E-Mail an uns.</p>
+<div class="beitritt">
+  <p>Antrag ausfüllen und freitags beim Spielabend abgeben oder per E-Mail schicken. Fragen vorab? <a href="kontakt.html">Schreib uns</a>.</p>
   <a href="mitgliederantrag.pdf" download class="btn">Mitgliedsantrag herunterladen (PDF)</a>
 </div>

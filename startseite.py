@@ -39,6 +39,9 @@ POLAROID_SEKUNDEN = 5           # nächstes Foto im Polaroid-Stapel
 BERICHTE_ANZAHL = 9             # so viele Berichte im Slider
 BERICHTE_SEKUNDEN = 9           # Slider rückt so oft eine Karte weiter (Maus darüber = Pause)
 TERMINE_ANZAHL = 5              # Termine im Kasten oben
+TAKTIK_ZEIGEN = True            # neueste Taktikaufgabe aus den Berichten + Rangliste auf der Startseite
+TAKTIK_MAX_TAGE = 120           # ältere Aufgaben nicht mehr auf der Startseite zeigen
+TAKTIK_SKRIPT = '<script type="module" src="aufgabe.js"></script>'
 GEBURTSTAG_ALTER = True         # "wird 34" bei den Geburtstagen anzeigen
 GEBURTSTAG_TAGE = 7             # Geburtstage von heute bis in so vielen Tagen
 
@@ -267,7 +270,29 @@ def kaestchen(bild, inhalt, umgedreht=False):
 # ==========================================
 # SEITE
 # ==========================================
-def seite(events, berichte, ergebnis_zeilen, geburtstage, mitglieder, mannschaften, team_klasse, plain_text, extra_oben=""):
+def taktik_html(berichte, heute, aufgabe_figur):
+    """Neueste Taktikaufgabe aus den Berichten + Rangliste. Bis 7 Tage alt: „der Woche", bis 31 Tage: „des Monats"."""
+    if not TAKTIK_ZEIGEN or heute is None or aufgabe_figur is None:
+        return ""
+    r = next((b for b in berichte if b.get("aufgaben_daten")), None)
+    if not r:
+        return ""
+    alter = (heute - r["when"]).days if r.get("when") else 999
+    if alter > TAKTIK_MAX_TAGE:
+        return ""
+    titel = "Taktik der Woche" if alter <= 7 else "Taktik des Monats" if alter <= 31 else "Taktikaufgabe"
+    return f"""
+    <section class="st-block st-taktik">
+      <div class="st-kopfzeile"><h2>{titel}</h2><a href="berichte/{r['filename']}">Zum Bericht →</a></div>
+      <div class="st-taktik-raster">
+        <div class="st-taktik-aufgabe">{aufgabe_figur(r['aufgaben_daten'][0])}</div>
+        <aside class="st-taktik-rang"><h3>Rangliste</h3><div data-rangliste></div></aside>
+      </div>
+    </section>"""
+
+
+def seite(events, berichte, ergebnis_zeilen, geburtstage, mitglieder, mannschaften, team_klasse, plain_text, extra_oben="",
+          heute=None, aufgabe_figur=None):
     k1, r1 = gleiches_format(bilder(KAESTCHEN_ORDNER["mannschaften"]), "mannschaften")
     k3, r3 = gleiches_format(bilder(KAESTCHEN_ORDNER["ueber_uns"]), "ueber-uns")
     k2 = bilder(KAESTCHEN_ORDNER["historie"])
@@ -301,6 +326,7 @@ def seite(events, berichte, ergebnis_zeilen, geburtstage, mitglieder, mannschaft
     {extra_oben}
     {kopf_html(termine_html(events, team_klasse, plain_text))}
     {berichte_html(berichte)}
+    {taktik_html(berichte, heute, aufgabe_figur)}
     {kaestchen(wechselbild_html(k1, r1), mannschaften_inhalt)}
     {kaestchen(wechselbild_frei_html(k2), historie_inhalt, umgedreht=True)}
     {kaestchen(wechselbild_html(k3, r3), ueber_inhalt)}
@@ -309,6 +335,12 @@ def seite(events, berichte, ergebnis_zeilen, geburtstage, mitglieder, mannschaft
 
 
 CSS = """<style>
+  /* Taktikaufgabe + Rangliste */
+  .st-taktik-raster { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(15rem, 1fr); gap: 1.5rem; align-items: start; }
+  .st-taktik-aufgabe .ta { margin: 0; }
+  .st-taktik-rang { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 8px); padding: 1rem 1.2rem; }
+  .st-taktik-rang h3 { margin: 0 0 .6rem; }
+  @media (max-width: 860px) { .st-taktik-raster { grid-template-columns: 1fr; } }
   /* Startseite: Abschnitte über die volle Bildschirmbreite (main ist sonst schmaler) */
   html, body { overflow-x: clip; }
   main.container { margin-top: 0 !important; }

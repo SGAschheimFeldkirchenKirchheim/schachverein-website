@@ -516,13 +516,13 @@
   // gespeichert als PGN: [FEN], [Aufgabe] (Frage), [Erklaerung]; Züge = Lösung, Varianten in Klammern = auch richtig
   function kopfWert(s) { return String(s || "").replace(/[\r\n]+/g, " ").replace(/\\/g, "/").replace(/"/g, "”").trim(); }
   function aufgabePgn(a) {
-    return '[SetUp "1"]\n[FEN "' + kopfWert(a.fen) + '"]\n' + (a.frage ? '[Aufgabe "' + kopfWert(a.frage) + '"]\n' : "") +
+    return (a.id ? '[Id "' + a.id + '"]\n' : "") + '[SetUp "1"]\n[FEN "' + kopfWert(a.fen) + '"]\n' + (a.frage ? '[Aufgabe "' + kopfWert(a.frage) + '"]\n' : "") +
       (a.erkl ? '[Erklaerung "' + kopfWert(a.erkl) + '"]\n' : "") + "\n" + String(a.loesung || "").replace(/\s*\*\s*$/, "").trim() + " *";
   }
   function aufgabeTeile(pgn) {
     var k = {};
     String(pgn || "").replace(/^\s*\[(\w+)\s+"([^"]*)"\]\s*$/gm, function (m, a, b) { k[a] = b; return ""; });
-    return { fen: k.FEN || "", frage: k.Aufgabe || "", erkl: k.Erklaerung || "",
+    return { id: k.Id || "", fen: k.FEN || "", frage: k.Aufgabe || "", erkl: k.Erklaerung || "",
       loesung: String(pgn || "").replace(/^\s*\[[^\]]*\]\s*$/gm, "").replace(/\s*\*\s*$/, "").trim() };
   }
   function aufgabenZeichnen() {
@@ -611,7 +611,9 @@
         el.querySelector(".be-amzug").addEventListener("click", function (ev) { var b = ev.target.closest("[data-z]"); if (b) { S.zug = b.getAttribute("data-z"); pruefen(); } });
         el.querySelector(".be-ok").addEventListener("click", function () {
           if (!S.ok) return;
-          var neu = { pgn: aufgabePgn({ fen: S.fen, frage: f.frage.value, erkl: f.erkl.value, loesung: f.loesung.value }) };
+          // feste Kennung für neue Aufgaben: die gespeicherten Lösungen bleiben dran, auch wenn andere Aufgaben gelöscht werden
+          var id = alt ? alt.id : Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+          var neu = { pgn: aufgabePgn({ id: id, fen: S.fen, frage: f.frage.value, erkl: f.erkl.value, loesung: f.loesung.value }) };
           if (alt) Z.aufgaben[index] = neu;
           else { Z.aufgaben.push(neu); einfuegen("[Aufgabe " + Z.aufgaben.length + "]"); }
           d.zu(); aufgabenZeichnen(); merken();

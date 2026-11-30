@@ -42,10 +42,10 @@ TNR_RE = re.compile(r'^https?://(?:[\w-]+\.)?chess-results\.com/(?:\w+/)?tnr(\d+
 esc = lambda s: html.escape(str(s), quote=True)
 
 
-def kopf_html():
+def kopf_html(pfad="../"):
     """Zusätzliche <head>-Zeilen für Seiten mit Partien (Pfad relativ zu berichte/)."""
-    return ('<link rel="stylesheet" href="../lib/partien/chessground.base.css">'
-            '<link rel="stylesheet" href="../lib/partien/chessground.cburnett.css">')
+    return (f'<link rel="stylesheet" href="{pfad}lib/partien/chessground.base.css">'
+            f'<link rel="stylesheet" href="{pfad}lib/partien/chessground.cburnett.css">')
 
 
 SKRIPT = '<script type="module" src="../partie.js"></script>'
@@ -55,28 +55,36 @@ AUFGABE_SKRIPT = '<script type="module" src="../aufgabe.js"></script>'
 # ==========================================
 # TAKTIKAUFGABE
 # ==========================================
-def aufgabe_html(ordner, zeile, warnung):
+def aufgabe_daten(ordner, zeile, warnung):
+    """-> {"id", "pgn"} oder None. Kennung: [Id "…"] aus der PGN (neue Aufgaben, bleibt beim Löschen
+    anderer Aufgaben gleich), sonst Jahr/Ordner/Datei (ältere Aufgaben)."""
     m = AUFGABE_RE.match(zeile)
     if not m:
         return None
     name = m.group(1)
     if os.path.basename(name) != name or not name.lower().endswith(".pgn"):
         warnung(f"Aufgabe '{name}' ungültig (nur .pgn-Datei aus demselben Ordner).")
-        return ""
+        return None
     try:
         with open(os.path.join(ordner, name), encoding="utf-8-sig") as f:
             pgn = f.read().strip()
     except OSError:
         warnung(f"Aufgabe '{name}' nicht gefunden.")
-        return ""
+        return None
     if not re.search(r'^\s*\[FEN\s+"', pgn, re.M):
         warnung(f"Aufgabe '{name}': Stellung ([FEN \"…\"]) fehlt.")
-        return ""
+        return None
     # Kennung für die Lösungen auf dem Server: Jahr/Ordner/Datei (Entwurfs-Unterstrich zählt nicht mit)
     teile = os.path.normpath(ordner).split(os.sep)
     kennung = "/".join([teile[-2] if len(teile) > 1 else "", teile[-1].lstrip("_"), name[:-4]]).strip("/")
     kennung = re.sub(r"[^\w/.-]", "-", kennung)[:150]
-    daten = {"id": kennung, "pgn": pgn}
+    eigene = re.search(r'^\s*\[Id\s+"([A-Za-z0-9]{4,40})"\]', pgn, re.M)
+    if eigene:
+        kennung = "a/" + eigene.group(1)
+    return {"id": kennung, "pgn": pgn}
+
+
+def aufgabe_figur(daten):
     return f'<figure class="pz ta" data-aufgabe="{esc(json.dumps(daten, ensure_ascii=False))}"><noscript>Zum Lösen der Aufgabe bitte JavaScript einschalten.</noscript></figure>'
 
 
@@ -216,14 +224,17 @@ def handler(ordner, berichtsdatum, warnung):
                 h.partien += 1
             return out
         if zeile.startswith("#aufgabe("):
-            out = aufgabe_html(ordner, zeile, warnung)
-            if out:
-                h.partien += 1
-                h.aufgaben += 1
-            return out
+            daten = aufgabe_daten(ordner, zeile, warnung)
+            if not daten:
+                return ""
+            h.partien += 1
+            h.aufgaben += 1
+            h.aufgaben_daten.append(daten)
+            return aufgabe_figur(daten)
         if zeile.startswith("#tabelle("):
             return tabelle_html(zeile, berichtsdatum, warnung)
         return None
     h.partien = 0
     h.aufgaben = 0
+    h.aufgaben_daten = []
     return h
