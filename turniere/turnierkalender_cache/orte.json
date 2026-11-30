@@ -30,6 +30,7 @@
    26.5905872
   ],
   "19 MAYIS KAPALI SPOR SALONU, Türkei": null,
+  "2045, Törökbálint, Munkácsy Mihály utca 83.MMMH épülete, Róth Miksa terem 2. eme, Ungarn": null,
   "2500 Esztergom, Kossuth Lajos utca 27-31., Ungarn": [
    47.768971,
    18.7710919
@@ -257,12 +258,17 @@
    48.757452,
    8.2437384
   ],
+  "Baja Sardinia di Arzachena (OT), Italien": [
+   41.1370937,
+   9.478708
+  ],
   "Baku, Aserbaidschan": [
    40.3755885,
    49.8328009
   ],
   "Bakı İstanbul liseyi (Asif Məhərrəmov 4 ), Aserbaidschan": null,
   "Bakı şəhəri., Nizami rayonu. C.Naxçıvanski 318A. 250 nömrəli məktəbin yanı, Aserbaidschan": null,
+  "Bakı, \"Təhsil\" RİM-in 4 nömrəli rioeugişm, Aserbaidschan": null,
   "Bakı, 4 nömrəli İOEUGİŞM, Aserbaidschan": null,
   "Balti, Moldau": [
    47.7623952,
@@ -396,6 +402,14 @@
   "Bled, Slowenien": [
    46.3684202,
    14.1100595
+  ],
+  "Bobenheim-Roxheim, Deutschland": [
+   49.5824638,
+   8.3607818
+  ],
+  "Bodenmais, Deutschland": [
+   49.0792229,
+   13.1082414
   ],
   "Bolzano, Italien": [
    46.6559296,
@@ -625,6 +639,7 @@
   ],
   "Casa de Cultura Baia Sprie, Rumänien": null,
   "Casa de Cultura Dumbravitac, Rumänien": null,
+  "Casa de cultura a studentilor, sala Transilvania, Piata Lucian Blaga 1-3 Cluj-N., Rumänien": null,
   "Casa de la Cultura, Arco de la Magdalena 4, Baza, Granada, Spanien": [
    37.1734995,
    -3.5995337
@@ -713,6 +728,10 @@
    47.3501814,
    8.2788943
   ],
+  "Charlotte-Wolff-Allee 14, 28717 Bremen, Deutschland": [
+   53.1716099,
+   8.6920883
+  ],
   "Chata pod Rysmi, Slowakei": [
    49.1746037,
    20.0870276
@@ -728,6 +747,10 @@
   "Cheney School, Oxford, OX3 7QH, England": [
    51.7534873,
    -1.2244604
+  ],
+  "Chess Hub Bucharest, Calea Serban Voda nr 176, sector 4 Bucuresti, Rumänien": [
+   44.3819026,
+   26.1190178
   ],
   "ChessProjectClub c/o CNP Vita Assicura, via Arbe 49, Milano (Italy), Italien": [
    45.4962212,
@@ -803,6 +826,10 @@
    47.2518175,
    26.7237124
   ],
+  "Cochem, Deutschland": [
+   50.1483916,
+   7.1663195
+  ],
   "Coimbra, Portugal": [
    40.2111874,
    -8.4291478
@@ -822,6 +849,10 @@
   ],
   "Comedor Cafetería Campus Viriato ( Av. Requejo – Zamora), Spanien": null,
   "Complejo Multideportivo La Pechina, Spanien": null,
+  "Complejo deportivo Los Llanos. Calle Centrífuga, 75. Vecindario, Spanien": [
+   27.8466856,
+   -15.4407759
+  ],
   "Continental hotel, Marianske Lazne, Tschechien": [
    49.9673167,
    12.7013542
@@ -984,6 +1015,10 @@
   "Duesseldorf, Deutschland": [
    51.2254018,
    6.7763137
+  ],
+  "Duisburg, Deutschland": [
+   51.434999,
+   6.759562
   ],
   "Duna Wellness Hotel, Baja, Szentháromság tér 6., Ungarn": [
    46.1767211,
@@ -1394,6 +1429,10 @@
    48.6963955,
    16.693035
   ],
+  "Haus des Schachsports, Rudolf-Spielmann-Platz 1, 1020 Wien, Österreich": [
+   48.2036379,
+   16.4232516
+  ],
   "Haus des Schachsports, Spielmannplatz 1, 1020 Wien, Österreich": [
    48.2036379,
    16.4232516
@@ -1596,6 +1635,10 @@
    39.7437902,
    -8.8071119
   ],
+  "INCHEBA, Viedenská cesta 5, 10. poschodie, Bratislava, Slowakei": [
+   48.1435026,
+   17.1082867
+  ],
   "ISTANBUL METROPOLITAN MUNICIPALITY SILE SOCIAL FACILITIES - SILE - ISTANBUL, Türkei": null,
   "ITI Marina Beach Orosei, Italien": null,
   "IV. osnovna škola Varaždin, Kroatien": [
@@ -1667,6 +1710,10 @@
    59.5044328,
    17.9210643
   ],
+  "Jud.Bacau, Com.Traian, Caminul Cultural Traian, Rumänien": [
+   44.0231146,
+   24.4551494
+  ],
   "Junta de Freguesia Leça da Palmeira, Portugal": [
    41.1937099,
    -8.697134
@@ -1704,6 +1751,10 @@
   "KD Baška, Tschechien": [
    49.6458449,
    18.3723334
+  ],
+  "KD Deskle, Srebrničeva 10, 5210 Deskle, Slowenien": [
+   46.0519044,
+   13.6154772
   ],
   "KENTPARK SOSYAL KÜTÜPHANE, Türkei": null,
   "KONYA SATRANÇ İL TEMSİLCİLİĞİ SALONU, Türkei": null,
@@ -1795,10 +1846,19 @@
    34.8594303
   ],
   "Klub sportu a kultury - Vlčnov, Tschechien": null,
+  "Klubovna SK Prostějov, Tschechien": null,
   "Knihovna Slavoj, Tylova 506, 544 01 Dvůr Králové n. L., Tschechien": null,
+  "Koliba Senica, Hurbanova 494, Senica 905 01, Slowakei": [
+   48.6787557,
+   17.3661529
+  ],
   "Kolomyia, Ukraine": [
    48.5259211,
    25.0380538
+  ],
+  "Kolpinghaus Graz, Adolf-Kolping-Gasse 6, 8010 Graz, Österreich": [
+   47.0830503,
+   15.4788487
   ],
   "Kongress- und Theaterhaus Bad Ischl, Österreich": [
    47.7113628,
@@ -1935,6 +1995,10 @@
   "Kłaj, Polen": [
    49.9925308,
    20.3154849
+  ],
+  "LDC De Stip, St Jozefsdreef 8, 8020 Oostkamp, Belgien": [
+   51.1193416,
+   3.2303403
   ],
   "LINDE OBERSTRASS, Universitätstrasse 91, 8006 Zürich, Schweiz": [
    47.3860559,
@@ -2217,6 +2281,10 @@
    -21.6971313
   ],
   "Motel\"Aladin\"G.Koprivna Cazin, Bosnien": null,
+  "Muenchen, Deutschland": [
+   48.1371079,
+   11.5753822
+  ],
   "Multimedijalna sala UCG - Podgorica, Montenegro": null,
   "Municipal Cultural Center Ilektra Apostolou Kountouriotou 18 & Neotitos, Griechenland": null,
   "Museo Mercantile - Via dei Portici 6 - Bolzano - Italia, Italien": null,
@@ -2256,6 +2324,7 @@
    -3.8790164
   ],
   "NOVA TOPOLA  OS PETAR KOCIC, Bosnien": null,
+  "Nabi Avcı Fen Lisesi Spor Salonu, Türkei": null,
   "Nadlac - Casa de Cultura, str. 1 Decembrie, nr. 24, Rumänien": [
    45.3986105,
    27.2260232
@@ -2840,12 +2909,24 @@
    56.5151981,
    21.015192
   ],
+  "Rīgas 8, Liepājā, Lettland": [
+   56.5151981,
+   21.015192
+  ],
   "Rīgas Dome Rātslaukums 1, Lettland": null,
   "Rīgas Valsts Klasiskā ģimnāzija Purvciema iela 38, Rīga, Lettland": [
    56.9531666,
    24.1809861
   ],
   "Rīgas Ziemeļvalstu ģimnāzija, Rīga, Paula Lejiņa iela 12, 23.kabinets, Lettland": null,
+  "Rīgas ielā 8, Liepāja, Lettland": [
+   56.5151981,
+   21.015192
+  ],
+  "RŠS, Pērnavas iela 10, Rīga, Lettland": [
+   56.9493977,
+   24.1051846
+  ],
   "S A Bridge Clubs, 73B Strand Street, Skerries, Co. Dublin, K34 C951, Irland": [
    48.7910947,
    8.4857686
@@ -2901,6 +2982,7 @@
    44.8539927,
    26.0182862
   ],
+  "Sala svadbenog salona \"Villa Bella\" Stjepan Polje, Bosnien": null,
   "Salle Barande - 3 Esplanade Edouard le Roy 66000 Perpignan, Frankreich": [
    42.6983516,
    2.8916038
@@ -2997,6 +3079,10 @@
   "Sevenoaks School, High St, Sevenoaks TN13 1HU, England": [
    51.2643588,
    0.1941203
+  ],
+  "Sevilla, Spanien": [
+   37.3886303,
+   -5.9953403
   ],
   "Shevchenko 34, Armenien": [
    40.1570136,
@@ -3218,6 +3304,10 @@
    35.9116813,
    14.4892748
   ],
+  "Szeged, Mako, Szentes, Csongrad, Ulles, Morahalom, Hodmezovasarhely, Ungarn": [
+   46.4171344,
+   20.3196068
+  ],
   "Szeged, Ungarn": [
    46.2546312,
    20.1486016
@@ -3384,9 +3474,14 @@
    56.9493977,
    24.1051846
   ],
+  "Toyota Iași-Est, Rumänien": null,
   "Transporta un sakaru institūts (TSI), Lauvas iela 2, Rīga, Lettland": [
    56.9493977,
    24.1051846
+  ],
+  "Trattner, Semriach, Österreich": [
+   47.2178173,
+   15.4022902
   ],
   "Trebbin, Deutschland": [
    52.2150361,
@@ -3686,6 +3781,10 @@
    21.0711489
   ],
   "Warwick University, Westwood Teaching Centre, England": null,
+  "Weissenhorn, Deutschland": [
+   48.3044877,
+   10.1601492
+  ],
   "Wesel, Deutschland": [
    51.6576909,
    6.617087
@@ -3887,6 +3986,10 @@
   "Šachová klubovna, Zámecká 1, Údlice, Tschechien": [
    50.4405986,
    13.4573781
+  ],
+  "Šachový klub Vsetín, z.s. ( Na Výšině 406, 75501 Vsetín ), Tschechien": [
+   49.3348529,
+   17.9938299
   ],
   "Šahovska zveza Slovenije, Bravničarjeva ulica 13, 1000 Ljubljana, Slowenien": [
    46.0616887,
