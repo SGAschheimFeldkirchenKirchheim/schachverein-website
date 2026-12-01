@@ -182,6 +182,10 @@
    47.0863436,
    7.5832491
   ],
+  "Aurora Hotel**** Miskolctapolca Konferencia terme, Fagyöngy u 2-4., Ungarn": [
+   48.0649248,
+   20.7532452
+  ],
   "Av. das Descobertas 59, 2780-053 Oeiras, Portugal": [
    38.6822826,
    -9.3203704
@@ -361,6 +365,10 @@
    46.7764679,
    23.6153762
   ],
+  "Biblioteca Municipal, Spanien": [
+   39.5184368,
+   -0.3661859
+  ],
   "Biblioteca Municipala George Bodea Câmpulung Moldovenesc, Rumänien": null,
   "Biblioteca Municipală George Bodea Câmpulung Moldovenesc, Rumänien": null,
   "Biblioteca Universitaria “Reina Sofía” (C/ Chancillería 6, Valladolid), Spanien": [
@@ -411,6 +419,7 @@
    49.0792229,
    13.1082414
   ],
+  "Bolton Ukrainain Club, England": null,
   "Bolzano, Italien": [
    46.6559296,
    11.2301833
@@ -422,6 +431,10 @@
   "Bordeaux, Frankreich": [
    44.841225,
    -0.5800364
+  ],
+  "Bowling Brno, Líšeňská 80, Tschechien": [
+   49.1966425,
+   16.6643
   ],
   "Bowling Brno, Tschechien": [
    49.1966717,
@@ -578,6 +591,10 @@
    39.1925644,
    -0.435234
   ],
+  "CA Monteolivete, Spanien": [
+   39.4593043,
+   -0.3638668
+  ],
   "CCD São João da Madeira - Rua Macau, Portugal": null,
   "CEIP BLAS INFANTE, Spanien": [
    37.4113915,
@@ -636,6 +653,10 @@
   "Cartagena, Spanien": [
    37.6155018,
    -0.987511
+  ],
+  "Casa das Artes R. Cândido dos Reis 49, 2800-269 Almada, Portugal": [
+   38.6865882,
+   -9.1486425
   ],
   "Casa de Cultura Baia Sprie, Rumänien": null,
   "Casa de Cultura Dumbravitac, Rumänien": null,
@@ -781,6 +802,10 @@
    48.115459,
    20.7655412
   ],
+  "City Park Mall Constanta, Rumänien": [
+   44.2036892,
+   28.63197
+  ],
   "CityBox Hotel Tallinn; Laeva tn 1, 10151 Tallinn, Estland": [
    59.4403943,
    24.7635362
@@ -846,6 +871,10 @@
   "Col·legi Públic Rico Sapena, Calle Dr. Fleming nº 52, 03420 Castalla., Spanien": [
    38.5664067,
    -0.6374064
+  ],
+  "Colégio de Lamas [Santa Maria de Lamas], Portugal": [
+   40.9770165,
+   -8.5702001
   ],
   "Comedor Cafetería Campus Viriato ( Av. Requejo – Zamora), Spanien": null,
   "Complejo Multideportivo La Pechina, Spanien": null,
@@ -1063,6 +1092,10 @@
    46.3468945,
    18.7051347
   ],
+  "EGO Wine rendezvényterme - 7100 Szekszárd, Sárköz u. 11-14., Ungarn": [
+   46.3468945,
+   18.7051347
+  ],
   "ENAE Business School, Spanien": null,
   "ERRENTERIA, Spanien": [
    43.3125271,
@@ -1079,6 +1112,10 @@
    22.5119669
   ],
   "Edificio Carmen Jiménez, La Zubia  (entrada por la Calle Rosa), Spanien": null,
+  "Edinburgh Chess Club, 1 Alva St, Edinburgh, EH2, Schottland": [
+   55.9553787,
+   -3.1946564
+  ],
   "Edirne Gençlik Merkezi, Türkei": [
    41.6728661,
    26.5725826
@@ -1098,6 +1135,10 @@
   "English School Nicosia, Zypern": [
    35.1505785,
    33.3503173
+  ],
+  "Ennis, Irland": [
+   52.8435152,
+   -8.983747
   ],
   "Escola EB 2, 3 Arnoso, Portugal": [
    38.7558924,
@@ -1164,6 +1205,10 @@
    46.769379,
    23.5899542
   ],
+  "Fakulteta za elektrotehniko, Tržaška cesta 25, 1000, Ljubljana, Slowenien": [
+   46.0446317,
+   14.4893301
+  ],
   "Falla Duque de Calabria - Pobla de Farnals, Spanien": null,
   "Fizuli 2-15 Baku, Aserbaidschan": null,
   "Focsani, str. Unirea Principatelor, nr. 2bis, jud. Vrancea, Rumänien": null,
@@ -1172,6 +1217,10 @@
    12.041273
   ],
   "Form Aydın Giriş Kat, Türkei": null,
+  "Foyer C, Olympiaworld Innsbruck, Olympiastreet 10, 6020 Innsbruck, Österreich": [
+   47.2921091,
+   11.3779254
+  ],
   "Frankenthal, Deutschland": [
    49.5353466,
    8.3541391
@@ -1201,10 +1250,15 @@
    43.1781602,
    -2.3114989
   ],
+  "Frýdek-Místek, Středisko volného času, Tschechien": [
+   49.8412388,
+   18.2850636
+  ],
   "Fábrica Centro Ciência Viva de Aveiro, Portugal": [
    40.6381021,
    -8.6577436
   ],
+  "Fürstenfeld - Neuhofen/St. Veit an der Glan/Graz - Faak am See - St. Valentin, Österreich": null,
   "GAZİPAŞA AIRPORT AVM, Türkei": [
    36.2870407,
    32.2939912
@@ -1229,6 +1283,10 @@
    15.4032066
   ],
   "Gazi Üniversitesi Merkez Kampüsü B Blok Yemekhanesi, Türkei": null,
+  "Gdańsk, Polen": [
+   54.4288032,
+   18.798327
+  ],
   "Gelsenkirchen, Deutschland": [
    51.5110321,
    7.0960124
@@ -1240,6 +1298,10 @@
   "Gemeinschaftszentrum Loogarten, Salzweg 1, 8048 Zürich, Schweiz": [
    47.3878307,
    8.4869359
+  ],
+  "Genova, Italien": [
+   44.40726,
+   8.9338624
   ],
   "Gent, Belgien": [
    51.0538286,
@@ -1400,6 +1462,10 @@
   "Handelsakademie Lienz, Weidengasse 1, 9900 Lienz, Österreich": [
    46.8281235,
    12.750561
+  ],
+  "Hans-Webersdorferstr. 27, 5020 Salzburg, Österreich": [
+   47.8243682,
+   13.0453162
   ],
   "Hantverkets hus, Norra Köpmangatan 12A (ringklocka), Gävle, Schweden": [
    60.6750132,
@@ -1653,6 +1719,10 @@
    45.5772229,
    14.297034
   ],
+  "Ille-sur-Têt, Frankreich": [
+   42.6709665,
+   2.6224853
+  ],
   "Imola - Bologna, Italien": [
    44.3535145,
    11.7141233
@@ -1693,6 +1763,10 @@
   "Jedesheim, Deutschland": [
    48.2012703,
    10.1121007
+  ],
+  "Jelenia Góra, Polen": [
+   50.8501049,
+   15.6537492
   ],
   "Jeremenkova 1835/106, Praha 4 - Krč, Tschechien": [
    50.0438786,
@@ -1767,9 +1841,17 @@
    54.6870458,
    25.2829111
   ],
+  "Kangasala Areena, Finnentie 37, Kangasala, Finnland": [
+   61.4638817,
+   24.0484741
+  ],
   "Kantonschule, Hubstrasse 75, 9500 Wil, Schweiz": [
    47.4652508,
    9.047905
+  ],
+  "Karlsruhe, Deutschland": [
+   49.0068705,
+   8.4034195
   ],
   "Karpathou 8, PETROUPOLI, Griechenland": [
    38.0434827,
@@ -1921,6 +2003,10 @@
    46.3374829,
    16.6211209
   ],
+  "Križevci, sportska dvorana, Kroatien": [
+   45.3320498,
+   14.4475116
+  ],
   "Krmanova 6, 040 01 Košice, Café bar Krmanova, Slowakei": null,
   "Kufstein, Festungsarena, Österreich": [
    47.5797783,
@@ -1946,6 +2032,10 @@
   "Kulturní dům v Práčích, okres Znojmo, Tschechien": [
    48.9135873,
    15.9779178
+  ],
+  "Kulturní dům, Srbice 88, Tschechien": [
+   49.5088712,
+   13.120064
   ],
   "Kultúrno-spoločenská budova, Nitrianska 1122/22, Pata, Slowakei": [
    48.2755343,
@@ -1991,6 +2081,10 @@
   "Közösségi Ház (Bányász Klub), Edelény, Kenderföldi út 12/A., Ungarn": [
    47.631067,
    17.5772069
+  ],
+  "Kārļa Mīlenbaha ielā 18-k-1, Rīgā, Lettland": [
+   56.9425788,
+   24.1232349
   ],
   "Kłaj, Polen": [
    49.9925308,
@@ -2076,6 +2170,10 @@
   "Liceul cu Program Sportiv Slatina, Complex Comercial Profi, Str. Toamnei nr. 10, Rumänien": [
    44.4474901,
    26.1158212
+  ],
+  "Liechtensteinov put 12 (Dvorana za borilačke športove), Dubrovnik, Kroatien": [
+   42.6491029,
+   18.0939501
   ],
   "Liestal, Schweiz": [
    47.4839723,
@@ -2259,6 +2357,10 @@
    48.7212409,
    21.2623152
   ],
+  "Moerlenbach, Deutschland": [
+   49.5929,
+   8.7435
+  ],
   "Mojkovac, Montenegro": [
    42.9624908,
    19.5799899
@@ -2280,6 +2382,10 @@
    64.1674922,
    -21.6971313
   ],
+  "Mostar, Bosnien": [
+   43.3435855,
+   17.8076584
+  ],
   "Motel\"Aladin\"G.Koprivna Cazin, Bosnien": null,
   "Muenchen, Deutschland": [
    48.1371079,
@@ -2300,6 +2406,10 @@
   "Mykolaiv, Ukraine": [
    46.9758615,
    31.9939666
+  ],
+  "Mörlenbach, Deutschland": [
+   49.5929,
+   8.7435
   ],
   "Mövenpick Hotel - Aeschengraben 25 - CH-4051 Basel, Schweiz": [
    47.5549807,
@@ -2392,6 +2502,10 @@
   "Novy Jicin, Tschechien": [
    49.594881,
    18.0102584
+  ],
+  "Nový riadok 1, Stropkov, Slowakei": [
+   49.2002013,
+   21.6526689
   ],
   "Nuernberg, Deutschland": [
    49.453872,
@@ -2616,6 +2730,10 @@
    35.9594817,
    14.3634708
   ],
+  "Perpignan, Frankreich": [
+   42.6985304,
+   2.8953121
+  ],
   "Petrčane, hotel \"Pinija\", Kroatien": [
    44.1799178,
    15.1589061
@@ -2672,10 +2790,18 @@
    48.2432356,
    14.2362907
   ],
+  "Plymouth Bridge Club, 1 Moor View Terrace, Plymouth, PL4 7EB, England": [
+   50.3812615,
+   -4.1326843
+  ],
   "Plzeň, centrum aktivity Krašovská, Tschechien": null,
   "Podgorica, Montenegro": [
    42.4415238,
    19.2621081
+  ],
+  "Polaveno, Italien": [
+   45.661588,
+   10.123909
   ],
   "Polideportivo Benimaclet: Carrer de Daniel Balaciart, s/n, Benimaclet, 46020, Spanien": [
    39.4862486,
@@ -2697,6 +2823,14 @@
   "Portimão, Portugal": [
    37.1375808,
    -8.5368426
+  ],
+  "Poseidonia Beach Hotel, Zypern": [
+   34.7053651,
+   33.1158854
+  ],
+  "Postojna, Slowenien": [
+   45.7872735,
+   14.1593063
   ],
   "Potsdam-Babelsberg, Deutschland": [
    52.3914035,
@@ -3084,6 +3218,10 @@
    37.3886303,
    -5.9953403
   ],
+  "Sharphill Community Hall, Cornelia Grove, Edwalton, Nottingham, NG12 4HB, England": [
+   52.91235,
+   -1.12959
+  ],
   "Shevchenko 34, Armenien": [
    40.1570136,
    44.483239
@@ -3375,6 +3513,10 @@
    36.954233,
    34.849977
   ],
+  "Tbilisi, Biltmore Hotel, Georgien": [
+   41.7024214,
+   44.7946425
+  ],
   "Tbilisi, Georgien": [
    41.6934591,
    44.8014495
@@ -3392,10 +3534,18 @@
    45.6677323,
    18.9996207
   ],
+  "Tel Aviv, Israel": [
+   32.0852997,
+   34.7818064
+  ],
   "Telocvična Alexia, J. Kollára 4, Nové Mesto nad Váhom (vchod z hlavnej cesty), Slowakei": null,
   "Tennis Golf Hotel Höllrigl 2542 Kottingbrunn, Hauptstraße 29, Österreich": [
    47.9536048,
    16.240048
+  ],
+  "Ternopil, I. Franka, st.16, Ukraine": [
+   49.5548102,
+   25.5965004
   ],
   "Ternopil, Zluky Avenue., 41, Ukraine": [
    44.5119179,
@@ -3797,6 +3947,7 @@
    49.9823773,
    20.0602114
   ],
+  "Wilhelmstr. 2, 34117 Kassel Future Space, Deutschland": null,
   "Wintersdorf, Deutschland": [
    51.0546,
    12.3563
@@ -3951,6 +4102,7 @@
    19.8451756
   ],
   "https://lichess.org/team/rigas-dome, Lettland": null,
+  "https://maps.app.goo.gl/PQo6qD82KcD3TjwX9?g_st=iw, Aserbaidschan": null,
   "https://maps.app.goo.gl/ZosxA4md8PLtQEpM6, Aserbaidschan": null,
   "https://maps.app.goo.gl/b7H2h4oNMgcW7MSi6, Spanien": null,
   "https://maps.app.goo.gl/nrhhDgbTNXAbMCcX6, Griechenland": null,
@@ -3982,6 +4134,10 @@
   "İzmir küç 5, Aserbaidschan": [
    41.1969731,
    49.0008177
+  ],
+  "ŠK Brda, Šk Mornar, Šimićeva 52/54 Split, Kroatien": [
+   43.5067262,
+   16.4597684
   ],
   "Šachová klubovna, Zámecká 1, Údlice, Tschechien": [
    50.4405986,
@@ -4046,6 +4202,11 @@
    37.9944691,
    23.7341367
   ],
+  "Εγκαταστάσεις Ν.Ο.Καλαμάτας - ΑΚΤΗ ΝΟΚ Καλαμάτα, Griechenland": null,
+  "Εντευκτήριο ΕΣΚ, Παπαντωνίου 14, Καλαμαριά, Griechenland": [
+   40.584719,
+   22.9530945
+  ],
   "Εντευκτήριο ΠΣ Περιστερίου (Αίθουσα \"¨Αντώνης Μπέλλος\"), Griechenland": null,
   "Εντευκτήριο Πειραϊκού, Οδυσσέα Ανδρούτσου 76, Πειραιάς, Griechenland": [
    37.9431594,
@@ -4088,6 +4249,7 @@
    25.3996783
   ],
   "Μακρυνίτσας 3, κάθετος λεωφόρου Πανόρμου έναντι Αγίου Δημητρίου, Griechenland": null,
+  "Πνευματικό Κέντρο Μεγαλόπολης \"Ο Πολύβιος\", Griechenland": null,
   "Πρότυπα Εκπαιδευτήρια Θεσ/νίκης | Ελαιώνων 24, Πυλαία, Griechenland": [
    40.6012456,
    22.9866824
@@ -4139,6 +4301,10 @@
   "Етрополе, хотел Етрополия, Bulgarien": [
    42.8331149,
    23.995994
+  ],
+  "Жмеринка, Ukraine": [
+   49.0339506,
+   28.1120145
   ],
   "Зала Амфибия, хотел Аква., Bulgarien": [
    42.5112084,
@@ -4226,6 +4392,14 @@
    42.432984,
    25.6344687
   ],
+  "Стрий, Ukraine": [
+   49.255875,
+   23.8530863
+  ],
+  "Харків, Ukraine": [
+   49.9923181,
+   36.2310146
+  ],
   "Хотел \"Свети Стефан\" - Дворови, Bosnien": [
    44.8067195,
    19.2639075
@@ -4256,6 +4430,10 @@
    23.3603131
   ],
   "м. Івано-Франківськ, Шаховий клуб ДЮСШ №3, Ukraine": null,
+  "м. Івано-Франківськ, вул. Чорновола, 128, Ukraine": [
+   35.2931313,
+   -77.8285974
+  ],
   "м. Буча, вул. Києво-Мироцька, 69, Ukraine": [
    44.5125026,
    33.4959232
@@ -4283,6 +4461,10 @@
   "Կապան, Armenien": [
    39.2075659,
    46.4049281
+  ],
+  "Կոմիտաս 37, Armenien": [
+   40.2072756,
+   44.5101449
   ],
   "Նոր Նորքի 6-րդ զանգ․, Լյուքսեմբուրգի 2-րդ նրբ․6/9, Armenien": null,
   "Նորք-Մարաշ Սարգիս Բաղդասարյան 128, Armenien": null,
