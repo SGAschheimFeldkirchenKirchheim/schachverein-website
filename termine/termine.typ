@@ -16,7 +16,7 @@
   [08.12. #abw[Di], 19:30 Uhr], [], [], [], [], [], [], [MMM Runde 3], [], [],
   [#strong[11.12. Fr, 19:30 Uhr]], [], [MMM Runde 4], [MMM Runde 4], [MMM Runde 4], [MMM Runde 4], [MMM Runde 4], [], [], [],
   [12.12. Sa, 10:00 Uhr], [], [], [], [], [], [], [], [], [U14/U16 MMM Runde 4+5],
-  [14.12. #abw[Mo]], [], [], [], [], [], [], [], [MSMM Spielfrei], [],
+  [14.12. #abw[Mo], 19:30 Uhr], [], [], [], [], [], [], [], [MSMM Spielfrei], [],
   [18.12. Fr], table.cell(fill: VereinFarbe)[Weihnachtsblitz], [], [], [], [], [], [], [], [],
   table.cell(colspan: 10, fill: DeepSkyBlue)[#align(center)[#strong("Januar")]],
   [06.01. Mi], table.cell(fill: VereinFarbe)[Dreikönigsturnier], [], [], [], [], [], [], [], [],
