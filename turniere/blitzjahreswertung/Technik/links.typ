@@ -6,4 +6,4 @@
   weihnachtsblitz: "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/blitzjahreswertung.html",
 )
 
-#let stand = "30.11.2026"
+#let stand = "02.12.2026"
