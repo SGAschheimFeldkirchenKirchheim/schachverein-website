@@ -9684,31 +9684,7 @@
    "v": 2,
    "von": "2026-12-19"
   },
-  "1467318": {
-   "bedenkzeit": "klassisch",
-   "bedenkzeit_text": "90 min + 30s",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (standard)",
-   "elo": true,
-   "europa": true,
-   "gefunden": "2026-11-26",
-   "id": "cr:1467318",
-   "land": "Schweden",
-   "lat": 59.3049572,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1467318.aspx?lan=0",
-    "website": "https://www.nackaschack.com/"
-   },
-   "lon": 18.1321183,
-   "name": "Nacka Värmdö KM HT 2026",
-   "ort": "Planiavägen 15 Nacka",
-   "quelle": "chess-results",
-   "runden": "8",
-   "schnitt": 1712,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-08-26"
-  },
+  "1467318": null,
   "1467356": null,
   "1467917": {
    "bedenkzeit": "klassisch",
@@ -23789,55 +23765,9 @@
    "v": 2,
    "von": "2026-12-05"
   },
-  "1533388": {
-   "bedenkzeit": "klassisch",
-   "bedenkzeit_text": "90 minutes + 30 seconds increment",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (standard)",
-   "elo": true,
-   "europa": true,
-   "id": "cr:1533388",
-   "land": "Portugal",
-   "lat": 32.6460865,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1533388.aspx?lan=0",
-    "website": "https://funchalchessopen.com/"
-   },
-   "lon": -16.9160797,
-   "name": "FUNCHAL CHESS OPEN 26/11 - 02/12  (13000€ IN PRIZES)",
-   "ort": "Externato Princesa Dona Maria Amélia, Avenida do Infante nº12, Funchal",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": 2371,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-11-26"
-  },
+  "1533388": null,
   "1533389": null,
-  "1533390": {
-   "bedenkzeit": "klassisch",
-   "bedenkzeit_text": "90 minutes + 30 seconds increment",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (standard)",
-   "elo": true,
-   "europa": true,
-   "id": "cr:1533390",
-   "land": "Portugal",
-   "lat": 32.6460865,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1533390.aspx?lan=0",
-    "website": "https://funchalchessopen.com/"
-   },
-   "lon": -16.9160797,
-   "name": "FUNCHAL CHESS OPEN 26/11 - 02/12  U1900 (1210€ IN PRIZES)",
-   "ort": "Externato Princesa Dona Maria Amélia, Avenida do Infante nº12, Funchal",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": 1553,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-11-26"
-  },
+  "1533390": null,
   "1533393": null,
   "1533402": null,
   "1533403": null,
@@ -26118,29 +26048,7 @@
    "von": "2026-12-03"
   },
   "1537556": null,
-  "1537559": {
-   "bedenkzeit": "blitz",
-   "bedenkzeit_text": "5 minuta + 3 sekunde",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (blitz)",
-   "elo": true,
-   "europa": true,
-   "id": "cr:1537559",
-   "land": "Serbien",
-   "lat": 45.0421647,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1537559.aspx?lan=0"
-   },
-   "lon": 21.1577974,
-   "name": "Uljma Blitz Open 2026 (MZ Uljma) SREDA 02.12. od 18h",
-   "ort": "Uljma",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": 1754,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1537559": null,
   "1537560": null,
   "1537561": null,
   "1537566": {
@@ -26509,31 +26417,7 @@
   "1538254": null,
   "1538255": null,
   "1538256": null,
-  "1538257": {
-   "bedenkzeit": "schnell",
-   "bedenkzeit_text": "2x15min",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (rapid)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "",
-   "id": "cr:1538257",
-   "land": "Tschechien",
-   "lat": 48.8554341,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1538257.aspx?lan=0",
-    "website": "http://www.sachyznojmo.cz"
-   },
-   "lon": 16.0489457,
-   "name": "Přebor škol okresu Znojmo 2026 - kategorie \"C\" Střední školy",
-   "ort": "Budova Obchodní akademie, Přemyslovců 4, Znojmo",
-   "quelle": "chess-results",
-   "runden": "6",
-   "schnitt": 1390,
-   "typ": "Mannschafts-Rundenturniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1538257": null,
   "1538262": null,
   "1538263": null,
   "1538264": null,
@@ -29472,29 +29356,7 @@
    "von": "2026-12-20"
   },
   "1542285": null,
-  "1542300": {
-   "bedenkzeit": "schnell",
-   "bedenkzeit_text": "15 minutes for game with 5 seconds increment from move 1",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (rapid)",
-   "elo": true,
-   "europa": true,
-   "id": "cr:1542300",
-   "land": "Ukraine",
-   "lat": 49.841952,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1542300.aspx?lan=0"
-   },
-   "lon": 24.0315921,
-   "name": "WE WIN TOGETHER |ПЕРЕМАГАЄМО РАЗОМ| 2026 ПЕРЕМАГАЄМО РАЗОМ 2026",
-   "ort": "Lviv",
-   "quelle": "chess-results",
-   "runden": "7",
-   "schnitt": 1586,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1542300": null,
   "1542310": {
    "bedenkzeit": "blitz",
    "bedenkzeit_text": "3'+ 2''",
@@ -32087,31 +31949,7 @@
    "v": 2,
    "von": "2026-12-12"
   },
-  "1544735": {
-   "bedenkzeit": "klassisch",
-   "bedenkzeit_text": "60+30",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (standard)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-11-19",
-   "id": "cr:1544735",
-   "land": "Armenien",
-   "lat": 40.8112384,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1544735.aspx?lan=0",
-    "website": "http://fb.com/vanadzorchess"
-   },
-   "lon": 44.4851821,
-   "name": "Լոռու մարզի կիսաեզրափակիչ առաջնություն",
-   "ort": "Վանաձոր",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": 1019,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-11-20"
-  },
+  "1544735": null,
   "1544739": null,
   "1544741": null,
   "1544742": null,
@@ -32142,31 +31980,7 @@
    "v": 2,
    "von": "2026-12-06"
   },
-  "1544749": {
-   "bedenkzeit": "schnell",
-   "bedenkzeit_text": "10 minutes for game with 5 seconds increment from move 1",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (rapid)",
-   "elo": true,
-   "europa": true,
-   "gefunden": "2026-11-19",
-   "id": "cr:1544749",
-   "land": "Schweiz",
-   "lat": 47.229817,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1544749.aspx?lan=0",
-    "website": "http://svzs.ch"
-   },
-   "lon": 8.8597003,
-   "name": "ZSR Zürichsee Rapidturnier",
-   "ort": "Rapperswil-Jona",
-   "quelle": "chess-results",
-   "runden": "5",
-   "schnitt": 1595,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1544749": null,
   "1544750": null,
   "1544785": {
    "bedenkzeit": "blitz",
@@ -35625,30 +35439,7 @@
    "v": 2,
    "von": "2026-12-05"
   },
-  "1548563": {
-   "bedenkzeit": "klassisch",
-   "bedenkzeit_text": "60 dəqiqə",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (standard)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-11-23",
-   "id": "cr:1548563",
-   "land": "Aserbaidschan",
-   "lat": null,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1548563.aspx?lan=0"
-   },
-   "lon": null,
-   "name": "2013-2014-cü il təvəllüdlü (14 yaşadək) oğlanlar arasında şahmat üzrə Bakı Şəhər birinciliyi - seçmə mərhələsi",
-   "ort": "Bakı, 4 nömrəli İOEUGİŞM",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": null,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-11-28"
-  },
+  "1548563": null,
   "1548564": {
    "bedenkzeit": "schnell",
    "bedenkzeit_text": "10+5",
@@ -35674,30 +35465,7 @@
    "v": 2,
    "von": "2026-12-05"
   },
-  "1548565": {
-   "bedenkzeit": "klassisch",
-   "bedenkzeit_text": "60 dəqiqə",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (standard)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-11-23",
-   "id": "cr:1548565",
-   "land": "Aserbaidschan",
-   "lat": null,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1548565.aspx?lan=0"
-   },
-   "lon": null,
-   "name": "2013-2014-cü il təvəllüdlü (14 yaşadək) qızlar arasında şahmat üzrə Bakı Şəhər birinciliyi - seçmə mərhələsi",
-   "ort": "Bakı, 4 nömrəli İOEUGİŞM",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": null,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-11-28"
-  },
+  "1548565": null,
   "1548580": null,
   "1548593": {
    "bedenkzeit": "blitz",
@@ -35848,31 +35616,7 @@
    "v": 2,
    "von": "2026-12-05"
   },
-  "1548668": {
-   "bedenkzeit": "blitz",
-   "bedenkzeit_text": "4' + 2''",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (blitz)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-11-23",
-   "id": "cr:1548668",
-   "land": "Spanien",
-   "lat": 37.3397709,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1548668.aspx?lan=0",
-    "website": "http://ajedrezoromana.com"
-   },
-   "lon": -5.8408396,
-   "name": "Supercopa de Alcalá - Diciembre 2026",
-   "ort": "Peña Ajedrecística Oromana - Parque Centro S/N, Alcalá de Guadaíra",
-   "quelle": "chess-results",
-   "runden": "8",
-   "schnitt": null,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1548668": null,
   "1548677": {
    "bedenkzeit": "schnell",
    "bedenkzeit_text": "2x10 +5",
@@ -36910,30 +36654,7 @@
    "v": 2,
    "von": "2026-09-22"
   },
-  "1549196": {
-   "bedenkzeit": "schnell",
-   "bedenkzeit_text": "10",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (rapid)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-11-24",
-   "id": "cr:1549196",
-   "land": "Bosnien",
-   "lat": null,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1549196.aspx?lan=0"
-   },
-   "lon": null,
-   "name": "⭐♚♕♖PRVENSTVO SAHOVSKE SEKCIJE PETAR KOCIC NOVA TOPOLA⭐♚♕♖",
-   "ort": "NOVA TOPOLA  OS PETAR KOCIC",
-   "quelle": "chess-results",
-   "runden": "7",
-   "schnitt": 1108,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1549196": null,
   "1549200": {
    "bedenkzeit": "klassisch",
    "bedenkzeit_text": "90 minutes + 30 seconds increment starting from move 1",
@@ -37262,31 +36983,7 @@
   "1549263": null,
   "1549264": null,
   "1549265": null,
-  "1549266": {
-   "bedenkzeit": "blitz",
-   "bedenkzeit_text": "All moves in 3 minutes, plus 2 seconds per move from move 1",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (blitz)",
-   "elo": true,
-   "europa": true,
-   "gefunden": "2026-11-24",
-   "id": "cr:1549266",
-   "land": "England",
-   "lat": 51.5074456,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1549266.aspx?lan=0",
-    "website": "https://www.londonchessclassic.com/"
-   },
-   "lon": -0.1277653,
-   "name": "2026 XTX London Chess Classic Team Blitz",
-   "ort": "London",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": null,
-   "typ": "Mannschafts-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1549266": null,
   "1549267": null,
   "1549273": {
    "bedenkzeit": "schnell",
@@ -41307,31 +41004,7 @@
    "von": "2026-12-26"
   },
   "1551114": null,
-  "1551116": {
-   "bedenkzeit": "",
-   "bedenkzeit_text": "",
-   "bis": "2026-12-02",
-   "bz_label": "",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-11-27",
-   "id": "cr:1551116",
-   "land": "Ungarn",
-   "lat": null,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1551116.aspx?lan=0",
-    "website": "https://grund64.hu/schnell"
-   },
-   "lon": null,
-   "name": "♝ Grund64 SZERDA ESTI SCHNELL - 2026. december 2.  ♝",
-   "ort": "",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": 1141,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1551116": null,
   "1551120": null,
   "1551140": null,
   "1551146": {
@@ -43610,31 +43283,7 @@
    "v": 2,
    "von": "2026-12-09"
   },
-  "1552387": {
-   "bedenkzeit": "blitz",
-   "bedenkzeit_text": "3+2",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (blitz)",
-   "elo": true,
-   "europa": true,
-   "gefunden": "2026-11-28",
-   "id": "cr:1552387",
-   "land": "Litauen",
-   "lat": 54.8982139,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1552387.aspx?lan=0",
-    "website": "https://www.kskmargiris.lt/griunvaldo-klube-treciadieniais-nuolatos-vyksta-vakar"
-   },
-   "lon": 23.9044817,
-   "name": "Griunvaldo - Žiemos žaibo ciklas - 01 etapas",
-   "ort": "Griunvaldo ŠK, Griunvaldo g. 8, Kaunas",
-   "quelle": "chess-results",
-   "runden": "0",
-   "schnitt": null,
-   "typ": "Einzel-Rundenturniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1552387": null,
   "1552396": {
    "bedenkzeit": "klassisch",
    "bedenkzeit_text": "30'+30\"",
@@ -46370,30 +46019,7 @@
    "v": 2,
    "von": "2026-12-05"
   },
-  "1554634": {
-   "bedenkzeit": "",
-   "bedenkzeit_text": "",
-   "bis": "2026-12-02",
-   "bz_label": "",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-11-30",
-   "id": "cr:1554634",
-   "land": "Bosnien",
-   "lat": 44.199828,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1554634.aspx?lan=0"
-   },
-   "lon": 17.9093012,
-   "name": "Pojedinačno prvenstvo JU Medicinska škola Zenica za školsku 2026/27 godinu",
-   "ort": "Zenica",
-   "quelle": "chess-results",
-   "runden": "5",
-   "schnitt": null,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1554634": null,
   "1554635": {
    "bedenkzeit": "schnell",
    "bedenkzeit_text": "10 min + 5 s",
@@ -47789,30 +47415,7 @@
    "v": 2,
    "von": "2026-12-02"
   },
-  "1555052": {
-   "bedenkzeit": "schnell",
-   "bedenkzeit_text": "15 min plus 10 sec",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (rapid)",
-   "elo": true,
-   "europa": true,
-   "gefunden": "2026-12-01",
-   "id": "cr:1555052",
-   "land": "Georgien",
-   "lat": 41.7024214,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1555052.aspx?lan=0"
-   },
-   "lon": 44.7946425,
-   "name": "ნინო გურიელის 65 წლის იუბილესადმი მიძღვნილი ღია ტურნირი სწრაფ ჭადრაკში",
-   "ort": "Tbilisi, Biltmore Hotel",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": 2251,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-01"
-  },
+  "1555052": null,
   "1555059": {
    "bedenkzeit": "schnell",
    "bedenkzeit_text": "8+3",
@@ -49099,81 +48702,12 @@
    "v": 2,
    "von": "2026-12-20"
   },
-  "1555375": {
-   "bedenkzeit": "schnell",
-   "bedenkzeit_text": "15 minuta",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (rapid)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-12-01",
-   "id": "cr:1555375",
-   "land": "Bosnien",
-   "lat": 43.3435855,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1555375.aspx?lan=0"
-   },
-   "lon": 17.8076584,
-   "name": "Natjecanje srednjih škola grada Mostara 2026",
-   "ort": "Mostar",
-   "quelle": "chess-results",
-   "runden": "5",
-   "schnitt": 1115,
-   "typ": "Mannschafts-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
-  "1555384": {
-   "bedenkzeit": "schnell",
-   "bedenkzeit_text": "10min plus 3sec to move",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (rapid)",
-   "elo": true,
-   "europa": true,
-   "gefunden": "2026-12-01",
-   "id": "cr:1555384",
-   "land": "Griechenland",
-   "lat": 38.0434827,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1555384.aspx?lan=0"
-   },
-   "lon": 23.6834256,
-   "name": "Open Rapid 02-12-2026 by A.C.C. ώρα έναρξης 18h30 ΠΑΡΑΒΟΛΟ : 5 ΕΥΡΩ",
-   "ort": "ΚΑΡΠΑΘΟΥ 8, ΠΕΤΡΟΥΠΟΛΗ",
-   "quelle": "chess-results",
-   "runden": "5",
-   "schnitt": 1463,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1555375": null,
+  "1555384": null,
   "1555385": null,
   "1555414": null,
   "1555473": null,
-  "1555501": {
-   "bedenkzeit": "blitz",
-   "bedenkzeit_text": "5+3",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (blitz)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-12-01",
-   "id": "cr:1555501",
-   "land": "Aserbaidschan",
-   "lat": null,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1555501.aspx?lan=0"
-   },
-   "lon": null,
-   "name": "Məmmədyarovlar Şahmat Mərkəzi / Həvəskarlar Arasında Reytinqsiz Blitz Turnir (5+3) 7 Tur 1900-ə qədər 2 Dekabr 19:30 Əlaqə: 055 666 83 84",
-   "ort": "Məmmədyarovlar Şahmat Mərkəzi",
-   "quelle": "chess-results",
-   "runden": "7",
-   "schnitt": 1452,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1555501": null,
   "1555506": {
    "bedenkzeit": "schnell",
    "bedenkzeit_text": "10+2",
@@ -49619,31 +49153,7 @@
    "v": 2,
    "von": "2026-12-06"
   },
-  "1555583": {
-   "bedenkzeit": "schnell",
-   "bedenkzeit_text": "2x 15 minut + 5s/tah",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (rapid)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-12-01",
-   "id": "cr:1555583",
-   "land": "Tschechien",
-   "lat": 49.5088712,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1555583.aspx?lan=0",
-    "website": "https://www.skteplice.cz/"
-   },
-   "lon": 13.120064,
-   "name": "Okresní kolo přeboru škol Teplice Kategorie ZŠ2",
-   "ort": "Kulturní dům, Srbice 88",
-   "quelle": "chess-results",
-   "runden": "7",
-   "schnitt": 1049,
-   "typ": "Mannschafts-Rundenturniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1555583": null,
   "1555589": {
    "bedenkzeit": "klassisch",
    "bedenkzeit_text": "90 minutes + 30 seconds per move",
@@ -50472,30 +49982,7 @@
    "v": 2,
    "von": "2026-12-03"
   },
-  "1555785": {
-   "bedenkzeit": "schnell",
-   "bedenkzeit_text": "10 mins + 2 secs increment per move",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (rapid)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-12-02",
-   "id": "cr:1555785",
-   "land": "Ungarn",
-   "lat": 47.5587311,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1555785.aspx?lan=0"
-   },
-   "lon": 18.9705285,
-   "name": "Mikulás kupa a Klebelsberg Kultúrkúriában - 2026",
-   "ort": "Klebelsberg Kultúrkúria, 1028 Budapest, Templom u. 2-10.",
-   "quelle": "chess-results",
-   "runden": "6",
-   "schnitt": 1104,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1555785": null,
   "1555791": {
    "bedenkzeit": "schnell",
    "bedenkzeit_text": "2x15min + 3 s/tah",
@@ -52310,31 +51797,7 @@
    "v": 2,
    "von": "2027-01-14"
   },
-  "1556326": {
-   "bedenkzeit": "klassisch",
-   "bedenkzeit_text": "90min/40moves+30min/end+30sec increment per move starting from move 1",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (standard)",
-   "elo": true,
-   "europa": true,
-   "gefunden": "2026-12-02",
-   "id": "cr:1556326",
-   "land": "Armenien",
-   "lat": 40.1570136,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1556326.aspx?lan=0",
-    "website": "https://www.chessfed.am/am"
-   },
-   "lon": 44.483239,
-   "name": "87th Armenian Men's Championship (1st League)",
-   "ort": "Shevchenko 34",
-   "quelle": "chess-results",
-   "runden": "0",
-   "schnitt": 2386,
-   "typ": "Einzel-Rundenturniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1556326": null,
   "1556330": {
    "bedenkzeit": "schnell",
    "bedenkzeit_text": "15'+5\"",
@@ -52897,31 +52360,7 @@
    "v": 2,
    "von": "2027-02-06"
   },
-  "1556401": {
-   "bedenkzeit": "blitz",
-   "bedenkzeit_text": "Blitz: 3min +2sec increment per move starting from move 1",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-12-02",
-   "id": "cr:1556401",
-   "land": "Georgien",
-   "lat": 41.6934591,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1556401.aspx?lan=0",
-    "website": "https://www.chessmanager.com/tournaments/5950489725370368"
-   },
-   "lon": 44.8014495,
-   "name": "Georgian tactics (blitz-9)",
-   "ort": "Tbilisi",
-   "quelle": "chess-results",
-   "runden": "9",
-   "schnitt": 1400,
-   "typ": "Einzel-Schweizersystem Turniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1556401": null,
   "1556405": {
    "bedenkzeit": "schnell",
    "bedenkzeit_text": "10 хвилин + 5 секунд за кожен зроблений хід починаючи з 1",
@@ -53419,30 +52858,7 @@
    "von": "2026-12-05"
   },
   "1556461": null,
-  "1556462": {
-   "bedenkzeit": "blitz",
-   "bedenkzeit_text": "5 minuta + 3 sekunde",
-   "bis": "2026-12-02",
-   "bz_label": "bedenkzeit (blitz)",
-   "elo": false,
-   "europa": true,
-   "gefunden": "2026-12-02",
-   "id": "cr:1556462",
-   "land": "Serbien",
-   "lat": null,
-   "links": {
-    "chessresults": "https://chess-results.com/tnr1556462.aspx?lan=0"
-   },
-   "lon": null,
-   "name": "Šah klub VELEMAJSTOR Apatin /  brzopotezni kvalifikacioni turnir broj 3",
-   "ort": "",
-   "quelle": "chess-results",
-   "runden": "7",
-   "schnitt": 1000,
-   "typ": "Einzel-Rundenturniere",
-   "v": 2,
-   "von": "2026-12-02"
-  },
+  "1556462": null,
   "1556463": {
    "bedenkzeit": "schnell",
    "bedenkzeit_text": "10 minuta + 3 sekundi po potezu",
