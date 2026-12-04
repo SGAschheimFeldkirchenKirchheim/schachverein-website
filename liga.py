@@ -696,7 +696,7 @@ def paarungen_html(d, runde):
         elif m["gesp"]:
             erg = f'{zahl(m["bh"])} : {zahl(m["bg"])}'
         else:
-            erg = '<span class="klein">offen</span>'
+            erg = termin_kurz(m)
         zeile = (f'<span class="p-h">{esc(name_von(d, m["h"]))}</span><span class="p-e">{erg}</span>'
                  f'<span class="p-g">{esc(name_von(d, m["g"]))}</span>')
         bretter = bretter_neutral_html(d, m) if m["gesp"] else ""
@@ -742,6 +742,18 @@ def reiter_spieltage(d):
 
 
 WT_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+
+
+def termin_kurz(m):
+    """Offene Paarung: 'Fr 11.12.' + Uhrzeit darunter statt 'offen' (ohne Datum vom Bezirk: 'offen')."""
+    dt = m.get("dt") or ""
+    try:
+        t = datetime.strptime(dt[:10], "%Y-%m-%d")
+    except ValueError:
+        return '<span class="klein">offen</span>'
+    uhr = f'<span class="p-uhr">{dt[11:16]}</span>' if len(dt) >= 16 else ""
+    return (f'<span class="p-termin" title="{WT_KURZ[t.weekday()]} {t.day:02d}.{t.month:02d}.{t.year}'
+            f'{" " + dt[11:16] + " Uhr" if uhr else ""}">{WT_KURZ[t.weekday()]} {t.day:02d}.{t.month:02d}.{uhr}</span>')
 
 
 def spiel_datum(m):
@@ -1117,6 +1129,8 @@ STYLES = """<style>
       .paar > summary:hover { background: var(--soft); }
       .paar.eigen > summary, .paar.eigen .p-zeile { background: #dcebf7; font-weight: bold; }
       .p-e { text-align: center; font-weight: bold; white-space: nowrap; }
+      .p-termin { display: inline-block; font-weight: normal; font-size: 0.88rem; line-height: 1.25; color: var(--muted, #888); }
+      .p-uhr { display: block; font-size: 0.8rem; }
       .p-g { text-align: right; }
       .paar .bretter { margin: 0.2rem 0 0.6rem; }
       .bretter td.rechts { text-align: right; }
