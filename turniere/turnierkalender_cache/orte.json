@@ -186,11 +186,19 @@
    40.9958302,
    29.081368
   ],
+  "Atomis Hotel Munich Airport by Mercure, Freisinger Straße 80, Oberding, 85445, G, Deutschland": [
+   47.7429716,
+   11.7467235
+  ],
   "Attica, Griechenland": [
    37.87213,
    23.7975272
   ],
   "Attikon & Palia Ilektriki Multiculture Spaces – Pafos, Zypern": null,
+  "Atžalyno 2, Diliauskai, Litauen": [
+   56.0714122,
+   24.4461515
+  ],
   "Auditorio Pepe Marchena - C/ Virgen Guadalupe, 17 - 41620 Marchena (Sevilla), Spanien": null,
   "Aula Gymnázia Polička, Tschechien": null,
   "Aula Municipal Ajedrez Caravaca, Spanien": null,
@@ -306,6 +314,10 @@
   "Balti, Moldau": [
    47.7623952,
    27.9286022
+  ],
+  "Banja Luka, Bosnien": [
+   44.7720845,
+   17.1917651
   ],
   "Banja Zdrelo, Petrovac na Mlavi, Serbien": [
    44.3070739,
@@ -723,6 +735,10 @@
    40.4054052,
    -3.7017888
   ],
+  "Casal Palocco, Italien": [
+   41.7493514,
+   12.354083
+  ],
   "Caseta Municipal, Alameda del Rio, Lora del Rio (Sevilla), Spanien": [
    37.6574267,
    -5.5275818
@@ -1083,6 +1099,10 @@
    44.9194975,
    18.9109364
   ],
+  "Dom za odrasla invalidna lica, Autoput 18, Zemun, Serbien": [
+   44.8444,
+   20.4123996
+  ],
   "Don Bosco Sportközpont, Kazincbarcika, Szent Erzsebet setany 2., Ungarn": [
    48.2548391,
    20.6221945
@@ -1190,6 +1210,10 @@
   "Edinburgh Chess Club, 1 Alva St, Edinburgh, EH2, Schottland": [
    55.9553787,
    -3.1946564
+  ],
+  "Edinburgh, Schottland": [
+   55.9533456,
+   -3.1883749
   ],
   "Edirne Gençlik Merkezi, Türkei": [
    41.6728661,
@@ -1299,6 +1323,10 @@
    46.0446317,
    14.4893301
   ],
+  "Falkensee, Deutschland": [
+   52.5606426,
+   13.08824
+  ],
   "Falla Duque de Calabria - Pobla de Farnals, Spanien": null,
   "Faxafen 12, Island": [
    64.1288223,
@@ -1362,6 +1390,7 @@
    32.2939912
   ],
   "GDC Casquilhos - R. Sousa Martins, Portugal": null,
+  "GEMLİK BELEDİYESİ 11 EYLÜL DÜĞÜN SALONU, Türkei": null,
   "GSB Nilüfer Gençlik Merkezi, Türkei": null,
   "GX Alekhine, Portugal": null,
   "Gallions Primary School, England": [
@@ -1648,6 +1677,10 @@
    25.1332843
   ],
   "Herziliya, Israel": null,
+  "Herzliya, Israel": [
+   32.1676842,
+   34.8308279
+  ],
   "Heuchelheim-Kinzenbach, Deutschland": [
    50.5737476,
    8.6029127
@@ -1776,6 +1809,7 @@
    40.7072395,
    22.7975302
   ],
+  "Hotel Relax - U Drsů, Tschechien": null,
   "Hotel Restaurant Rheinfels, Rhigass 8, CH-8260 Stein am Rhein, Schweiz": [
    47.6597858,
    8.8580707
@@ -2103,7 +2137,12 @@
   ],
   "Klub sportu a kultury - Vlčnov, Tschechien": null,
   "Klubovna SK Prostějov, Tschechien": null,
+  "Klubovna ŠACHklub Tábor, Světlogorská 2771, 390 05 Tábor, Tschechien": [
+   49.3900178,
+   14.6875037
+  ],
   "Knihovna Slavoj, Tylova 506, 544 01 Dvůr Králové n. L., Tschechien": null,
+  "Kokořín, hostinec U Lucyka, Tschechien": null,
   "Koliba Senica, Hurbanova 494, Senica 905 01, Slowakei": [
    48.6787557,
    17.3661529
@@ -2348,6 +2387,10 @@
   "Liechtensteinov put 12 (Dvorana za borilačke športove), Dubrovnik, Kroatien": [
    42.6491029,
    18.0939501
+  ],
+  "Liepāja, Rīgas iela 8, Lettland": [
+   55.8689849,
+   26.5115806
   ],
   "Liestal, Schweiz": [
    47.4839723,
@@ -3021,6 +3064,10 @@
    42.4215471,
    18.7100968
   ],
+  "Plungės VŠK \"Boštas\", Vytauto g. 7, Plungė, Litauen": [
+   55.9139294,
+   21.8533903
+  ],
   "PlusCity, Pasching/Linz, Österreich": [
    48.2432356,
    14.2362907
@@ -3174,6 +3221,10 @@
    18.3931771
   ],
   "Restaurace ALADDIN, Masarykova tř. 159/72, 415 01 Teplice (salónek), Tschechien": null,
+  "Restaurace U Bachora, Sudoměřice u Tábora, Tschechien": [
+   49.5104075,
+   14.6583416
+  ],
   "Restaurace u Vacků, Hradec Králové, Tschechien": [
    50.2092113,
    15.8327512
@@ -3345,6 +3396,10 @@
    42.0681371,
    19.5121437
   ],
+  "SISAK, Kroatien": [
+   45.489175,
+   16.3746041
+  ],
   "SK Mladost Nova Pazova, ul. Kralja Petra I Karadjordjevica 27, Serbien": null,
   "SK OAZA, Jeremenkova 106, Praha 4-Krč, bus zastávka Na Strži, Tschechien": null,
   "SK OAZA, Jeremenkova 1835/106, Praha 4-Krč, stanice autobusu Na Strži, Tschechien": null,
@@ -3432,6 +3487,10 @@
    61.3402939,
    22.9097256
   ],
+  "Satu Mare, Colegiul National Ioan Slavici, Rumänien": [
+   47.7969549,
+   22.8751279
+  ],
   "Sc. Gim. „Grigore Antipa” Botosani, Rumänien": null,
   "Scandic Hotel Continental, Vasagatan 22, Schweden": [
    59.3309676,
@@ -3450,6 +3509,7 @@
    48.7999036,
    9.7977584
   ],
+  "Scoala G. Tompa Laszlo Odorheiu Secuiesc, Rumänien": null,
   "Scoala Gimnaziala Speciala Constantin Pufan, Rumänien": null,
   "Scoala Speciala Constantin Pufan, Rumänien": null,
   "Sede IFC Torrense - Av. Movimento das Forças Armadas 11/15, 2840-402 Arrentela, Portugal": [
@@ -3673,6 +3733,7 @@
    47.2413349,
    8.7348747
   ],
+  "Sumqayıt Şahmat Məktəbi, Aserbaidschan": null,
   "Sunstar Hotel, Voa Sportz 8, CH-7078 Lenzerheide, Schweiz": [
    46.7280297,
    9.5584408
@@ -3781,6 +3842,10 @@
   "Taha Akgül Kapalı Spor Salonu, Türkei": [
    39.7249462,
    36.9817878
+  ],
+  "Tampereen kansainvälinen koulu, Satakunnankatu 60, Tampere, Finnland": [
+   61.4997011,
+   23.7389066
   ],
   "Tamási Áron Művelődési Központ, Tapolca, Kisfaludy Sándor utca 2-6., Ungarn": [
    46.883321,
@@ -4422,11 +4487,16 @@
    19.8451756
   ],
   "https://lichess.org/team/rigas-dome, Lettland": null,
+  "https://maps.app.goo.gl/C2c3L4h7vxBA8j8o7, Aserbaidschan": null,
   "https://maps.app.goo.gl/PQo6qD82KcD3TjwX9?g_st=iw, Aserbaidschan": null,
   "https://maps.app.goo.gl/ZosxA4md8PLtQEpM6, Aserbaidschan": null,
   "https://maps.app.goo.gl/b7H2h4oNMgcW7MSi6, Spanien": null,
   "https://maps.app.goo.gl/nrhhDgbTNXAbMCcX6, Griechenland": null,
   "https://sahinscoala.org/event/cupa-sah-in-scoala-adservio-editia-a-iv-a/, Rumänien": null,
+  "klubovna ŠACHklubu Tábor, Světlogorská 2771, Sídliště nad Lužnicí, Tábor, Tschechien": [
+   49.4141533,
+   14.6587234
+  ],
   "mun. Chisinau, str. V.Lupu 14, SSS N7, Moldau": null,
   "or.Chisinau, Scoala municipala de sah, str.Sciusev, 111, Moldau": [
    49.6061775,
@@ -4458,6 +4528,7 @@
    16.4466776
   ],
   "İPEKYOLU GENÇLİK MERKEZİ, Türkei": null,
+  "İSKENDERUN GENÇLİK MERKEZİ SALONU, Türkei": null,
   "İdrak Liseyi Sumqayıt, Aserbaidschan": [
    40.6042894,
    49.668119
@@ -4481,6 +4552,10 @@
   "Šahovska zveza Slovenije, Bravničarjeva ulica 13, 1000 Ljubljana, Slowenien": [
    46.0616887,
    14.5089463
+  ],
+  "Školska sportska dvorana Komiža, Školska 11, Kroatien": [
+   45.4648621,
+   16.3792037
   ],
   "Športna dvorana Trata, Škofja Loka, Slowenien": [
    46.165274,
@@ -4696,6 +4771,10 @@
    48.4421119,
    22.7185408
   ],
+  "Новояворівськ, Ukraine": [
+   49.9316152,
+   23.5661291
+  ],
   "ОШ \"Милан Ђ Милићевић\" - Медаковић, Serbien": [
    44.7740015,
    20.503827
@@ -4843,6 +4922,10 @@
   ],
   "Նոր Նորքի 6-րդ զանգ․, Լյուքսեմբուրգի 2-րդ նրբ․6/9, Armenien": null,
   "Նորք-Մարաշ Սարգիս Բաղդասարյան 128, Armenien": null,
+  "Սարգիս Բաղդասարյան 128, Armenien": [
+   40.1732313,
+   44.5400732
+  ],
   "Վայք, Armenien": [
    39.6954487,
    45.4551172
