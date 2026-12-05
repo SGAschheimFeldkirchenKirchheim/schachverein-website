@@ -226,6 +226,7 @@
    46.5560493,
    26.9153557
   ],
+  "BAYEGAN PENDİK SATRANÇ SPOR KULÜBÜ SALONU, Türkei": null,
   "BAYEGAN PENDİK SATRANÇ SPOR SALONU, Türkei": null,
   "BAČ, Serbien": [
    45.3916793,
@@ -236,6 +237,7 @@
    19.3823009
   ],
   "BAŞAKŞEHİR GENÇLİK VE SPOR TESİSLERİ SALON 2, Türkei": null,
+  "BEYOĞLU BELEDİYESİ BEYOĞLU BİLİM MERKEZİ, Türkei": null,
   "BIBLIOTECA FELIPE GONZALEZ MARQUEZ C/ TORNEO S/N, Spanien": null,
   "BINZ Ifa Hotel, Deutschland": null,
   "BKM, Ungarn": [
@@ -250,6 +252,10 @@
   "BURSA, Türkei": [
    40.1825734,
    29.0675039
+  ],
+  "BUZ SPORLARI SALONU, Türkei": [
+   38.468054,
+   27.2125652
   ],
   "Bacoli, Italien": [
    40.7965939,
@@ -299,6 +305,7 @@
    41.1370937,
    9.478708
   ],
+  "Bakov nad Jizerou - sál radnice, Tschechien": null,
   "Baku, Aserbaidschan": [
    40.3755885,
    49.8328009
@@ -347,6 +354,7 @@
    47.5581077,
    7.5878261
   ],
+  "Bayraklı Aydemir Plaza - Bayraklı, Türkei": null,
   "Bayreuth, Deutschland": [
    49.9446345,
    11.5743543
@@ -522,6 +530,10 @@
   "Bratislava, Slovensko, Slowakei": [
    48.7221481,
    20.7903234
+  ],
+  "Bravničarjeva 13, Ljubljana, Slowenien": [
+   46.0843873,
+   14.4810119
   ],
   "Breda, Niederlande": [
    51.5887845,
@@ -727,6 +739,10 @@
    37.1734995,
    -3.5995337
   ],
+  "Casa del Mayor de Gines, Spanien": [
+   37.3878857,
+   -6.0785211
+  ],
   "Casa del Pueblo, C/Carmen Picazo 12, Chiclana de la Frontera, Spanien": [
    36.4191096,
    -6.1460683
@@ -763,6 +779,10 @@
   "Castro Daire, Portugal": [
    40.9014091,
    -7.9311761
+  ],
+  "Caudete, Spanien": [
+   39.5591102,
+   -1.2803019
   ],
   "Cazin, Ostrožac-Restoran \"Dva Bećara\", Bosnien": null,
   "Cedar Court, Harrogate, England": [
@@ -1384,6 +1404,11 @@
    40.6381021,
    -8.6577436
   ],
+  "Fábrica da Pólvora de Barcarena, Portugal": [
+   38.7409302,
+   -9.284673
+  ],
+  "Fábrica das Trouxas da Malveira, Portugal": null,
   "Fürstenfeld - Neuhofen/St. Veit an der Glan/Graz - Faak am See - St. Valentin, Österreich": null,
   "GAZİPAŞA AIRPORT AVM, Türkei": [
    36.2870407,
@@ -1438,6 +1463,10 @@
   "Genussquelle Rosalia, Schulstraße 14, 7202 Bad Sauerbrunn, Österreich": [
    47.7752135,
    16.3258026
+  ],
+  "Gençlik Merkezi, Türkei": [
+   37.5731513,
+   36.9208832
   ],
   "Genève, Schweiz": [
    46.2017559,
@@ -1700,6 +1729,10 @@
   "Hilden, Deutschland": [
    51.1674417,
    6.9307271
+  ],
+  "Hobbach, Deutschland": [
+   49.8506837,
+   9.2770226
   ],
   "Holiday Inn Thessaloniki, 8 Monastiriou St., Griechenland": null,
   "Holtel Sercotel (Valladolid) (Calle Puerto Rico s/n, Valladolid), Spanien": [
@@ -2017,6 +2050,7 @@
    46.0519044,
    13.6154772
   ],
+  "KD Slavie, Jirsíkova 243/2, 370 01 České Budějovice 6, Tschechien": null,
   "KENTPARK SOSYAL KÜTÜPHANE, Türkei": null,
   "KONYA SATRANÇ İL TEMSİLCİLİĞİ SALONU, Türkei": null,
   "KVLC klubas \"Želmenėlis\" adresu Vingio g. 14B, Klaipėda, Litauen": [
@@ -2475,6 +2509,7 @@
   ],
   "MAKRINITSIS 152, Griechenland": null,
   "MBA OKULLARI GAZİEMİR KAMPÜSÜ, Türkei": null,
+  "MBA OKULLARI ÜMRANİYE KAMPÜSÜ, Türkei": null,
   "MBA Okulları Özlüce Kampüsü, Türkei": null,
   "MEHMET EMİN HOŞGÖR ORTAOKULU, Türkei": [
    38.6650767,
@@ -3171,6 +3206,10 @@
   "Prostorije šahovskog kluba \"GAMBIT\" Banjaluka - ul. Slobodana Kusturića 18, Bosnien": null,
   "Public Library Neas Magnisias, P.O. 57008, Ionia - Thessaloniki, Griechenland": null,
   "Pula, Hotel Park Plaza Histria (Congress hall), Kroatien": null,
+  "Pólya György Általános Iskola (SÁRBERKI), 2800 Tatabánya, Sárberki ltp.503., Ungarn": [
+   47.5536774,
+   18.4242402
+  ],
   "Põltsamaa, Estland": [
    58.6548999,
    25.9791
@@ -3237,6 +3276,10 @@
    46.9819891,
    7.3147945
   ],
+  "Restaurant Waldgrill Cobenzl, 1190 Wien, Am Cobenzl 96, Österreich": [
+   48.2590486,
+   16.3336771
+  ],
   "Restaurant Weinhaus Hochmayer: Simmeringer Hauptstraße 42, 1110 Wien, Österreich": [
    48.1639952,
    16.4463043
@@ -3281,6 +3324,10 @@
   "Rija VEF Hotel, Brīvības gatve 199 c, Rīga, Lettland": [
    56.9719766,
    24.1600826
+  ],
+  "Rijeka, Šahovski dom, Blaža Polića 2/2, Kroatien": [
+   45.3301914,
+   14.4339299
   ],
   "Rivne region, Kolodenka, Zelena st., 53 Restoran \"Ayvengo\", Ukraine": null,
   "Rivne region, Kolodenka, Zelena st., 53, Restoran \"Ayvengo\", Ukraine": null,
@@ -3491,7 +3538,11 @@
    47.7969549,
    22.8751279
   ],
+  "Sc. Gim. \"Radu Selejean\" Sibiu, Rumänien": null,
+  "Sc. Gim. Nr.21 Sibiu, Rumänien": null,
   "Sc. Gim. „Grigore Antipa” Botosani, Rumänien": null,
+  "Sc.Gim.\"Radu Selejean\" Sibiu, Rumänien": null,
+  "Sc.Gim.Nr.21 Sibiu, Rumänien": null,
   "Scandic Hotel Continental, Vasagatan 22, Schweden": [
    59.3309676,
    18.0593153
@@ -3512,6 +3563,7 @@
   "Scoala G. Tompa Laszlo Odorheiu Secuiesc, Rumänien": null,
   "Scoala Gimnaziala Speciala Constantin Pufan, Rumänien": null,
   "Scoala Speciala Constantin Pufan, Rumänien": null,
+  "Sede CDA Henar y sus Dragones, C/ Aragón, 65, Pto. del Rosario (Fuerteventura), Spanien": null,
   "Sede IFC Torrense - Av. Movimento das Forças Armadas 11/15, 2840-402 Arrentela, Portugal": [
    38.61697,
    -9.1029748
@@ -3577,10 +3629,15 @@
    52.1615938,
    22.2812533
   ],
+  "Sighetu Marmației, Colegiul Național Pedagogic „Regele Ferdinand”, Rumänien": null,
   "Skjólbrekka Mývatn, Island": null,
   "Skolas 6, Baloži, Lettland": [
    56.8780085,
    24.1173996
+  ],
+  "Slobozhanske, Dnipropetrovsk Oblast, Ukraine": [
+   48.5307982,
+   35.0828484
   ],
   "Smižany, Slowakei": [
    48.9571845,
@@ -3599,6 +3656,10 @@
    -1.7888095
   ],
   "Sofia Metropoliten Hotel, Bulgarien": null,
+  "Solihull, England": [
+   52.4130189,
+   -1.7768935
+  ],
   "Solkan, Slowenien": [
    45.9715126,
    13.6470329
@@ -3801,6 +3862,7 @@
    22.1072708
   ],
   "Söke Gençlik Merkezi Salonu, Türkei": null,
+  "SİİRT EVİN DEMİRHAN SPOR KOMPLEKSİ, Türkei": null,
   "Słupsk, Polen": [
    54.4635771,
    17.020948
@@ -3826,6 +3888,7 @@
    41.0038942,
    28.6882402
   ],
+  "TORIUM AVM TSF ESENYURT İLÇE TEMSİLCİLİĞİ SALONU 4. KAT - ESENYURT, Türkei": null,
   "TORIUM AVM, Türkei": [
    41.0038942,
    28.6882402
@@ -4214,6 +4277,7 @@
    55.9731827,
    23.069785
   ],
+  "Viimsi Kooli suure õppehoone aatriumis, aadressil Randvere tee 8, Estland": null,
   "Vila Real de Santo António, Portugal": [
    37.1946052,
    -7.4155628
@@ -4365,6 +4429,7 @@
   "YALOVA 90.YIL SPOR SALONU, Türkei": null,
   "YALOVA90.YIL SPOR SALONU, Türkei": null,
   "YASEMİN ADAR SPOR KOMPLEKSİ SATRANÇ SALONU, Türkei": null,
+  "YENİ MAHALLE KAPALI SPOR SALONU, Türkei": null,
   "YETEV OKULLARI ÇEKMEKÖY KAMPÜSÜ, Türkei": null,
   "Yenikent Kapalı Spor Salonu, Türkei": null,
   "Yenişehir Sayapark Teras Yenişehir/MERSİN, Türkei": null,
@@ -4511,6 +4576,7 @@
   "ÇATALCA GENÇLİK MERKEZİ, Türkei": null,
   "ÇORUM KAPALI SPOR SALONU, Türkei": null,
   "ÖDEMİŞ GENÇLİK MERKEZİ, Türkei": null,
+  "ÖRNEK MİLLET BAHÇESİ, Türkei": null,
   "ÖZEL BİLFEN GÜZELBAHÇE İLKÖĞRETİM OKULU, Türkei": null,
   "ÖZEL EREN FEN VE TEKNOLOJİ LİSESİ SPOR SALONU, Türkei": null,
   "ÖZEL SİN KOLEJİ SPOR SALONU, Türkei": null,
@@ -4556,6 +4622,10 @@
   "Školska sportska dvorana Komiža, Školska 11, Kroatien": [
    45.4648621,
    16.3792037
+  ],
+  "Šmarje pri Jelšah, Vinska klet, Celjska cesta 6, 3240 Šmarje pri Jelšah, Slowenien": [
+   46.2315199,
+   15.519311
   ],
   "Športna dvorana Trata, Škofja Loka, Slowenien": [
    46.165274,
@@ -4803,6 +4873,10 @@
    49.5897423,
    34.5507948
   ],
+  "Приміщення молодшої школи ліцею «Лідер», Печерьский узвіз 13, Ukraine": [
+   50.436355,
+   30.5344118
+  ],
   "Свечана сала \"Несам\" Смедеревска Паланка, Serbien": null,
   "Сента (хотел \"Фантастико ексклузив\"), Serbien": null,
   "Сливен СУ \"Константин Константинов\" кв. Дружба, 8806 Sliven, Bulgarien": [
@@ -4840,6 +4914,10 @@
   "Хотел Балашевић (Мишка Крањца 17а), Раковица, Serbien": [
    44.7466503,
    20.4429542
+  ],
+  "Хотел Метропол Палас, Београд, Serbien": [
+   44.8067879,
+   20.4737746
   ],
   "Черкаська область, м. Золотоноша, Садовий проїзд, 10, БДЮТ, Ukraine": [
    49.9588603,
@@ -4893,6 +4971,10 @@
   "м.Ужгород, готель Емігранд, Ukraine": [
    48.6222602,
    22.2788658
+  ],
+  "м.Шептицький, вул.Героїв Майдану, Ukraine": [
+   49.8260296,
+   24.0191285
   ],
   "Աբովյան, Armenien": [
    40.2714761,
