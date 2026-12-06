@@ -8,11 +8,14 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-11-19-afk-2-mmm-runde-4-afk-2@sg-afk
+UID:2026-12-11-19-afk-2-mmm-runde-4-bei-msa-zugzwang-82-4-afk-2@sg-afk
 DTSTAMP:20261211T000000Z
 DTSTART:20261211T183000Z
 DTEND:20261211T213000Z
-SUMMARY:AFK 2: MMM Runde 4
+SUMMARY:AFK 2: MMM Runde 4 – bei MSA Zugzwang 82 4
+LOCATION:ASZ Westend\, Tulbeckstr. 31\, 80339 München
+DESCRIPTION:Auswärts bei MSA Zugzwang 82 4\nhttps://sgaschheimfeldkirchenk
+ irchheim.github.io/schachverein-website/afk-2.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -35,47 +38,66 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-afk-2-mmm-runde-5-afk-2@sg-afk
+UID:2027-01-29-19-afk-2-mmm-runde-5-bei-tsv-forstenried-1-afk-2@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T180000Z
 DTEND:20270129T210000Z
-SUMMARY:AFK 2: MMM Runde 5
+SUMMARY:AFK 2: MMM Runde 5 – bei TSV Forstenried 1
+LOCATION:St. Matthias - Pfarrsaal\, Appenzeller Str. 2\, 81475 München
+DESCRIPTION:Auswärts bei TSV Forstenried 1\nhttps://sgaschheimfeldkirchenk
+ irchheim.github.io/schachverein-website/afk-2.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-2-mmm-runde-6-afk-2@sg-afk
+UID:2027-02-19-19-afk-2-mmm-runde-6-vs-sc-unterhaching-2-afk-2@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AFK 2: MMM Runde 6
+SUMMARY:AFK 2: MMM Runde 6 – vs. SC Unterhaching 2
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SC Unterhaching 2\nhttps://sgaschheimfeldkirche
+ nkirchheim.github.io/schachverein-website/afk-2.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-2-mmm-runde-7-afk-2@sg-afk
+UID:2027-03-12-19-afk-2-mmm-runde-7-bei-tsv-poing-1-afk-2@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T180000Z
 DTEND:20270312T210000Z
-SUMMARY:AFK 2: MMM Runde 7
+SUMMARY:AFK 2: MMM Runde 7 – bei TSV Poing 1
+LOCATION:Anzinger Str.1\, 85586 Poing\, (separater Eingang neben Osteria Mi
+ a)\, für Kaltgetränke ist gesorgt
+DESCRIPTION:Auswärts bei TSV Poing 1\nhttps://sgaschheimfeldkirchenkirchhe
+ im.github.io/schachverein-website/afk-2.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-afk-2-mmm-runde-8-afk-2@sg-afk
+UID:2027-04-09-19-afk-2-mmm-runde-8-vs-sg-schwabing-muenchen-nord-2-afk-2@s
+ g-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:AFK 2: MMM Runde 8
+SUMMARY:AFK 2: MMM Runde 8 – vs. SG Schwabing München Nord 2
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SG Schwabing München Nord 2\nhttps://sgaschhei
+ mfeldkirchenkirchheim.github.io/schachverein-website/afk-2.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-27-19-afk-2-mmm-runde-9-afk-2@sg-afk
+UID:2027-04-27-19-afk-2-mmm-runde-9-bei-1-sk-neuperlach-1-afk-2@sg-afk
 DTSTAMP:20270427T000000Z
 DTSTART:20270427T173000Z
 DTEND:20270427T203000Z
-SUMMARY:AFK 2: MMM Runde 9
+SUMMARY:AFK 2: MMM Runde 9 – bei 1. SK Neuperlach 1
+LOCATION:Parkstüberl der Arbeiterwohlfahrt - AWO Horst-Salzmann-Zentrum\, 
+ Plievierpark 5-15\, 81737 München\, Der Zugang (nur über Putzbrunner Str
+ aße möglich) ist barrierefrei
+DESCRIPTION:Auswärts bei 1. SK Neuperlach 1\nhttps://sgaschheimfeldkirchen
+ kirchheim.github.io/schachverein-website/afk-2.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT

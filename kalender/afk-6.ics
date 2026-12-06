@@ -8,11 +8,16 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-08-19-afk-6-mmm-runde-3-afk-6@sg-afk
+UID:2026-12-08-19-afk-6-mmm-runde-3-bei-sg-schwabing-muenchen-nord-5-afk-6@
+ sg-afk
 DTSTAMP:20261208T000000Z
 DTSTART:20261208T183000Z
 DTEND:20261208T213000Z
-SUMMARY:AFK 6: MMM Runde 3
+SUMMARY:AFK 6: MMM Runde 3 – bei SG Schwabing München Nord 5
+LOCATION:ASZ Milbertshofen\, Schleißheimerstr. 378\, 80909 München\, barr
+ ierefrei
+DESCRIPTION:Auswärts bei SG Schwabing München Nord 5\nhttps://sgaschheimf
+ eldkirchenkirchheim.github.io/schachverein-website/afk-6.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -35,38 +40,52 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-25-19-afk-6-mmm-runde-4-afk-6@sg-afk
+UID:2027-01-25-19-afk-6-mmm-runde-4-bei-schachtreff-obermenzing-1-afk-6@sg-
+ afk
 DTSTAMP:20270125T000000Z
 DTSTART:20270125T180000Z
 DTEND:20270125T210000Z
-SUMMARY:AFK 6: MMM Runde 4
+SUMMARY:AFK 6: MMM Runde 4 – bei Schachtreff Obermenzing 1
+LOCATION:Pfarrheim Leiden Christi\, Passionistenstraße 12\, 81247 München
+DESCRIPTION:Auswärts bei Schachtreff Obermenzing 1\nhttps://sgaschheimfeld
+ kirchenkirchheim.github.io/schachverein-website/afk-6.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-6-mmm-runde-5-afk-6@sg-afk
+UID:2027-02-19-19-afk-6-mmm-runde-5-vs-sc-unterhaching-3-afk-6@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AFK 6: MMM Runde 5
+SUMMARY:AFK 6: MMM Runde 5 – vs. SC Unterhaching 3
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SC Unterhaching 3\nhttps://sgaschheimfeldkirche
+ nkirchheim.github.io/schachverein-website/afk-6.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-09-19-afk-6-mmm-runde-6-afk-6@sg-afk
+UID:2027-03-09-19-afk-6-mmm-runde-6-bei-sc-kirchseeon-2-afk-6@sg-afk
 DTSTAMP:20270309T000000Z
 DTSTART:20270309T183000Z
 DTEND:20270309T213000Z
-SUMMARY:AFK 6: MMM Runde 6
+SUMMARY:AFK 6: MMM Runde 6 – bei SC Kirchseeon 2
+LOCATION:Generationencafe ´´Cafe zam´´\, Münchner Str. 8\, 85614 Kirch
+ seeon\, Zugang für Rollstuhl über mobile Rampe möglich
+DESCRIPTION:Auswärts bei SC Kirchseeon 2\nhttps://sgaschheimfeldkirchenkir
+ chheim.github.io/schachverein-website/afk-6.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-afk-6-mmm-runde-7-afk-6@sg-afk
+UID:2027-04-09-19-afk-6-mmm-runde-7-vs-sf-dachau-1932-4-afk-6@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:AFK 6: MMM Runde 7
+SUMMARY:AFK 6: MMM Runde 7 – vs. SF Dachau 1932 4
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SF Dachau 1932 4\nhttps://sgaschheimfeldkirchen
+ kirchheim.github.io/schachverein-website/afk-6.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT

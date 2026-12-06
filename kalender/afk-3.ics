@@ -8,11 +8,15 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-11-19-afk-3-mmm-runde-4-afk-3@sg-afk
+UID:2026-12-11-19-afk-3-mmm-runde-4-bei-sk-muenchen-suedost-3-afk-3@sg-afk
 DTSTAMP:20261211T000000Z
 DTSTART:20261211T183000Z
 DTEND:20261211T213000Z
-SUMMARY:AFK 3: MMM Runde 4
+SUMMARY:AFK 3: MMM Runde 4 – bei SK München Südost 3
+LOCATION:Ara-Gebäude (Eingang Arastraße) - 1. Stock\, Arastraße 2\, 8557
+ 9 Neubiberg\, Lageplan siehe www.schachklub.info (Spiellokale)
+DESCRIPTION:Auswärts bei SK München Südost 3\nhttps://sgaschheimfeldkirc
+ henkirchheim.github.io/schachverein-website/afk-3.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -35,47 +39,64 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-28-19-afk-3-mmm-runde-5-afk-3@sg-afk
+UID:2027-01-28-19-afk-3-mmm-runde-5-bei-tsv-solln-2-afk-3@sg-afk
 DTSTAMP:20270128T000000Z
 DTSTART:20270128T183000Z
 DTEND:20270128T213000Z
-SUMMARY:AFK 3: MMM Runde 5
+SUMMARY:AFK 3: MMM Runde 5 – bei TSV Solln 2
+LOCATION:Gaststätte Herterichstuben\, Herterichstr. 139\, 81476 München
+DESCRIPTION:Auswärts bei TSV Solln 2\nhttps://sgaschheimfeldkirchenkirchhe
+ im.github.io/schachverein-website/afk-3.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-3-mmm-runde-6-afk-3@sg-afk
+UID:2027-02-19-19-afk-3-mmm-runde-6-vs-fc-bayern-muenchen-8-afk-3@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AFK 3: MMM Runde 6
+SUMMARY:AFK 3: MMM Runde 6 – vs. FC Bayern München 8
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen FC Bayern München 8\nhttps://sgaschheimfeldkir
+ chenkirchheim.github.io/schachverein-website/afk-3.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-3-mmm-runde-7-afk-3@sg-afk
+UID:2027-03-12-19-afk-3-mmm-runde-7-bei-sf-deisenhofen-2-afk-3@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:AFK 3: MMM Runde 7
+SUMMARY:AFK 3: MMM Runde 7 – bei SF Deisenhofen 2
+LOCATION:Evangelisches Gemeindehaus\, Alpenstr. 16\, 82041 Oberhaching\, (g
+ egenüber dem Rathaus)
+DESCRIPTION:Auswärts bei SF Deisenhofen 2\nhttps://sgaschheimfeldkirchenki
+ rchheim.github.io/schachverein-website/afk-3.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-afk-3-mmm-runde-8-afk-3@sg-afk
+UID:2027-04-09-19-afk-3-mmm-runde-8-vs-sc-eching-2-afk-3@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:AFK 3: MMM Runde 8
+SUMMARY:AFK 3: MMM Runde 8 – vs. SC Eching 2
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SC Eching 2\nhttps://sgaschheimfeldkirchenkirch
+ heim.github.io/schachverein-website/afk-3.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-afk-3-mmm-runde-9-afk-3@sg-afk
+UID:2027-04-30-19-afk-3-mmm-runde-9-bei-sc-garching-1980-7-afk-3@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:AFK 3: MMM Runde 9
+SUMMARY:AFK 3: MMM Runde 9 – bei SC Garching 1980 7
+LOCATION:Bürgerhaus Garching - Clubräume\, Bürgerplatz 9\, 85748 Garchin
+ g\, Eingang gegenüber der Kreissparkasse - nicht durch das Bürgerhaus
+DESCRIPTION:Auswärts bei SC Garching 1980 7\nhttps://sgaschheimfeldkirchen
+ kirchheim.github.io/schachverein-website/afk-3.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT

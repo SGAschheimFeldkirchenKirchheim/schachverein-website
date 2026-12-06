@@ -8,11 +8,14 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-11-19-afk-4-mmm-runde-4-afk-4@sg-afk
+UID:2026-12-11-19-afk-4-mmm-runde-4-vs-tsv-solln-4-afk-4@sg-afk
 DTSTAMP:20261211T000000Z
 DTSTART:20261211T183000Z
 DTEND:20261211T213000Z
-SUMMARY:AFK 4: MMM Runde 4
+SUMMARY:AFK 4: MMM Runde 4 – vs. TSV Solln 4
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen TSV Solln 4\nhttps://sgaschheimfeldkirchenkirch
+ heim.github.io/schachverein-website/afk-4.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -35,47 +38,65 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-afk-4-mmm-runde-5-afk-4@sg-afk
+UID:2027-01-29-19-afk-4-mmm-runde-5-vs-fc-bayern-muenchen-10-afk-4@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:AFK 4: MMM Runde 5
+SUMMARY:AFK 4: MMM Runde 5 – vs. FC Bayern München 10
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen FC Bayern München 10\nhttps://sgaschheimfeldki
+ rchenkirchheim.github.io/schachverein-website/afk-4.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-18-19-afk-4-mmm-runde-6-afk-4@sg-afk
+UID:2027-02-18-19-afk-4-mmm-runde-6-bei-sv-weiss-blau-allianz-muenchen-1-af
+ k-4@sg-afk
 DTSTAMP:20270218T000000Z
 DTSTART:20270218T180000Z
 DTEND:20270218T210000Z
-SUMMARY:AFK 4: MMM Runde 6
+SUMMARY:AFK 4: MMM Runde 6 – bei SV Weiß-Blau Allianz München 1
+LOCATION:Allianz Sportheim\, Tagungsraum 1. Stock\, Osterwaldstr. 144\, 808
+ 05 München
+DESCRIPTION:Auswärts bei SV Weiß-Blau Allianz München 1\nhttps://sgaschh
+ eimfeldkirchenkirchheim.github.io/schachverein-website/afk-4.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-4-mmm-runde-7-afk-4@sg-afk
+UID:2027-03-12-19-afk-4-mmm-runde-7-vs-schachfreunde-muenchen-4-afk-4@sg-af
+ k
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:AFK 4: MMM Runde 7
+SUMMARY:AFK 4: MMM Runde 7 – vs. Schachfreunde München 4
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen Schachfreunde München 4\nhttps://sgaschheimfel
+ dkirchenkirchheim.github.io/schachverein-website/afk-4.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-08-19-afk-4-mmm-runde-8-afk-4@sg-afk
+UID:2027-04-08-19-afk-4-mmm-runde-8-bei-sc-sendling-3-afk-4@sg-afk
 DTSTAMP:20270408T000000Z
 DTSTART:20270408T173000Z
 DTEND:20270408T203000Z
-SUMMARY:AFK 4: MMM Runde 8
+SUMMARY:AFK 4: MMM Runde 8 – bei SC Sendling 3
+LOCATION:ASZ Sendling\, Daiserstraße 37\, 81371 München
+DESCRIPTION:Auswärts bei SC Sendling 3\nhttps://sgaschheimfeldkirchenkirch
+ heim.github.io/schachverein-website/afk-4.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-afk-4-mmm-runde-9-afk-4@sg-afk
+UID:2027-04-30-19-afk-4-mmm-runde-9-vs-1-sk-neuperlach-2-afk-4@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:AFK 4: MMM Runde 9
+SUMMARY:AFK 4: MMM Runde 9 – vs. 1. SK Neuperlach 2
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen 1. SK Neuperlach 2\nhttps://sgaschheimfeldkirch
+ enkirchheim.github.io/schachverein-website/afk-4.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT

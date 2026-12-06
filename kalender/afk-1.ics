@@ -8,11 +8,15 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-11-19-afk-1-mmm-runde-4-afk-1@sg-afk
+UID:2026-12-11-19-afk-1-mmm-runde-4-vs-sk-tarrasch-1945-muenchen-2-afk-1@sg
+ -afk
 DTSTAMP:20261211T000000Z
 DTSTART:20261211T183000Z
 DTEND:20261211T213000Z
-SUMMARY:AFK 1: MMM Runde 4
+SUMMARY:AFK 1: MMM Runde 4 – vs. SK Tarrasch 1945 München 2
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SK Tarrasch 1945 München 2\nhttps://sgaschheim
+ feldkirchenkirchheim.github.io/schachverein-website/afk-1.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -35,47 +39,68 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-afk-1-mmm-runde-5-afk-1@sg-afk
+UID:2027-01-29-19-afk-1-mmm-runde-5-vs-fc-bayern-muenchen-4-afk-1@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:AFK 1: MMM Runde 5
+SUMMARY:AFK 1: MMM Runde 5 – vs. FC Bayern München 4
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen FC Bayern München 4\nhttps://sgaschheimfeldkir
+ chenkirchheim.github.io/schachverein-website/afk-1.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-1-mmm-runde-6-afk-1@sg-afk
+UID:2027-02-19-19-afk-1-mmm-runde-6-bei-muenchener-sc-1836-3-afk-1@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AFK 1: MMM Runde 6
+SUMMARY:AFK 1: MMM Runde 6 – bei Münchener SC 1836 3
+LOCATION:Alten- und Service-Zentrum Harlaching\, Rotbuchenstraße 32\, 8154
+ 7 München\, Am Spielort bei ´´ASZ Harlaching´´ klingeln und die Haust
+ ür öffnet sich automatisch. Im Eingangsbereich den Schalter rechts druck
+ en und die Tür zum ASZ öffnet sich. Man braucht (und soll) keine Tür mi
+ t der Klinke öffnen.
+DESCRIPTION:Auswärts bei Münchener SC 1836 3\nhttps://sgaschheimfeldkirch
+ enkirchheim.github.io/schachverein-website/afk-1.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-1-mmm-runde-7-afk-1@sg-afk
+UID:2027-03-12-19-afk-1-mmm-runde-7-vs-sf-deisenhofen-1-afk-1@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:AFK 1: MMM Runde 7
+SUMMARY:AFK 1: MMM Runde 7 – vs. SF Deisenhofen 1
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SF Deisenhofen 1\nhttps://sgaschheimfeldkirchen
+ kirchheim.github.io/schachverein-website/afk-1.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-06-19-afk-1-mmm-runde-8-afk-1@sg-afk
+UID:2027-04-06-19-afk-1-mmm-runde-8-bei-sg-schwabing-muenchen-nord-1-afk-1@
+ sg-afk
 DTSTAMP:20270406T000000Z
 DTSTART:20270406T173000Z
 DTEND:20270406T203000Z
-SUMMARY:AFK 1: MMM Runde 8
+SUMMARY:AFK 1: MMM Runde 8 – bei SG Schwabing München Nord 1
+LOCATION:ASZ Milbertshofen\, Schleißheimerstr. 378\, 80809 München\, barr
+ ierefrei
+DESCRIPTION:Auswärts bei SG Schwabing München Nord 1\nhttps://sgaschheimf
+ eldkirchenkirchheim.github.io/schachverein-website/afk-1.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-afk-1-mmm-runde-9-afk-1@sg-afk
+UID:2027-04-30-19-afk-1-mmm-runde-9-vs-schach-union-muenchen-1-afk-1@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:AFK 1: MMM Runde 9
+SUMMARY:AFK 1: MMM Runde 9 – vs. Schach-Union München 1
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen Schach-Union München 1\nhttps://sgaschheimfeld
+ kirchenkirchheim.github.io/schachverein-website/afk-1.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT

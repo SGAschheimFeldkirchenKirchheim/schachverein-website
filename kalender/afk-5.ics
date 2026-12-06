@@ -8,11 +8,14 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-11-19-afk-5-mmm-runde-4-afk-5@sg-afk
+UID:2026-12-11-19-afk-5-mmm-runde-4-vs-tsv-forstenried-2-afk-5@sg-afk
 DTSTAMP:20261211T000000Z
 DTSTART:20261211T183000Z
 DTEND:20261211T213000Z
-SUMMARY:AFK 5: MMM Runde 4
+SUMMARY:AFK 5: MMM Runde 4 – vs. TSV Forstenried 2
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen TSV Forstenried 2\nhttps://sgaschheimfeldkirche
+ nkirchheim.github.io/schachverein-website/afk-5.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -35,47 +38,67 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-afk-5-mmm-runde-5-afk-5@sg-afk
+UID:2027-01-29-19-afk-5-mmm-runde-5-vs-sk-markt-schwaben-2-afk-5@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:AFK 5: MMM Runde 5
+SUMMARY:AFK 5: MMM Runde 5 – vs. SK Markt Schwaben 2
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SK Markt Schwaben 2\nhttps://sgaschheimfeldkirc
+ henkirchheim.github.io/schachverein-website/afk-5.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-5-mmm-runde-6-afk-5@sg-afk
+UID:2027-02-19-19-afk-5-mmm-runde-6-bei-muenchener-sc-1836-5-afk-5@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AFK 5: MMM Runde 6
+SUMMARY:AFK 5: MMM Runde 6 – bei Münchener SC 1836 5
+LOCATION:Alten- und Service-Zentrum Harlaching\, Rotbuchenstraße 32\, 8154
+ 7 München\, Am Spielort bei ´´ASZ Harlaching´´ klingeln und die Haust
+ ür öffnet sich automatisch. Im Eingangsbereich den Schalter rechts druck
+ en und die Tür zum ASZ öffnet sich. Man braucht (und soll) keine Tür mi
+ t der Klinke öffnen.
+DESCRIPTION:Auswärts bei Münchener SC 1836 5\nhttps://sgaschheimfeldkirch
+ enkirchheim.github.io/schachverein-website/afk-5.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-5-mmm-runde-7-afk-5@sg-afk
+UID:2027-03-12-19-afk-5-mmm-runde-7-vs-sk-muenchen-suedost-5-afk-5@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:AFK 5: MMM Runde 7
+SUMMARY:AFK 5: MMM Runde 7 – vs. SK München Südost 5
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SK München Südost 5\nhttps://sgaschheimfeldki
+ rchenkirchheim.github.io/schachverein-website/afk-5.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-afk-5-mmm-runde-8-afk-5@sg-afk
+UID:2027-04-09-19-afk-5-mmm-runde-8-bei-sk-tarrasch-1945-muenchen-6-afk-5@s
+ g-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:AFK 5: MMM Runde 8
+SUMMARY:AFK 5: MMM Runde 8 – bei SK Tarrasch 1945 München 6
+LOCATION:ASZ Untergiesing\, Kolumbusstr. 33\, 81543 München
+DESCRIPTION:Auswärts bei SK Tarrasch 1945 München 6\nhttps://sgaschheimfe
+ ldkirchenkirchheim.github.io/schachverein-website/afk-5.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-afk-5-mmm-runde-9-afk-5@sg-afk
+UID:2027-04-30-19-afk-5-mmm-runde-9-vs-sc-garching-1980-8-afk-5@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:AFK 5: MMM Runde 9
+SUMMARY:AFK 5: MMM Runde 9 – vs. SC Garching 1980 8
+LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
+DESCRIPTION:Heimspiel gegen SC Garching 1980 8\nhttps://sgaschheimfeldkirch
+ enkirchheim.github.io/schachverein-website/afk-5.html
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
