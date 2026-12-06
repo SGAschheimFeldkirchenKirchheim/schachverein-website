@@ -8,24 +8,6 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-05-ganztag-schulschach-em-jugend-alle@sg-afk
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Schulschach EM (Jugend)
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
-END:VEVENT
-BEGIN:VEVENT
-UID:2026-12-05-10-landesliga-sued-runde-2-3-jugend-alle@sg-afk
-DTSTAMP:20261205T000000Z
-DTSTART:20261205T090000Z
-DTEND:20261205T120000Z
-SUMMARY:Landesliga Süd Runde 2+3 (Jugend)
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-06-10-u20-mmm-1-liga-runde-2-3-jugend-alle@sg-afk
 DTSTAMP:20261206T000000Z
 DTSTART:20261206T090000Z
