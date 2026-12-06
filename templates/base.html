@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title} | SG AFK</title>
-  <meta name="description" content="Schachverein in Aschheim, Feldkirchen &amp; Kirchheim – Spielabend jeden Freitag.">
+  <meta name="description" content="{description}">
   <meta name="theme-color" content="#1b2a4a">
   {head_icon}
   <script>
@@ -23,13 +23,13 @@
   <link rel="stylesheet" href="{css_path}style.css">
   {extra_styles}
   <link rel="stylesheet" href="{css_path}design.css">
-  <meta property="og:title" content="{title} | SG AFK">
-  <meta property="og:description" content="Schachverein in Aschheim, Feldkirchen &amp; Kirchheim – Spielabend jeden Freitag.">
-  <meta property="og:type" content="website">
+  <meta property="og:title" content="{og_title} | SG AFK">
+  <meta property="og:description" content="{description}">
+  <meta property="og:type" content="{og_typ}">
+  {og_url_tag}
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="SG Aschheim / Feldkirchen / Kirchheim">
-  <meta property="og:image" content="https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/Logo.png">
-  <meta property="og:image:alt" content="Wappen der SG Aschheim / Feldkirchen / Kirchheim">
+  {og_image_tag}
 </head>
 <body>
 
@@ -104,4 +104,4 @@
   </script>
   {konto_js}
 </body>
-</html>
+</html>

@@ -52,8 +52,18 @@
     if (token() && !daten.sitzung) daten.sitzung = token();
     return fetch(SKRIPT, { method: "POST", body: JSON.stringify(daten) })
       .then(function (r) { return r.json(); })
-      .then(function (a) { if (a && a.abgemeldet) { setzeToken(""); knopfZeigen(null); } return a; })
+      .then(function (a) { if (a && a.abgemeldet && token()) abgelaufen(); return a; })
       .catch(function () { return { ok: false, fehler: "Keine Verbindung – bitte später nochmal" }; });
+  }
+  // Sitzung auf dem Server ungültig (abgelaufen, auf zu vielen Geräten angemeldet, Passwort geändert):
+  // nicht mit alten, gespeicherten Daten weiterzeigen, sondern einmal sauber neu anmelden lassen.
+  var ABGELAUFEN = false;
+  function abgelaufen() {
+    setzeToken(""); knopfZeigen(null);
+    if (ABGELAUFEN) return;
+    ABGELAUFEN = true;
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("afk-c:") === 0) localStorage.removeItem(k); }); } catch (e) {}
+    setTimeout(function () { fenster("login"); }, 0);
   }
   function datumText(iso, mitJahr) {
     var p = String(iso || "").split("-");
@@ -172,6 +182,7 @@
     if (!box) return;
     if (art === "login") {
       box.innerHTML = tabs("login") + '<form class="kt-form" novalidate>' +
+        (ABGELAUFEN ? '<div class="kt-info">Deine Anmeldung auf diesem Gerät ist abgelaufen – bitte kurz neu anmelden.</div>' : "") +
         feld("benutzer", "Benutzername", "text", 'autocomplete="username" autocapitalize="none" required') +
         feld("pw", "Passwort", "password", 'autocomplete="current-password" required') +
         '<p class="kt-fehler" hidden></p><button type="submit" class="kt-btn voll">Anmelden</button>' +

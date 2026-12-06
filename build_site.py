@@ -1,4 +1,5 @@
 import os
+import sys
 import re
 import glob
 import json
@@ -8,7 +9,7 @@ import urllib.parse
 import urllib.request
 import html as htmllib
 import shutil
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 from itertools import groupby
 
 import liga   # Mannschaften-Seite + Ergebnis-Ticker (Daten vom Tabellenrechner)
@@ -241,7 +242,8 @@ def _cache_brecher(html):
     return re.sub(r'((?:src|href)="(?:\.\./)*)([\w-]+\.(?:css|js))"', ersetze, html)
 
 
-def render_page(title, content, filename, css_path="", nav_path="", extra_styles="", description=None):
+def render_page(title, content, filename, css_path="", nav_path="", extra_styles="", description=None, og_bild=None):
+    """og_bild: Bild für die Link-Vorschau (WhatsApp & Co.), Pfad relativ zur Website, z. B. "berichte/2026/x/bild.jpg"."""
     template_path = os.path.join("templates", "base.html")
     if not os.path.exists(template_path):
         print(f"Fehler: Template {template_path} nicht gefunden!")
@@ -257,7 +259,10 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
 
     # Beschreibung: explizit übergeben > Eintrag in PAGE_DESCRIPTIONS > Standard
     desc_src = description or PAGE_DESCRIPTIONS.get(name) or DEFAULT_DESCRIPTION
-    desc = htmllib.escape(plain_text(desc_src), quote=True)
+    desc = plain_text(desc_src)
+    if len(desc) > 200:                                  # Vorschau-Text kurz halten
+        desc = desc[:197].rsplit(" ", 1)[0] + " …"
+    desc = htmllib.escape(desc, quote=True)
 
     # Logo und Favicon: nehmen logo.png (Groß-/Kleinschreibung egal), falls vorhanden
     logo_file = next((f for f in os.listdir(".") if f.lower() == "logo.png"), None)
@@ -273,6 +278,10 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
         logo = ""
         head_icon = FAVICON_EMOJI
         og_image_tag = ""
+    if og_bild and os.path.exists(unquote(og_bild)):   # großes Vorschaubild (Bericht, Startseite)
+        og_image_tag = (f'<meta property="og:image" content="{SITE_URL}{quote(unquote(og_bild))}">\n'
+                        f'  <meta property="og:image:alt" content="{htmllib.escape(plain_text(title), quote=True)}">\n'
+                        '  <meta name="twitter:card" content="summary_large_image">')
 
     full_html = template.format(
         title=title,
@@ -285,6 +294,10 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
         head_icon=head_icon,
         description=desc,
         og_image_tag=og_image_tag,
+        og_title=htmllib.escape(plain_text(title), quote=True),
+        og_typ="article" if og_bild and filename.replace(os.sep, "/").startswith("berichte/") else "website",
+        og_url_tag=(f'<meta property="og:url" content="{SITE_URL}{quote(filename.replace(os.sep, "/"))}">'
+                    if not filename.startswith("..") and SITE_URL not in css_path else ""),
         jahr=TODAY.year,
         spielort_hinweis=(f'<p class="spielort-hinweis">{SPIELORT_HINWEIS}</p>' if SPIELORT_HINWEIS else ""),
         stand=letzte_aenderung(),
@@ -793,13 +806,48 @@ def write_ics(path, cal_name, feed_slug, entries):
             lines.append(f"DTSTART;VALUE=DATE:{d.strftime('%Y%m%d')}")
             lines.append(f"DTEND;VALUE=DATE:{(d + datetime.timedelta(days=1)).strftime('%Y%m%d')}")
         lines.append(f'SUMMARY:{ics_escape(summary)}')
-        if 'vereinsabend' in ev['title'].lower():
+        if ev.get('ort'):
+            lines.append(f"LOCATION:{ics_escape(ev['ort'])}")
+        elif 'vereinsabend' in ev['title'].lower():
             lines.append(f'LOCATION:{ics_escape(SPIELORT)}')
+        if ev.get('info'):
+            lines.append(f"DESCRIPTION:{ics_escape(ev['info'])}")
         lines.append(f'URL:{SITE_URL}termine.html')
         lines.append('END:VEVENT')
     lines.append('END:VCALENDAR')
     with open(path, 'w', encoding='utf-8', newline='') as f:
         f.write('\r\n'.join(ics_fold(l) for l in lines) + '\r\n')
+
+
+def kalender_spiel(d, tag):
+    """Eigenes Ligaspiel an diesem Tag -> Gegner, genaue Uhrzeit, Spiellokal (aus den Bezirksdaten) oder None."""
+    if not d:
+        return None
+    for m in liga.eigene_spiele(d):
+        if m.get("sf") or _spiel_tag(m) != tag:
+            continue
+        heim, gegner, *_ = liga.sicht(d, m)
+        ev = {}
+        dt = m.get("dt") or ""
+        if len(dt) >= 16:
+            ev['h'], ev['m'] = int(dt[11:13]), int(dt[14:16])
+        if heim:
+            ev['ort'] = SPIELORT
+        else:
+            lokal = (d.get("lokale") or {}).get(str(m["h"])) or {}
+            zeilen = []
+            for z in lokal.get("zeilen") or []:          # "80339" + "München" -> "80339 München"
+                if re.match(r"(tel|fax|e-?mail)\b", z.strip(), re.I):
+                    continue
+                if zeilen and re.fullmatch(r"\d{5}", zeilen[-1]):
+                    zeilen[-1] += " " + z
+                else:
+                    zeilen.append(z)
+            if zeilen:
+                ev['ort'] = ", ".join(zeilen)
+        ev['info'] = f"{'Heimspiel gegen' if heim else 'Auswärts bei'} {gegner}\n{SITE_URL}{liga.seite_datei(d)}"
+        return {"ev": ev, "text": f"{'vs.' if heim else 'bei'} {gegner}"}
+    return None
 
 
 def build_calendar_feeds(parsed):
@@ -816,7 +864,12 @@ def build_calendar_feeds(parsed):
     write_ics('kalender/alle.ics', 'SG AFK – Alle Termine', 'alle', entries)
     feeds.append(('Alle Termine', 'alle.ics'))
 
-    # Pro Mannschaft: Vereinstermine + eigene Spiele
+    # Pro Mannschaft: Vereinstermine + eigene Spiele (mit Gegner, Uhrzeit und Spiellokal vom Bezirk)
+    try:
+        ligen = {d["kurz"]: d for d in liga.lade_teams()}
+    except Exception as e:
+        print(f"Hinweis: Kalender ohne Gegner/Spiellokal ({e})")
+        ligen = {}
     for team in [plain_text(h) for h in parsed['header'][2:]]:
         slug = slugify(team)
         entries = []
@@ -824,7 +877,11 @@ def build_calendar_feeds(parsed):
             if not ev['teams']:
                 entries.append((ev, ev['title']))
             elif team in ev['teams']:
-                entries.append((ev, f"{team}: {ev['title']}"))
+                extra = kalender_spiel(ligen.get(team), ev['date'])
+                if extra:
+                    entries.append(({**ev, **extra['ev']}, f"{team}: {ev['title']} – {extra['text']}"))
+                else:
+                    entries.append((ev, f"{team}: {ev['title']}"))
         write_ics(f'kalender/{slug}.ics', f'SG AFK – {team}', slug, entries)
         feeds.append((team, f'{slug}.ics'))
     return feeds
@@ -2482,7 +2539,7 @@ def build_berichte():
         render_page(r['title'], article_content, os.path.join("berichte", r['filename']),
                     css_path="../", nav_path="../",
                     extra_styles=(bericht_extras.kopf_html() if r['partien'] else "") + article_styles,
-                    description=r['snippet'] or None)
+                    description=r['snippet'] or None, og_bild=r['thumb'] or None)
     def overview_card(r):
         return f"""
         <div class="card news-card">
@@ -3191,7 +3248,7 @@ def build_index(upcoming_events, home_news_snippets, teams=()):
     hat_taktik = 'data-aufgabe=' in content
     render_page("Startseite", content + home_js + konfetti + (startseite.TAKTIK_SKRIPT if hat_taktik else ""), "index.html",
                 extra_styles=styles + "<style>" + HINWEIS_CSS + "</style>" + GEBURTSTAG_CSS
-                + (bericht_extras.kopf_html("") if hat_taktik else ""))
+                + (bericht_extras.kopf_html("") if hat_taktik else ""), og_bild="startseite/kopfbild.jpg")
 
 
 # ==========================================
@@ -3477,7 +3534,22 @@ def build_static_pages(skip=()):
 # ==========================================
 # MAIN EXECUTION
 # ==========================================
+def _fehler_melden(typ, wert, tb):
+    """Bricht der Build auf GitHub ab: Mail an den Inhaber (Apps Script n_fehler, Wache.gs), dann normal abbrechen."""
+    try:
+        import traceback
+        text = "".join(traceback.format_exception(typ, wert, tb))[-2500:]
+        s_ = konten._schluessel()
+        if s_ and konten.SKRIPT_URL:
+            konten._post({"typ": "n_fehler", "s": s_, "wo": "build_site", "text": text})
+    except Exception:
+        pass
+    sys.__excepthook__(typ, wert, tb)
+
+
 if __name__ == "__main__":
+    if os.environ.get("GITHUB_ACTIONS"):
+        sys.excepthook = _fehler_melden
     # Teams zuerst laden: das Untermenü "Mannschaften" steht auf jeder Seite
     aktuell, teams, archiv = saisons_laden()
     SUBNAV["mannschaften.html"] = [(liga.seite_datei(d), d["kurz"]) for d in teams if d["kurz"] not in jugend_kurznamen()]

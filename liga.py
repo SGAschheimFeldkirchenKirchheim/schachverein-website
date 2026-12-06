@@ -789,8 +789,20 @@ def reiter_spiele(d):
                      else f'<div class="spiel">{kopf}</div>')
     hinweis = ("bei offenen Spielen die voraussichtliche Aufstellung des Gegners" if PROGNOSE_ALLE_SPIELE
                else "beim nächsten Spiel die voraussichtliche Aufstellung des Gegners")
-    return (f'<p class="klein">Auf ein gespieltes Spiel tippen, um die Bretter zu sehen – {hinweis}.</p>'
+    return (kalender_link(d) + f'<p class="klein">Auf ein gespieltes Spiel tippen, um die Bretter zu sehen – {hinweis}.</p>'
             + "".join(teile))
+
+
+# Kalender-Abo (die .ics-Dateien schreibt build_site.py aus den Terminen; mit Gegner, Uhrzeit und Spiellokal)
+KALENDER_ABO = "webcal://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/kalender/"
+
+
+def kalender_link(d):
+    datei = seite_datei(d)[:-5] + ".ics"
+    if not os.path.exists(os.path.join("kalender", datei)):
+        return ""
+    return (f'<p class="kal-abo"><a href="{KALENDER_ABO}{datei}">Spiele im Handy-Kalender abonnieren</a> '
+            f'<span class="klein">– mit Uhrzeit und Spiellokal, aktualisiert sich selbst</span></p>')
 
 
 def reiter_spieler(d):
@@ -1129,6 +1141,8 @@ STYLES = """<style>
       .paar > summary:hover { background: var(--soft); }
       .paar.eigen > summary, .paar.eigen .p-zeile { background: #dcebf7; font-weight: bold; }
       .p-e { text-align: center; font-weight: bold; white-space: nowrap; }
+      .kal-abo { margin: 0 0 0.8rem; }
+      .kal-abo a { font-weight: 600; }
       .p-termin { display: inline-block; font-weight: normal; font-size: 0.88rem; line-height: 1.25; color: var(--muted, #888); }
       .p-uhr { display: block; font-size: 0.8rem; }
       .p-g { text-align: right; }
