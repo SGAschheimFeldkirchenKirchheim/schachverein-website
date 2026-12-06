@@ -151,6 +151,10 @@
    42.1785741,
    -1.7492454
   ],
+  "Alkminis 57, Kato Petralona, Griechenland": [
+   37.9720435,
+   23.7069508
+  ],
   "All Saints Church, Childs Hill, Church Walk, London NW2 2TJ, England": [
    51.5615174,
    -0.1992641
@@ -164,6 +168,10 @@
    33.6282224
   ],
   "Anamur Belediyesi Kültür Merkezi Anamur//MERSİN, Türkei": null,
+  "Andorra la Vella": [
+   42.4979185,
+   1.5032264
+  ],
   "Anières, Schweiz": [
    46.2804317,
    6.2170496
@@ -269,6 +277,10 @@
    48.441026,
    13.1969286
   ],
+  "Bad HerrenAlb, Deutschland": [
+   48.7990507,
+   8.4382557
+  ],
   "Bad Koenigshofen, Deutschland": [
    50.2993334,
    10.4674873
@@ -353,6 +365,10 @@
   "Basel, Schweiz": [
    47.5581077,
    7.5878261
+  ],
+  "Batumi, Georgien": [
+   41.6509502,
+   41.6360085
   ],
   "Bayraklı Aydemir Plaza - Bayraklı, Türkei": null,
   "Bayreuth, Deutschland": [
@@ -467,6 +483,10 @@
   "Bobenheim-Roxheim, Deutschland": [
    49.5824638,
    8.3607818
+  ],
+  "Boden, Schweden": [
+   65.8275004,
+   21.6964105
   ],
   "Bodenmais, Deutschland": [
    49.0792229,
@@ -623,6 +643,10 @@
    47.0571316,
    7.6237466
   ],
+  "Burgess Hill, England": [
+   50.9575365,
+   -0.1332853
+  ],
   "Businesspark Sursee, Allee 1A, 6210 Sursee, Schweiz": [
    47.1717258,
    8.1069422
@@ -664,6 +688,7 @@
    39.4593043,
    -0.3638668
   ],
+  "CASA DEL PUEBLO DE PUENTE GENIL ( Calle paseo Antonio Fernández Fosforito, Spanien": null,
   "CCD São João da Madeira - Rua Macau, Portugal": null,
   "CEIP BLAS INFANTE, Spanien": [
    37.4113915,
@@ -693,6 +718,10 @@
    21.2496774
   ],
   "Cafe - Copa - Bar Equilibrio. Brenes (Sevilla), Spanien": null,
+  "Café 't Trefpunt (Elsloo), Niederlande": [
+   50.9465134,
+   5.7739397
+  ],
   "Café da Sociedade de Instrução e Recreio Messinense, Portugal": null,
   "Calea Serban Voda 176, Bucuresti, Rumänien": [
    44.4159251,
@@ -984,6 +1013,7 @@
    27.8466856,
    -15.4407759
   ],
+  "Complex Esportiu dels Serradells, Andorra": null,
   "Continental hotel, Marianske Lazne, Tschechien": [
    49.9673167,
    12.7013542
@@ -1166,6 +1196,10 @@
   "Duna Wellness Hotel, Baja, Szentháromság tér 6., Ungarn": [
    46.1767211,
    18.9502591
+  ],
+  "Dunaharaszti, Ungarn": [
+   47.3541549,
+   19.0912203
   ],
   "Dunfermline, Schottland": [
    56.0713724,
@@ -1400,6 +1434,7 @@
    49.8412388,
    18.2850636
   ],
+  "Fuat Erten İlköğretim Okulu, Türkei": null,
   "Fábrica Centro Ciência Viva de Aveiro, Portugal": [
    40.6381021,
    -8.6577436
@@ -1436,9 +1471,17 @@
    15.4032066
   ],
   "Gazi Üniversitesi Merkez Kampüsü B Blok Yemekhanesi, Türkei": null,
+  "Gaziantep Öğretmenevi, Şahinbey Salonu, Türkei": [
+   37.0206568,
+   37.3461065
+  ],
   "Gdańsk, Polen": [
    54.4288032,
    18.798327
+  ],
+  "Gedimino g. 26B, Radviliškis, Litauen": [
+   55.8097806,
+   23.5430784
   ],
   "Gelsenkirchen, Deutschland": [
    51.5110321,
@@ -1496,6 +1539,10 @@
   "Gliwice, Polen": [
    50.294113,
    18.6657306
+  ],
+  "Goerlitz, Deutschland": [
+   51.1563185,
+   14.991018
   ],
   "Golden Bay Hotel Larnaca, Zypern": [
    34.977541,
@@ -1722,6 +1769,10 @@
    40.9946114,
    45.6093826
   ],
+  "Heřmanova Huť, Tschechien": [
+   49.7130556,
+   13.0904847
+  ],
   "Highgate Senior School, England": [
    51.572924,
    -0.1573168
@@ -1760,6 +1811,7 @@
    43.1398839,
    20.5212692
   ],
+  "Hotel \"CONTINENTA\" Skopje, Nordmazedonien": null,
   "Hotel \"CONTINENTAL\" Skopje, Nordmazedonien": [
    41.998792,
    21.4531425
@@ -1874,6 +1926,10 @@
   "Hradec Králové, Tschechien": [
    50.2092113,
    15.8327512
+  ],
+  "Huéscar, Granada, Spanien": [
+   37.8085844,
+   -2.5398281
   ],
   "Hvar, Arsenal Hvar, Kroatien": [
    43.1720952,
@@ -2127,6 +2183,10 @@
    20.4308701
   ],
   "Khmelnitskiy, Ukraine": null,
+  "Kielce, Polen": [
+   50.8540285,
+   20.6099157
+  ],
   "King Edward VI Camp Hill School for Boys, King's Heath, Birmingham, England": [
    52.4948994,
    -1.8518439
@@ -2333,6 +2393,7 @@
    56.9425788,
    24.1232349
   ],
+  "Kırklareli Dr Sadık Ahmet Gençlik Merkezi, Türkei": null,
   "Kłaj, Polen": [
    49.9925308,
    20.3154849
@@ -2429,6 +2490,10 @@
   "Liestal, Schweiz": [
    47.4839723,
    7.7347783
+  ],
+  "Lipník n. B., Tschechien": [
+   49.528396,
+   17.5861287
   ],
   "Liptovsky Mikulas, Slowakei": [
    49.0835785,
@@ -2606,6 +2671,10 @@
   "Mayrhofen, St.Veit, Österreich": [
    46.7672814,
    14.3576981
+  ],
+  "Mehrzweckhalle Gratwein; Schulgasse 10, 8112 Gratwein-Straßengel, Österreich": [
+   47.1227895,
+   15.292362
   ],
   "Mehrzweckhalle, Kirchenplatz 1, A-7041 Wulkaprodersdorf, Österreich": [
    47.7979136,
@@ -3099,6 +3168,10 @@
    42.4215471,
    18.7100968
   ],
+  "Plovdiv, Grand Hotel Plovdiv ****, Bulgarien": [
+   42.1559256,
+   24.7456124
+  ],
   "Plungės VŠK \"Boštas\", Vytauto g. 7, Plungė, Litauen": [
    55.9139294,
    21.8533903
@@ -3168,6 +3241,10 @@
    14.4212535
   ],
   "Praha 5, Štefánikova 13 (Úřad Městské části Praha 5), Tschechien": null,
+  "Praha 6-Nebušice, Tschechien": [
+   50.1109741,
+   14.3258064
+  ],
   "Praha 8-Bohnice, Tschechien": [
    50.1230611,
    14.4464291
@@ -3376,6 +3453,7 @@
    45.0078322,
    19.8187834
   ],
+  "Russian Cultural Center Nicosia, Zypern": null,
   "Rymanow, Polen": [
    49.576131,
    21.8676433
@@ -3538,9 +3616,11 @@
    47.7969549,
    22.8751279
   ],
+  "Sc. Gim. \"N.Iorga\" Sibiu, Rumänien": null,
   "Sc. Gim. \"Radu Selejean\" Sibiu, Rumänien": null,
   "Sc. Gim. Nr.21 Sibiu, Rumänien": null,
   "Sc. Gim. „Grigore Antipa” Botosani, Rumänien": null,
+  "Sc.Gim.\"I.L.Caragiale\" Sibiu, Rumänien": null,
   "Sc.Gim.\"Radu Selejean\" Sibiu, Rumänien": null,
   "Sc.Gim.Nr.21 Sibiu, Rumänien": null,
   "Scandic Hotel Continental, Vasagatan 22, Schweden": [
@@ -3687,6 +3767,10 @@
    49.399451,
    17.6737912
   ],
+  "Sporta ielā 5, Malta, Rēzeknes novads, Latvija, Lettland": [
+   56.5013572,
+   25.8565315
+  ],
   "Sporta ielā 5., Malta, Rēzeknes novads, Latvija, Lettland": [
    56.5013572,
    25.8565315
@@ -3756,6 +3840,10 @@
    47.6653429,
    8.9815246
   ],
+  "Stehelčeves, Tschechien": [
+   50.1716437,
+   14.1908475
+  ],
   "Stockholm (Scandic Continental), Schweden": null,
   "Stoke Gifford, England": [
    51.5159882,
@@ -3818,6 +3906,10 @@
   "Sv. Peter nad Dragonjo, Slowenien": [
    45.4710521,
    13.6837031
+  ],
+  "Svarta Hästen Schack & Vin, Biblioteksgatan 21, Stockholm, Schweden": [
+   59.3251172,
+   18.0710935
   ],
   "Svarta Hästen, Biblioteksgatan 21, Schweden": [
    57.6578861,
@@ -3893,6 +3985,7 @@
    41.0038942,
    28.6882402
   ],
+  "TSF ANKARA SATRANÇ MERKEZİ, Türkei": null,
   "TSV Steppach, Neusäß, Deutschland": [
    48.3710252,
    10.8140456
@@ -4547,6 +4640,10 @@
    18.2937288
   ],
   "club ajedrez Puerta Elvira, Spanien": null,
+  "gimnazija \"Isidora Sekulić\", Novi Sad, Serbien": [
+   45.2520398,
+   19.8482014
+  ],
   "hotel \"Putnik\", Ilije Ognjanovica 24, Novi Sad, Serbien": [
    45.2551338,
    19.8451756
@@ -4619,6 +4716,7 @@
    46.0616887,
    14.5089463
   ],
+  "Šahovski klub Ruščica Ivane Brlić Mažuranić 3., Kroatien": null,
   "Školska sportska dvorana Komiža, Školska 11, Kroatien": [
    45.4648621,
    16.3792037
@@ -4648,6 +4746,10 @@
    49.5629014,
    15.9391924
   ],
+  "Școala Gimnazială Țuțora, Rumänien": [
+   47.1494896,
+   27.5910068
+  ],
   "Școala Gimnazială „Grigore Antipa”, Botoșani, Rumänien": [
    47.7450706,
    26.6599858
@@ -4672,6 +4774,10 @@
   "Γαληνού 86 Κερατσίνι, 18758, Griechenland": [
    37.9717421,
    23.6165092
+  ],
+  "Γηροκομείο Χανίων, Griechenland": [
+   35.5208121,
+   24.0400259
   ],
   "ΕΝΤΕΥΚΤΗΡΙΟ ΑΣΟΑ(ΙΩΑΝΝΗ ΒΑΣΙΛΕΙΑΔΗ 38 ΑΙΓΙΟ), Griechenland": null,
   "ΕΥΕΛΠΙΔΩΝ 2 ΑΘΗΝΑ, Griechenland": [
@@ -4726,6 +4832,7 @@
    25.3996783
   ],
   "Μακρυνίτσας 3, κάθετος λεωφόρου Πανόρμου έναντι Αγίου Δημητρίου, Griechenland": null,
+  "ΟΙΚΙΑ ΜΑΝΟΥ ΧΑΤΖΙΔΑΚΙ, Griechenland": null,
   "ΠΑΝΑΧΑΪΚΟΝ ΠΛΑΤΕΙΑ ΥΨΗΛΩΝ ΑΛΩΝΙΩΝ ΠΑΤΡΑ, Griechenland": null,
   "Παπάφθ 22, Θεςςαλονίκθ 54639, Griechenland": null,
   "Πνευματικό Κέντρο Μεγαλόπολης \"Ο Πολύβιος\", Griechenland": null,
@@ -4747,6 +4854,7 @@
    21.9076598
   ],
   "Јагодина, Дом ученикад средњих школа, Serbien": null,
+  "Јагодина, Спортска хала ЈАССА, Serbien": null,
   "Батајнички друм 14-16, Земун (просторије компаније ''Coca Cola HBC''), Serbien": null,
   "Београд, Serbien": [
    44.8153318,
@@ -5026,6 +5134,10 @@
    34.8316371
   ],
   "בית ספר משה ארנס, רח' וייצמן 46 פתח-תקווה, Israel": null,
+  "הרצליה, Israel": [
+   32.1656255,
+   34.8469023
+  ],
   "זרקור, בית חנן, Israel": [
    31.9337581,
    34.7740084
