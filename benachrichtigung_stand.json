@@ -1117,6 +1117,12 @@
 "mannschaft": "U20 II",
 "text": "Runde 2 gegen SF Dachau 1932 1"
 },
+"U20 II|16|3": {
+"ergebnis": "1,5 : 2,5",
+"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/u20-ii.html",
+"mannschaft": "U20 II",
+"text": "Runde 3 bei MSA Zugzwang 82 2"
+},
 "U20 I|2026-2027|1": {
 "ergebnis": "3 : 1",
 "link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/u20-i.html",
@@ -1136,7 +1142,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-06T17:50",
+"stand": "2026-12-06T21:38",
 "termine": {
 "2026-12-06|Jugend": {
 "datum": "2026-12-06",
