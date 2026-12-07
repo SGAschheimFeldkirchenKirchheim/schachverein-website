@@ -18,7 +18,7 @@ import re
 import html
 import json
 import os
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 # ==========================================
 # EINSTELLUNGEN
@@ -719,11 +719,31 @@ def reiter_tabelle(d):
     return f'<p class="klein">Tabelle {nach}{hinweis}</p>{tabelle_html(d, d["tabelle"], delta)}'
 
 
+def start_runde(d, runden, heute=None):
+    """Welche Runde der Reiter "Spieltage" zuerst zeigt – wie auf der Startseite: die Spielwoche beginnt am Montag.
+    Gezeigt wird die letzte Runde, deren Woche schon begonnen hat (also ab Montag die anstehende Runde,
+    davor das Ergebnis der vorigen). Ohne Termine vom Bezirk: die zuletzt gespielte Runde."""
+    heute = heute or date.today()
+    montag = heute - timedelta(days=heute.weekday())
+    beste = None
+    for r in range(1, runden + 1):
+        tage = []
+        for m in d["matches"]:
+            if m["r"] == r and m.get("dt"):
+                try:
+                    tage.append(datetime.strptime(m["dt"][:10], "%Y-%m-%d").date())
+                except ValueError:
+                    pass
+        if tage and min(tage) - timedelta(days=min(tage).weekday()) <= montag:
+            beste = r
+    return beste or d.get("aktuelle_runde") or 1
+
+
 def reiter_spieltage(d):
     runden = d["runden"] or max((m["r"] for m in d["matches"]), default=0)
     if not runden:
         return ""
-    start = d.get("aktuelle_runde") or 1
+    start = start_runde(d, runden)
     teile = []
     for r in range(1, runden + 1):
         tab = d["runden_tabellen"].get(str(r))
