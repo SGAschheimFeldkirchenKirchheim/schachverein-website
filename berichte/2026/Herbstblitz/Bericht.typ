@@ -18,6 +18,4 @@ Ganz knapp - bei gleicher Buchholz entschied ein Punkt mehr in der Sonneborn-Ber
 
 *Korbinian Ruff* wurde bester Spielleiter auf dem vierten Platz und *Rudolf Oster* erspielte sich gemäß dem Motto "Nicht mehr ganz taufrisch, aber immer noch sehr schnell!" den 5. Platz und wurde damit bester Senior im Feld!
 
-*Blitzjahreswertung (Stand 28.09.26):*
-
-// Anhang auf der alten Seite (nicht übernommen): Blitzjahreswertung_Stand2809
+Den aktuellen Stand der #link("https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/blitzjahreswertung.html")[Blitzjahreswertung] findest du auf unserer Website.
