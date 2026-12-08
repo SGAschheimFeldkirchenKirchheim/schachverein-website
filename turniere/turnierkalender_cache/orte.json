@@ -55,6 +55,7 @@
    56.7905906,
    23.9331981
   ],
+  "3rd Dimotiko Sxoleio (Kyprou 119), Griechenland": null,
   "3ο Δημοτικό Κορίνθου Κύπρου 119 - 20131 Κόρινθος, Griechenland": null,
   "42.1381, 24.7416, Bulgarien": null,
   "4200 Hajdúszoboszló, Szilfákalja 2., Ungarn": [
@@ -120,6 +121,7 @@
   "ATA SPORLARI GENÇLİK MERKEZİ, Türkei": null,
   "AYA HARALAMBOS KÜLTÜR MERKEZİ, Türkei": null,
   "AYŞE EDA ÖZDEMİR ORTAOKULU, Türkei": null,
+  "AZB Widen, Schweiz": null,
   "Abdulezizli, 30 Feyruz Hajili, Baku, Aserbaidschan": [
    40.3755885,
    49.8328009
@@ -187,6 +189,10 @@
   ],
   "Apatin, Trg Nikola Tesle 7, Serbien": null,
   "Armenia, Yerevan, Tigran Mech 40, Armenien": null,
+  "Aschacher Veranstaltungszentrum, Bahnhofstraße 6, 4082 Aschach/Donau, Österreich": [
+   48.3620058,
+   14.0191063
+  ],
   "Ascona, Schweiz": [
    46.1554222,
    8.7707865
@@ -332,6 +338,10 @@
    49.8328009
   ],
   "Bakı İstanbul liseyi (Asif Məhərrəmov 4 ), Aserbaidschan": null,
+  "Bakı şəhəri. Lütfizadə küçəsi., SAHAB MTK, Aserbaidschan": [
+   40.3932735,
+   49.9648746
+  ],
   "Bakı şəhəri., Nizami rayonu. C.Naxçıvanski 318A. 250 nömrəli məktəbin yanı, Aserbaidschan": null,
   "Bakı, \"Təhsil\" RİM-in 4 nömrəli rioeugişm, Aserbaidschan": null,
   "Bakı, 4 nömrəli İOEUGİŞM, Aserbaidschan": null,
@@ -552,6 +562,7 @@
    48.1915223,
    17.03114
   ],
+  "Bratislava, Devínska Nová Ves, Istrijská 4, F-centrum; 17.00 zaciatok, reg 16.45, Slowakei": null,
   "Bratislava, Drieňová 27, Slowakei": [
    48.1611099,
    17.1578448
@@ -680,6 +691,10 @@
    40.3836597,
    49.8241135
   ],
+  "C VČ Nové Mesto nad Váhom, Štúrova ulica 590, Nové Mesto nad Váhom, Slowakei": [
+   48.7633248,
+   17.8303857
+  ],
   "C. Vicente Savall Pascual, 16, 03690 Sant Vicent del Raspeig, Alicante, Spanien": [
    38.3952683,
    -0.5226477
@@ -692,6 +707,10 @@
   "C/ Sant Josep de Calasanz, 6; 46680 Algemesí, Spanien": [
    39.1925644,
    -0.435234
+  ],
+  "C/Pastor Miguel Blanco Ferrer, Local 1, Spanien": [
+   39.4789816,
+   -0.4017234
   ],
   "CA Monteolivete, Spanien": [
    39.4593043,
@@ -845,6 +864,10 @@
   ],
   "Centro Cultural Multiusos de Aín (Castellón), Spanien": null,
   "Centro Cívico Palmera-Montero Gunea, Leandro Aguirretxe, 1  https://www.google.c, Spanien": null,
+  "Centro Sociocultural Fuente del Lomo, La Matanza de Acentejo, Spanien": [
+   28.4375209,
+   -16.4392783
+  ],
   "Centro Sportivo La Favorita, Via degli Abeti 9, Spilimbergo, Italien": [
    46.1113355,
    12.9016287
@@ -1629,6 +1652,10 @@
    53.2190652,
    6.5680077
   ],
+  "Groß Schönebeck, Deutschland": [
+   52.9042014,
+   13.5328003
+  ],
   "Großer Minoritensaal, Mariahilferplatz 3, 8020 Graz, Österreich": [
    47.068558,
    15.4137281
@@ -1694,6 +1721,10 @@
   "Haladás Sporkomplexum 9700 Szombathely, rohonci út 3., Ungarn": [
    47.2208931,
    16.623117
+  ],
+  "Haladás Sportkomplexum, Szombathely, Rohonci u. 3., Ungarn": [
+   47.3838085,
+   16.5490073
   ],
   "Hamburg, Deutschland": [
    53.5501721,
@@ -1876,6 +1907,10 @@
    14.4755307
   ],
   "Hotel Drim Struga www.drim.com.mk, Nordmazedonien": null,
+  "Hotel Fantastico, Arpadova 1, Senta, Ungarn": [
+   47.9678151,
+   19.2865515
+  ],
   "Hotel Fantastico, Senta, Arpadova 1, Serbien": [
    46.1196593,
    19.6729169
@@ -2084,6 +2119,10 @@
    50.0438786,
    14.4350453
   ],
+  "Jerusalem, Israel": [
+   31.7788472,
+   35.2257856
+  ],
   "Jesenik, Tschechien": [
    50.2758707,
    17.1808923
@@ -2281,6 +2320,7 @@
    47.5587311,
    18.9705285
   ],
+  "Klimtschiff, Atterseerundfahrt, Österreich": null,
   "Klub sportu a kultury - Vlčnov, Tschechien": null,
   "Klubovna SK Prostějov, Tschechien": null,
   "Klubovna ŠACHklub Tábor, Světlogorská 2771, 390 05 Tábor, Tschechien": [
@@ -2640,6 +2680,7 @@
    45.7565436,
    21.2326735
   ],
+  "MKS Vyškov, Tschechien": null,
   "MTK Sportpark 1087 Budapest, Kerepesi út 17., Ungarn": [
    47.4941643,
    19.0970914
@@ -2683,6 +2724,10 @@
    23.755913
   ],
   "Malatya GSİM Satranç Salonu, Türkei": null,
+  "Malbork, Polen": [
+   54.0358356,
+   19.0368496
+  ],
   "Malečnik, Žetale, Sveti Tomaž, Slowenien": [
    46.4829212,
    16.0782597
@@ -2845,6 +2890,7 @@
    60.6750132,
    17.1467019
   ],
+  "N. Köpmansgatan 12A, G ävle, Schweden": null,
   "NERJA, Spanien": [
    36.7468565,
    -3.8790164
@@ -2890,6 +2936,7 @@
    -0.8548252
   ],
   "Nis - OS Dusan Radovic, Serbien": null,
+  "Nizami rayonu., B.Çobanzadə küçəsi 61.Bakcell Arenanın yaxınlığı, Aserbaidschan": null,
   "Northumberland, England": [
    55.25,
    -2.000559
@@ -2981,6 +3028,10 @@
    51.3643451,
    -0.5029146
   ],
+  "Oporów, Polen": [
+   52.2616821,
+   19.5555909
+  ],
   "Orleans Park School, TWICKENHAM, England": [
    51.4494917,
    -0.3203131
@@ -2993,6 +3044,7 @@
    48.222814,
    16.3564905
   ],
+  "Osnovna škola Dušan Radović - Niš, Serbien": null,
   "Ostrava, Tschechien": [
    49.8354045,
    18.292978
@@ -3020,6 +3072,8 @@
    45.8130967,
    15.9772795
   ],
+  "PABELLON TORRE DE GUZMAN (CONIL DE LA FRONTERA), Spanien": null,
+  "PABELLON TORRE DE GUZMAN, Spanien": null,
   "PALAS MALL IASI, Rumänien": [
    47.155462,
    27.586879
@@ -3117,6 +3171,10 @@
    49.7209213,
    13.3704677
   ],
+  "Parko Eirinis, Patras University, Griechenland": [
+   38.2869279,
+   21.7851062
+  ],
   "Parkside Yards, Southall, UB1 1GH, England": [
    51.5063791,
    -0.389507
@@ -3130,6 +3188,10 @@
    -0.933138
   ],
   "Patronat, CALLE Columbretes 22  -  TORNEO 4, 27 NOV., 17:45, Spanien": [
+   41.6276802,
+   -0.933138
+  ],
+  "Patronat, CALLE Columbretes 22  -  TORNEO 5, 11 DIC., 17:45, Spanien": [
    41.6276802,
    -0.933138
   ],
@@ -3199,6 +3261,10 @@
   "Pirmasens, Deutschland": [
    49.1996961,
    7.6087847
+  ],
+  "Pirot, Serbien": [
+   43.1547342,
+   22.5865039
   ],
   "Pitijuela, C. Pje. Recoletos, 8, Bajo D, Baena, Spanien": [
    37.6173035,
@@ -3321,6 +3387,10 @@
    46.3947976,
    6.2487871
   ],
+  "Prato (PO), Italien": [
+   43.880598,
+   11.0969262
+  ],
   "Prato, Italien": [
    43.9357181,
    11.0941473
@@ -3433,6 +3503,10 @@
    41.9678028,
    21.509022
   ],
+  "Restoran KTC Krapina, Bobovje 52C, Kroatien": [
+   46.1459559,
+   15.8731916
+  ],
   "Restoran Preporod Zabela - Pozarevac, Serbien": null,
   "Rethimno, Griechenland": [
    35.3676472,
@@ -3515,6 +3589,10 @@
    19.8187834
   ],
   "Russian Cultural Center Nicosia, Zypern": null,
+  "Rychnov nad Kněžnou, Tschechien": [
+   50.1632537,
+   16.2748393
+  ],
   "Rymanow, Polen": [
    49.576131,
    21.8676433
@@ -3603,10 +3681,18 @@
    14.3988213
   ],
   "STARBUCKS - BAHARİYE ŞUBESİ, Türkei": null,
+  "SUPŠ Turnov – Skálova 373, Turnov, Tschechien": [
+   50.5874068,
+   15.1574182
+  ],
   "SVK - rozne, Slowakei": null,
   "Sala El Cachorro. C/ Procurador, 19. Sevilla., Spanien": [
    37.415528,
    -5.9674627
+  ],
+  "Sala Multiuso, Via delle Scuole 21, CH-6900 Lugano-Paradiso, Schweiz": [
+   45.9907746,
+   8.9453608
   ],
   "Sala Presei - Stadion Municipal, Bd. C-tin Brâncuși, nr. 6-6A, Tg. Jiu, Gorj, Rumänien": [
    44.9611675,
@@ -3666,6 +3752,7 @@
    41.3241016,
    2.0511278
   ],
+  "Santurtzi (Bizkaia) SPAIN, Spanien": null,
   "Sarajevo, Bosnien": [
    43.8570713,
    18.4126147
@@ -3702,6 +3789,10 @@
    50.1490109,
    8.5357434
   ],
+  "Schweinfurt, Deutschland": [
+   50.0451485,
+   10.2340647
+  ],
   "Schwäbisch Gmünd, Deutschland": [
    48.7999036,
    9.7977584
@@ -3715,6 +3806,10 @@
    -9.1029748
   ],
   "Sede do FC S. Luis em Faro, Portugal": null,
+  "Sede do GD Basquete de Leça - Rua Moinho de Vento 88, Leça da Palmeira, Portugal": [
+   41.1938981,
+   -8.6977387
+  ],
   "Sede dos Coruchéus, Portugal": null,
   "Segovia, Spanien": [
    40.9481192,
@@ -3910,6 +4005,10 @@
    48.1435026,
    17.1082867
   ],
+  "Stará jedáleň, Pekná cesta 4/A, Slowakei": [
+   48.2228028,
+   17.1038622
+  ],
   "Steckborn, Schweiz": [
    47.6653429,
    8.9815246
@@ -4033,6 +4132,7 @@
    54.4635771,
    17.020948
   ],
+  "TEPLICE CHESS CLUB, Masarykova 1233/82, 415 01 Teplice (1. patro), Tschechien": null,
   "TEPLICE CHESS CLUB, Masarykova 1233/82, 415 01 Teplice, Tschechien": [
    50.6344149,
    13.8421305
@@ -4166,6 +4266,10 @@
   "Thessaloniki, Griechenland": [
    40.6403167,
    22.9352716
+  ],
+  "Thomas' Café, St Thomas' Church, Telford Avenue, SW2 4XW, England": [
+   51.4419469,
+   -0.1344156
   ],
   "Tilburg, Niederlande": [
    51.5856185,
@@ -4558,7 +4662,15 @@
    49.9823773,
    20.0602114
   ],
+  "Wil (SG), Schweiz": [
+   47.465266,
+   9.0415478
+  ],
   "Wilhelmstr. 2, 34117 Kassel Future Space, Deutschland": null,
+  "Willingen, Deutschland": [
+   50.6672896,
+   8.0872138
+  ],
   "Wintersdorf, Deutschland": [
    51.0546,
    12.3563
@@ -4778,6 +4890,7 @@
    41.1969731,
    49.0008177
   ],
+  "ŞİLE GENÇLİK SPOR İLÇE MÜDÜRLÜĞÜ KAPALI SPOR SALONU - ŞİLE, Türkei": null,
   "ŠK Brda, Šk Mornar, Šimićeva 52/54 Split, Kroatien": [
    43.5067262,
    16.4597684
@@ -4923,6 +5036,7 @@
    38.0335182,
    22.1124941
   ],
+  "Σκακιστικός Όμιλος Πολίχνης, Griechenland": null,
   "Івано-Франківськ, Ukraine": [
    48.9224763,
    24.710334
@@ -5130,6 +5244,7 @@
    42.683193,
    23.3603131
   ],
+  "м, Ужгород вул.Університетська 14, Ukraine": null,
   "м. Івано-Франківськ, Шаховий клуб ДЮСШ №3, Ukraine": null,
   "м. Івано-Франківськ, вул. Чорновола, 128, Ukraine": [
    35.2931313,
@@ -5169,6 +5284,10 @@
   "м.Шептицький, вул.Героїв Майдану, Ukraine": [
    49.8260296,
    24.0191285
+  ],
+  "ул. „Хисаря“ 3А, ж.к. „Света Троица“, район Илинден, София, Bulgarien": [
+   42.6977028,
+   23.3217359
   ],
   "Աբովյան, Armenien": [
    40.2714761,
