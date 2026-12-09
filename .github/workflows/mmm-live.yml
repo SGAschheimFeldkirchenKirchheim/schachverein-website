@@ -1,0 +1,74 @@
+# MMM live: Ergebnisse kurz nach dem Spiel auf die Website.
+# Alle 20 Minuten prüft mmm_faellig.py (ohne Abruf beim Bezirk), ob eine Paarung unserer Ligen gerade
+# ein Ergebnis offen hat (ab Spielbeginn + 3 h, nicht 01-09 Uhr, höchstens 7 Tage).
+# Nur dann holt der Tabellenrechner (privates Repo schach-programme) die offenen Runden dieser Ligen
+# und pusht -> "Generate Website" baut neu.  Sonst ist der Lauf nach ein paar Sekunden fertig.
+#
+# Einmal einrichten: Secret LIVE_TOKEN in DIESEM Repo (Anleitung: anleitungen/mmm-live.txt)
+# Manuell: Actions -> "MMM live" -> Run workflow  (prüft trotzdem erst, ob etwas fällig ist)
+
+name: MMM live
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: mmm-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Website holen
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.LIVE_TOKEN }}
+          path: schachverein-website
+          fetch-depth: 20
+
+      - name: Ist etwas fällig?
+        id: check
+        working-directory: schachverein-website
+        run: python3 mmm_faellig.py
+
+      - name: Programme holen (Tabellenrechner)
+        if: steps.check.outputs.teams != ''
+        uses: actions/checkout@v4
+        with:
+          repository: SGAschheimFeldkirchenKirchheim/schach-programme
+          token: ${{ secrets.LIVE_TOKEN }}
+          path: programme
+          sparse-checkout: |
+            Tabellenrechner
+
+      - name: Zwischenspeicher (Tabellenrechner/db) laden
+        if: steps.check.outputs.teams != ''
+        uses: actions/cache@v4
+        with:
+          path: programme/Tabellenrechner/db
+          key: mmm-live-db-${{ github.run_id }}
+          restore-keys: mmm-live-db-
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.teams != ''
+        with:
+          python-version: '3.12'
+
+      - name: Pakete
+        if: steps.check.outputs.teams != ''
+        run: pip install requests beautifulsoup4 python-dotenv
+
+      - name: Offene Ligen laden und pushen
+        if: steps.check.outputs.teams != ''
+        working-directory: programme/Tabellenrechner
+        env:
+          PYTHONIOENCODING: utf-8
+          WEBSITE_REPO: ${{ github.workspace }}/schachverein-website
+        run: |
+          git -C "$WEBSITE_REPO" config user.name "SG AFK Ligen"
+          git -C "$WEBSITE_REPO" config user.email "sgafk1952@gmail.com"
+          python main.py website ${{ steps.check.outputs.teams }}
