@@ -55,6 +55,7 @@ REITER = [
     ("spiele", "Unsere Spiele"),
     ("partien", "Partien"),          # nur wenn Partien hochgeladen sind (Ligamanager), siehe partien.py
     ("aufstellung", "Aufstellung"),  # Meldeliste mit Ergebnissen je Runde (ohne Meldeliste: Spielerstatistik)
+    ("gegner", "Gegner"),            # alle Mannschaften der Liga als Kacheln -> Team-Fenster (Kader, Spiellokal, Prognose)
     ("verlauf", "Verlauf"),
     # ("saisons", "Saisons"),        # früher: Platz aller Saisons – jetzt in der Geschichte (Link unter den Saison-Knöpfen)
     ("rechner", "Tabellenrechner"),  # nicht in abgeschlossenen Saisons
@@ -490,10 +491,9 @@ LEGENDE_GEGNER = ("<strong>Prognose</strong> = geschätzte Wahrscheinlichkeit, d
                   "Nur eine Statistik.")
 
 
-VARIANTEN = 3                   # so viele wahrscheinlichste Aufstellungen beim nächsten Gegner
-
-
-PROGNOSE_ALLE_SPIELE = True    # True = Prognose bei jedem offenen Spiel, False = nur beim nächsten
+VARIANTEN = 3                   # (alt) Varianten-Ansicht vorschau_html – wird nicht mehr angezeigt
+ERSATZ_MAX = 3                  # Box "Voraussichtliche Aufstellung": so viele mögliche Ersatzspieler
+ERSATZ_MIN = 0.10               # ... mit mindestens dieser Einsatz-Chance
 
 
 def vorschau_html(d, tlnr, heim="auto", spaeter=False):
@@ -547,6 +547,135 @@ def vorschau_html(d, tlnr, heim="auto", spaeter=False):
       </div>"""
 
 
+def offenes_gegen_uns(d, tlnr):
+    """Nächstes offenes Spiel dieser Mannschaft gegen uns (oder None)."""
+    if tlnr == d.get("eigen"):
+        return None
+    return next((m for m in eigene_spiele(d) if not m["gesp"] and not m.get("sf") and tlnr in (m["h"], m["g"])), None)
+
+
+def termin_lang(m):
+    """'Freitag, 19.03.2027 · 19:30 Uhr' (ohne Datum vom Bezirk: '')."""
+    dt = m.get("dt") or ""
+    try:
+        t = datetime.strptime(dt[:10], "%Y-%m-%d")
+    except ValueError:
+        return ""
+    tage = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+    uhr = f" · {dt[11:16]} Uhr" if len(dt) >= 16 else ""
+    return f"{tage[t.weekday()]}, {t.day:02d}.{t.month:02d}.{t.year}{uhr}"
+
+
+def erwartet_html(d, tlnr):
+    """Box im Team-Fenster: wahrscheinlichste Aufstellung gegen uns (Brett 1..n) + mögliche Ersatzspieler.
+    Nur wenn noch ein Spiel gegen uns offen ist."""
+    m = offenes_gegen_uns(d, tlnr)
+    kader, n = kader_von(d, tlnr), d.get("bretter") or 0
+    if not m or not kader or not n or d.get("archiv"):
+        return ""
+    p, neu = _prognose(d, tlnr, heim=m["h"] == tlnr)
+    beste = auf.top_aufstellungen(kader, p, n, 1)
+    if not beste:
+        return ""
+    liste = beste[0][1]
+    drin = {k["name"] for k in liste}
+    dwz = [k["dwz"] for k in liste if k.get("dwz")]
+    schnitt = f" · Ø {round(sum(dwz) / len(dwz))}" if dwz else ""
+    zeilen = []
+    for b, k in enumerate(liste, 1):
+        titel = f'<span class="titel">{esc(k["titel"])}</span> ' if k.get("titel") else ""
+        zeilen.append(f'<tr><td class="ew-brett">Brett {b}</td>'
+                      f'<td class="name">{titel}{esc(k["name"])}{vorbereitung_html(k)}</td>'
+                      f'<td>{k.get("dwz") or ""}</td><td>{chance_html(p.get(k["name"], 0), k["name"] in neu)}</td></tr>')
+    ersatz = sorted((k for k in kader if k["name"] not in drin and p.get(k["name"], 0) >= ERSATZ_MIN),
+                    key=lambda k: -p[k["name"]])[:ERSATZ_MAX]
+    ersatz_txt = ""
+    if ersatz:
+        ersatz_txt = ('<p class="klein">Mögliche Ersatzspieler: ' +
+                      ", ".join(f'{esc(k["name"])} ({round(100 * p[k["name"]])} %)' for k in ersatz) + "</p>")
+    wann = termin_lang(m)
+    spaeter = m is not naechstes_spiel(d)
+    return f"""
+      <div class="erwartet">
+        <p class="ew-kopf"><strong>Voraussichtliche Aufstellung gegen {esc(d["kurz"])}</strong>
+          <span class="klein">{esc(wann)}{schnitt}</span></p>
+        <table class="bretter"><tbody>{"".join(zeilen)}</tbody></table>
+        {ersatz_txt}
+        <p class="klein">Aus den bisherigen Einsätzen geschätzt (Brettfolge = Meldeliste){
+          " – bis zu diesem Spiel kommen noch Runden dazu, die Schätzung wird dann genauer" if spaeter else ""}.
+          Nur eine Statistik.</p>
+      </div>"""
+
+
+def spiel_info_html(d, m):
+    """Aufgeklapptes offenes Spiel in "Unsere Spiele": Termin, Heim/Auswärts, Spielort, Link zum Gegner."""
+    heim, gegner, *_ = sicht(d, m)
+    gegner_nr = m["g"] if heim else m["h"]
+    wann = termin_lang(m)
+    zeilen = [f'<div class="si-zeile"><span class="si-k">Termin</span><span>{esc(wann) or "noch offen"}</span></div>',
+              f'<div class="si-zeile"><span class="si-k">Spiel</span><span>{"Heimspiel" if heim else "Auswärtsspiel"}</span></div>']
+    lok = (d.get("lokale") or {}).get(str(m["h"]))
+    if lok and lok.get("zeilen"):
+        karte = lok.get("karte") or ", ".join(lok["zeilen"][:3])
+        link = (f' <a class="si-karte" href="https://www.google.com/maps/search/?api=1&amp;query={quote(karte)}" '
+                f'target="_blank" rel="noopener">In Google Maps öffnen ↗</a>') if karte else ""
+        text = f"<b>{esc(lok['zeilen'][0])}</b>" + "".join(f"<br>{esc(z)}" for z in lok["zeilen"][1:])
+        zeilen.append(f'<div class="si-zeile"><span class="si-k">Spielort</span>'
+                      f'<span><span translate="no">{text}</span>{link}</span></div>')
+    weiter = ""
+    if kader_von(d, gegner_nr) and not d.get("archiv"):
+        weiter = (f'<button type="button" class="team-knopf si-gegner" data-tlnr="{gegner_nr}">'
+                  f'{esc(gegner)} ansehen – Kader, voraussichtliche Aufstellung →</button>')
+    return f'<div class="spiel-info">{"".join(zeilen)}{weiter}</div>'
+
+
+def reiter_gegner(d):
+    """Alle anderen Mannschaften der Liga als Kacheln; ein Klick öffnet das Team-Fenster."""
+    if not d.get("kader_alle"):
+        return ""
+    platz = {r["tlnr"]: r["platz"] for r in d.get("tabelle") or []}
+    naechst = naechstes_spiel(d)
+    naechst_nr = None
+    if naechst and not naechst.get("sf"):
+        naechst_nr = naechst["g"] if naechst["h"] == d["eigen"] else naechst["h"]
+    kacheln = []
+    for t in d["teams"]:
+        tlnr = int(t)
+        if tlnr == d.get("eigen") or not kader_von(d, tlnr):
+            continue
+        spiele = [m for m in eigene_spiele(d) if tlnr in (m["h"], m["g"])]
+        offen = next((m for m in spiele if not m["gesp"]), None)
+        zeilen = []
+        if tlnr in platz and d.get("aktuelle_runde"):
+            zeilen.append(f"Platz {platz[tlnr]}")
+        w = dwz_schnitt(d, tlnr)
+        if w:
+            zeilen.append(f"Ø {w}")
+        info = " · ".join(zeilen)
+        gegen = []
+        for m in spiele:
+            heim, _, mein, sein, art = sicht(d, m)
+            if art:
+                gegen.append(f'R{m["r"]} {ergebnis_badge(art, mein, sein)}')
+            elif not m["gesp"]:
+                gegen.append(f'R{m["r"]} {"H" if heim else "A"} · {spiel_datum(m)}')
+        sort = (0 if tlnr == naechst_nr else 1 if offen else 2,
+                (offen.get("dt") or "9") if offen else "", platz.get(tlnr, 99))
+        marke = '<span class="g-marke">Nächster Gegner</span>' if tlnr == naechst_nr else ""
+        kacheln.append((sort, f"""
+          <button type="button" class="team-knopf g-kachel{" g-naechst" if tlnr == naechst_nr else ""}" data-tlnr="{tlnr}">
+            {marke}<span class="g-name">{esc(name_von(d, tlnr))}</span>
+            <span class="g-info">{info}</span>
+            <span class="g-gegen">{" ".join(gegen) or "kein Spiel gegen uns"}</span>
+          </button>"""))
+    if not kacheln:
+        return ""
+    kacheln.sort(key=lambda x: x[0])
+    return ('<p class="klein">Mannschaft antippen: Spiellokal, Kader mit Ergebnissen und – wenn das Spiel gegen uns '
+            'noch offen ist – die voraussichtliche Aufstellung.</p>'
+            f'<div class="g-grid">{"".join(k for _, k in kacheln)}</div>')
+
+
 def reiter_aufstellung(d):
     if not d.get("kader"):
         return reiter_spieler(d)          # Archiv / ohne Meldeliste: Spielerstatistik wie bisher
@@ -589,6 +718,7 @@ def aufstellungen_dialog(d):
         <div class="auf-block" data-tlnr="{tlnr}" hidden>
           <h2>{esc(name_von(d, tlnr))}</h2>
           {spiellokal_html(d, tlnr)}
+          {erwartet_html(d, tlnr)}
           {aufstellung_tabelle(d, tlnr)}
           <p class="klein">{LEGENDE_RUNDEN}{legende if (eigen or not d.get("archiv")) else ""} {link}</p>
         </div>""")
@@ -812,15 +942,10 @@ def reiter_spiele(d):
         info = f'<span class="dwz">Ø {dwz}</span>' if dwz else ""
         kopf = (f'<span class="rd">R{m["r"]}</span><span class="ha">{"H" if heim else "A"}</span>{spiel_datum(m)}'
                 f'<span class="geg">{esc(gegner)}{info}</span>{ergebnis_badge(art, mein, sein)}')
-        details = bretter_html(d, m)
-        if not m["gesp"] and (PROGNOSE_ALLE_SPIELE or m is naechstes_spiel(d)):
-            gegner_nr = m["g"] if heim else m["h"]
-            details = vorschau_html(d, gegner_nr, heim=not heim, spaeter=m is not naechstes_spiel(d))
+        details = bretter_html(d, m) if m["gesp"] else spiel_info_html(d, m)
         teile.append(f'<details class="spiel"><summary>{kopf}</summary>{details}</details>' if details
                      else f'<div class="spiel">{kopf}</div>')
-    hinweis = ("bei offenen Spielen die voraussichtliche Aufstellung des Gegners" if PROGNOSE_ALLE_SPIELE
-               else "beim nächsten Spiel die voraussichtliche Aufstellung des Gegners")
-    return (kalender_link(d) + f'<p class="klein">Auf ein gespieltes Spiel tippen, um die Bretter zu sehen – {hinweis}.</p>'
+    return (kalender_link(d) + '<p class="klein">Auf ein Spiel tippen: gespielt = Bretter, offen = Termin und Spielort.</p>'
             + "".join(teile))
 
 
@@ -983,7 +1108,7 @@ def reiter_saisons(d):
 REITER_FUNKTIONEN = {
     "tabelle": reiter_tabelle, "spieltage": reiter_spieltage, "spiele": reiter_spiele,
     "spieler": reiter_spieler, "verlauf": reiter_verlauf, "rechner": reiter_rechner,
-    "saisons": reiter_saisons, "aufstellung": reiter_aufstellung,
+    "saisons": reiter_saisons, "aufstellung": reiter_aufstellung, "gegner": reiter_gegner,
     "partien": partien.reiter_partien,
     "prognose": prognose.reiter_prognose,
 }
@@ -1292,6 +1417,32 @@ STYLES = """<style>
       .variante .fuer { display: block; font-size: 0.78rem; font-weight: normal; color: #c98a0a; }
       @media (max-width: 600px) { .auf-dialog { padding: 0.8rem 0.5rem; width: 98vw; } .chance { min-width: 2.8rem; padding: 0 0.25rem; } }
       .vorschau p { margin: 0.3rem 0; }
+
+      .spiel-info { display: grid; gap: 0.35rem; padding: 0.5rem 0 0.7rem 2.8rem; font-size: 0.95rem; }
+      .si-zeile { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.6rem; line-height: 1.45; }
+      .si-k { color: #888; font-size: 0.85rem; padding-top: 0.1rem; }
+      .si-karte { display: inline-block; margin-top: 0.3rem; font-weight: 600; white-space: nowrap; }
+      .si-zeile .si-karte { margin-left: 0; display: block; width: fit-content; }
+      .team-knopf.si-gegner { justify-self: start; margin-top: 0.3rem; font-weight: 600; color: var(--link); border-bottom: 0; }
+      .team-knopf.si-gegner:hover { text-decoration: underline; }
+      @media (max-width: 600px) { .spiel-info { padding-left: 0.3rem; } .si-zeile { grid-template-columns: 4.6rem 1fr; } }
+
+      .erwartet { border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 1rem; }
+      .erwartet .ew-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; margin: 0 0 0.3rem; }
+      .erwartet .bretter { margin: 0.2rem 0 0.4rem; }
+      .erwartet td.ew-brett { width: 4.2rem; white-space: nowrap; color: #888; font-size: 0.85rem; }
+      .erwartet p.klein { margin: 0.3rem 0 0; }
+
+      .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.7rem; margin-top: 0.6rem; }
+      .team-knopf.g-kachel { display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start; border: 1px solid var(--border);
+        border-radius: 10px; padding: 0.7rem 0.9rem; background: var(--soft); }
+      .team-knopf.g-kachel:hover { border-color: var(--link); color: inherit; }
+      .team-knopf.g-naechst { border: 2px solid #e6a014; }
+      .g-marke { font-size: 0.72rem; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; color: #c98a0a; }
+      .g-name { font-weight: bold; font-size: 1.02rem; }
+      .g-info { font-size: 0.85rem; color: #888; }
+      .g-gegen { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: center; }
+      .g-gegen .dat { color: inherit; }
 
       .saisons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 0.6rem 0 0.2rem; }
       .saisons span { margin-right: 0.3rem; }
