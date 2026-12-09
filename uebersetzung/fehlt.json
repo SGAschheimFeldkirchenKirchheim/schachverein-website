@@ -141,6 +141,7 @@
  "U§N Landesliga Süd<span class=\"hist-notiz\">Vizemeister der U§N-Landesliga Süd</span>": "geschichte.html",
  "Vereinsmitglieder ab §N Jahren können sich auf der Website registrieren und ihr Profil selbst gestalten. Dafür verarbeiten wir: Vor- und Nachname, Geburtsdatum (nur zum Abgleich mit der Mitgliederliste), Benutzername, Passwort (nur als verschlüsselter Hashwert), freiwillige Angaben im Profil (Text, Lichess-/Chess.com-Name, Foto, Sichtbarkeit des Geburtstags) sowie den Zeitpunkt der letzten Anmeldung. Damit du angemeldet bleibst, speichert dein Browser ein Anmelde-Token im lokalen Speicher (localStorage); es wird beim Abmelden gelöscht.": "impressum.html",
  "Vom §N.- §N. fanden die ersten §N Runden der U§N Landesliga Süd statt, an der unsere Jugend das erste Mal teilnimmt.": "berichte/2021-archiv-wir-rocken-die-jugend-landesliga-sud.html",
+ "Voraussichtliche Aufstellung gegen Senioren": "senioren.html",
  "Weihnachtsblitz: Pakmor sen. vor Pakmor jr. und Prause.": "geschichte.html",
  "Weihnachtsblitz: Prause klar vor §P und Claus Pakmor.": "geschichte.html",
  "Weihnachtsblitz<small>ausstehend</small>": "blitzjahreswertung.html",
