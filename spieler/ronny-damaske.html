@@ -191,7 +191,10 @@
       .titel { font-size: 0.7rem; font-weight: bold; color: #b9770e; }
       .chance { display: inline-block; min-width: 3.4rem; padding: 0 0.4rem; border-radius: 999px; font-size: 0.8rem; font-weight: bold;
                 background: linear-gradient(90deg, rgba(46,125,79,0.35) var(--p), rgba(127,127,127,0.15) var(--p)); }
-      a.vorb { text-decoration: none; font-size: 0.85rem; margin-left: 0.25rem; opacity: 0.6; }
+      a.vorb { text-decoration: none; font-size: 0.85rem; margin-left: 0.25rem; color: var(--link); }
+      .prep-legende { margin: 0 0 0.3rem; }
+      .vorb-zeichen { color: var(--link); font-weight: bold; }
+      .vorb-db-z { font-size: 0.62rem; letter-spacing: 0.03em; border: 1px solid currentColor; border-radius: 4px; padding: 0 0.22rem; vertical-align: 0.1em; }
       a.vorb:hover { opacity: 1; }
       a.vorb-db { font-size: 0.62rem; font-weight: bold; letter-spacing: 0.03em; border: 1px solid currentColor;
                   border-radius: 4px; padding: 0 0.22rem; vertical-align: 0.1em; position: relative; }
@@ -207,20 +210,15 @@
       @media (max-width: 600px) { .auf-dialog { padding: 0.8rem 0.5rem; width: 98vw; } .chance { min-width: 2.8rem; padding: 0 0.25rem; } }
       .vorschau p { margin: 0.3rem 0; }
 
-      .spiel-info { display: grid; gap: 0.35rem; padding: 0.5rem 0 0.7rem 2.8rem; font-size: 0.95rem; }
-      .si-zeile { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.6rem; line-height: 1.45; }
-      .si-k { color: #888; font-size: 0.85rem; padding-top: 0.1rem; }
-      .si-karte { display: inline-block; margin-top: 0.3rem; font-weight: 600; white-space: nowrap; }
-      .si-zeile .si-karte { margin-left: 0; display: block; width: fit-content; }
-      .team-knopf.si-gegner { justify-self: start; margin-top: 0.3rem; font-weight: 600; color: var(--link); border-bottom: 0; }
-      .team-knopf.si-gegner:hover { text-decoration: underline; }
-      @media (max-width: 600px) { .spiel-info { padding-left: 0.3rem; } .si-zeile { grid-template-columns: 4.6rem 1fr; } }
-
       .erwartet { border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.9rem; margin: 0 0 1rem; }
       .erwartet .ew-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; margin: 0 0 0.3rem; }
       .erwartet .bretter { margin: 0.2rem 0 0.4rem; }
-      .erwartet td.ew-brett { width: 4.2rem; white-space: nowrap; color: #888; font-size: 0.85rem; }
       .erwartet p.klein { margin: 0.3rem 0 0; }
+      .erwartet td.prep { white-space: nowrap; width: 1%; text-align: left; padding-left: 0; }
+      .erwartet td.prep a.vorb:first-child { margin-left: 0; }
+      .erwartet .varianten { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+      .erwartet td.name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 11rem; }
+      .erwartet .fuer { white-space: normal; }
 
       .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.7rem; margin-top: 0.6rem; }
       .team-knopf.g-kachel { display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-start; border: 1px solid var(--border);
