@@ -8,20 +8,6 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-08-19-afk-6-mmm-runde-3-bei-sg-schwabing-muenchen-nord-5-afk-6@
- sg-afk
-DTSTAMP:20261208T000000Z
-DTSTART:20261208T183000Z
-DTEND:20261208T213000Z
-SUMMARY:AFK 6: MMM Runde 3 – bei SG Schwabing München Nord 5
-LOCATION:ASZ Milbertshofen\, Schleißheimerstr. 378\, 80909 München\, barr
- ierefrei
-DESCRIPTION:Auswärts bei SG Schwabing München Nord 5\nhttps://sgaschheimf
- eldkirchenkirchheim.github.io/schachverein-website/afk-6.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-18-ganztag-weihnachtsblitz-afk-6@sg-afk
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218
