@@ -361,6 +361,7 @@
    44.3070739,
    21.4835512
   ],
+  "Banská Bystrica, Stredná Spojená škola Kremnička 10, Slowakei": null,
   "Bar Residencial Aljarasol. Bda residencial Aljarasol, 41927 Mairena del Aljarafe, Spanien": [
    37.3394051,
    -6.0626308
@@ -992,6 +993,7 @@
   ],
   "Club Ajedrez V Centenario. Avenida Baunatal, 18, anexo. Sanse, Spanien": null,
   "Club Natación Helios, Spanien": null,
+  "Club de Ajedrez Círculo Mercantil de Castellón, Spanien": null,
   "Club de Ajedrez Ibi. Calle Vicente Aleixandre nº 19-15, 03440 Ibi., Spanien": [
    38.6212945,
    -0.5760814
@@ -1501,6 +1503,10 @@
   ],
   "GDC Casquilhos - R. Sousa Martins, Portugal": null,
   "GEMLİK BELEDİYESİ 11 EYLÜL DÜĞÜN SALONU, Türkei": null,
+  "GEVA, Escaldes-Engordany, Andorra": [
+   42.486196,
+   1.6037711
+  ],
   "GSB Nilüfer Gençlik Merkezi, Türkei": null,
   "GX Alekhine, Portugal": null,
   "Gallions Primary School, England": [
@@ -1680,6 +1686,7 @@
    44.1164187,
    15.23155
   ],
+  "Gymnázium Nad Alejí, Nad Alejí 1952, Praha 6 - Petřiny, Tschechien": null,
   "Gyula, Hotel Hőforrás, Ungarn": [
    47.452953,
    21.4058154
@@ -1888,6 +1895,10 @@
    -2.6273264
   ],
   "Hotel Bali - Benidorm (Alicante - SPAIN), Spanien": null,
+  "Hotel Belassi, Sládkovičova 46, Bojnice, Slowakei": [
+   48.7799591,
+   18.5821986
+  ],
   "Hotel Beograd, Istocno Sarajevo, Bosnien": [
    43.8184367,
    18.3562351
@@ -1907,6 +1918,10 @@
    14.4755307
   ],
   "Hotel Drim Struga www.drim.com.mk, Nordmazedonien": null,
+  "Hotel Fantastico, Arpadova 1, Senta, Serbien": [
+   45.9312407,
+   20.0901597
+  ],
   "Hotel Fantastico, Arpadova 1, Senta, Ungarn": [
    47.9678151,
    19.2865515
@@ -2221,6 +2236,10 @@
    47.4652508,
    9.047905
   ],
+  "Kapfenberg, Österreich": [
+   47.4405481,
+   15.2901669
+  ],
   "Karlsruhe, Deutschland": [
    49.0068705,
    8.4034195
@@ -2251,6 +2270,10 @@
    54.8982139,
    23.9044817
   ],
+  "Kauno sporto mokykla „Gaja“, Partizanų g. 180, Kaunas, Litauen": [
+   54.8982139,
+   23.9044817
+  ],
   "Kavala, Griechenland": [
    40.9369224,
    24.4122766
@@ -2259,6 +2282,10 @@
   "Kelheim, Deutschland": [
    48.91849,
    11.8722777
+  ],
+  "Kelkheim, Deutschland": [
+   50.1344038,
+   8.4531845
   ],
   "Kelmės SC, J. Janonio 11 F-1, Kelmė, Litauen": [
    55.6294679,
@@ -2554,6 +2581,14 @@
    35.1779884,
    33.3547741
   ],
+  "Legionowo, Polen": [
+   52.3952285,
+   20.9308309
+  ],
+  "Leiria, Portugal": [
+   39.7437902,
+   -8.8071119
+  ],
   "Levice, Slowakei": [
    48.2163194,
    18.6000869
@@ -2620,6 +2655,10 @@
    -3.0362628
   ],
   "Local Clubs, Griechenland": null,
+  "London Mindsports Centre 21 Dalling Road, Hammersmith, London W6 0JD, England": [
+   51.4936381,
+   -0.2350354
+  ],
   "London Mindsports Centre, 21 Dalling Rd, London W6 0JD, England": [
    51.4936381,
    -0.2350354
@@ -2718,6 +2757,7 @@
    44.4224552,
    21.9359228
   ],
+  "Makarenkova 98, 080 06 Ľubotice (Domčekovo), Slowakei": null,
   "Makedonska Kamenica, Motel Merak, Nordmazedonien": null,
   "Makrinitsas 3, Athina, 115 22, Griechenland": [
    37.991085,
@@ -3045,6 +3085,10 @@
    16.3564905
   ],
   "Osnovna škola Dušan Radović - Niš, Serbien": null,
+  "Osnovna škola Lepoglava, Kroatien": [
+   46.2071802,
+   16.0471095
+  ],
   "Ostrava, Tschechien": [
    49.8354045,
    18.292978
@@ -3079,6 +3123,7 @@
    27.586879
   ],
   "PAMUKKALE SATRANÇ SALONU, Türkei": null,
+  "PATIO DEL CORTIJO PARQUE DEL ALAMILLO SEVILLA, Spanien": null,
   "PEÑA BETICA  DE LOS PALACIOS Y VFCA. EN PLAZA DE ESPAÑA, 4, Spanien": [
    28.5249212,
    -16.1532628
@@ -3254,6 +3299,10 @@
    46.1073314,
    11.1127985
   ],
+  "Pilviškiai, Litauen": [
+   54.7178243,
+   23.2266231
+  ],
   "Pirching 80, 8200 Hofstätten an der Raab, Volksschule, Österreich": [
    47.0752214,
    15.7479752
@@ -3352,6 +3401,10 @@
    45.7872735,
    14.1593063
   ],
+  "Potsdam, Deutschland": [
+   52.4009309,
+   13.0591397
+  ],
   "Potsdam-Babelsberg, Deutschland": [
    52.3914035,
    13.0929636
@@ -3423,6 +3476,7 @@
   ],
   "Pühajärve SPA & Holiday Resort, Estland": null,
   "Quartel dos Bombeiros Voluntários de Lagoa, Portugal": null,
+  "Qusar İSFA Sporting Şahmat Məktəbi, Aserbaidschan": null,
   "Qusar Şəhəri İSFA Sporting Şahmat Məktəbi, Aserbaidschan": null,
   "ROMA, Italien": [
    41.8933203,
@@ -3440,6 +3494,10 @@
   "Rapperswil-Jona, Schweiz": [
    47.229817,
    8.8597003
+  ],
+  "Rasthaus Simon, Unterschützen 39, 7400 Unterschützen, Österreich": [
+   47.3203492,
+   16.2023143
   ],
   "Rathausfestsaal Haid/Ansfelden, Hauptplatz 40, 4053 Haid, Österreich": [
    48.2432425,
@@ -3686,6 +3744,10 @@
    15.1574182
   ],
   "SVK - rozne, Slowakei": null,
+  "Sachsen/Anhalt, Magdeburg, Deutschland": [
+   52.1404047,
+   11.6187224
+  ],
   "Sala El Cachorro. C/ Procurador, 19. Sevilla., Spanien": [
    37.415528,
    -5.9674627
@@ -3773,8 +3835,10 @@
   "Sc. Gim. \"Radu Selejean\" Sibiu, Rumänien": null,
   "Sc. Gim. Nr.21 Sibiu, Rumänien": null,
   "Sc. Gim. „Grigore Antipa” Botosani, Rumänien": null,
+  "Sc.Gim. \"Samuel Micu\" Sadu, Rumänien": null,
   "Sc.Gim.\"I.L.Caragiale\" Sibiu, Rumänien": null,
   "Sc.Gim.\"Radu Selejean\" Sibiu, Rumänien": null,
+  "Sc.Gim.Nr.2 Cisnadie, Rumänien": null,
   "Sc.Gim.Nr.21 Sibiu, Rumänien": null,
   "Scandic Hotel Continental, Vasagatan 22, Schweden": [
    59.3309676,
@@ -3875,6 +3939,10 @@
    22.2812533
   ],
   "Sighetu Marmației, Colegiul Național Pedagogic „Regele Ferdinand”, Rumänien": null,
+  "Sincan Spor Kompleksi, Türkei": [
+   39.9843091,
+   32.5754764
+  ],
   "Skjólbrekka Mývatn, Island": null,
   "Skolas 6, Baloži, Lettland": [
    56.8780085,
@@ -3993,9 +4061,17 @@
    48.0136418,
    16.2941055
   ],
+  "Stara Lubovna, Slowakei": [
+   49.3001533,
+   20.6889231
+  ],
   "Stari Zednik, kafana, Serbien": [
    44.8176725,
    20.4525602
+  ],
+  "Starogard Gdanski, Polen": [
+   53.9671805,
+   18.532113
   ],
   "Stará jedáleň, Pekná cesta 4/A, Bratislava, Slowakei": [
    48.1435026,
@@ -4110,6 +4186,10 @@
    46.4171344,
    20.3196068
   ],
+  "Szeged, Római Irodaház, Római körút 21., Ungarn": [
+   46.2609397,
+   20.1612636
+  ],
   "Szeged, Ungarn": [
    46.2546312,
    20.1486016
@@ -4133,6 +4213,7 @@
    17.020948
   ],
   "TEPLICE CHESS CLUB, Masarykova 1233/82, 415 01 Teplice (1. patro), Tschechien": null,
+  "TEPLICE CHESS CLUB, Masarykova 1233/82, 415 01 Teplice 1 (1. patro), Tschechien": null,
   "TEPLICE CHESS CLUB, Masarykova 1233/82, 415 01 Teplice, Tschechien": [
    50.6344149,
    13.8421305
@@ -4605,6 +4686,10 @@
    50.1002742,
    14.419699
   ],
+  "Volkshochschule Amstetten, Anzengruberstraße 3, Österreich": [
+   48.2089603,
+   16.2403976
+  ],
   "Voutes - Heraklion, Griechenland": [
    35.2652376,
    25.0566873
@@ -4785,6 +4870,10 @@
    35.1420631,
    33.3718851
   ],
+  "Zaragoza, Spanien": [
+   41.6915847,
+   -0.9101268
+  ],
   "Zastávka, Tschechien": [
    49.1885443,
    16.365508
@@ -4855,6 +4944,7 @@
    14.2747738
   ],
   "sahovski klub - stara charshija, Nordmazedonien": null,
+  "sportski aerodrom Malo Konjari, Nordmazedonien": null,
   "«Melina Merkouri» Hall, Ano Liosia Town Hall, Municipality of Fyli, Athens, Griechenland": [
    37.9755648,
    23.7348324
@@ -4932,6 +5022,10 @@
    52.1408441,
    22.2073273
   ],
+  "Županja, Kroatien": [
+   45.0723677,
+   18.694355
+  ],
   "Županja, Multikulturni centar, Kroatien": null,
   "Žďár nad Sázavou, Tschechien": [
    49.5629014,
@@ -4957,6 +5051,7 @@
    38.0736082,
    23.8082244
   ],
+  "Αίθουσα ΣΑΣΚ, Γεωργίου Παπασιδέρη 13 – Πεζόδρομος Κεντρικής Πλατείας, Griechenland": null,
   "Αιθ.Εκδηλ. Πειραϊκού Συνδέσμου 'Βαρώνου Κίμωνος Ράλλη', Καραΐσκου 104, Πειραιάς, Griechenland": [
    37.9431594,
    23.6470593
@@ -5081,6 +5176,10 @@
    51.5567163,
    30.6121981
   ],
+  "Долина, Ukraine": [
+   48.9782308,
+   23.9789588
+  ],
   "Етрополе, хотел Етрополия, Bulgarien": [
    42.8331149,
    23.995994
@@ -5115,6 +5214,10 @@
   "Кривий Ріг, Ukraine": [
    47.9102734,
    33.3917703
+  ],
+  "Кућа Милановића - Бања Лука, Bosnien": [
+   44.7731642,
+   17.1935526
   ],
   "Лозница, Serbien": [
    44.5309221,
@@ -5195,6 +5298,10 @@
    42.6736396,
    23.3487209
   ],
+  "София, ул. Розова долина 13, Bulgarien": [
+   43.8416582,
+   25.9640142
+  ],
   "Софіївська Борщагівка, Ukraine": [
    50.41188,
    30.365957
@@ -5258,9 +5365,14 @@
    44.5125026,
    33.4959232
   ],
+  "м. Луцьк вул. Львівська, 75 на базі ЛНТУ, Ukraine": null,
   "м. Самбір, Самбірська гімназія №1, Ukraine": [
    49.5158145,
    23.2037559
+  ],
+  "м. Самбір, вул. Василя Стуса, 9, Ukraine": [
+   49.8404098,
+   24.0276998
   ],
   "м.Городенка, вул.вул. Височана - Ресторан «Merry Land», Ukraine": null,
   "м.Коломия, Ukraine": [
@@ -5315,6 +5427,7 @@
    39.7383027,
    45.390763
   ],
+  "Մերձավան երիտասարդության 35, Armenien": null,
   "Նոր Նորքի 6-րդ զանգ․, Լյուքսեմբուրգի 2-րդ նրբ․6/9, Armenien": null,
   "Նորք-Մարաշ Սարգիս Բաղդասարյան 128, Armenien": null,
   "Սարգիս Բաղդասարյան 128, Armenien": [
