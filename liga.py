@@ -50,13 +50,13 @@ EIGENER_NAME = "SG AFK {nr}"
 # Reiter auf der Team-Seite (Reihenfolge = Anzeige; Eintrag löschen = Reiter weg)
 REITER = [
     ("tabelle", "Tabelle"),
-    ("prognose", "Prognose"),        # Simulation Saisonende (prognose.py), nur laufende Saison
-    ("spieltage", "Spieltage"),
+    ("aufstellung", "Aufstellung"),  # Meldeliste mit Ergebnissen je Runde (ohne Meldeliste: Spielerstatistik)
     ("spiele", "Unsere Spiele"),
     ("partien", "Partien"),          # nur wenn Partien hochgeladen sind (Ligamanager), siehe partien.py
-    ("aufstellung", "Aufstellung"),  # Meldeliste mit Ergebnissen je Runde (ohne Meldeliste: Spielerstatistik)
     ("gegner", "Gegner"),            # alle Mannschaften der Liga als Kacheln -> Team-Fenster (Kader, Spiellokal, Prognose)
+    ("spieltage", "Spieltage"),
     ("verlauf", "Verlauf"),
+    ("prognose", "Prognose"),        # Simulation Saisonende (prognose.py), nur laufende Saison
     # ("saisons", "Saisons"),        # früher: Platz aller Saisons – jetzt in der Geschichte (Link unter den Saison-Knöpfen)
     ("rechner", "Tabellenrechner"),  # nicht in abgeschlossenen Saisons
 ]
