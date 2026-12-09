@@ -694,7 +694,7 @@ def paarungen_html(d, runde):
         if m.get("sf"):
             erg = "–"
         elif m["gesp"]:
-            erg = f'{zahl(m["bh"])} : {zahl(m["bg"])}'
+            erg = f'{zahl(m["bh"])} : {zahl(m["bg"])}{gespielt_am(m)}'
         else:
             erg = termin_kurz(m)
         zeile = (f'<span class="p-h">{esc(name_von(d, m["h"]))}</span><span class="p-e">{erg}</span>'
@@ -762,6 +762,17 @@ def reiter_spieltage(d):
 
 
 WT_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+
+
+def gespielt_am(m):
+    """Unter dem Ergebnis klein: 'Di 08.12. 19:30' (ohne Datum vom Bezirk: nichts)."""
+    dt = m.get("dt") or ""
+    try:
+        t = datetime.strptime(dt[:10], "%Y-%m-%d")
+    except ValueError:
+        return ""
+    uhr = f" {dt[11:16]}" if len(dt) >= 16 else ""
+    return f'<span class="p-am">{WT_KURZ[t.weekday()]} {t.day:02d}.{t.month:02d}.{uhr}</span>'
 
 
 def termin_kurz(m):
@@ -1165,6 +1176,7 @@ STYLES = """<style>
       .kal-abo a { font-weight: 600; }
       .p-termin { display: inline-block; font-weight: normal; font-size: 0.88rem; line-height: 1.25; color: var(--muted, #888); }
       .p-uhr { display: block; font-size: 0.8rem; }
+      .p-am { display: block; font-weight: normal; font-size: 0.78rem; color: var(--muted, #888); white-space: nowrap; }
       .p-g { text-align: right; }
       .paar .bretter { margin: 0.2rem 0 0.6rem; }
       .bretter td.rechts { text-align: right; }
