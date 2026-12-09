@@ -46,6 +46,10 @@ jobs:
     needs: pruefen
     if: needs.pruefen.outputs.los == 'true'
     runs-on: ubuntu-latest
+    # Deutsche Zeit für alle Datumsrechnungen im Build (date.today() usw.); sonst wäre
+    # um 0:23 Uhr in GitHubs UTC-Uhr noch "gestern" (z. B. Spieltage-Reiter am Montag)
+    env:
+      TZ: Europe/Berlin
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
