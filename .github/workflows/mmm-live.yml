@@ -11,7 +11,8 @@ name: MMM live
 
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    # nicht zur vollen Stunde: da ist GitHub überlastet und verschiebt oder verschluckt Läufe
+    - cron: '7,27,47 * * * *'
   workflow_dispatch:
 
 concurrency:
