@@ -1,6 +1,10 @@
 {
  "orte": {
   "05-120 Legionowo ul.Bolesława Chrobrego 50B, Polen": null,
+  "070 309 92 82., Aserbaidschan": [
+   40.3936294,
+   47.7872508
+  ],
   "10 Tirgonu street, Victory pub, Riga, Lettland": [
    56.9493977,
    24.1051846
@@ -65,6 +69,10 @@
   "4200 Hajdúszoboszló, Ungarn": [
    47.457894,
    21.3333937
+  ],
+  "4775 Taufkirchen/Pram, Österreich": [
+   48.4120247,
+   13.5271971
   ],
   "4ο Δημοτικό σχολείο Καλυβίων, Griechenland": null,
   "6800 Hódmezővásárhely, Dr. Rapcsák András utca 1, Ungarn": [
@@ -188,6 +196,10 @@
    6.2170496
   ],
   "Apatin, Trg Nikola Tesle 7, Serbien": null,
+  "Arad, Rumänien": [
+   46.1753793,
+   21.3196342
+  ],
   "Armenia, Yerevan, Tigran Mech 40, Armenien": null,
   "Aschacher Veranstaltungszentrum, Bahnhofstraße 6, 4082 Aschach/Donau, Österreich": [
    48.3620058,
@@ -260,6 +272,10 @@
    19.3823009
   ],
   "BAŞAKŞEHİR GENÇLİK VE SPOR TESİSLERİ SALON 2, Türkei": null,
+  "BCoT, Worting Road, Basingstoke, Hampshire, RG21 8TN, England": [
+   51.2643488,
+   -1.0970253
+  ],
   "BEYOĞLU BELEDİYESİ BEYOĞLU BİLİM MERKEZİ, Türkei": null,
   "BIBLIOTECA FELIPE GONZALEZ MARQUEZ C/ TORNEO S/N, Spanien": null,
   "BINZ Ifa Hotel, Deutschland": null,
@@ -525,6 +541,7 @@
    39.9182439,
    -8.6287074
   ],
+  "Bonn-Bads Godesberg, Deutschland": null,
   "Bordeaux, Frankreich": [
    44.841225,
    -0.5800364
@@ -784,6 +801,10 @@
   "Capriolo, Italien": [
    45.6378533,
    9.9322305
+  ],
+  "Carrer de Sant Antoni, 10, 03740 Gata de Gorgos, Alacant, Spanien": [
+   38.7733109,
+   0.0853293
   ],
   "Cartagena, Spanien": [
    37.6155018,
@@ -1077,6 +1098,10 @@
    52.6285576,
    1.2923954
   ],
+  "Coín (Málaga), Spanien": [
+   36.6612396,
+   -4.5535637
+  ],
   "Cremona, Italien": [
    45.2208641,
    10.037038
@@ -1119,6 +1144,14 @@
   "DVD Gračec, Zagrebačka ulica 29, Kroatien": [
    43.5077049,
    16.4426256
+  ],
+  "Damarri kalea, 1  Hondarribia (Gipuzkoa), Spanien": [
+   43.361517,
+   -1.7909673
+  ],
+  "Dambovita Mall, Targoviste, Rumänien": [
+   44.9115087,
+   25.463762
   ],
   "De Spil, Molenkrite 169, Sneek, Niederlande": [
    53.033548,
@@ -1196,6 +1229,10 @@
    18.9109364
   ],
   "Dom kultúry Považské Podhradie, Slowakei": null,
+  "Dom kultúry v Čadci, Matičné námestie 1434/11, 022 01 Čadca, Slowakei": [
+   49.4444491,
+   18.7856619
+  ],
   "Dom za odrasla invalidna lica, Autoput 18, Zemun, Serbien": [
    44.8444,
    20.4123996
@@ -1279,6 +1316,10 @@
    39.0793845,
    26.8887293
   ],
+  "Dům techniky Pardubice, Tschechien": [
+   50.0370903,
+   15.7768088
+  ],
   "EA Hotel Populus, U Staré Cihelny 2182/11, 130 00 Praha 3 – Žižkov, Česko, Tschechien": [
    48.9730176,
    14.5043262
@@ -1345,6 +1386,10 @@
    43.2790466,
    -1.9524202
   ],
+  "Escola Básica Fernando Caldeira, Portugal": [
+   40.5799044,
+   -8.4484807
+  ],
   "Escola EB 2, 3 Arnoso, Portugal": [
    38.7558924,
    -9.1365895
@@ -1406,6 +1451,10 @@
   "FSEGA Cluj-Napoca, Strada Teodor Mihali nr. 58-60, Cluj-Napoca, Rumänien": [
    46.769379,
    23.5899542
+  ],
+  "FSEGA Str Teodor Mihali 58-60 Cluj Napoca, Rumänien": [
+   46.7730106,
+   23.6207408
   ],
   "FSEGA, Str T Mihali 58-60 Cluj-Napoca, Rumänien": null,
   "FSEGA, Str Teodor Mihali 58-60 Cluj Napoca, Rumänien": [
@@ -1509,6 +1558,10 @@
   ],
   "GSB Nilüfer Gençlik Merkezi, Türkei": null,
   "GX Alekhine, Portugal": null,
+  "Galaxias Chess Club, Vas. Olgas 285, P.O. 54655, Thessaloniki, Griechenland": [
+   40.6403167,
+   22.9352716
+  ],
   "Gallions Primary School, England": [
    51.5134131,
    0.0690267
@@ -1907,6 +1960,10 @@
    44.4361414,
    26.102684
   ],
+  "Hotel CARO, Sala Mihai Eminescu, Bd.Barbu Vacarescu, nr.164A, sect. 2, Bucuresti, Rumänien": [
+   44.4361414,
+   26.102684
+  ],
   "Hotel Capsis Astoria****, Griechenland": [
    35.3384587,
    25.1363801
@@ -2089,6 +2146,7 @@
    41.2309244,
    -8.6217088
   ],
+  "Instituto Português do Desporto e Juventude - Rua da PSP 1 FARO, Portugal": null,
   "Ipolyi Közművelődési Központ - Törökszentmiklós, Pánthy Endre út 2-6, 5200, Ungarn": [
    47.179034,
    20.4430418
@@ -2171,6 +2229,10 @@
    14.474285
   ],
   "Jídelna ZŠ Kollárova 2596/4 Prostějov, Tschechien": null,
+  "Jāņa sēta 1, Krogs Runcis, Lettland": [
+   56.9479593,
+   24.110966
+  ],
   "Jēkabpils iela 19A, Rīga, Lettland": [
    56.9446868,
    24.1398706
@@ -2349,6 +2411,10 @@
   ],
   "Klimtschiff, Atterseerundfahrt, Österreich": null,
   "Klub sportu a kultury - Vlčnov, Tschechien": null,
+  "Klubovna Lesní 16, Poštorná, Tschechien": [
+   48.7386437,
+   16.8596587
+  ],
   "Klubovna SK Prostějov, Tschechien": null,
   "Klubovna ŠACHklub Tábor, Světlogorská 2771, 390 05 Tábor, Tschechien": [
    49.3900178,
@@ -2569,6 +2635,10 @@
    38.6251939,
    -9.032261
   ],
+  "Las Palmas, Gran Canaria, Spanien": [
+   28.0744336,
+   -15.4513642
+  ],
   "Latvijas dzelzceļa vēstures muzejs (Uzvaras bulvāris 2A, Rīga, LV-1048), Lettland": [
    56.9493977,
    24.1051846
@@ -2699,6 +2769,7 @@
    37.9604272,
    23.7018739
   ],
+  "Lykourgou 50, Kallithra, Griechenland": null,
   "Lymm High School, England": [
    53.3782147,
    -2.458511
@@ -2889,6 +2960,7 @@
    11.5753822
   ],
   "Multimedijalna sala UCG - Podgorica, Montenegro": null,
+  "Multimedijalna sala Univerzitetskog sportskog centra u Podgorici, Montenegro": null,
   "Municipal Cultural Center Ilektra Apostolou Kountouriotou 18 & Neotitos, Griechenland": null,
   "Museo Mercantile - Via dei Portici 6 - Bolzano - Italia, Italien": null,
   "Museum of Tolerance, Jerusalem, Israel": [
@@ -2920,6 +2992,10 @@
    48.1371079,
    11.5753822
   ],
+  "Mārupes Mūzikas un mākslas skola, Mazcenu aleja 39, Jaunmārupe, Lettland": [
+   56.8817771,
+   23.9349295
+  ],
   "Mārupes Valsts ģimnāzija, Lettland": [
    56.919577,
    24.0366805
@@ -2949,6 +3025,10 @@
   "Napoli, Italien": [
    40.8358846,
    14.2487679
+  ],
+  "Naucno tehnoloski park Podgorica, Montenegro": [
+   42.4442702,
+   19.2411553
   ],
   "Nave Polivalente DE HUERCAL-OVERA (ALMERÍA), Spanien": null,
   "Naves de Envidarte (Montilla), Spanien": null,
@@ -3123,6 +3203,7 @@
    27.586879
   ],
   "PAMUKKALE SATRANÇ SALONU, Türkei": null,
+  "PASYDY BUILDING LEMESOS, Zypern": null,
   "PATIO DEL CORTIJO PARQUE DEL ALAMILLO SEVILLA, Spanien": null,
   "PEÑA BETICA  DE LOS PALACIOS Y VFCA. EN PLAZA DE ESPAÑA, 4, Spanien": [
    28.5249212,
@@ -3134,9 +3215,14 @@
   ],
   "Pabellón Deportivo El Sequet, Spanien": null,
   "Pabellón Deportivo Municipal Rafael Machado Villar. Armilla (Granada), Spanien": null,
+  "Pabellón José María Cagigal, Spanien": null,
   "Pabellón Multiusos de Miralbueno (Camino del Pilón 143, 50011, Zaragoza), Spanien": [
    41.6915847,
    -0.9101268
+  ],
+  "Pabellón Municipal de Deportes, C/ Aguas del Hospital s/n, MOTRIL, GRANADA, Spanien": [
+   37.1734995,
+   -3.5995337
   ],
   "Pabellón Polideportivo Universitario, C/ Pedro Cerbuna, 12 Zaragoza, Spanien": [
    41.6312111,
@@ -3158,6 +3244,14 @@
   "Palacio de Ferias y Congresos Alcalde Francisco Jódar Alonso. Lorca, Murcia, Spanien": [
    37.9347521,
    -1.1131029
+  ],
+  "Palatul Szeki, str. Regele Ferdinand, nr. 37, Cluj-Napoca, Rumänien": [
+   46.769379,
+   23.5899542
+  ],
+  "Palatul Szeki, str. Regele Ferdinand, nr. 37, et. 2, Cluj-Napoca, Rumänien": [
+   46.769379,
+   23.5899542
   ],
   "Palau d'esports Miguel Buigues André, 14, 03730 Xàbia, Alicante, Spanien": [
    38.7825511,
@@ -3323,6 +3417,10 @@
    49.8847449,
    36.0666511
   ],
+  "Pivdennoukrainsk, Ukraine": [
+   47.824269,
+   31.1786814
+  ],
   "Pizzarte - Aveiro, Portugal": [
    40.6443152,
    -8.6454456
@@ -3462,6 +3560,7 @@
    24.1051846
   ],
   "Prostorije SK SahArt, Subotica, ul.Bose Milicevica 1 (kod stanice0, Serbien": null,
+  "Prostorije kluba, Osijek Gundulićeva 5 / 3. kat, Kroatien": null,
   "Prostorije ŠK Brda i ŠK Mornar Šimićeva 52 SPLIT, Kroatien": null,
   "Prostorije šahovskog kluba \"GAMBIT\" Banjaluka - ul. Slobodana Kusturića 18, Bosnien": null,
   "Public Library Neas Magnisias, P.O. 57008, Ionia - Thessaloniki, Griechenland": null,
@@ -3706,6 +3805,7 @@
    48.7910947,
    8.4857686
   ],
+  "SABRİ ÜLKER ANADOLU İMAM HATİP LİSESİ SPOR SALONU - SULTANGAZİ, Türkei": null,
   "SALA DE SPORT SANANDREI, Rumänien": null,
   "SALA DE SPORT SÂNANDREI, Rumänien": null,
   "SARIYER BELEDİYESİ ANA BİNASI, Türkei": null,
@@ -3909,6 +4009,10 @@
    -1.12959
   ],
   "Shevchenko 34, Armenien": [
+   40.1570136,
+   44.483239
+  ],
+  "Shevchenko 34, Yerevan, Armenien": [
    40.1570136,
    44.483239
   ],
@@ -4202,6 +4306,10 @@
    53.0117503,
    17.7439402
   ],
+  "Székesfehérvár, Ungarn": [
+   47.1910169,
+   18.410811
+  ],
   "Sála obecného domu, Osloboditeľov 535, Belá nad Cirochou, Slowakei": [
    48.974421,
    22.1072708
@@ -4316,6 +4424,10 @@
   "The Christie Hall, Elton Road, PE8 6JS, England": [
    52.5758673,
    -0.411526
+  ],
+  "The Guildford Institute, Ward Street, Guildford, Surrey, GU1 4LH, England": [
+   51.2371871,
+   -0.5724434
   ],
   "The International School of Paphos, Zypern": [
    34.7999293,
@@ -4484,6 +4596,10 @@
    53.197032,
    9.9764964
   ],
+  "Universidad de Almeria, Spanien": [
+   36.8298118,
+   -2.405707
+  ],
   "Universitatea „Ștefan Cel Mare” din Suceava, Atrium, Corp E, Rumänien": [
    44.4324057,
    26.051927
@@ -4508,6 +4624,7 @@
    51.5776737,
    -0.3216808
   ],
+  "UĞUR MUMCU ANADOLU YAKASI ÇOK AMAÇLI SPOR SALONU, Türkei": null,
   "Uğur Okulları Turgutreis Kampüsü - Akçaalan, Türkei": null,
   "Užupio kavinė, Užupio g. 2, Vilnius, Litauen": [
    54.6805282,
@@ -4810,6 +4927,10 @@
    40.1912114,
    44.5260765
   ],
+  "ZARAGOZA.  CAFETERIA DRUNK.  C/ Castelar, 18 (Barrio de San José), Spanien": [
+   42.1364505,
+   -0.4141732
+  ],
   "ZARAGOZA.  ZARAGOZA CAMPING OCÉANO ATLÁNTICO, Spanien": null,
   "ZS MERCURY, Bratislava, Slowakei": [
    48.1435026,
@@ -4892,6 +5013,7 @@
    19.6875723
   ],
   "Zonguldak Borsa İstanbul Anadolu Lisesi Kapalı Spor Salonu, Türkei": null,
+  "Základná škola Zákopčie, U Fľašíka 957, 023 11 Zákopčie, okr. Čadca, Slowakei": null,
   "Základní škola, Metelkovo nám. 968, Teplice, Tschechien": [
    50.6406644,
    13.8244461
@@ -4904,6 +5026,10 @@
    49.9140046,
    17.0360593
   ],
+  "ZŠ Jílovská, Praha 4, Tschechien": [
+   50.0254052,
+   14.4303181
+  ],
   "ZŠ Móra Kóczána Čiližská Radvaň, Slowakei": null,
   "ZŠ Tbiliská 4, Bratislava, Slowakei": [
    48.1435026,
@@ -4914,6 +5040,7 @@
    48.9685014,
    14.4728527
   ],
+  "alle Wien (Schachhaus), Österreich": null,
   "budova SPŠei, Kratochvílova 7, Tschechien": [
    49.8391509,
    18.2937288
@@ -4939,12 +5066,17 @@
    14.6587234
   ],
   "mun. Chisinau, str. V.Lupu 14, SSS N7, Moldau": null,
+  "online, Slowakei": [
+   48.6991496,
+   21.2688321
+  ],
   "or.Chisinau, Scoala municipala de sah, str.Sciusev, 111, Moldau": [
    49.6061775,
    14.2747738
   ],
   "sahovski klub - stara charshija, Nordmazedonien": null,
   "sportski aerodrom Malo Konjari, Nordmazedonien": null,
+  "str. Regele Ferdinand, nr. 37, Cluj-Napoca (Palatul Szeki), Rumänien": null,
   "«Melina Merkouri» Hall, Ano Liosia Town Hall, Municipality of Fyli, Athens, Griechenland": [
    37.9755648,
    23.7348324
@@ -5366,6 +5498,7 @@
    33.4959232
   ],
   "м. Луцьк вул. Львівська, 75 на базі ЛНТУ, Ukraine": null,
+  "м. Львів, вул. Фредра 1, Ukraine": null,
   "м. Самбір, Самбірська гімназія №1, Ukraine": [
    49.5158145,
    23.2037559
@@ -5373,6 +5506,10 @@
   "м. Самбір, вул. Василя Стуса, 9, Ukraine": [
    49.8404098,
    24.0276998
+  ],
+  "м. Сміла, Черкаська область, Ukraine": [
+   49.1761989,
+   31.9028793
   ],
   "м.Городенка, вул.вул. Височана - Ресторан «Merry Land», Ukraine": null,
   "м.Коломия, Ukraine": [
@@ -5404,6 +5541,10 @@
   "Աբովյան, Armenien": [
    40.2714761,
    44.6333951
+  ],
+  "Արտաշատ, Armenien": [
+   39.9566633,
+   44.5471007
   ],
   "Գլոբալ Բրիջ Կրթահամալիր, Armenien": null,
   "Եղեգնաձոր, Armenien": [
@@ -5442,6 +5583,10 @@
    40.8112384,
    44.4851821
   ],
+  "Ք. Տաշիր, Armenien": [
+   40.1678587,
+   44.5131322
+  ],
   "քաղաք Մասիս, Armenien": null,
   "ք․ Երևան, Շևչենկո 34, Armenien": [
    40.1570136,
@@ -5467,6 +5612,10 @@
   "חיפה, Israel": [
    32.8191218,
    34.9983856
+  ],
+  "מודיעין, Israel": [
+   31.9085744,
+   35.0069297
   ],
   "გორის მუნიციპალიტეტის სპორტის განვითარების სააგენტო, Georgien": null,
   "ზუგდიდის I საჯარო სკოლა, Georgien": null,
