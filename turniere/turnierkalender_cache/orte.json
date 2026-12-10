@@ -622,6 +622,10 @@
    49.2299689,
    16.6455573
   ],
+  "Brno, Společenské centrum Bystrc, Odbojářská 1127/2, Tschechien": [
+   49.223068,
+   16.5297859
+  ],
   "Brühl, Deutschland": [
    50.8291313,
    6.9037057
@@ -1461,6 +1465,7 @@
    46.7731347,
    23.6208098
   ],
+  "FSEGA, Strada Teodor Mihali, nr. 58–60 Cluj Napoca, Rumänien": null,
   "FSEGA, Strada Teodor Mihasli 58-60, Cluj Napoca, Rumänien": [
    46.769379,
    23.5899542
@@ -1468,6 +1473,10 @@
   "Facultatea de Teologie Ortodoxa, Strada Oituz Nr.4, Timisoara, Timis, Rumänien": [
    45.63984,
    21.2599292
+  ],
+  "Facultatea de Teologie Ortodoxa, Strada Sf.Ecaterina Nr.2-4, Bucuresti, Rumänien": [
+   44.4361414,
+   26.102684
   ],
   "Fakulteta za elektrotehniko, Tržaška cesta 25, 1000, Ljubljana, Slowenien": [
    46.0446317,
@@ -2434,6 +2443,10 @@
    47.0830503,
    15.4788487
   ],
+  "Komenda, Slowenien": [
+   46.2070474,
+   14.5377769
+  ],
   "Kongress- und Theaterhaus Bad Ischl, Österreich": [
    47.7113628,
    13.6188148
@@ -2829,6 +2842,10 @@
    21.9359228
   ],
   "Makarenkova 98, 080 06 Ľubotice (Domčekovo), Slowakei": null,
+  "Makarska, Kroatien": [
+   43.2939756,
+   17.020242
+  ],
   "Makedonska Kamenica, Motel Merak, Nordmazedonien": null,
   "Makrinitsas 3, Athina, 115 22, Griechenland": [
    37.991085,
@@ -3033,6 +3050,10 @@
   "Nave Polivalente DE HUERCAL-OVERA (ALMERÍA), Spanien": null,
   "Naves de Envidarte (Montilla), Spanien": null,
   "Naxçıvan Şəhər Şahmat Mərkəzi, Aserbaidschan": null,
+  "Naxçıvan, Aserbaidschan": [
+   39.2078884,
+   45.4116946
+  ],
   "Nazilli Esat Ergüler Spor Tesisleri, Türkei": null,
   "Neubrandenburg, Deutschland": [
    53.5574458,
@@ -3453,6 +3474,10 @@
    50.3812615,
    -4.1326843
   ],
+  "Plymouth Chess Club, 1 Moor View Terrace, Plymouth, PL4 7EB, England": [
+   50.3812615,
+   -4.1326843
+  ],
   "Plzeň, Tschechien": [
    49.7477415,
    13.3775249
@@ -3582,6 +3607,10 @@
    12.4829321
   ],
   "RTV Novi Sad - Kamenički put 45 Petrovaradin, Serbien": null,
+  "Radebeul, Deutschland": [
+   51.0999765,
+   13.6767995
+  ],
   "Ramstein-Miesenbach, Deutschland": [
    49.4518819,
    7.5543118
@@ -5552,6 +5581,10 @@
    45.3302273
   ],
   "Երևան, Կոմիաս 37, Armenien": null,
+  "Երևան, Կոմիտաս 37, Armenien": [
+   40.2072756,
+   44.5101449
+  ],
   "Երևան, Շիրազի 4/6, Armenien": [
    40.2017202,
    44.4637455
