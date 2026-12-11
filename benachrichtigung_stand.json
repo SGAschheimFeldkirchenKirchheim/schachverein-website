@@ -1069,6 +1069,12 @@
 "mannschaft": "AFK 4",
 "text": "Runde 3 bei SK Tarrasch 1945 München 5"
 },
+"AFK 4|16|4": {
+"ergebnis": "5 : 1",
+"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-4.html",
+"mannschaft": "AFK 4",
+"text": "Runde 4 gegen TSV Solln 4"
+},
 "AFK 5|16|1": {
 "ergebnis": "4 : 2",
 "link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-5.html",
@@ -1154,7 +1160,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-11T22:50",
+"stand": "2026-12-11T23:36",
 "termine": {
 "2026-12-11|AFK 1": {
 "datum": "2026-12-11",
