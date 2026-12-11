@@ -923,23 +923,37 @@ def spiel_datum(m):
 
 def reiter_spiele(d):
     teile = []
+    # aktueller Tabellenplatz des Gegners (erst wenn schon gespielt wurde)
+    platz = {r["tlnr"]: r["platz"] for r in d.get("tabelle") or []} if d.get("aktuelle_runde") else {}
     for m in eigene_spiele(d):
         if m.get("sf"):
             teile.append(f'<div class="spiel"><span class="rd">R{m["r"]}</span><span class="ha"></span>{spiel_datum(m)}<span class="geg">{KEIN_TEAM}</span></div>')
             continue
         heim, gegner, mein, sein, art = sicht(d, m)
         dwz = m.get("dg" if heim else "dh")
-        info = f'<span class="dwz">Ø {dwz}</span>' if dwz else ""
         gegner_nr = m["g"] if heim else m["h"]
+        teile_info = []
+        if gegner_nr in platz:
+            teile_info.append(f'{platz[gegner_nr]}. Platz')
+        if dwz:
+            teile_info.append(f'Ø {dwz}')
+        info = f'<span class="dwz">{" · ".join(teile_info)}</span>' if teile_info else ""
         name = (team_knopf(d, gegner_nr) if not m["gesp"] and not d.get("archiv") else esc(gegner))
         kopf = (f'<span class="rd">R{m["r"]}</span><span class="ha">{"H" if heim else "A"}</span>{spiel_datum(m)}'
                 f'<span class="geg">{name}{info}</span>{ergebnis_badge(art, mein, sein)}')
         details = bretter_html(d, m) if m["gesp"] else ""
         teile.append(f'<details class="spiel"><summary>{kopf}</summary>{details}</details>' if details
                      else f'<div class="spiel">{kopf}</div>')
+    wir = []
+    if d.get("eigen") in platz:
+        wir.append(f'{platz[d["eigen"]]}. Platz')
+    w = dwz_schnitt(d, d.get("eigen"))
+    if w:
+        wir.append(f"Ø {w}")
+    wir_html = (f'<p class="wir-zeile">Wir ({esc(d["kurz"])}): <strong>{" · ".join(wir)}</strong></p>' if wir else "")
     return (kalender_link(d) + '<p class="klein">Gespieltes Spiel antippen = Bretter. Bei offenen Spielen den Gegner '
             'antippen = Spiellokal, Kader und voraussichtliche Aufstellung.</p>'
-            + "".join(teile))
+            + wir_html + "".join(teile))
 
 
 # Kalender-Abo (die .ics-Dateien schreibt build_site.py aus den Terminen; mit Gegner, Uhrzeit und Spiellokal)
@@ -1418,6 +1432,7 @@ STYLES = """<style>
       .erwartet .ew-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; margin: 0 0 0.3rem; }
       .erwartet .bretter { margin: 0.2rem 0 0.4rem; }
       .erwartet p.klein { margin: 0.3rem 0 0; }
+      .wir-zeile { margin: 0.2rem 0 0.4rem; font-size: 0.92rem; }
       .erwartet td.prep { white-space: nowrap; width: 1%; text-align: left; padding-left: 0; }
       .erwartet td.prep a.vorb:first-child { margin-left: 0; }
       .erwartet .varianten { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
