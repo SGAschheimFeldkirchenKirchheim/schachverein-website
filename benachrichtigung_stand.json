@@ -1045,6 +1045,12 @@
 "mannschaft": "AFK 3",
 "text": "Runde 3 gegen Schachfreunde München 3"
 },
+"AFK 3|16|4": {
+"ergebnis": "6 : 1",
+"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-3.html",
+"mannschaft": "AFK 3",
+"text": "Runde 4 bei SK München Südost 3"
+},
 "AFK 4|16|1": {
 "ergebnis": "4,5 : 1,5",
 "link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-4.html",
@@ -1148,7 +1154,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-11T22:36",
+"stand": "2026-12-11T22:50",
 "termine": {
 "2026-12-11|AFK 1": {
 "datum": "2026-12-11",
