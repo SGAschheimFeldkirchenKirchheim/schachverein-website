@@ -8,18 +8,6 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-11-19-afk-5-mmm-runde-4-vs-tsv-forstenried-2-afk-5@sg-afk
-DTSTAMP:20261211T000000Z
-DTSTART:20261211T183000Z
-DTEND:20261211T213000Z
-SUMMARY:AFK 5: MMM Runde 4 – vs. TSV Forstenried 2
-LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen TSV Forstenried 2\nhttps://sgaschheimfeldkirche
- nkirchheim.github.io/schachverein-website/afk-5.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-18-ganztag-weihnachtsblitz-afk-5@sg-afk
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218

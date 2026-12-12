@@ -8,19 +8,6 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-11-19-afk-1-mmm-runde-4-vs-sk-tarrasch-1945-muenchen-2-afk-1@sg
- -afk
-DTSTAMP:20261211T000000Z
-DTSTART:20261211T183000Z
-DTEND:20261211T213000Z
-SUMMARY:AFK 1: MMM Runde 4 – vs. SK Tarrasch 1945 München 2
-LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen SK Tarrasch 1945 München 2\nhttps://sgaschheim
- feldkirchenkirchheim.github.io/schachverein-website/afk-1.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-18-ganztag-weihnachtsblitz-afk-1@sg-afk
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218

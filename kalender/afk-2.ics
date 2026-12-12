@@ -8,18 +8,6 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-11-19-afk-2-mmm-runde-4-bei-msa-zugzwang-82-4-afk-2@sg-afk
-DTSTAMP:20261211T000000Z
-DTSTART:20261211T183000Z
-DTEND:20261211T213000Z
-SUMMARY:AFK 2: MMM Runde 4 – bei MSA Zugzwang 82 4
-LOCATION:ASZ Westend\, Tulbeckstr. 31\, 80339 München
-DESCRIPTION:Auswärts bei MSA Zugzwang 82 4\nhttps://sgaschheimfeldkirchenk
- irchheim.github.io/schachverein-website/afk-2.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
-END:VEVENT
-BEGIN:VEVENT
 UID:2026-12-18-ganztag-weihnachtsblitz-afk-2@sg-afk
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20261218
