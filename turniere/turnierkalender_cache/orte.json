@@ -18,6 +18,10 @@
    19.0524285
   ],
   "1123 Bp. Alkostás utca 48. Magyar Testnevelési és Sporttudományi Egyetem, Ungarn": null,
+  "1123 Budapest, Akotás utca 48., Ungarn": [
+   47.4934272,
+   19.0249292
+  ],
   "1123 Budapest, Alkotás utca 48. Magyar Testnevelési és Sporttudományi Egyetem, Ungarn": [
    47.4934272,
    19.0249292
@@ -150,6 +154,10 @@
    64.148172,
    -21.9635294
   ],
+  "Afula, Israel": [
+   32.6075587,
+   35.2890861
+  ],
   "Agamemnonos 4 (2nd floor), Cholargos, 155 61, Athens, Griechenland": [
    37.9755648,
    23.7348324
@@ -231,6 +239,10 @@
   "Ataşehir Mustafa Saffet Kültür Merkezi, Türkei": [
    40.9958302,
    29.081368
+  ],
+  "Athenry, Irland": [
+   53.3014222,
+   -8.7488683
   ],
   "Atomis Hotel Munich Airport by Mercure, Freisinger Straße 80, Oberding, 85445, G, Deutschland": [
    47.7429716,
@@ -516,6 +528,10 @@
    49.0227157,
    20.7970117
   ],
+  "Bildungszentrum Ruden, Obermitterdorf 50, 9113 Ruden, Österreich": [
+   46.6618756,
+   14.7729691
+  ],
   "Billerbeck, Deutschland": [
    51.9773625,
    7.290923
@@ -548,6 +564,7 @@
    49.0792229,
    13.1082414
   ],
+  "Bodrogkeresztur, Faluhaz - Kossuth u. 85., Ungarn": null,
   "Bolton Ukrainain Club, England": null,
   "Bolton Ukrainian Club, Castle St, Bolton, England": [
    53.5782863,
@@ -760,6 +777,7 @@
    39.4593043,
    -0.3638668
   ],
+  "CASA DEL AJEDREZ DE SEVILLA, Spanien": null,
   "CASA DEL PUEBLO DE PUENTE GENIL ( Calle paseo Antonio Fernández Fosforito, Spanien": null,
   "CCD São João da Madeira - Rua Macau, Portugal": null,
   "CEIP BLAS INFANTE, Spanien": [
@@ -816,6 +834,10 @@
    44.4145001,
    26.102929
   ],
+  "Calea Severinului 61, Craiova 200769, Rumänien": [
+   44.3293115,
+   23.7710571
+  ],
   "Calle La Gasca, 23. Zaragoza, Spanien": [
    41.2851837,
    -1.2751857
@@ -863,6 +885,7 @@
    36.4191096,
    -6.1460683
   ],
+  "Casa do Estudante da Universidade de Aveiro, Portugal": null,
   "Casa pepe, Spanien": [
    40.4054052,
    -3.7017888
@@ -918,6 +941,7 @@
    53.9916167,
    -1.5298379
   ],
+  "Centar za mlade \"dr. ing. Dino Škrapić, MBA\", Pusta ulica 18 u Rovinju, Kroatien": null,
   "Centre Cívic de Calonge (Carrer de Rafael Adrover nº2), Spanien": null,
   "Centro Carmen Jimenez, La Zubia (Granada, Spain), Spanien": [
    40.4237276,
@@ -2953,6 +2977,10 @@
    47.5096402,
    19.0472596
   ],
+  "Mainaschaff, Deutschland": [
+   49.981916,
+   9.0857089
+  ],
   "Mainz, Deutschland": [
    49.9995205,
    8.2736253
@@ -3021,6 +3049,7 @@
    46.7672814,
    14.3576981
   ],
+  "Megali Leschi - Great Club (Kyprou Street, no 12, next to Town Hall), Griechenland": null,
   "Mehrzweckhalle Gratwein; Schulgasse 10, 8112 Gratwein-Straßengel, Österreich": [
    47.1227895,
    15.292362
@@ -3094,6 +3123,10 @@
   "Mostar, Bosnien": [
    43.3435855,
    17.8076584
+  ],
+  "Mostviertel, Österreich": [
+   48.0592707,
+   15.1703858
   ],
   "Motel\"Aladin\"G.Koprivna Cazin, Bosnien": null,
   "Muenchen, Deutschland": [
@@ -3325,6 +3358,10 @@
   "Osnovna škola Lepoglava, Kroatien": [
    46.2071802,
    16.0471095
+  ],
+  "Osterburg, Deutschland": [
+   52.7807187,
+   11.7032663
   ],
   "Ostrava, Tschechien": [
    49.8354045,
@@ -3775,6 +3812,10 @@
   "Rathausplatz 1, 9400 Wolfsberg, Österreich": [
    46.8524299,
    14.8380721
+  ],
+  "Rda. Paseo Viejo 1, Lucena, Spanien": [
+   37.4122378,
+   -4.4758954
   ],
   "Rebstock Wil GmbH, Toggenburgerstrasse 54, 9500 Wil, Schweiz": [
    47.4652644,
@@ -4270,6 +4311,10 @@
   ],
   "Sonnenbergsaal Nüziders, Schulgasse 12, 6714 Nüziderrs, Österreich": null,
   "Soure (CIS), Portugal": null,
+  "Spartaka iela 2, Tukums, Lettland": [
+   56.9730064,
+   23.1578892
+  ],
   "Spetson 81B, Athina 11362, Griechenland": [
    38.0002411,
    23.7413758
@@ -4541,6 +4586,7 @@
    28.6882402
   ],
   "TSF ANKARA SATRANÇ MERKEZİ, Türkei": null,
+  "TSF Atatürk Satranç Merkezi, Türkei": null,
   "TSV Steppach, Neusäß, Deutschland": [
    48.3710252,
    10.8140456
@@ -4625,6 +4671,7 @@
    34.7999293,
    32.4506315
   ],
+  "The MIck Jagger Centre, England": null,
   "The Mytchett Centre, 140 Mytchett Rd, Mytchett, Camberley GU16 6AA, England": [
    51.3392845,
    -0.7460981
@@ -4659,6 +4706,14 @@
   "Tilburg, Niederlande": [
    51.5856185,
    5.0660616
+  ],
+  "Tiraspol, Moldau": [
+   46.8371103,
+   29.6109989
+  ],
+  "Tirol, Österreich": [
+   47.223193,
+   11.5261028
   ],
   "Tivoli (Rome), Italien": [
    41.960922,
@@ -4784,6 +4839,7 @@
    19.23019
   ],
   "Ul. Ivan Agovski br.6 - Skopje, Nordmazedonien": null,
+  "Ulica  Cara Lazara 105 Sid, Serbien": null,
   "Uljma, Serbien": [
    45.0421647,
    21.1577974
@@ -5483,6 +5539,10 @@
   ],
   "ΟΙΚΙΑ ΜΑΝΟΥ ΧΑΤΖΙΔΑΚΙ, Griechenland": null,
   "ΠΑΝΑΧΑΪΚΟΝ ΠΛΑΤΕΙΑ ΥΨΗΛΩΝ ΑΛΩΝΙΩΝ ΠΑΤΡΑ, Griechenland": null,
+  "Πάρκο της Ειρήνης, Πανεπιστήμιο Πατρών, Griechenland": [
+   38.3668365,
+   21.4780494
+  ],
   "Παπάφθ 22, Θεςςαλονίκθ 54639, Griechenland": null,
   "Πνευματικό Κέντρο Μεγαλόπολης \"Ο Πολύβιος\", Griechenland": null,
   "Πρότυπα Εκπαιδευτήρια Θεσ/νίκης | Ελαιώνων 24, Πυλαία, Griechenland": [
@@ -5663,6 +5723,7 @@
    42.64169,
    26.2634283
   ],
+  "София Парк-хотел Москва, Bulgarien": null,
   "София, Парк-хотел Москва, Bulgarien": [
    42.6736396,
    23.3487209
@@ -5706,6 +5767,10 @@
   "Шептицький, Ukraine": [
    50.3968986,
    24.2291158
+  ],
+  "вул. Кавалерідзе, 15, Ukraine": [
+   50.5832762,
+   34.4926022
   ],
   "вул.Роксоляни, 35, Ukraine": [
    49.8295176,
