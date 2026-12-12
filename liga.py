@@ -847,9 +847,8 @@ def reiter_tabelle(d):
 
 
 def start_runde(d, runden, heute=None):
-    """Welche Runde der Reiter "Spieltage" zuerst zeigt – wie auf der Startseite: die Spielwoche beginnt am Montag.
-    Gezeigt wird die letzte Runde, deren Woche schon begonnen hat (also ab Montag die anstehende Runde,
-    davor das Ergebnis der vorigen). Ohne Termine vom Bezirk: die zuletzt gespielte Runde."""
+    """Welche Runde der Reiter "Spieltage" zuerst zeigt: die letzte Runde, deren Spielwoche (ab Montag) begonnen hat.
+    Sind dort schon alle Ergebnisse gemeldet, die nächste Runde. Ohne Termine vom Bezirk: die zuletzt gespielte Runde."""
     heute = heute or date.today()
     montag = heute - timedelta(days=heute.weekday())
     beste = None
@@ -863,7 +862,16 @@ def start_runde(d, runden, heute=None):
                     pass
         if tage and min(tage) - timedelta(days=min(tage).weekday()) <= montag:
             beste = r
-    return beste or d.get("aktuelle_runde") or 1
+    beste = beste or d.get("aktuelle_runde") or 1
+    # Sind in dieser Runde schon alle Ergebnisse da, gleich die nächste zeigen
+    while beste < runden and runde_komplett(d, beste):
+        beste += 1
+    return beste
+
+
+def runde_komplett(d, r):
+    spiele = [m for m in d["matches"] if m["r"] == r and not m.get("sf")]
+    return bool(spiele) and all(m["gesp"] for m in spiele)
 
 
 def reiter_spieltage(d):
