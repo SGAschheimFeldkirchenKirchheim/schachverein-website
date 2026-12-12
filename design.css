@@ -1006,3 +1006,10 @@ span.uf-rz { cursor: default; }
 .ta-rang-liste li.ich .ta-rang-name { font-weight: 700; }
 .ta-rang-info, .ta-rang-leer, .ta-rang-gast { font-size: .85rem; color: var(--muted); margin: .6rem 0 0; }
 .ta-rang-gast + .kt-btn { margin-top: .6rem; }
+
+/* Verwaltung: Box "MMM live" */
+.kt-mmm { margin: -.6rem 0 1.4rem; }
+.kt-mmm-tl { margin: .5rem 0 0 .35rem; border-left: 2px solid var(--border, #ccc); padding-left: .9rem; }
+.kt-mmm-tl > div { position: relative; padding: .25rem 0; font-size: .92rem; }
+.kt-mmm-tl > div::before { content: ""; position: absolute; left: -1.27rem; top: .6rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--muted, #999); }
+.kt-mmm-tl > div.jetzt::before { background: #2f9a5c; }

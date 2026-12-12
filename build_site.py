@@ -3615,5 +3615,11 @@ if __name__ == "__main__":
     benachrichtigung.melden(alle_termin_eintraege(), read_ausfall(), ALLE_BERICHTE, ausschreibungen_eintraege(), teams,
                             SITE_URL, spieler.slug, liga.seite_datei,
                             lambda ev: konten._post({"typ": "n_ereignisse", "s": konten._schluessel(), "ereignisse": ev}) if konten._schluessel() else None)
+    # Verwaltung: Box "MMM live" (offene Spiele; welches gerade abgefragt wird, rechnet die Verwaltung selbst)
+    try:
+        import mmm_faellig
+        mmm_faellig.status_schreiben("mmm_offen.json")
+    except Exception as e:
+        print(f"mmm_offen.json nicht geschrieben: {e}")
     build_sitemap()   # zuletzt, damit alle erzeugten Seiten enthalten sind
     print("Build erfolgreich abgeschlossen!")

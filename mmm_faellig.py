@@ -26,15 +26,18 @@ ORDNER = Path(__file__).resolve().parent / "mannschaften"
 # -----------------------------------
 
 
-def faellig(jetzt):
-    if NACHT[0] <= jetzt.hour < NACHT[1]:
-        return {}
-    aus = {}
+def _ligen():
     for datei in sorted(ORDNER.glob("*.json")):
         try:
-            d = json.loads(datei.read_text(encoding="utf-8"))
+            yield datei, json.loads(datei.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
+
+
+def offene_spiele():
+    """Alle Paarungen ohne Ergebnis mit Termin: (key, kurz, Runde, Beginn, Heim, Gast)."""
+    for datei, d in _ligen():
+        namen = d.get("teams") or {}
         for m in d.get("matches", []):
             if m.get("gesp") or m.get("sf") or not m.get("dt"):
                 continue
@@ -42,9 +45,30 @@ def faellig(jetzt):
                 beginn = datetime.strptime(m["dt"][:16], "%Y-%m-%dT%H:%M")
             except ValueError:
                 continue
-            if beginn + timedelta(hours=NACH_STUNDEN) <= jetzt <= beginn + timedelta(days=MAX_TAGE):
-                aus.setdefault(d.get("key") or datei.stem, []).append(f"R{m.get('r')} {m['dt'][:16]}")
+            yield (d.get("key") or datei.stem, d.get("kurz") or datei.stem, m.get("r"), beginn,
+                   namen.get(str(m["h"]), str(m["h"])), namen.get(str(m["g"]), str(m["g"])))
+
+
+def faellig(jetzt):
+    if NACHT[0] <= jetzt.hour < NACHT[1]:
+        return {}
+    aus = {}
+    for key, kurz, r, beginn, heim, gast in offene_spiele():
+        if beginn + timedelta(hours=NACH_STUNDEN) <= jetzt <= beginn + timedelta(days=MAX_TAGE):
+            wt = "Mo Di Mi Do Fr Sa So".split()[beginn.weekday()]
+            aus.setdefault(key, []).append(f"{kurz} R{r}: {heim} – {gast} ({wt} {beginn:%d.%m. %H:%M})")
     return aus
+
+
+def status_schreiben(pfad, jetzt=None):
+    """Für die Admin-Box in der Verwaltung: offene Spiele + Einstellungen (der Browser rechnet selbst, was gerade läuft)."""
+    jetzt = jetzt or datetime.now(ZoneInfo("Europe/Berlin")).replace(tzinfo=None)
+    spiele = [{"kurz": kurz, "r": r, "dt": f"{beginn:%Y-%m-%dT%H:%M}", "h": heim, "g": gast}
+              for _, kurz, r, beginn, heim, gast in offene_spiele()
+              if beginn + timedelta(days=MAX_TAGE) >= jetzt]
+    spiele.sort(key=lambda x: x["dt"])
+    daten = {"nach_stunden": NACH_STUNDEN, "nacht": list(NACHT), "max_tage": MAX_TAGE, "spiele": spiele}
+    Path(pfad).write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
 
 
 if __name__ == "__main__":
@@ -52,7 +76,9 @@ if __name__ == "__main__":
              else datetime.now(ZoneInfo("Europe/Berlin")).replace(tzinfo=None))
     offen = faellig(jetzt)
     for key, spiele in offen.items():
-        print(f"{key}: {len(spiele)} Ergebnis(se) offen – {', '.join(sorted(set(spiele)))}")
+        print(f"{key}: {len(spiele)} Ergebnis(se) offen")
+        for sp in sorted(set(spiele)):
+            print(f"   {sp}")
     if not offen:
         print(f"{jetzt:%d.%m. %H:%M}: nichts fällig.")
     if os.getenv("GITHUB_OUTPUT"):
