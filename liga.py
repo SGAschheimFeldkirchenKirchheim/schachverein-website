@@ -70,7 +70,8 @@ EXTRA_KARTEN = [
 
 # Bretter: DWZ hinter dem Namen anzeigen; Namen anklicken
 DWZ_AN_BRETTERN = True          # False = keine DWZ an den Brettern
-GEGNER_VERLINKEN = True         # Gegner -> Spielerseite beim Schachbezirk (neuer Tab)
+GEGNER_VERLINKEN = True         # Gegner -> eigene Spielerkarte (spielerkarten/<liga>.json vom Tabellenrechner)
+KARTEN_ORDNER = "spielerkarten"
 SPIELER_SEITEN = set()          # setzt build_site.py (eigene Spieler mit Spielerseite)
 WURZEL = ""                     # Weg zur Website-Wurzel; build_site.py setzt "../../" für Archivseiten
 VEREIN_INDEX = {}               # build_site.py: Mannschaften der aktuellen Saison nach Verein (Prognose)
@@ -478,8 +479,7 @@ def aufstellung_tabelle(d, tlnr):
             name = spieler_html(k["name"], None, None, True) + fest_html(d, tlnr, k["name"])
             letzte = f'<td>{sum(1 for x in rs.values() if x["e"])}/{len(runden)}</td>' if runden else "<td>–</td>"
         else:
-            name = (f'<a class="sp-link" href="{esc(k["url"])}" target="_blank" rel="noopener">{esc(k["name"])}</a>'
-                    if k.get("url") else esc(k["name"])) + vorbereitung_html(k) + fest_html(d, tlnr, k["name"])
+            name = karten_knopf(esc(k["name"]), k.get("url")) + vorbereitung_html(k) + fest_html(d, tlnr, k["name"])
             letzte = f'<td>{chance_html(p[k["name"]], k["name"] in neu)}</td>' if k["name"] in p else "<td></td>"
         titel = f'<span class="titel">{esc(k["titel"])}</span> ' if k.get("titel") else ""
         cls = ' class="ersatz"' if k.get("ersatz") else ""
@@ -785,6 +785,87 @@ def aufstellungen_dialog(d):
     </script>"""
 
 
+def spielerkarte_dialog(d):
+    """Dialog + Skript: Spielerkarte eines fremden Spielers (Daten aus spielerkarten/<liga>.json, erst beim Klick geladen)."""
+    if not _KARTEN:
+        return ""
+    url = f'{WURZEL}{KARTEN_ORDNER}/{d.get("liga")}.json'
+    return f"""
+    <dialog class="sp-karte-dlg" aria-label="Spielerkarte" data-url="{esc(url)}"
+      data-vorb="{esc(VORBEREITUNG_URL or "")}" data-db="{esc(DATENBANK_URL or "")}">
+      <form method="dialog"><button class="auf-zu" aria-label="Schließen">✕</button></form>
+      <div class="sp-karte-inhalt"></div>
+    </dialog>
+    <script>
+    (function () {{
+      var dlg = document.querySelector(".sp-karte-dlg");
+      if (!dlg || !dlg.showModal) return;
+      var box = dlg.querySelector(".sp-karte-inhalt"), DATEN = null, laedt = null;
+      var VORB = dlg.dataset.vorb, DB = dlg.dataset.db, DBJS = {json.dumps(DATENBANK_JS)};
+      var EN = document.documentElement.lang === "en";
+      var T = EN ? {{ sp: "Plays for", keine: "No games this season yet.", br: "Bd.", fest: "Locked for", hoeher: "× in higher teams",
+                     ab: "locked for {{t}} from the {{n}}. game", lm: "from the BSB league manager (matched by name)", partien: "Games", r: "Rd." }}
+                 : {{ sp: "Spielt für", keine: "Diese Saison noch keine Einsätze.", br: "Br.", fest: "Festgespielt für", hoeher: "× in höheren Mannschaften",
+                     ab: "ab dem {{n}}. Einsatz festgespielt für {{t}}", lm: "aus dem Ligamanager des BSB (nach Name zugeordnet)", partien: "Partien", r: "R" }};
+      function esc(s) {{ return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {{ return {{"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}}[c]; }}); }}
+      function teil(x) {{ return encodeURIComponent(String(x).trim().toLowerCase().replace(/\\s+/g, "-")); }}
+      function prep(k) {{
+        var roh = k.roh || "", nach, vor;
+        if (roh.indexOf(",") >= 0) {{ nach = roh.slice(0, roh.indexOf(",")); vor = roh.slice(roh.indexOf(",") + 1); }}
+        else {{ var p = k.n.trim().split(" "); nach = p.pop(); vor = p.join(" "); }}
+        var h = "";
+        if (VORB && nach.trim()) h += '<a class="vorb" href="' + esc(VORB.replace("{{nach}}", teil(nach)).replace("{{vor}}", teil(vor.trim().split(/\\s+/)[0] || ""))) +
+          '" target="_blank" rel="noopener">♞ ' + T.partien + "</a>";
+        if (DB) h += ' <a class="vorb vorb-db" href="' + esc(DB) + '" target="_blank" rel="noopener" data-name="' + esc((vor.trim() + " " + nach.trim()).trim()) +
+          '" onclick="' + esc(DBJS) + '">DB</a>';
+        return h;
+      }}
+      function zeichnen(pid) {{
+        var k = DATEN && DATEN[pid];
+        if (!k) {{ box.innerHTML = "<p>–</p>"; return; }}
+        var f = k.f, tag = "";
+        if (f) tag = f.gesperrt ? ' <span class="fest-tag gesperrt">' + (EN ? "locked" : "gesperrt") + "</span>"
+          : ' <span class="fest-tag' + (f.n >= f.g ? " knapp" : "") + '">' + f.n + (EN ? "× higher" : "× höher") + "</span>";
+        var teams = [], gesehen = {{}};
+        k.e.forEach(function (e) {{ var key = e[2] + "|" + e[1]; if (!gesehen[key]) {{ gesehen[key] = 1; teams.push(esc(e[2]) + ' <span class="klein">(' + esc(e[1]) + ")</span>"); }} }});
+        var h = "<h2>" + esc(k.n) + tag + '</h2><p class="klein">' + esc(k.t) + (k.dwz ? " · DWZ " + k.dwz : "") + "</p>";
+        if (teams.length) h += "<p><b>" + T.sp + ":</b> " + teams.join(", ") + "</p>";
+        if (k.e.length) {{
+          h += '<table class="bretter sp-karte-tab"><tbody>' + k.e.map(function (e) {{
+            var erg = e[6], cls = erg === "1" || erg === "+" ? "s" : erg === "0" || erg === "–" ? "n" : "r";
+            return "<tr" + (e[7] ? ' class="lm" title="' + esc(T.lm) + '"' : "") + "><td>" + T.r + e[0] + "</td>" +
+              '<td class="name">' + esc(e[2]) + '<br><span class="klein">' + esc(e[1]) + "</span></td>" +
+              "<td>" + T.br + " " + esc(e[3]) + "</td>" +
+              '<td class="name">' + esc(e[4]) + (e[5] ? ' <span class="dwz">' + e[5] + "</span>" : "") + "</td>" +
+              '<td><span class="sk-erg ' + cls + '">' + esc(erg) + "</span></td></tr>";
+          }}).join("") + "</tbody></table>";
+        }} else h += '<p class="klein">' + T.keine + "</p>";
+        if (f) {{
+          var wo = Object.keys(f.wo).map(function (x) {{ return esc(x) + " " + f.wo[x] + "×"; }}).join(", ");
+          h += '<p class="klein">' + (f.gesperrt ? "<b>" + T.fest + " " + esc(k.t) + "</b>: " : "") + f.n + T.hoeher + " (" + wo + ")" +
+            (f.gesperrt ? "" : " – " + T.ab.replace("{{n}}", f.g + 1).replace("{{t}}", esc(k.t))) + "</p>";
+        }}
+        h += '<p class="sp-karte-prep">' + prep(k) + "</p>";
+        box.innerHTML = h;
+      }}
+      function oeffnen(pid) {{
+        box.innerHTML = '<p class="klein">…</p>';
+        dlg.showModal();
+        if (DATEN) return zeichnen(pid);
+        laedt = laedt || fetch(dlg.dataset.url).then(function (r) {{ return r.json(); }});
+        laedt.then(function (j) {{ DATEN = j; zeichnen(pid); }}).catch(function () {{ box.innerHTML = '<p class="klein">Nicht geladen.</p>'; laedt = null; }});
+      }}
+      document.addEventListener("click", function (e) {{
+        var b = e.target.closest && e.target.closest(".sp-karte-knopf");
+        if (!b) return;
+        e.preventDefault(); e.stopPropagation();       // im aufklappbaren Spiel: nicht auf-/zuklappen
+        oeffnen(b.dataset.pid);
+      }}, true);
+      dlg.addEventListener("click", function (e) {{ if (e.target === dlg) dlg.close(); }});
+    }})();
+    </script>"""
+
+
 def auf_ab_legende(d):
     """Kleine Erklärung der Platzfarben (nur die Stufen, die in dieser Liga vorkommen)."""
     teile = [(d.get("auf"), "l-auf", "Aufstieg"), (d.get("auf_evtl"), "l-auf-evtl", "evtl. Aufstieg"),
@@ -798,14 +879,43 @@ def brett_felder(b):
     return (list(b) + [None] * 10)[:10]
 
 
+_KARTEN = set()      # Spieler-IDs mit Spielerkarte für die gerade gebaute Mannschaftsseite
+
+
+def karten_laden(d):
+    """IDs der Spielerkarten dieser Liga (leer im Archiv / ohne Datei)."""
+    global _KARTEN
+    _KARTEN = set()
+    if d.get("archiv") or not GEGNER_VERLINKEN:
+        return
+    try:
+        with open(os.path.join(KARTEN_ORDNER, f'{d.get("liga")}.json'), encoding="utf-8") as f:
+            _KARTEN = set(json.load(f))
+    except (OSError, ValueError):
+        pass
+
+
+def spieler_id(url):
+    m = re.search(r"zps=(\w+)&mglnr=(\d+)", url or "", re.I)
+    return f"{m.group(1)}-{m.group(2)}" if m else None
+
+
+def karten_knopf(text, url):
+    """Fremder Spieler: Knopf für die Spielerkarte (ohne Karte: nur Text, kein Link zum Bezirk)."""
+    pid = spieler_id(url)
+    if pid and pid in _KARTEN:
+        return f'<button type="button" class="sp-link sp-karte-knopf" data-pid="{pid}">{text}</button>'
+    return text
+
+
 def spieler_html(name, dwz, url, eigen, fett=False):
-    """Name (verlinkt: eigene -> Spielerseite, Gegner -> Bezirk) + DWZ klein dahinter."""
+    """Name (eigene -> Spielerseite, Gegner -> Spielerkarte) + DWZ klein dahinter."""
     text = f"<strong>{esc(name)}</strong>" if fett else esc(name)
     seite = spielerseiten.seite(name) if eigen else None
     if seite in SPIELER_SEITEN:
         text = f'<a class="sp-link" href="{esc(WURZEL + seite)}">{text}</a>'
-    elif url and GEGNER_VERLINKEN and name.strip().lower() not in spielerseiten.KEIN_SPIELER:
-        text = f'<a class="sp-link" href="{esc(url)}" target="_blank" rel="noopener">{text}</a>'
+    elif not eigen and name.strip().lower() not in spielerseiten.KEIN_SPIELER:
+        text = karten_knopf(text, url)
     if DWZ_AN_BRETTERN and dwz:
         text += f' <span class="dwz">{dwz}</span>'
     return text
@@ -1196,6 +1306,7 @@ REITER_FUNKTIONEN = {
 # ==========================================
 def team_seite(d):
     """Rückgabe: (Titel, Dateiname, content, styles, Beschreibung)"""
+    karten_laden(d)
     zeile = eigene_zeile(d)
     platz = f'Platz {zeile["platz"]} von {len(d["tabelle"])}' if zeile and d.get("aktuelle_runde") else ""
     reiter = [(key, titel, REITER_FUNKTIONEN[key](d)) for key, titel in REITER if key in REITER_FUNKTIONEN
@@ -1220,6 +1331,7 @@ def team_seite(d):
       Gewinnpartien; Gleichstand = geteilter Platz). {" · ".join(links)}
       {f"<br>Letzte Änderung: {stand_text(d.get('stand'))}" if d.get("stand") else ""}</p>
     {aufstellungen_dialog(d)}
+    {spielerkarte_dialog(d)}
     {TEAM_JS}{RECHNER_JS if "rechner" in [k for k, _, _ in reiter] else ""}
     """
     beschreibung = f"{d['kurz']} ({d.get('klasse', '')}): Tabelle, Spieltage, Ergebnisse und Statistik."
@@ -1506,6 +1618,20 @@ STYLES = """<style>
       .bretter.mit-prep td.prep a.vorb:first-child { margin-left: 0; }
       .spiel.naechst { border: 2px solid #e6a014; border-radius: 10px; padding-left: 0.4rem; padding-right: 0.4rem; margin: 0.2rem -0.4rem; }
       .naechst-marke { display: block; font-size: 0.68rem; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; color: #c98a0a; }
+      button.sp-link { background: none; border: 0; border-bottom: 1px dotted #999; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+      button.sp-link:hover { color: var(--link); border-bottom-color: var(--link); }
+      .sp-karte-dlg { width: min(640px, 96vw); max-height: 88vh; padding: 1rem 1.2rem 1.2rem; border: 1px solid var(--border); border-radius: 12px;
+        background: var(--surface, #fff); color: inherit; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+      .sp-karte-dlg::backdrop { background: rgba(0,0,0,0.45); }
+      .sp-karte-dlg h2 { margin: 0 2.2rem 0.2rem 0; font-size: 1.25rem; }
+      .sp-karte-dlg .klein { margin: 0.2rem 0 0.6rem; }
+      .sp-karte-tab td { vertical-align: top; }
+      .sp-karte-tab td:first-child, .sp-karte-tab td:nth-child(3) { white-space: nowrap; color: #888; font-size: 0.85rem; }
+      .sp-karte-tab tr.lm td { opacity: 0.75; font-style: italic; }
+      .sk-erg { display: inline-block; min-width: 1.8rem; text-align: center; border-radius: 6px; font-weight: bold; font-size: 0.85rem; padding: 0.05rem 0.3rem; }
+      .sk-erg.s { background: rgba(47,154,92,.2); color: #2f9a5c; } .sk-erg.n { background: rgba(200,50,50,.18); color: #d04444; }
+      .sk-erg.r { background: rgba(230,160,20,.2); color: #c98a0a; }
+      .sp-karte-prep a.vorb { font-size: 0.95rem; margin-right: 0.6rem; }
       .fest-tag { display: inline-block; font-size: 0.7rem; font-weight: bold; padding: 0 0.35rem; margin-left: 0.3rem;
         border-radius: 4px; background: rgba(128,128,128,.18); color: #888; white-space: nowrap; vertical-align: 0.1em; }
       .fest-tag.knapp { background: rgba(230,160,20,.2); color: #c98a0a; }
