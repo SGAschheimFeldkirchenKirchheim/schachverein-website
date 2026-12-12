@@ -1009,6 +1009,12 @@
 "mannschaft": "AFK 1",
 "text": "Runde 3 bei SC Sendling 1"
 },
+"AFK 1|16|4": {
+"ergebnis": "4 : 4",
+"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-1.html",
+"mannschaft": "AFK 1",
+"text": "Runde 4 gegen SK Tarrasch 1945 München 2"
+},
 "AFK 2|16|1": {
 "ergebnis": "5 : 3",
 "link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/afk-2.html",
@@ -1172,7 +1178,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-12T02:15",
+"stand": "2026-12-12T02:17",
 "termine": {
 "2026-12-12|Jugend": {
 "datum": "2026-12-12",
