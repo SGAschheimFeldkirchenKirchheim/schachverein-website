@@ -591,6 +591,45 @@
       return '<div class="kt-karte kt-antrag" data-tdatei="' + esc(t.datei) + '"><div><b>' + esc(t.name) + '</b><br><span class="kt-grau">' + zeile2 +
         (t.eingereicht ? "<br>eingereicht " + datumKurz(t.eingereicht) : "") + "</span></div>" + hinweis + knoepfe + "</div>";
     }
+    // Box "MMM live": worauf die Live-Abfrage der Ligaergebnisse gerade wartet (mmm_offen.json kommt vom Build)
+    var MMM = null;
+    function mmmLaden() {
+      MMM = "laedt";
+      fetch(PFAD + "mmm_offen.json?" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; }).then(function (j) {
+          MMM = j || { fehlt: true };
+          var el = box.querySelector(".kt-mmm"); if (el) el.innerHTML = mmmHtml();
+        });
+    }
+    function mmmHtml() {
+      if (!MMM) mmmLaden();
+      if (!MMM || MMM === "laedt") return '<b>MMM live</b> <span class="kt-grau">lädt …</span>';
+      if (MMM.fehlt) return '<b>MMM live</b> <span class="kt-grau">– Übersicht kommt mit dem nächsten Build</span>';
+      var jetzt = new Date(), H = 36e5, WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+      function dat(d, uhr) { return WT[d.getDay()] + " " + ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + (uhr ? " " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) : ""); }
+      function kurzName(n) { return esc(n); }
+      var laeuft = [], bald = [], spaeter = null;
+      (MMM.spiele || []).forEach(function (s) {
+        var b = new Date(s.dt), von = new Date(b.getTime() + MMM.nach_stunden * H), bis = new Date(b.getTime() + MMM.max_tage * 24 * H);
+        var x = { s: s, von: von, bis: bis };
+        if (von <= jetzt && jetzt <= bis) laeuft.push(x);
+        else if (von > jetzt && von - jetzt <= 7 * 24 * H) bald.push(x);
+        else if (von > jetzt && (!spaeter || von < spaeter.von)) spaeter = x;
+      });
+      function zeile(x, cls, wann) {
+        return '<div class="' + cls + '"><b>' + wann + "</b> · " + esc(x.s.kurz) + ": " + kurzName(x.s.h) + " – " + kurzName(x.s.g) + "</div>";
+      }
+      var nacht = jetzt.getHours() >= MMM.nacht[0] && jetzt.getHours() < MMM.nacht[1];
+      var kopf = laeuft.length ? '<span class="kt-gut">' + (nacht ? "Nachtpause bis " + MMM.nacht[1] + " Uhr" : "aktiv") + " (" + laeuft.length + (laeuft.length === 1 ? " Spiel" : " Spiele") + ")</span>"
+        : '<span class="kt-grau">ruht' + (!bald.length && spaeter ? " – nächstes Spiel: " + dat(spaeter.von, true) : "") + "</span>";
+      var h = "<b>MMM live</b> · " + kopf;
+      if (laeuft.length || bald.length) {
+        h += '<div class="kt-mmm-tl">' + laeuft.map(function (x) { return zeile(x, "jetzt", "jetzt") .replace("</div>", ' <span class="kt-grau">(bis ' + dat(x.bis) + ")</span></div>"); }).join("") +
+          bald.sort(function (x, y) { return x.von - y.von; }).map(function (x) { return zeile(x, "", dat(x.von, true)); }).join("") + "</div>";
+      }
+      return h + '<p class="kt-klein links" style="margin:.5rem 0 0">Fragt ' + MMM.nach_stunden + " h nach Spielbeginn alle 15 Min. beim Bezirk nach, nachts " +
+        MMM.nacht[0] + "–" + MMM.nacht[1] + " Uhr Pause, längstens " + MMM.max_tage + " Tage – danach nur noch der tägliche Abgleich.</p>";
+    }
     function tag(s) { return '<span class="kt-tag ' + s + '">' + { inhaber: "Inhaber", admin: "Admin", mitglied: "Mitglied" }[s] + "</span>"; }
     function datumKurz(iso) { var m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + "." + m[2] + "." + m[1] : esc(iso || ""); }
     function zeichnen() {
@@ -675,6 +714,7 @@
           (TURNIERE.kein ? "" : turnierTeil) + (LISTEN.kein ? "" : listenTeil) + (UMF.kein ? "" : umfTeil);
       } else
       box.innerHTML = '<p class="kt-unter">Angemeldet als <b>' + esc(a.ich) + "</b> " + tag(inh ? "inhaber" : "admin") + "</p>" +
+        '<div class="kt-karte kt-mmm">' + mmmHtml() + "</div>" +
         '<p class="kt-meldung" hidden></p>' +
         '<div class="kt-reiter" role="tablist">' + r("antraege", "Anträge", offen.length) + r("berichte", "Berichte", bOffen.length) +
         r("turniere", "Turniere", tOffen) + r("listen", "Listen") + r("terminfinder", "Terminfinder") +
