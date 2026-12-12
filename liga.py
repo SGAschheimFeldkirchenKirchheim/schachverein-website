@@ -53,7 +53,7 @@ REITER = [
     ("aufstellung", "Aufstellung"),  # Meldeliste mit Ergebnissen je Runde (ohne Meldeliste: Spielerstatistik)
     ("spiele", "Unsere Spiele"),
     ("partien", "Partien"),          # nur wenn Partien hochgeladen sind (Ligamanager), siehe partien.py
-    ("gegner", "Gegner"),            # alle Mannschaften der Liga als Kacheln -> Team-Fenster (Kader, Spiellokal, Prognose)
+    # ("gegner", "Gegner"),          # Kacheln aller Gegner – steckt jetzt in "Unsere Spiele" (Platz, Ø, Team-Fenster)
     ("spieltage", "Spieltage"),
     ("verlauf", "Verlauf"),
     ("prognose", "Prognose"),        # Simulation Saisonende (prognose.py), nur laufende Saison
@@ -932,6 +932,7 @@ def reiter_spiele(d):
     teile = []
     # aktueller Tabellenplatz des Gegners (erst wenn schon gespielt wurde)
     platz = {r["tlnr"]: r["platz"] for r in d.get("tabelle") or []} if d.get("aktuelle_runde") else {}
+    naechst = None if d.get("archiv") else naechstes_spiel(d)
     for m in eigene_spiele(d):
         if m.get("sf"):
             teile.append(f'<div class="spiel"><span class="rd">R{m["r"]}</span><span class="ha"></span>{spiel_datum(m)}<span class="geg">{KEIN_TEAM}</span></div>')
@@ -949,8 +950,11 @@ def reiter_spiele(d):
         kopf = (f'<span class="rd">R{m["r"]}</span><span class="ha">{"H" if heim else "A"}</span>{spiel_datum(m)}'
                 f'<span class="geg">{name}{info}</span>{ergebnis_badge(art, mein, sein)}')
         details = bretter_html(d, m) if m["gesp"] else ""
-        teile.append(f'<details class="spiel"><summary>{kopf}</summary>{details}</details>' if details
-                     else f'<div class="spiel">{kopf}</div>')
+        if m is naechst:
+            kopf = kopf.replace('<span class="geg">', '<span class="geg"><span class="naechst-marke">Nächstes Spiel</span>', 1)
+        cls = "spiel naechst" if m is naechst else "spiel"
+        teile.append(f'<details class="{cls}"><summary>{kopf}</summary>{details}</details>' if details
+                     else f'<div class="{cls}">{kopf}</div>')
     wir = []
     if d.get("eigen") in platz:
         wir.append(f'{platz[d["eigen"]]}. Platz')
@@ -1441,6 +1445,8 @@ STYLES = """<style>
       .erwartet p.klein { margin: 0.3rem 0 0; }
       .bretter.mit-prep td.prep { white-space: nowrap; width: 1%; padding-left: 0.2rem; }
       .bretter.mit-prep td.prep a.vorb:first-child { margin-left: 0; }
+      .spiel.naechst { border: 2px solid #e6a014; border-radius: 10px; padding-left: 0.4rem; padding-right: 0.4rem; margin: 0.2rem -0.4rem; }
+      .naechst-marke { display: block; font-size: 0.68rem; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; color: #c98a0a; }
       .wir-zeile { margin: 0.2rem 0 0.4rem; font-size: 0.92rem; }
       .erwartet td.prep { white-space: nowrap; width: 1%; text-align: left; padding-left: 0; }
       .erwartet td.prep a.vorb:first-child { margin-left: 0; }
