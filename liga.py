@@ -722,7 +722,8 @@ def aufstellungen_dialog(d):
       var dlg = document.querySelector(".auf-dialog");
       if (!dlg || !dlg.showModal) return;
       document.querySelectorAll(".team-knopf").forEach(function (b) {{
-        b.addEventListener("click", function () {{
+        b.addEventListener("click", function (e) {{
+          e.preventDefault(); e.stopPropagation();   // im aufklappbaren Spiel: nicht auf-/zuklappen
           dlg.querySelectorAll(".auf-block").forEach(function (x) {{ x.hidden = x.dataset.tlnr !== b.dataset.tlnr; }});
           dlg.showModal();
           dlg.scrollTop = 0;
@@ -763,10 +764,15 @@ def bretter_html(d, m):
     if not m.get("bretter"):
         return ""
     heim = m["h"] == d["eigen"]
+    # ♞/DB beim Gegner (Daten aus seiner Meldeliste, sonst nur der Name)
+    gegner_kader = {k["name"]: k for k in kader_von(d, m["g"] if heim else m["h"])}
     zeilen = []
     for b in m["bretter"]:
         brett, sp_h, sp_g, art, h, g, dh, dg, uh, ug = brett_felder(b)
         eigen, gegner = (sp_h, sp_g) if heim else (sp_g, sp_h)
+        prep = ""
+        if gegner and gegner.strip().lower() not in spielerseiten.KEIN_SPIELER:
+            prep = vorbereitung_html(gegner_kader.get(gegner) or {"name": gegner})
         d_eigen, d_gegner, u_eigen, u_gegner = (dh, dg, uh, ug) if heim else (dg, dh, ug, uh)
         if art == "score":
             mein, sein = (h, g) if heim else (g, h)
@@ -781,8 +787,9 @@ def bretter_html(d, m):
                      f'aria-label="Partie nachspielen">▶</a>' if pid else "")
         zeilen.append(f'<tr><td>{brett}</td><td class="name">{spieler_html(eigen, d_eigen, u_eigen, True)}</td>'
                       f'<td><span class="erg erg-{cls} klein">{erg}</span>{abspielen}</td>'
-                      f'<td class="name">{spieler_html(gegner, d_gegner, u_gegner, False)}</td></tr>')
-    return f'<table class="bretter"><tbody>{"".join(zeilen)}</tbody></table>'
+                      f'<td class="name">{spieler_html(gegner, d_gegner, u_gegner, False)}</td>'
+                      f'<td class="prep">{prep}</td></tr>')
+    return f'<table class="bretter mit-prep"><tbody>{"".join(zeilen)}</tbody></table>'
 
 
 def bretter_neutral_html(d, m):
@@ -938,7 +945,7 @@ def reiter_spiele(d):
         if dwz:
             teile_info.append(f'Ø {dwz}')
         info = f'<span class="dwz">{" · ".join(teile_info)}</span>' if teile_info else ""
-        name = (team_knopf(d, gegner_nr) if not m["gesp"] and not d.get("archiv") else esc(gegner))
+        name = team_knopf(d, gegner_nr) if not d.get("archiv") else esc(gegner)
         kopf = (f'<span class="rd">R{m["r"]}</span><span class="ha">{"H" if heim else "A"}</span>{spiel_datum(m)}'
                 f'<span class="geg">{name}{info}</span>{ergebnis_badge(art, mein, sein)}')
         details = bretter_html(d, m) if m["gesp"] else ""
@@ -951,8 +958,8 @@ def reiter_spiele(d):
     if w:
         wir.append(f"Ø {w}")
     wir_html = (f'<p class="wir-zeile">Wir ({esc(d["kurz"])}): <strong>{" · ".join(wir)}</strong></p>' if wir else "")
-    return (kalender_link(d) + '<p class="klein">Gespieltes Spiel antippen = Bretter. Bei offenen Spielen den Gegner '
-            'antippen = Spiellokal, Kader und voraussichtliche Aufstellung.</p>'
+    return (kalender_link(d) + '<p class="klein">Gespieltes Spiel antippen = Bretter (♞/DB = Partien der Gegner). '
+            'Gegnername antippen = Spiellokal, Kader und – solange das Spiel offen ist – voraussichtliche Aufstellung.</p>'
             + wir_html + "".join(teile))
 
 
@@ -1432,6 +1439,8 @@ STYLES = """<style>
       .erwartet .ew-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; margin: 0 0 0.3rem; }
       .erwartet .bretter { margin: 0.2rem 0 0.4rem; }
       .erwartet p.klein { margin: 0.3rem 0 0; }
+      .bretter.mit-prep td.prep { white-space: nowrap; width: 1%; padding-left: 0.2rem; }
+      .bretter.mit-prep td.prep a.vorb:first-child { margin-left: 0; }
       .wir-zeile { margin: 0.2rem 0 0.4rem; font-size: 0.92rem; }
       .erwartet td.prep { white-space: nowrap; width: 1%; text-align: left; padding-left: 0; }
       .erwartet td.prep a.vorb:first-child { margin-left: 0; }
