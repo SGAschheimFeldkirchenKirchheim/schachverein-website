@@ -218,6 +218,20 @@
       .bretter.mit-prep td.prep a.vorb:first-child { margin-left: 0; }
       .spiel.naechst { border: 2px solid #e6a014; border-radius: 10px; padding-left: 0.4rem; padding-right: 0.4rem; margin: 0.2rem -0.4rem; }
       .naechst-marke { display: block; font-size: 0.68rem; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; color: #c98a0a; }
+      button.sp-link { background: none; border: 0; border-bottom: 1px dotted #999; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+      button.sp-link:hover { color: var(--link); border-bottom-color: var(--link); }
+      .sp-karte-dlg { width: min(640px, 96vw); max-height: 88vh; padding: 1rem 1.2rem 1.2rem; border: 1px solid var(--border); border-radius: 12px;
+        background: var(--surface, #fff); color: inherit; box-shadow: 0 10px 40px rgba(0,0,0,0.35); }
+      .sp-karte-dlg::backdrop { background: rgba(0,0,0,0.45); }
+      .sp-karte-dlg h2 { margin: 0 2.2rem 0.2rem 0; font-size: 1.25rem; }
+      .sp-karte-dlg .klein { margin: 0.2rem 0 0.6rem; }
+      .sp-karte-tab td { vertical-align: top; }
+      .sp-karte-tab td:first-child, .sp-karte-tab td:nth-child(3) { white-space: nowrap; color: #888; font-size: 0.85rem; }
+      .sp-karte-tab tr.lm td { opacity: 0.75; font-style: italic; }
+      .sk-erg { display: inline-block; min-width: 1.8rem; text-align: center; border-radius: 6px; font-weight: bold; font-size: 0.85rem; padding: 0.05rem 0.3rem; }
+      .sk-erg.s { background: rgba(47,154,92,.2); color: #2f9a5c; } .sk-erg.n { background: rgba(200,50,50,.18); color: #d04444; }
+      .sk-erg.r { background: rgba(230,160,20,.2); color: #c98a0a; }
+      .sp-karte-prep a.vorb { font-size: 0.95rem; margin-right: 0.6rem; }
       .fest-tag { display: inline-block; font-size: 0.7rem; font-weight: bold; padding: 0 0.35rem; margin-left: 0.3rem;
         border-radius: 4px; background: rgba(128,128,128,.18); color: #888; white-space: nowrap; vertical-align: 0.1em; }
       .fest-tag.knapp { background: rgba(230,160,20,.2); color: #c98a0a; }
