@@ -362,12 +362,62 @@ def runden_gegner(d, tlnr):
     return aus
 
 
+FEST_DATEI = "festgespielt.json"   # vom Tabellenrechner (festspielen.py): Einsätze "höher" der Spieler unserer Gegner
+_FEST = None
+
+
+def fest_von(d, tlnr):
+    """{Name: {'n', 'gesperrt', 'wo'}} für die Meldeliste dieser Mannschaft (leer im Archiv / ohne Datei)."""
+    global _FEST
+    if d.get("archiv"):
+        return {}
+    if _FEST is None:
+        try:
+            with open(FEST_DATEI, encoding="utf-8") as f:
+                _FEST = json.load(f)
+        except (OSError, ValueError):
+            _FEST = {}
+    return ((_FEST.get("ligen") or {}).get(str(d.get("liga"))) or {}).get(str(tlnr)) or {}
+
+
+def fest_html(d, tlnr, name):
+    """Kleines Etikett hinter dem Namen: '2× höher' / '3× höher' (nächster Einsatz oben macht fest) / 'gesperrt'."""
+    s = fest_von(d, tlnr).get(name)
+    if not s:
+        return ""
+    grenze = s.get("g") or (_FEST or {}).get("grenze", 3)
+    wo = ", ".join(f"{k} {v}×" for k, v in s["wo"].items())
+    if s["gesperrt"]:
+        tip = f"Festgespielt: {s['n']}× in höheren Mannschaften ({wo}) – darf hier nicht mehr spielen"
+        return f' <span class="fest-tag gesperrt" title="{esc(tip)}">gesperrt</span>'
+    rest = grenze - s["n"]
+    tip = (f"{s['n']}× in höheren Mannschaften ({wo}) – "
+           + ("der nächste Einsatz dort macht ihn hier fest" if rest == 0 else f"noch {rest + 1}× bis festgespielt"))
+    return f' <span class="fest-tag{" knapp" if rest == 0 else ""}" title="{esc(tip)}">{s["n"]}× höher</span>'
+
+
+FEST_HINWEIS = ("„gesperrt“ = festgespielt (mehr als {g} Einsätze in höheren Mannschaften{q}) – fällt aus der Prognose. "
+                "„2× höher“ usw. = so oft schon oben eingesetzt, auch in Landes-/Regionalligen.")
+
+
+def fest_hinweis(d, tlnr):
+    f = fest_von(d, tlnr)
+    if not f:
+        return ""
+    g = next(iter(f.values())).get("g", 3)
+    return FEST_HINWEIS.format(g=g, q=", Jugendordnung § 21" if g == 2 else ", TO § 26")
+
+
 def _prognose(d, tlnr, heim="auto"):
     """-> ({Name: p}, {neue Spieler}) für ein Spiel. heim = Spielort dieses Spiels aus Sicht von tlnr
     ("auto" = nächstes Spiel). Spätere Runden nutzen dieselben Daten – nur der Spielort ist ein anderer."""
     verein = auf.andere_teams(VEREIN_INDEX, d, tlnr) if VEREIN_INDEX else None
-    return auf.prognose(d, tlnr, d.get("historie_ereignisse") or [], d.get("bretter") or 0,
-                        naechst_heim=heim, kader=kader_von(d, tlnr), verein=verein)
+    gesperrt = {n for n, s in fest_von(d, tlnr).items() if s.get("gesperrt")}   # Festgespielte dürfen nicht spielen
+    kader = [k for k in kader_von(d, tlnr) if k["name"] not in gesperrt]
+    p, neu = auf.prognose(d, tlnr, d.get("historie_ereignisse") or [], d.get("bretter") or 0,
+                          naechst_heim=heim, kader=kader, verein=verein)
+    p.update({n: 0.0 for n in gesperrt if any(k["name"] == n for k in kader_von(d, tlnr))})
+    return p, neu
 
 
 # Kopiert den Namen und zeigt kurz "Name kopiert"; der Link öffnet danach normal die Datenbank
@@ -425,11 +475,11 @@ def aufstellung_tabelle(d, tlnr):
         zellen = "".join(f'<td class="neben rd-erg{" kl" if rs.get(r, {}).get("t") in ("+", "–") else ""}'
                          f'{uns_cls(r)}">{rs.get(r, {}).get("t", "")}</td>' for r in alle_runden)
         if eigen:
-            name = spieler_html(k["name"], None, None, True)
+            name = spieler_html(k["name"], None, None, True) + fest_html(d, tlnr, k["name"])
             letzte = f'<td>{sum(1 for x in rs.values() if x["e"])}/{len(runden)}</td>' if runden else "<td>–</td>"
         else:
             name = (f'<a class="sp-link" href="{esc(k["url"])}" target="_blank" rel="noopener">{esc(k["name"])}</a>'
-                    if k.get("url") else esc(k["name"])) + vorbereitung_html(k)
+                    if k.get("url") else esc(k["name"])) + vorbereitung_html(k) + fest_html(d, tlnr, k["name"])
             letzte = f'<td>{chance_html(p[k["name"]], k["name"] in neu)}</td>' if k["name"] in p else "<td></td>"
         titel = f'<span class="titel">{esc(k["titel"])}</span> ' if k.get("titel") else ""
         cls = ' class="ersatz"' if k.get("ersatz") else ""
@@ -711,6 +761,7 @@ def aufstellungen_dialog(d):
           {erwartet_html(d, tlnr)}
           {aufstellung_tabelle(d, tlnr)}
           <p class="klein">{LEGENDE_RUNDEN}{legende if (eigen or not d.get("archiv")) else ""} {link}</p>
+          {f'<p class="klein">{fest_hinweis(d, tlnr)}</p>' if fest_von(d, tlnr) else ""}
         </div>""")
     return f"""
     <dialog class="auf-dialog" aria-label="Mannschaftsaufstellung">
@@ -1455,6 +1506,10 @@ STYLES = """<style>
       .bretter.mit-prep td.prep a.vorb:first-child { margin-left: 0; }
       .spiel.naechst { border: 2px solid #e6a014; border-radius: 10px; padding-left: 0.4rem; padding-right: 0.4rem; margin: 0.2rem -0.4rem; }
       .naechst-marke { display: block; font-size: 0.68rem; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; color: #c98a0a; }
+      .fest-tag { display: inline-block; font-size: 0.7rem; font-weight: bold; padding: 0 0.35rem; margin-left: 0.3rem;
+        border-radius: 4px; background: rgba(128,128,128,.18); color: #888; white-space: nowrap; vertical-align: 0.1em; }
+      .fest-tag.knapp { background: rgba(230,160,20,.2); color: #c98a0a; }
+      .fest-tag.gesperrt { background: rgba(200,50,50,.2); color: #d04444; }
       .wir-zeile { margin: 0.2rem 0 0.4rem; font-size: 0.92rem; }
       .erwartet td.prep { white-space: nowrap; width: 1%; text-align: left; padding-left: 0; }
       .erwartet td.prep a.vorb:first-child { margin-left: 0; }
