@@ -6,6 +6,7 @@
 
 // Hier neue Einträge oben anhängen: (Spieler, Turnier, Jahr)
 // Mehrere Sieger: "Name A und Name B".
+// Nicht ausgetragen (z. B. Corona): "–" als Spieler, z. B. ("–", "Pokalsieger", "2021").
 // Blitzmeister: Seit Einführung der Blitzjahreswertung ist ihr Sieger der Blitzmeister.
 // Der Osterblitz gehört nicht in die Hall of Fame (Absprache mit Pierre und Frederik).
 #let data = (
@@ -25,19 +26,27 @@
   ("Stefans Kasims", "Weihnachtsblitz", "2024"),
   ("Pierre Tassell", "Vereinsmeister", "2024"),
   ("Pierre Tassell", "Pokalsieger", "2024"),
+  ("–", "Jugendmeister", "2023"),
   ("Ronny Damaske und Pierre Tassell", "Blitzschachmeister", "2023"),
   ("Ronny Damaske", "Weihnachtsblitz", "2023"),
   ("Armin Tobisch", "Schnellschachmeister", "2023"),
   ("Armin Tobisch", "Kirchheimer Stadtmeister", "2023"),
   ("Pierre Tassell", "Vereinsmeister", "2023"),
+  ("–", "Jugendmeister", "2022"),
   ("Pierre Tassell", "Blitzschachmeister", "2022"),
   ("Lars Goldbeck", "Weihnachtsblitz", "2022"),
   ("David Mehlhorn", "Schnellschachmeister", "2022"),
   ("David Mehlhorn", "Kirchheimer Stadtmeister", "2022"),
   ("Pierre Tassell", "Vereinsmeister", "2022"),
+  ("–", "Vereinsmeister", "2021"),
+  ("–", "Pokalsieger", "2021"),
+  ("–", "Jugendmeister", "2021"),
   ("David Mehlhorn", "Weihnachtsblitz", "2021"),
   ("Arthur Krumm", "Kirchheimer Stadtmeister", "2021"),
   ("Pierre Tassell", "Schnellschachmeister", "2021"),
+  ("–", "Vereinsmeister", "2020"),
+  ("–", "Pokalsieger", "2020"),
+  ("–", "Jugendmeister", "2020"),
   ("Pierre Tassell", "Weihnachtsblitz", "2020"),
   ("Frederik Prause", "Blitzschachmeister", "2020"),
   ("Dieter Vischer", "Blitzschachmeister", "2019"),
@@ -49,13 +58,16 @@
   ("Frederik Prause", "Blitzschachmeister", "2018"),
   ("Pierre Tassell", "Pokalsieger", "2018"),
   ("David Mehlhorn", "Jugendpokal", "2018"),
+  ("Korbinian Ruff", "Jugendmeister", "2017"),
   ("Armin Tobisch", "Weihnachtsblitz", "2017"),
   ("Dieter Vischer", "Vereinsmeister", "2017"),
   ("Dieter Vischer", "Pokalsieger", "2017"),
+  ("Arthur Krumm", "Jugendmeister", "2016"),
   ("Ronny Damaske", "Weihnachtsblitz", "2016"),
   ("Frederik Prause", "Vereinsmeister", "2016"),
   ("Frederik Prause", "Blitzschachmeister", "2016"),
   ("Armin Tobisch", "Pokalsieger", "2016"),
+  ("Korbinian Ruff", "Jugendmeister", "2015"),
   ("Ronny Damaske", "Weihnachtsblitz", "2015"),
   ("Hanspeter Hecht", "Vereinsmeister", "2015"),
   ("Frederik Prause", "Blitzschachmeister", "2015"),

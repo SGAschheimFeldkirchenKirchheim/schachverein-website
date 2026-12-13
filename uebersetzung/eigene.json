@@ -1,1 +1,7 @@
-{}
+{
+ "ausgefallen": "not held",
+ "<a href=\"§H\">läuft</a> – führt: §P": "<a href=\"§H\">in progress</a> – leading: §P",
+ "<a href=\"§H\">läuft</a> – führen: §P": "<a href=\"§H\">in progress</a> – leading: §P",
+ "<a href=\"§H\">läuft</a>": "<a href=\"§H\">in progress</a>",
+ "Die Titelträger unserer jährlichen Vereinsturniere von §N bis §N.": "The title holders of our annual club tournaments from §N to §N."
+}
