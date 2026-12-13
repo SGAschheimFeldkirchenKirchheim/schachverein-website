@@ -1983,6 +1983,7 @@ HOF_DATEIEN = [            # erste vorhandene Datei mit Daten; doppelte Einträg
     os.path.join("turniere", "vereinsintern", "main.typ"),
     os.path.join("turniere", "hall_of_fame.typ"),
 ]
+HOF_AUSGEFALLEN = {"–", "-", "—", "ausgefallen"}   # als Spieler in main.typ = Turnier nicht ausgetragen
 BLITZ_STAND = {}           # Jahr -> (Wertungsdaten, archiviert); füllt build_blitzjahreswertung()
 
 HOF_SKRIPT = """<script>
@@ -2022,6 +2023,7 @@ HOF_CSS = """<style>
       .hof-tafel tbody tr:nth-child(even) > * { background: var(--soft, rgba(128,128,128,.08)); }
       .hof-tafel tbody tr:hover > * { background: color-mix(in srgb, var(--text, currentColor) 10%, transparent); }
       .hof-tafel tbody td.leer { color: color-mix(in srgb, var(--text, currentColor) 35%, transparent); }
+      .hof-tafel tbody td.hof-aus, .hof-karten .hof-aus { font-style: italic; font-size: 0.85rem; }
       .hof-offen { font-style: italic; color: color-mix(in srgb, var(--text, currentColor) 55%, transparent); }
       .hof-offen a { font-style: normal; }
       .hof-tafel tbody tr.hof-jetzt > * { box-shadow: inset 0 2px 0 #e8a33d, inset 0 -2px 0 #e8a33d; }
@@ -2138,6 +2140,8 @@ def build_hall_of_fame():
     for spieler_, turnier, jahr in eintraege:
         sp = hof_spalte(turnier)
         tafel.setdefault(jahr, {}).setdefault(sp, []).append((spieler_, turnier))
+        if spieler_.strip().lower() in HOF_AUSGEFALLEN:
+            continue
         for name in hof_spieler(spieler_):
             titel[name] = titel.get(name, 0) + 1
             herkunft.setdefault(name, {}).setdefault(sp, 0)
@@ -2154,6 +2158,10 @@ def build_hall_of_fame():
     def zelle(jahr, sp):
         """-> (Inhalt-HTML, data-spieler oder None, css-Klasse)"""
         titel_hier = tafel[jahr].get(sp)
+        echte = [(w, t) for w, t in titel_hier or [] if w.strip().lower() not in HOF_AUSGEFALLEN]
+        if titel_hier and not echte:
+            return "ausgefallen", None, "leer hof-aus"
+        titel_hier = echte
         if titel_hier:
             alle = [n for wer, _ in titel_hier for n in hof_spieler(wer)]
             if len(titel_hier) == 1:
@@ -2176,7 +2184,7 @@ def build_hall_of_fame():
     for name, n in rangliste[:HOF_TOP]:
         teile = sorted(herkunft[name].items(), key=lambda x: (-x[1], spalten.index(x[0]) if x[0] in spalten else 99))
         aufschl = " · ".join(f"{k}× {esc(hof_kurz(sp))}" for sp, k in teile)
-        html.append(f'<li><span class="hof-name">{_hof_name(name)}<small>{aufschl}</small></span>'
+        html.append(f'<li><span class="hof-name">{_hof_name(name)}<small class="no-translate">{aufschl}</small></span>'
                     f'<span class="hof-zahl">{n}</span></li>')
     html.append('</ol>')
     optionen = "".join(f'<option>{esc(n)}</option>' for n in sorted(titel))
