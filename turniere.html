@@ -38,7 +38,15 @@
         var g = k.parentNode, offen = g.classList.toggle("offen");
         k.setAttribute("aria-expanded", offen ? "true" : "false");
       });
-    </script>
+    </script><style>
+      .amtierend { margin: 1.6rem 0; }
+      .amtierend ul { list-style: none; padding: 0; margin: .6rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .6rem; }
+      .amtierend li { background: var(--soft); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .9rem; display: flex; flex-direction: column; }
+      .amtierend .am-titel { font-size: .85rem; color: #6b7280; }
+      .amtierend .am-name { font-weight: 600; }
+      .amtierend a { color: inherit; }
+      .amtierend p a { color: var(--link); }
+    </style>
   <link rel="stylesheet" href="design.css?v=7313324c">
   <meta property="og:title" content="Turniere &amp; Ergebnisse | SG AFK">
   <meta property="og:description" content="Turniere der SG AFK: Oberlandquartett, Blitzjahreswertung, Hall of Fame und Ausschreibungen.">
@@ -130,6 +138,12 @@
         <a href="vereinsintern.html" class="btn">Zur Hall of Fame →</a>
       </div>
     </div>
+    
+    <section class="amtierend">
+      <h2>Amtierende Meister</h2>
+      <ul><li><span class="am-titel">Vereinsmeister 2026</span><span class="am-name"><a href="spieler/alexander-wittko.html">Alexander Wittko</a></span></li><li><span class="am-titel">Pokalsieger 2026</span><span class="am-name"><a href="spieler/alexander-wittko.html">Alexander Wittko</a></span></li><li><span class="am-titel">Blitzmeister 2025</span><span class="am-name"><a href="spieler/pierre-tassell.html">Pierre Tassell</a></span></li><li><span class="am-titel">Schnellschachmeister 2026</span><span class="am-name"><a href="spieler/dominik-dax.html">Dominik Dax</a></span></li><li><span class="am-titel">Jugendmeister 2025</span><span class="am-name"><a href="spieler/alexander-wittko.html">Alexander Wittko</a></span></li></ul>
+      <p><a href="vereinsintern.html">Alle Sieger in der Hall of Fame →</a></p>
+    </section>
 
     <section class="ausschreibungen-block">
       <h2>Ausschreibungen</h2>

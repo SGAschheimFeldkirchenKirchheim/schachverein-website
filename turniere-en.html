@@ -39,7 +39,15 @@
         var g = k.parentNode, offen = g.classList.toggle("offen");
         k.setAttribute("aria-expanded", offen ? "true" : "false");
       });
-    </script>
+    </script><style>
+      .amtierend { margin: 1.6rem 0; }
+      .amtierend ul { list-style: none; padding: 0; margin: .6rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .6rem; }
+      .amtierend li { background: var(--soft); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .9rem; display: flex; flex-direction: column; }
+      .amtierend .am-titel { font-size: .85rem; color: #6b7280; }
+      .amtierend .am-name { font-weight: 600; }
+      .amtierend a { color: inherit; }
+      .amtierend p a { color: var(--link); }
+    </style>
 <link href="design.css?v=7313324c" rel="stylesheet"/>
 <meta content="Tournaments &amp; results | SG AFK" property="og:title"/>
 <meta content="SG AFK tournaments: Oberlandquartett, Blitz Annual Ranking, Hall of Fame and competitions." property="og:description"/>
@@ -126,6 +134,11 @@
 <a class="btn" href="vereinsintern-en.html">To the Hall of Fame →</a>
 </div>
 </div>
+<section class="amtierend">
+<h2>Reigning champions</h2>
+<ul><li><span class="am-titel">Club champion 2026</span><span class="am-name"><a href="spieler/alexander-wittko-en.html" translate="no">Alexander Wittko</a></span></li><li><span class="am-titel">Cup winner 2026</span><span class="am-name"><a href="spieler/alexander-wittko-en.html" translate="no">Alexander Wittko</a></span></li><li><span class="am-titel">Lightning Master 2025</span><span class="am-name"><a href="spieler/pierre-tassell-en.html" translate="no">Pierre Tassell</a></span></li><li><span class="am-titel">Rapid Chess Master 2026</span><span class="am-name"><a href="spieler/dominik-dax-en.html" translate="no">Dominik Dax</a></span></li><li><span class="am-titel">Youth Champion 2025</span><span class="am-name"><a href="spieler/alexander-wittko-en.html" translate="no">Alexander Wittko</a></span></li></ul>
+<p><a href="vereinsintern-en.html">All winners in the Hall of Fame →</a></p>
+</section>
 <section class="ausschreibungen-block">
 <h2>Tournament announcements</h2>
 <p>Our own tournaments as PDF, or opens all over Europe in the tournament calendar.</p>
