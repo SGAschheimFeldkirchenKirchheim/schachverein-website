@@ -567,6 +567,7 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
     <div class="sp-oben"{daten}>
     <div class="sp-links">
     <h1 class="sp-name">{esc(p["name"])}{'<span class="kt-verifiziert" title="Registriertes Mitglied">verifiziert</span>' if konto else ""}</h1>
+    {raenge_html(p["name"])}
     <div class="sp-kopf">
       <dl>
         {f'<dt>DWZ</dt><dd>{r_alt or "–"}</dd>' if r_alt or not nur_profil else ""}
@@ -593,6 +594,25 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
     """
 
 
+RAENGE_VON = None  # wird von build_site.py gesetzt: slug -> [{'name','farbe','seit','bis','aktuell'}] (konten.raenge_von)
+
+
+def raenge_html(name):
+    """Abzeichen unter dem Namen: aktuelle Ränge farbig, ehemalige grau."""
+    raenge = RAENGE_VON(slug(name)) if RAENGE_VON else []
+    if not raenge:
+        return ""
+    teile = []
+    for r in raenge:
+        if r["aktuell"]:
+            zeit = f' <small>seit {esc(r["seit"])}</small>' if r["seit"] else ""
+            teile.append(f'<span class="sp-rang" style="--rang:{esc(r["farbe"] or "#1c2d52")}">{esc(r["name"])}{zeit}</span>')
+        else:
+            zeit = f'{r["seit"]}–{r["bis"]}' if r["seit"] else f'bis {r["bis"]}'
+            teile.append(f'<span class="sp-rang alt">ehem. {esc(r["name"])} <small>{esc(zeit)}</small></span>')
+    return f'<div class="sp-raenge">{"".join(teile)}</div>'
+
+
 HOF_TITEL = None   # wird von build_site.py gesetzt: Name -> "Vereinsmeister 2022–2025 · …" (Hall of Fame)
 
 
@@ -603,6 +623,11 @@ def hof_zeile(name):
 
 STYLES = """<style>
       .sp-titel-hof a { text-decoration: none; }
+      .sp-raenge { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.3rem 0 .9rem; }
+      .sp-rang { display: inline-block; font-size: .85rem; font-weight: 700; padding: .2rem .7rem; border-radius: 20px;
+        background: var(--rang); color: #fff; }
+      .sp-rang small { font-weight: 400; opacity: .85; }
+      .sp-rang.alt { background: transparent; color: inherit; border: 1px solid var(--border); font-weight: 600; opacity: .8; }
       .sp-name { color: var(--navy); margin: 0.2rem 0 0.8rem; }
       .sp-oben { display: flex; gap: 2.5rem; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
       .sp-links { flex: 1 1 auto; min-width: 0; }
