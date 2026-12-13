@@ -955,6 +955,7 @@ def build_turniere_overview():
     <p>Übersichten zu unseren regionalen Wettkämpfen, die Gesamtwertung der Blitzschach-Serie und die Hall of Fame unserer Vereinsmeister.</p>
     <div class="turnier-liste">{zeilen}
     </div>
+    {hof_amtierend_html()}
 
     <section class="ausschreibungen-block">
       <h2>Ausschreibungen</h2>
@@ -962,7 +963,7 @@ def build_turniere_overview():
       {ausschreibungen_wahl_html("ausschreibungen.html")}
     </section>
     """
-    render_page("Turniere & Ergebnisse", content, "turniere.html")
+    render_page("Turniere & Ergebnisse", content, "turniere.html", extra_styles=AMTIEREND_CSS)
 
 
 BG_FARBEN = {
@@ -2006,6 +2007,9 @@ HOF_CSS = """<style>
       .hof-name a { align-self: flex-start; }
       .hof-name small { font-weight: normal; color: #6b7280; font-size: 0.8rem; }
       .hof-zahl { background: var(--afk-navy); color: #fff; border-radius: 999px; min-width: 2em; text-align: center; padding: 0.05rem 0.5rem; font-weight: bold; }
+      .hof-rekorde { list-style: none; padding: 0; margin: 0.6rem 0 1.6rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.6rem; }
+      .hof-rekorde li { border: 1px solid var(--border); border-left: 3px solid #e8a33d; border-radius: 8px; padding: 0.6rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+      .hof-rekorde strong { font-size: 0.85rem; color: #6b7280; font-weight: 600; }
       .hof-filter { margin: 0.4rem 0 0.6rem; }
       .hof-filter select { font: inherit; padding: 0.25rem 0.5rem; border: 1px solid var(--border); border-radius: 6px; }
       .hof-tafel a, .hof-top a, .hof-karten a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
@@ -2116,7 +2120,7 @@ def _hof_blitz(eintraege):
 
 def _hof_name(name):
     """Name -> Link auf die Spielerseite, falls es eine gibt."""
-    if HOF_LINKS and spieler.seite(name) in liga.SPIELER_SEITEN:
+    if HOF_LINKS and (spieler.seite(name) in liga.SPIELER_SEITEN or os.path.exists(spieler.seite(name))):
         return f'<a href="{spieler.seite(name)}">{htmllib.escape(name)}</a>'
     return htmllib.escape(name)
 
@@ -2127,14 +2131,25 @@ def _hof_namen(text):
     return " und ".join(_hof_name(n) for n in namen) if namen else htmllib.escape(text)
 
 
-def build_hall_of_fame():
+HOF_TITELNAME = {"Vereinsmeister": "Vereinsmeister", "Pokal": "Pokalsieger", "Blitzmeister": "Blitzmeister",
+                 "Schnellschach": "Schnellschachmeister", "Jugend": "Jugendmeister"}   # für Spielerseite und "Amtierende"
+HOF_REKORDE = True         # Box "Rekorde" (längste Serie, meiste Titel in einem Turnier, vielseitigster Spieler)
+HOF_AUF_SPIELERSEITE = True   # Titel als Zeile "Titel" auf den Spielerseiten
+HOF_AMTIEREND = True       # "Amtierende Meister" auf turniere.html
+_HOF_DATEN = None
+
+
+def hof_daten():
+    """Alle sichtbaren Titel aufbereitet (einmal pro Build) -> dict oder None."""
+    global _HOF_DATEN
+    if _HOF_DATEN is not None:
+        return _HOF_DATEN or None
     eintraege = hof_eintraege()
     blitz_neu, blitz_laufend = _hof_blitz(eintraege)
-    eintraege += blitz_neu
-    eintraege = [e for e in eintraege if hof_sichtbar(hof_spalte(e[1]))]
+    eintraege = [e for e in eintraege + blitz_neu if hof_sichtbar(hof_spalte(e[1]))]
     if not eintraege:
-        render_page("Hall of Fame", "<p>Keine Daten für die Hall of Fame gefunden.</p>", "vereinsintern.html")
-        return
+        _HOF_DATEN = {}
+        return None
     jetzt = str(_heute_deutsch().year)
     tafel, titel, herkunft = {}, {}, {}
     for spieler_, turnier, jahr in eintraege:
@@ -2144,14 +2159,136 @@ def build_hall_of_fame():
             continue
         for name in hof_spieler(spieler_):
             titel[name] = titel.get(name, 0) + 1
-            herkunft.setdefault(name, {}).setdefault(sp, 0)
-            herkunft[name][sp] += 1
+            herkunft.setdefault(name, {}).setdefault(sp, []).append(jahr)
     if HOF_LAUFEND:
         tafel.setdefault(jetzt, {})
     benutzt = {sp for zeile in tafel.values() for sp in zeile}
     feste = [n for n, _, s, _ in HOF_SPALTEN if s]
     spalten = [n for n in feste if n in benutzt or n == "Blitzmeister" and blitz_laufend] + sorted(benutzt - set(feste))
-    jahre = sorted(tafel, reverse=True)
+    _HOF_DATEN = dict(tafel=tafel, titel=titel, herkunft=herkunft, blitz_laufend=blitz_laufend, jetzt=jetzt,
+                      spalten=spalten, jahre=sorted(tafel, reverse=True))
+    return _HOF_DATEN
+
+
+def _hof_sieger(d, jahr, sp):
+    """-> None (kein Eintrag) | "aus" (ausgefallen) | [Namen]"""
+    eintr = d["tafel"].get(jahr, {}).get(sp)
+    if not eintr:
+        return None
+    echte = [n for w, _ in eintr if w.strip().lower() not in HOF_AUSGEFALLEN for n in hof_spieler(w)]
+    return echte or "aus"
+
+
+def hof_jahre_text(jahre):
+    """[2022, 2023, 2024, 2019] -> '2019, 2022–2024'"""
+    js = sorted({int(j) for j in jahre})
+    teile, i = [], 0
+    while i < len(js):
+        k = i
+        while k + 1 < len(js) and js[k + 1] == js[k] + 1:
+            k += 1
+        teile.append(f"{js[i]}–{js[k]}" if k - i >= 2 else ", ".join(str(j) for j in js[i:k + 1]))
+        i = k + 1
+    return ", ".join(teile)
+
+
+def hof_titel_von(name):
+    """Name -> 'Vereinsmeister 2022–2025 · Pokalsieger 2018, 2019' oder ''."""
+    d = hof_daten()
+    if not d:
+        return ""
+    sl = spieler.slug(name)
+    teile = []
+    for wer, quellen in d["herkunft"].items():
+        if spieler.slug(wer) != sl:
+            continue
+        for sp in sorted(quellen, key=lambda s: d["spalten"].index(s) if s in d["spalten"] else 99):
+            teile.append(f"{HOF_TITELNAME.get(sp, sp)} {hof_jahre_text(quellen[sp])}")
+    return " · ".join(teile)
+
+
+def _hof_rekorde(d):
+    """-> [(Überschrift, Text-HTML)]"""
+    esc = htmllib.escape
+    jahre = sorted(int(j) for j in d["tafel"])
+    serien = []        # (länge, name, spalte, von, bis)
+    for sp in d["spalten"]:
+        laufend = {}   # name -> (länge, von)
+        for j in range(jahre[0], jahre[-1] + 1):
+            s = _hof_sieger(d, str(j), sp)
+            if s == "aus":
+                continue          # ausgefallenes Jahr unterbricht keine Serie
+            neu = {}
+            for n in (s or []):
+                l, von = laufend.get(n, (0, j))
+                neu[n] = (l + 1, von)
+                serien.append((l + 1, n, sp, von, j))
+            laufend = neu
+    rek = []
+    if serien:
+        best = max(x[0] for x in serien)
+        if best >= 2:
+            top = sorted({(n, sp, von, bis) for l, n, sp, von, bis in serien if l == best}, key=lambda x: (x[2], x[0]))[:3]
+            rek.append(("Längste Serie", "<br>".join(
+                f'{_hof_name(n)}: {best}× {esc(HOF_TITELNAME.get(sp, sp))} in Folge ({von}–{bis})' for n, sp, von, bis in top)))
+    einzel = [(len(js), n, sp) for n, q in d["herkunft"].items() for sp, js in q.items()]
+    if einzel:
+        best = max(x[0] for x in einzel)
+        top = sorted((x for x in einzel if x[0] == best), key=lambda x: x[1])[:3]
+        rek.append(("Meiste Titel in einem Turnier", "<br>".join(
+            f'{_hof_name(n)}: {k}× {esc(HOF_TITELNAME.get(sp, sp))}' for k, n, sp in top)))
+    vielseitig = [(len(q), n) for n, q in d["herkunft"].items()]
+    if vielseitig:
+        best = max(x[0] for x in vielseitig)
+        if best >= 3:
+            namen = sorted(n for k, n in vielseitig if k == best)
+            rek.append(("Am vielseitigsten", ", ".join(_hof_name(n) for n in namen)
+                        + f" – Titel in {best} verschiedenen Turnieren"))
+    return rek
+
+
+def hof_amtierend_html():
+    """Karte 'Amtierende Meister' für turniere.html ('' ohne Daten)."""
+    d = hof_daten() if HOF_AMTIEREND else None
+    if not d:
+        return ""
+    esc = htmllib.escape
+    zeilen = []
+    for sp in d["spalten"]:
+        for jahr in d["jahre"]:
+            s = _hof_sieger(d, jahr, sp)
+            if isinstance(s, list) and s:
+                zeilen.append(f'<li><span class="am-titel">{esc(HOF_TITELNAME.get(sp, sp))} {esc(jahr)}</span>'
+                              f'<span class="am-name">{" und ".join(_hof_name(n) for n in s)}</span></li>')
+                break
+    if not zeilen:
+        return ""
+    return f"""
+    <section class="amtierend">
+      <h2>Amtierende Meister</h2>
+      <ul>{"".join(zeilen)}</ul>
+      <p><a href="vereinsintern.html">Alle Sieger in der Hall of Fame →</a></p>
+    </section>"""
+
+
+AMTIEREND_CSS = """<style>
+      .amtierend { margin: 1.6rem 0; }
+      .amtierend ul { list-style: none; padding: 0; margin: .6rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .6rem; }
+      .amtierend li { background: var(--soft); border: 1px solid var(--border); border-radius: 8px; padding: .6rem .9rem; display: flex; flex-direction: column; }
+      .amtierend .am-titel { font-size: .85rem; color: #6b7280; }
+      .amtierend .am-name { font-weight: 600; }
+      .amtierend a { color: inherit; }
+      .amtierend p a { color: var(--link); }
+    </style>"""
+
+
+def build_hall_of_fame():
+    d = hof_daten()
+    if not d:
+        render_page("Hall of Fame", "<p>Keine Daten für die Hall of Fame gefunden.</p>", "vereinsintern.html")
+        return
+    tafel, titel, blitz_laufend, jetzt, spalten, jahre = (d[k] for k in ("tafel", "titel", "blitz_laufend", "jetzt", "spalten", "jahre"))
+    herkunft = {n: {sp: len(js) for sp, js in q.items()} for n, q in d["herkunft"].items()}
     rangliste = sorted(titel.items(), key=lambda x: (-x[1], x[0]))
     esc = htmllib.escape
 
@@ -2187,6 +2324,10 @@ def build_hall_of_fame():
         html.append(f'<li><span class="hof-name">{_hof_name(name)}<small class="no-translate">{aufschl}</small></span>'
                     f'<span class="hof-zahl">{n}</span></li>')
     html.append('</ol>')
+    rek = _hof_rekorde(d) if HOF_REKORDE else []
+    if rek:
+        html.append('<h2>Rekorde</h2><ul class="hof-rekorde">' + "".join(
+            f'<li><strong>{esc(k)}</strong><span>{v}</span></li>' for k, v in rek) + '</ul>')
     optionen = "".join(f'<option>{esc(n)}</option>' for n in sorted(titel))
     html.append(f'<div class="hof-filter"><label for="hof-wahl">Spieler hervorheben:</label> '
                 f'<select id="hof-wahl"><option value="">alle</option>{optionen}</select></div>')
@@ -3726,6 +3867,7 @@ if __name__ == "__main__":
     build_faq()
     liga.EXTRA_KARTEN = extra + [jugend.mannschaften_karte(j_termine), historie.karte()]
     build_historie(aktuell, teams, archiv)
+    spieler.HOF_TITEL = hof_titel_von if HOF_AUF_SPIELERSEITE else None
     build_spieler(aktuell, teams, archiv)
     build_hall_of_fame()   # nach den Spielerseiten (Links auf spieler/…) und der Blitzjahreswertung
     saisons = build_archiv(aktuell, archiv)

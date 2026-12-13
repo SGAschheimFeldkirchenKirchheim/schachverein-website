@@ -574,6 +574,7 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
         {gesamt}
         {ha}
         {f'<dt>Berichte</dt><dd>{len(eigene)} geschrieben</dd>' if eigene else ""}
+        {hof_zeile(p["name"])}
         <div class="sp-gb" data-gb-zeile{"" if geburtstag else " hidden"}><dt>{esc(gb_label)}</dt><dd>{esc(geburtstag)}</dd></div>
       </dl>
       {"" if nur_profil else f'<div><strong>Gemeldet für</strong><ul class="sp-meldungen">{meldungen}</ul></div>'}
@@ -592,7 +593,16 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
     """
 
 
+HOF_TITEL = None   # wird von build_site.py gesetzt: Name -> "Vereinsmeister 2022–2025 · …" (Hall of Fame)
+
+
+def hof_zeile(name):
+    t = HOF_TITEL(name) if HOF_TITEL else ""
+    return f'<dt>Titel</dt><dd class="sp-titel-hof"><a href="../vereinsintern.html">🏆</a> {esc(t)}</dd>' if t else ""
+
+
 STYLES = """<style>
+      .sp-titel-hof a { text-decoration: none; }
       .sp-name { color: var(--navy); margin: 0.2rem 0 0.8rem; }
       .sp-oben { display: flex; gap: 2.5rem; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
       .sp-links { flex: 1 1 auto; min-width: 0; }
