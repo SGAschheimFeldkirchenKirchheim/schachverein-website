@@ -1833,74 +1833,119 @@
     });
   }
 
-  // Verwaltung → Reiter "Ränge" (nur Inhaber): Ränge anlegen und registrierten Mitgliedern zuweisen
+  // Verwaltung → Reiter "Ränge" (nur Inhaber): alles bearbeiten, dann EINMAL speichern
+  var RANG_OFFEN = null;      // ungespeicherte Ränge-Änderungen -> beim Verlassen nachfragen
+  window.addEventListener("beforeunload", function (ev) { if (RANG_OFFEN && RANG_OFFEN.S && RANG_OFFEN.S.geaendert) { ev.preventDefault(); ev.returnValue = ""; } });
   function raengeVerwaltung(teil, R, fertig) {
     if (!teil) return;
     if (!R) { teil.innerHTML = '<p class="kt-klein links">Lädt …</p>'; return; }
     if (R.fehlerText) { teil.innerHTML = '<p class="kt-warn">' + esc(R.fehlerText) + "</p>"; return; }
     var jahr = new Date().getFullYear();
+    if (!R.S) R.S = { liste: R.liste.map(function (r) { return { id: r.id, name: r.name, farbe: r.farbe }; }),
+                      zuw: R.zuw.map(function (z) { return { id: z.id, benutzer: z.benutzer, name: z.name, rang: z.rang, seit: z.seit || "", bis: z.bis || "" }; }),
+                      geaendert: false, neuNr: 0 };
+    var S = R.S;
+    RANG_OFFEN = R;
+    function geaendert() {
+      S.geaendert = true;
+      var k = teil.querySelector(".rg-speichern"); if (k) k.hidden = false;
+    }
     function farbWahl(name, wert) {
       return '<span class="rg-farben">' + R.farben.map(function (f) {
         return '<label title="' + f + '"><input type="radio" name="' + name + '" value="' + f + '"' + (f === wert ? " checked" : "") + '><i style="background:' + f + '"></i></label>';
       }).join("") + "</span>";
     }
-    var rangName = {}; R.liste.forEach(function (r) { rangName[r.id] = r.name; });
-    var rangZeilen = R.liste.map(function (r, i) {
-      return '<tr data-rid="' + esc(r.id) + '"><td><input class="nl-feld" data-rg="name" value="' + esc(r.name) + '" maxlength="40"></td><td>' + farbWahl("f-" + r.id, r.farbe) + "</td>" +
-        '<td class="kt-akt"><button type="button" class="kt-mini" data-rg="hoch"' + (i ? "" : " disabled") + ' title="nach oben">↑</button>' +
-        '<button type="button" class="kt-mini" data-rg="runter"' + (i < R.liste.length - 1 ? "" : " disabled") + ' title="nach unten">↓</button>' +
-        '<button type="button" class="kt-mini" data-rg="aendern">Speichern</button><button type="button" class="kt-mini rot" data-rg="loeschen">Löschen</button></td></tr>';
-    }).join("");
+    var rangName = {}; S.liste.forEach(function (r) { rangName[r.id] = r.name; });
+    var pos = {}; S.liste.forEach(function (r, i) { pos[r.id] = i; });
+    function sortiert(l) { return l.slice().sort(function (a, b) { return (pos[a.rang] - pos[b.rang]) || String(a.seit).localeCompare(String(b.seit)) || a.name.localeCompare(b.name, "de"); }); }
     function zuwZeilen(liste) {
       return liste.map(function (z) {
         return '<tr data-zid="' + esc(z.id) + '"><td><b>' + esc(z.name) + "</b></td><td>" + esc(rangName[z.rang] || "?") + "</td>" +
-          '<td><input class="nl-feld rg-jahr" data-rg="seit" value="' + esc(z.seit || "") + '" placeholder="seit" inputmode="numeric" maxlength="4"></td>' +
-          '<td><input class="nl-feld rg-jahr" data-rg="bis" value="' + esc(z.bis || "") + '" placeholder="bis" inputmode="numeric" maxlength="4"></td>' +
-          '<td class="kt-akt"><button type="button" class="kt-mini" data-rg="zuw_aendern">Speichern</button>' +
-          (z.bis ? "" : '<button type="button" class="kt-mini" data-rg="abgeben" title="bis = ' + jahr + '">Abgegeben</button>') +
-          '<button type="button" class="kt-mini rot" data-rg="zuw_loeschen">Entfernen</button></td></tr>';
+          '<td><input class="nl-feld rg-jahr" data-feld="seit" value="' + esc(z.seit) + '" placeholder="seit" inputmode="numeric" maxlength="4"></td>' +
+          '<td><input class="nl-feld rg-jahr" data-feld="bis" value="' + esc(z.bis) + '" placeholder="bis" inputmode="numeric" maxlength="4"></td>' +
+          '<td class="kt-akt">' + (z.bis ? "" : '<button type="button" class="kt-mini" data-rg="abgeben" title="bis = ' + jahr + '">Abgegeben</button>') +
+          '<button type="button" class="kt-mini rot" data-rg="zuw_weg">Entfernen</button></td></tr>';
       }).join("");
     }
-    var pos = {}; R.liste.forEach(function (r, i) { pos[r.id] = i; });
-    function sortiert(l) { return l.slice().sort(function (a, b) { return (pos[a.rang] - pos[b.rang]) || String(a.seit).localeCompare(String(b.seit)) || a.name.localeCompare(b.name, "de"); }); }
-    var aktuell = sortiert(R.zuw.filter(function (z) { return !z.bis; })), ehem = sortiert(R.zuw.filter(function (z) { return z.bis; }));
+    var aktuell = sortiert(S.zuw.filter(function (z) { return !z.bis; })), ehem = sortiert(S.zuw.filter(function (z) { return z.bis; }));
     var kopf = "<tr><th>Person</th><th>Rang</th><th>seit</th><th>bis</th><th></th></tr>";
+    var rangZeilen = S.liste.map(function (r, i) {
+      return '<tr data-rid="' + esc(r.id) + '"><td><input class="nl-feld" data-feld="name" value="' + esc(r.name) + '" maxlength="40"></td><td>' + farbWahl("f-" + r.id, r.farbe) + "</td>" +
+        '<td class="kt-akt"><button type="button" class="kt-mini" data-rg="hoch"' + (i ? "" : " disabled") + ' title="nach oben">↑</button>' +
+        '<button type="button" class="kt-mini" data-rg="runter"' + (i < S.liste.length - 1 ? "" : " disabled") + ' title="nach unten">↓</button>' +
+        '<button type="button" class="kt-mini rot" data-rg="rang_weg">Löschen</button></td></tr>';
+    }).join("");
     teil.innerHTML =
       '<div class="kt-karte"><h3 style="margin-top:0">Zuweisen</h3><div class="kt-zeile">' +
       '<select class="nl-feld" data-rg="person"><option value="">Person wählen …</option>' + R.nutzer.map(function (x) { return '<option value="' + esc(x.benutzer) + '">' + esc(x.name) + "</option>"; }).join("") + "</select>" +
-      '<select class="nl-feld" data-rg="rang"><option value="">Rang wählen …</option>' + R.liste.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.name) + "</option>"; }).join("") + "</select>" +
+      '<select class="nl-feld" data-rg="rang"><option value="">Rang wählen …</option>' + S.liste.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.name) + "</option>"; }).join("") + "</select>" +
       '<input class="nl-feld rg-jahr" data-rg="neu_seit" placeholder="seit" inputmode="numeric" maxlength="4">' +
       '<input class="nl-feld rg-jahr" data-rg="neu_bis" placeholder="bis" inputmode="numeric" maxlength="4">' +
-      '<button type="button" class="kt-btn gruen" data-rg="zuweisen">Zuweisen</button></div>' +
+      '<button type="button" class="kt-btn leise" data-rg="zuweisen">+ Zuweisen</button></div>' +
       '<p class="kt-klein links">Nur registrierte Mitglieder. „seit“/„bis“ = Jahr, beides optional. Ohne „bis“ = aktuell, mit „bis“ = ehemalig („ehem. …“).</p></div>' +
       '<div class="kt-karte kt-tabelle-rahmen"><h3 style="margin-top:0">Aktuell</h3>' + (aktuell.length ? '<table class="kt-tab">' + kopf + zuwZeilen(aktuell) + "</table>" : '<p class="kt-klein links">Noch niemand.</p>') + "</div>" +
       (ehem.length ? '<div class="kt-karte kt-tabelle-rahmen"><h3 style="margin-top:0">Ehemalige</h3><table class="kt-tab">' + kopf + zuwZeilen(ehem) + "</table></div>" : "") +
       '<div class="kt-karte kt-tabelle-rahmen"><h3 style="margin-top:0">Ränge</h3><table class="kt-tab">' + rangZeilen + "</table>" +
       '<div class="kt-zeile" style="margin-top:.8rem"><input class="nl-feld" data-rg="neu_name" placeholder="Neuer Rang, z. B. Materialwart" maxlength="40">' + farbWahl("f-neu", R.farben[0]) +
-      '<button type="button" class="kt-btn" data-rg="neu">Anlegen</button></div>' +
+      '<button type="button" class="kt-btn leise" data-rg="neu">+ Rang</button></div>' +
       '<p class="kt-klein links">Die Reihenfolge gilt auch auf der Website (Über uns → Vorstand &amp; Ämter). Löschen entfernt auch alle Zuweisungen dieses Rangs.</p></div>' +
+      '<div class="rg-speichern"' + (S.geaendert ? "" : " hidden") + '><span>Ungespeicherte Änderungen</span>' +
+      '<button type="button" class="kt-btn leise" data-rg="verwerfen">Verwerfen</button><button type="button" class="kt-btn gruen" data-rg="speichern">Alles speichern</button></div>' +
       '<p class="kt-klein links">Auf der Website (Spielerseite, Über uns) erscheinen Änderungen mit dem nächsten Build – nachts von selbst oder sofort mit „Alles aktualisieren“.</p>';
-    function schicke(knopf, daten) {
-      knopf.disabled = true;
-      api("m_rang", daten).then(function (r) { knopf.disabled = false; fertig(r); });
-    }
-    function wert(name) { var x = teil.querySelector('[name="' + name + '"]:checked'); return x ? x.value : ""; }
+    function neu() { raengeVerwaltung(teil, R, fertig); }
+    function rangVon(el) { var id = el.closest("tr").getAttribute("data-rid"); return S.liste.filter(function (r) { return r.id === id; })[0]; }
+    function zuwVon(el) { var id = el.closest("tr").getAttribute("data-zid"); return S.zuw.filter(function (z) { return z.id === id; })[0]; }
+    // Eingaben direkt in den Zwischenstand (ohne neu zu zeichnen)
+    [].forEach.call(teil.querySelectorAll("tr[data-rid] input"), function (inp) {
+      inp.addEventListener(inp.type === "radio" ? "change" : "input", function () {
+        var r = rangVon(inp);
+        if (inp.type === "radio") r.farbe = inp.value; else r.name = inp.value;
+        geaendert();
+      });
+    });
+    [].forEach.call(teil.querySelectorAll("tr[data-zid] input"), function (inp) {
+      inp.addEventListener("input", function () { zuwVon(inp)[inp.getAttribute("data-feld")] = inp.value.trim(); geaendert(); });
+      inp.addEventListener("change", function () { if (inp.getAttribute("data-feld") === "bis") neu(); });   // aktuell <-> ehemalig umsortieren
+    });
     [].forEach.call(teil.querySelectorAll("button[data-rg]"), function (b) {
       b.addEventListener("click", function () {
-        var akt = b.getAttribute("data-rg"), tr = b.closest("tr"), id = tr && tr.getAttribute("data-rid"), zid = tr && tr.getAttribute("data-zid");
-        if (akt === "neu") return schicke(b, { aktion: "neu", name: teil.querySelector('[data-rg="neu_name"]').value, farbe: wert("f-neu") });
-        if (akt === "zuweisen") return schicke(b, { aktion: "zuweisen", benutzer: teil.querySelector('[data-rg="person"]').value, id: teil.querySelector('[data-rg="rang"]').value,
-          seit: teil.querySelector('[data-rg="neu_seit"]').value, bis: teil.querySelector('[data-rg="neu_bis"]').value });
-        if (id) {
-          if (akt === "loeschen" && !confirm("Rang „" + rangName[id] + "“ löschen? Alle Zuweisungen dieses Rangs gehen mit weg.")) return;
-          return schicke(b, { aktion: akt, id: id, name: tr.querySelector('[data-rg="name"]').value, farbe: wert("f-" + id) });
+        var akt = b.getAttribute("data-rg");
+        if (akt === "neu") {
+          var n = teil.querySelector('[data-rg="neu_name"]').value.trim(), f = teil.querySelector('[name="f-neu"]:checked');
+          if (!n) return meldung(teil.closest("#kt-seite") || teil, "Name für den neuen Rang fehlt.", "schlecht");
+          S.neuNr++; S.liste.push({ id: "neu" + S.neuNr, name: n, farbe: f ? f.value : R.farben[0] });
+        } else if (akt === "zuweisen") {
+          var p = teil.querySelector('[data-rg="person"]'), rg = teil.querySelector('[data-rg="rang"]');
+          if (!p.value || !rg.value) return meldung(teil.closest("#kt-seite") || teil, "Bitte Person und Rang wählen.", "schlecht");
+          S.neuNr++;
+          S.zuw.push({ id: "neu" + S.neuNr, benutzer: p.value, name: p.options[p.selectedIndex].text, rang: rg.value,
+                       seit: teil.querySelector('[data-rg="neu_seit"]').value.trim(), bis: teil.querySelector('[data-rg="neu_bis"]').value.trim() });
+        } else if (akt === "hoch" || akt === "runter") {
+          var r = rangVon(b), i = S.liste.indexOf(r), j = akt === "hoch" ? i - 1 : i + 1;
+          S.liste[i] = S.liste[j]; S.liste[j] = r;
+        } else if (akt === "rang_weg") {
+          var r2 = rangVon(b), mit = S.zuw.filter(function (z) { return z.rang === r2.id; }).length;
+          if (mit && !confirm("Rang „" + r2.name + "“ löschen? " + mit + " Zuweisung(en) gehen mit weg.")) return;
+          S.liste = S.liste.filter(function (x) { return x !== r2; });
+          S.zuw = S.zuw.filter(function (z) { return z.rang !== r2.id; });
+        } else if (akt === "abgeben") {
+          zuwVon(b).bis = String(jahr);
+        } else if (akt === "zuw_weg") {
+          if (!confirm("Zuweisung entfernen? (Wer das Amt abgegeben hat: lieber „Abgegeben“ – dann bleibt er als ehemalig sichtbar.)")) return;
+          var z = zuwVon(b); S.zuw = S.zuw.filter(function (x) { return x !== z; });
+        } else if (akt === "verwerfen") {
+          if (!confirm("Alle ungespeicherten Änderungen verwerfen?")) return;
+          R.S = null; return neu();
+        } else if (akt === "speichern") {
+          b.disabled = true; b.textContent = "Speichert …";
+          return api("m_rang", { aktion: "alles", liste: S.liste, zuw: S.zuw.map(function (z) { return { id: z.id, benutzer: z.benutzer, rang: z.rang, seit: z.seit, bis: z.bis }; }) })
+            .then(function (x) {
+              if (!x.ok) { b.disabled = false; b.textContent = "Alles speichern"; return meldung(teil.closest("#kt-seite") || teil, x.fehler, "schlecht"); }
+              S.geaendert = false;
+              fertig(x);      // lädt neu (Zwischenstand wird verworfen)
+            });
         }
-        if (zid) {
-          var seit = tr.querySelector('[data-rg="seit"]').value, bis = tr.querySelector('[data-rg="bis"]').value;
-          if (akt === "zuw_loeschen" && !confirm("Zuweisung entfernen? (Wer das Amt abgegeben hat: lieber „Abgegeben“ – dann bleibt er als ehemalig sichtbar.)")) return;
-          if (akt === "abgeben") return schicke(b, { aktion: "zuw_aendern", zid: zid, seit: seit, bis: String(jahr) });
-          return schicke(b, { aktion: akt, zid: zid, seit: seit, bis: bis });
-        }
+        S.geaendert = true; neu();
       });
     });
   }
