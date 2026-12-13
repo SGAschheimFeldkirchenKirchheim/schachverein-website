@@ -28,9 +28,12 @@ FOTO_ORDNER = os.path.join("spieler", "fotos_konto")    # hochgeladene Profilfot
 SCHLUESSEL_DATEIEN = [os.path.join("..", "konto_schluessel.txt"), os.path.join("..", "..", "konto_schluessel.txt")]
 NUR_OEFFENTLICHE_GEBURTSTAGE = True          # Startseite & Co.: nur Geburtstage, die das Mitglied selbst öffentlich gestellt hat
 TIMEOUT = 60
+RAENGE_DATEI = os.path.join("spieler", "raenge.json")   # Ränge (Vorstand, Spielleiter …) aus der Verwaltung (wird mit committet)
+VEREINSMAIL = "info@sg-afk.de"               # Kontakt bei "Vorstand & Ämter" (Über uns)
 # ------------------------------------------------
 
 PROFILE = {}          # slug -> Profil (nach laden())
+RAENGE = {"liste": [], "zuweisungen": []}   # nach laden()
 
 
 def script_tag(css_path, nav_path):
@@ -84,10 +87,38 @@ def _alt_laden():
         return {}
 
 
+def _raenge_alt():
+    try:
+        with open(RAENGE_DATEI, encoding="utf-8") as f:
+            r = json.load(f)
+        return r if isinstance(r, dict) and "liste" in r else {"liste": [], "zuweisungen": []}
+    except (OSError, ValueError):
+        return {"liste": [], "zuweisungen": []}
+
+
+def _raenge_speichern(r):
+    global RAENGE
+    RAENGE = {"liste": r.get("liste") or [], "zuweisungen": r.get("zuweisungen") or []}
+    os.makedirs(os.path.dirname(RAENGE_DATEI), exist_ok=True)
+    with open(RAENGE_DATEI, "w", encoding="utf-8") as f:
+        json.dump(RAENGE, f, ensure_ascii=False, indent=1)
+
+
+def raenge_von(slug):
+    """-> [{'name', 'farbe', 'seit', 'bis', 'aktuell'}], aktuelle zuerst (Reihenfolge wie in der Verwaltung)."""
+    pos = {r["id"]: i for i, r in enumerate(RAENGE["liste"])}
+    raenge = {r["id"]: r for r in RAENGE["liste"]}
+    out = [dict(name=raenge[z["rang"]]["name"], farbe=raenge[z["rang"]].get("farbe", ""), seit=z.get("seit", ""),
+                bis=z.get("bis", ""), aktuell=not z.get("bis"), pos=pos[z["rang"]])
+           for z in RAENGE["zuweisungen"] if z.get("slug") == slug and z.get("rang") in raenge]
+    return sorted(out, key=lambda x: (not x["aktuell"], x["pos"], x["seit"]))
+
+
 def laden():
     """Öffentliche Profile holen (sonst letzter Stand). Fotos nur neu laden, wenn sie sich geändert haben."""
-    global PROFILE
+    global PROFILE, RAENGE
     alt = _alt_laden()
+    RAENGE = _raenge_alt()
     s = _schluessel()
     if not AN or not s:
         PROFILE = alt
@@ -97,6 +128,8 @@ def laden():
         if not a.get("ok"):
             raise ValueError(a.get("fehler"))
         neu = {p["slug"]: p for p in a.get("profile", [])}
+        if a.get("raenge") is not None:          # älteres Apps Script ohne Ränge: letzter Stand bleibt
+            _raenge_speichern(a["raenge"])
     except Exception as e:
         print(f"Mitgliederbereich: Profile nicht abrufbar ({type(e).__name__}: {e}) – letzter Stand")
         PROFILE = alt

@@ -1352,6 +1352,53 @@ def ueber_uns_bilder_html():
     return ""
 
 
+AEMTER_TITEL = "Vorstand & Ämter"     # Abschnitt auf Über uns (aus den Rängen in der Verwaltung); Platz: <!-- AEMTER --> in seiten/ueber-uns.html
+AEMTER_EHEMALIGE = True               # aufklappbare Liste "Ehemalige" darunter
+
+AEMTER_CSS = """<style>
+      .aemter-liste { list-style: none; padding: 0; margin: .8rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; }
+      .aemter-liste li { border: 1px solid var(--border); border-left: 4px solid var(--rang, var(--navy)); border-radius: 8px; padding: .6rem .9rem; background: var(--soft); }
+      .aemter-liste .am-rang { display: block; font-size: .85rem; color: #6b7280; }
+      .aemter-liste .am-wer { font-weight: 600; }
+      .aemter-liste small { color: #6b7280; font-weight: 400; }
+      .aemter-ehem { margin: .4rem 0 1rem; }
+      .aemter-ehem ul { margin: .4rem 0 0; }
+    </style>"""
+
+
+def aemter_html():
+    """Abschnitt "Vorstand & Ämter" aus den Rängen (konten.RAENGE). '' wenn noch niemand einen Rang hat."""
+    esc = htmllib.escape
+    raenge, zuw = konten.RAENGE.get("liste", []), konten.RAENGE.get("zuweisungen", [])
+
+    def wer(z):
+        pfad = spieler.seite(z["name"])
+        name = f'<a href="{pfad}">{esc(z["name"])}</a>' if os.path.exists(pfad) else esc(z["name"])
+        return name
+
+    karten, ehem = [], []
+    for r in raenge:
+        aktuell = sorted((z for z in zuw if z["rang"] == r["id"] and not z.get("bis")), key=lambda z: (z.get("seit") or "9999", z["name"]))
+        if aktuell:
+            namen = "<br>".join(wer(z) + (f' <small>seit {esc(z["seit"])}</small>' if z.get("seit") else "") for z in aktuell)
+            karten.append(f'<li style="--rang:{esc(r.get("farbe") or "")}"><span class="am-rang">{esc(r["name"])}</span>'
+                          f'<span class="am-wer">{namen}</span></li>')
+        for z in sorted((z for z in zuw if z["rang"] == r["id"] and z.get("bis")), key=lambda z: z["bis"], reverse=True):
+            zeit = f'{z["seit"]}–{z["bis"]}' if z.get("seit") else f'bis {z["bis"]}'
+            ehem.append(f'<li>{esc(r["name"])}: {wer(z)} <small>({esc(zeit)})</small></li>')
+    if not karten and not ehem:
+        return ""
+    mail = konten.VEREINSMAIL
+    html = [f'<h2 id="aemter">{esc(AEMTER_TITEL)}</h2>']
+    if karten:
+        html.append(f'<ul class="aemter-liste">{"".join(karten)}</ul>')
+    if mail:
+        html.append(f'<p>Kontakt zum Vorstand und zu allen Ämtern: <a href="mailto:{esc(mail)}">{esc(mail)}</a></p>')
+    if ehem and AEMTER_EHEMALIGE:
+        html.append(f'<details class="aemter-ehem"><summary>Ehemalige</summary><ul>{"".join(ehem)}</ul></details>')
+    return "\n".join(html)
+
+
 def build_ueber_uns():
     """Über uns + Neu hier auf einer Seite. Text aus seiten/ueber-uns.html; an der Stelle <!-- NEU_HIER -->
     kommt der Abschnitt „Neu hier?". neu-hier.html leitet auf den Abschnitt weiter."""
@@ -1363,6 +1410,14 @@ def build_ueber_uns():
     neu, neu_styles = neu_hier_html()
     text = text.replace("<!-- NEU_HIER -->", neu) if "<!-- NEU_HIER -->" in text else text + neu
     text = text.replace("<!-- BILDER -->", ueber_uns_bilder_html())
+    aemter = aemter_html()
+    if "<!-- AEMTER -->" in text:
+        text = text.replace("<!-- AEMTER -->", aemter)
+    elif '<h2 id="mitglied">' in text:
+        text = text.replace('<h2 id="mitglied">', aemter + '\n<h2 id="mitglied">', 1)
+    else:
+        text += aemter
+    styles += AEMTER_CSS if aemter else ""
     render_page("Über uns", text, "ueber-uns.html", extra_styles=styles + neu_styles,
                 description="Über die SG Aschheim/Feldkirchen/Kirchheim: wer wir sind, wann und wo wir spielen, "
                             "wie du vorbeikommst und Mitglied wirst.")
@@ -3868,6 +3923,7 @@ if __name__ == "__main__":
     liga.EXTRA_KARTEN = extra + [jugend.mannschaften_karte(j_termine), historie.karte()]
     build_historie(aktuell, teams, archiv)
     spieler.HOF_TITEL = hof_titel_von if HOF_AUF_SPIELERSEITE else None
+    spieler.RAENGE_VON = konten.raenge_von
     build_spieler(aktuell, teams, archiv)
     build_hall_of_fame()   # nach den Spielerseiten (Links auf spieler/…) und der Blitzjahreswertung
     saisons = build_archiv(aktuell, archiv)

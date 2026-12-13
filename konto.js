@@ -485,7 +485,7 @@
   }
   function seiteVerwaltung(box) {
     if (!token()) return bitteAnmelden(box, "Die Verwaltung ist nur für Admins.");
-    var reiter = (location.hash || "#antraege").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
+    var reiter = (location.hash || "#antraege").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
     function holen() {      // eine Sammelanfrage; älteres Apps Script ohne m_verwaltung: wie früher 5 Anfragen
       return api("m_verwaltung").then(function (v) {
         if (v.ok || v.fehler !== "Unbekannte Anfrage") return v;
@@ -718,8 +718,8 @@
         '<p class="kt-meldung" hidden></p>' +
         '<div class="kt-reiter" role="tablist">' + r("antraege", "Anträge", offen.length) + r("berichte", "Berichte", bOffen.length) +
         r("turniere", "Turniere", tOffen) + r("listen", "Listen") + r("terminfinder", "Terminfinder") +
-        r("nutzer", "Nutzer (" + aktiv.length + ")") + r("weg", "Ausgeblendet / ausgetreten (" + weg.length + ")") + (inh ? r("mails", "Mails") : "") + "</div>" + turnierTeil + listenTeil + umfTeil +
-        (inh ? teil("mails", "") : "") +
+        r("nutzer", "Nutzer (" + aktiv.length + ")") + r("weg", "Ausgeblendet / ausgetreten (" + weg.length + ")") + (inh ? r("raenge", "Ränge") + r("mails", "Mails") : "") + "</div>" + turnierTeil + listenTeil + umfTeil +
+        (inh ? teil("mails", "") + teil("raenge", "") : "") +
         teil("antraege", offen.length ? offen.map(function (x) {
           return '<div class="kt-karte kt-antrag"><div><b>' + esc(x.name) + '</b><br><span class="kt-grau">Benutzername ' + esc(x.benutzer) + " · " + zeitText(x.seit) + "</span></div>" +
             '<div class="kt-gut">Name und Geburtsdatum stimmen mit der Mitgliederliste überein</div>' +
@@ -736,6 +736,8 @@
       if (box.querySelector('[data-r="listen"].kt-reiter-inhalt')) listenVerwaltung(box, LISTEN, zeichnen, fertig);
       if (box.querySelector('[data-r="terminfinder"].kt-reiter-inhalt')) umfragenVerwaltung(box, UMF, zeichnen, fertig);
       if (inh && reiter === "mails" && !MAILS) { MAILS = "laedt"; api("n_admin", {}).then(function (m) { MAILS = m.ok ? m : { fehlerText: m.fehler || "Nicht geladen" }; zeichnen(); }); }
+      if (inh && reiter === "raenge" && !RAENGE) { RAENGE = "laedt"; api("m_raenge").then(function (x) { RAENGE = x.ok ? x : { fehlerText: x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt die Ränge noch nicht – einmal „Alles aktualisieren“ (lädt das Apps Script hoch)." : x.fehler || "Nicht geladen" }; zeichnen(); }); }
+      if (inh) raengeVerwaltung(box.querySelector('[data-r="raenge"].kt-reiter-inhalt'), RAENGE === "laedt" ? null : RAENGE, function (x) { RAENGE = null; fertig(x); });
       if (inh) mailsVerwaltung(box.querySelector('[data-r="mails"].kt-reiter-inhalt'), MAILS === "laedt" ? null : MAILS, laden, function (r) { MAILS = null; fertig(r); });
       if (alteMeldung) { var m2 = box.querySelector(".kt-meldung"); m2.textContent = alteMeldung[0]; m2.className = alteMeldung[1]; m2.hidden = false; }
       [].forEach.call(box.querySelectorAll(".kt-reiter button"), function (b) {
@@ -744,6 +746,7 @@
           if (reiter === "turniere" && (!TOUR || TURNIERE.kurz)) return zeichnen();
           if (reiter === "berichte" && !BERICHTE.voll) return zeichnen();
           if (reiter === "mails" && !MAILS) return zeichnen();
+          if (reiter === "raenge" && !RAENGE) return zeichnen();
           [].forEach.call(box.querySelectorAll(".kt-reiter button"), function (x) { x.classList.toggle("an", x === b); });
           [].forEach.call(box.querySelectorAll(".kt-reiter-inhalt"), function (x) { x.hidden = x.getAttribute("data-r") !== reiter; });
         });
@@ -1827,6 +1830,78 @@
         });
       }
       zeichnen();
+    });
+  }
+
+  // Verwaltung → Reiter "Ränge" (nur Inhaber): Ränge anlegen und registrierten Mitgliedern zuweisen
+  function raengeVerwaltung(teil, R, fertig) {
+    if (!teil) return;
+    if (!R) { teil.innerHTML = '<p class="kt-klein links">Lädt …</p>'; return; }
+    if (R.fehlerText) { teil.innerHTML = '<p class="kt-warn">' + esc(R.fehlerText) + "</p>"; return; }
+    var jahr = new Date().getFullYear();
+    function farbWahl(name, wert) {
+      return '<span class="rg-farben">' + R.farben.map(function (f) {
+        return '<label title="' + f + '"><input type="radio" name="' + name + '" value="' + f + '"' + (f === wert ? " checked" : "") + '><i style="background:' + f + '"></i></label>';
+      }).join("") + "</span>";
+    }
+    var rangName = {}; R.liste.forEach(function (r) { rangName[r.id] = r.name; });
+    var rangZeilen = R.liste.map(function (r, i) {
+      return '<tr data-rid="' + esc(r.id) + '"><td><input class="nl-feld" data-rg="name" value="' + esc(r.name) + '" maxlength="40"></td><td>' + farbWahl("f-" + r.id, r.farbe) + "</td>" +
+        '<td class="kt-akt"><button type="button" class="kt-mini" data-rg="hoch"' + (i ? "" : " disabled") + ' title="nach oben">↑</button>' +
+        '<button type="button" class="kt-mini" data-rg="runter"' + (i < R.liste.length - 1 ? "" : " disabled") + ' title="nach unten">↓</button>' +
+        '<button type="button" class="kt-mini" data-rg="aendern">Speichern</button><button type="button" class="kt-mini rot" data-rg="loeschen">Löschen</button></td></tr>';
+    }).join("");
+    function zuwZeilen(liste) {
+      return liste.map(function (z) {
+        return '<tr data-zid="' + esc(z.id) + '"><td><b>' + esc(z.name) + "</b></td><td>" + esc(rangName[z.rang] || "?") + "</td>" +
+          '<td><input class="nl-feld rg-jahr" data-rg="seit" value="' + esc(z.seit || "") + '" placeholder="seit" inputmode="numeric" maxlength="4"></td>' +
+          '<td><input class="nl-feld rg-jahr" data-rg="bis" value="' + esc(z.bis || "") + '" placeholder="bis" inputmode="numeric" maxlength="4"></td>' +
+          '<td class="kt-akt"><button type="button" class="kt-mini" data-rg="zuw_aendern">Speichern</button>' +
+          (z.bis ? "" : '<button type="button" class="kt-mini" data-rg="abgeben" title="bis = ' + jahr + '">Abgegeben</button>') +
+          '<button type="button" class="kt-mini rot" data-rg="zuw_loeschen">Entfernen</button></td></tr>';
+      }).join("");
+    }
+    var pos = {}; R.liste.forEach(function (r, i) { pos[r.id] = i; });
+    function sortiert(l) { return l.slice().sort(function (a, b) { return (pos[a.rang] - pos[b.rang]) || String(a.seit).localeCompare(String(b.seit)) || a.name.localeCompare(b.name, "de"); }); }
+    var aktuell = sortiert(R.zuw.filter(function (z) { return !z.bis; })), ehem = sortiert(R.zuw.filter(function (z) { return z.bis; }));
+    var kopf = "<tr><th>Person</th><th>Rang</th><th>seit</th><th>bis</th><th></th></tr>";
+    teil.innerHTML =
+      '<div class="kt-karte"><h3 style="margin-top:0">Zuweisen</h3><div class="kt-zeile">' +
+      '<select class="nl-feld" data-rg="person"><option value="">Person wählen …</option>' + R.nutzer.map(function (x) { return '<option value="' + esc(x.benutzer) + '">' + esc(x.name) + "</option>"; }).join("") + "</select>" +
+      '<select class="nl-feld" data-rg="rang"><option value="">Rang wählen …</option>' + R.liste.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.name) + "</option>"; }).join("") + "</select>" +
+      '<input class="nl-feld rg-jahr" data-rg="neu_seit" placeholder="seit" inputmode="numeric" maxlength="4">' +
+      '<input class="nl-feld rg-jahr" data-rg="neu_bis" placeholder="bis" inputmode="numeric" maxlength="4">' +
+      '<button type="button" class="kt-btn gruen" data-rg="zuweisen">Zuweisen</button></div>' +
+      '<p class="kt-klein links">Nur registrierte Mitglieder. „seit“/„bis“ = Jahr, beides optional. Ohne „bis“ = aktuell, mit „bis“ = ehemalig („ehem. …“).</p></div>' +
+      '<div class="kt-karte kt-tabelle-rahmen"><h3 style="margin-top:0">Aktuell</h3>' + (aktuell.length ? '<table class="kt-tab">' + kopf + zuwZeilen(aktuell) + "</table>" : '<p class="kt-klein links">Noch niemand.</p>') + "</div>" +
+      (ehem.length ? '<div class="kt-karte kt-tabelle-rahmen"><h3 style="margin-top:0">Ehemalige</h3><table class="kt-tab">' + kopf + zuwZeilen(ehem) + "</table></div>" : "") +
+      '<div class="kt-karte kt-tabelle-rahmen"><h3 style="margin-top:0">Ränge</h3><table class="kt-tab">' + rangZeilen + "</table>" +
+      '<div class="kt-zeile" style="margin-top:.8rem"><input class="nl-feld" data-rg="neu_name" placeholder="Neuer Rang, z. B. Materialwart" maxlength="40">' + farbWahl("f-neu", R.farben[0]) +
+      '<button type="button" class="kt-btn" data-rg="neu">Anlegen</button></div>' +
+      '<p class="kt-klein links">Die Reihenfolge gilt auch auf der Website (Über uns → Vorstand &amp; Ämter). Löschen entfernt auch alle Zuweisungen dieses Rangs.</p></div>' +
+      '<p class="kt-klein links">Auf der Website (Spielerseite, Über uns) erscheinen Änderungen mit dem nächsten Build – nachts von selbst oder sofort mit „Alles aktualisieren“.</p>';
+    function schicke(knopf, daten) {
+      knopf.disabled = true;
+      api("m_rang", daten).then(function (r) { knopf.disabled = false; fertig(r); });
+    }
+    function wert(name) { var x = teil.querySelector('[name="' + name + '"]:checked'); return x ? x.value : ""; }
+    [].forEach.call(teil.querySelectorAll("button[data-rg]"), function (b) {
+      b.addEventListener("click", function () {
+        var akt = b.getAttribute("data-rg"), tr = b.closest("tr"), id = tr && tr.getAttribute("data-rid"), zid = tr && tr.getAttribute("data-zid");
+        if (akt === "neu") return schicke(b, { aktion: "neu", name: teil.querySelector('[data-rg="neu_name"]').value, farbe: wert("f-neu") });
+        if (akt === "zuweisen") return schicke(b, { aktion: "zuweisen", benutzer: teil.querySelector('[data-rg="person"]').value, id: teil.querySelector('[data-rg="rang"]').value,
+          seit: teil.querySelector('[data-rg="neu_seit"]').value, bis: teil.querySelector('[data-rg="neu_bis"]').value });
+        if (id) {
+          if (akt === "loeschen" && !confirm("Rang „" + rangName[id] + "“ löschen? Alle Zuweisungen dieses Rangs gehen mit weg.")) return;
+          return schicke(b, { aktion: akt, id: id, name: tr.querySelector('[data-rg="name"]').value, farbe: wert("f-" + id) });
+        }
+        if (zid) {
+          var seit = tr.querySelector('[data-rg="seit"]').value, bis = tr.querySelector('[data-rg="bis"]').value;
+          if (akt === "zuw_loeschen" && !confirm("Zuweisung entfernen? (Wer das Amt abgegeben hat: lieber „Abgegeben“ – dann bleibt er als ehemalig sichtbar.)")) return;
+          if (akt === "abgeben") return schicke(b, { aktion: "zuw_aendern", zid: zid, seit: seit, bis: String(jahr) });
+          return schicke(b, { aktion: akt, zid: zid, seit: seit, bis: bis });
+        }
+      });
     });
   }
 
