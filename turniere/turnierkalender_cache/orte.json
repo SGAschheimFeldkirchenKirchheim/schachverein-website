@@ -51,6 +51,10 @@
    47.768971,
    18.7710919
   ],
+  "2nd Primary School of Psachna, Evia, Griechenland": [
+   38.4941724,
+   23.9110844
+  ],
   "3104 Salgótarján, Gorkij krt. 1., Ungarn": [
    48.0653409,
    19.7738833
@@ -58,6 +62,10 @@
   "33 Gusan Ashot Street, Goris, Syunik region, Republic of Armenia, Armenien": [
    40.1951553,
    44.5246737
+  ],
+  "33330 Gütersloh, Deutschland": [
+   51.9179646,
+   8.3734353
   ],
   "33a Zemgales street, Olaine, Lettland": [
    56.7905906,
@@ -106,6 +114,7 @@
    48.8462914,
    17.2295475
   ],
+  "93007 Kľúčovec 49, Slowakei": null,
   "9400 Wolfsberg, Wiener Strasse 6 - Hotel Hecher, Österreich": [
    46.8524299,
    14.8380721
@@ -163,10 +172,18 @@
    23.7348324
   ],
   "Agios Kirikos Ikarias, Dimarxeio, Griechenland": null,
+  "Agneaux, Frankreich": [
+   49.1165234,
+   -1.114372
+  ],
   "Agora Portals International School, carretera d’Andratx, s/n, 07181 Portals Nous, Spanien": null,
   "Agrigento, Italien": [
    37.3122991,
    13.57465
+  ],
+  "Aguilar de Campoo (Palencia), Spanien": [
+   42.7956326,
+   -4.30365
   ],
   "Aguonų g. 5, Vilnius, Litauen": [
    54.6764008,
@@ -334,6 +351,10 @@
   "Bad HerrenAlb, Deutschland": [
    48.7990507,
    8.4382557
+  ],
+  "Bad Hersfeld, Deutschland": [
+   50.8604177,
+   9.6767709
   ],
   "Bad Koenigshofen, Deutschland": [
    50.2993334,
@@ -547,6 +568,10 @@
   "Biržai, Litauen": [
    56.1999121,
    24.7571107
+  ],
+  "Bisham Abbey National Sports Centre, Bisham Village, Marlow Rd, Bisham, SL7 1RR, England": [
+   51.5584604,
+   -0.7759016
   ],
   "Bled, Slowenien": [
    46.3684202,
@@ -860,6 +885,10 @@
    38.7733109,
    0.0853293
   ],
+  "Carrer de l’Alcalde Juan Sancho, 46780 Oliva, Valencia, Spanien": [
+   38.9212708,
+   -0.1144923
+  ],
   "Cartagena, Spanien": [
    37.6155018,
    -0.987511
@@ -1084,6 +1113,7 @@
    -0.3737371
   ],
   "Club Ajedrez V Centenario. Avenida Baunatal, 18, anexo. Sanse, Spanien": null,
+  "Club Micul Print Braila, str Dorobantilor colt cu str Franceza, Rumänien": null,
   "Club Natación Helios, Spanien": null,
   "Club de Ajedrez Círculo Mercantil de Castellón, Spanien": null,
   "Club de Ajedrez Ibi. Calle Vicente Aleixandre nº 19-15, 03440 Ibi., Spanien": [
@@ -1885,6 +1915,7 @@
    64.0695354,
    -21.9575664
   ],
+  "Haifa-Nesher Chess Club, Israel": null,
   "Hala Čair - Niš, \"VIP SALA\", Serbien": null,
   "Hala Čair – Niš, \"VIP SALA\", Serbien": null,
   "Haladás Sporkomplexum 9700 Szombathely, rohonci út 3., Ungarn": [
@@ -2412,6 +2443,10 @@
    21.1350469
   ],
   "KYK ERKEK YURDUSALONU, Türkei": null,
+  "Kaiserslautern, Deutschland": [
+   49.4432174,
+   7.7689951
+  ],
   "Kalocsa, Fényi Gyula Általános Iskola, Ungarn": [
    46.5728505,
    18.9063086
@@ -2826,6 +2861,10 @@
    50.7702648,
    15.0583947
   ],
+  "Liberecký kraj, Tschechien": [
+   50.747604,
+   14.9903103
+  ],
   "Liceul Tehnologic Forestier, Sighetu Marmatiei, jud. Maramures, Rumänien": [
    45.7786874,
    21.2637747
@@ -2892,6 +2931,10 @@
    51.5074456,
    -0.1277653
   ],
+  "Los Alcazares, Spanien": [
+   37.7480488,
+   -0.8648602
+  ],
   "Lubartow, Polen": [
    51.4660473,
    22.6052895
@@ -2928,6 +2971,10 @@
   "Lymm High School, England": [
    53.3782147,
    -2.458511
+  ],
+  "Líně, Tschechien": [
+   49.693649,
+   13.2571632
   ],
   "Lāčplēša iela 21, Aizkraukle, Lettland": [
    56.6004553,
@@ -3031,6 +3078,10 @@
   "Markneukirchen, Deutschland": [
    50.3038179,
    12.3435494
+  ],
+  "Marugán, Spanien": [
+   40.8960384,
+   -4.3843027
   ],
   "Masarykova 1233/82, 415 01 Teplice (1. patro), Tschechien": null,
   "Masarykova 22/3, Zagreb, Kroatien": [
@@ -3165,6 +3216,10 @@
   "München, Deutschland": [
    48.1371079,
    11.5753822
+  ],
+  "Mālpils Sporta centrs, Siguldas novads, Mālpils, Sporta iela 1, Lettland": [
+   56.9623259,
+   24.121741
   ],
   "Mārupes Mūzikas un mākslas skola, Mazcenu aleja 39, Jaunmārupe, Lettland": [
    56.8817771,
@@ -3341,6 +3396,10 @@
   "Oporów, Polen": [
    52.2616821,
    19.5555909
+  ],
+  "Orihuela Costa, Alicante, Spanien": [
+   38.0794539,
+   -0.9457207
   ],
   "Orleans Park School, TWICKENHAM, England": [
    51.4494917,
@@ -3776,6 +3835,10 @@
    25.9791
   ],
   "Pühajärve SPA & Holiday Resort, Estland": null,
+  "Přerov, Tschechien": [
+   49.4553775,
+   17.4508621
+  ],
   "Quartel dos Bombeiros Voluntários de Lagoa, Portugal": null,
   "Qusar İSFA Sporting Şahmat Məktəbi, Aserbaidschan": null,
   "Qusar Şəhəri İSFA Sporting Şahmat Məktəbi, Aserbaidschan": null,
@@ -3861,6 +3924,7 @@
   ],
   "Restaurante Cuevas Romanas  Urb. La Colina C/ Las Cuevas s/n, Spanien": null,
   "Restoran \"ADA\" - Tojšići, Bosnien": null,
+  "Restoran \"Lug\" Salakovac, Serbien": null,
   "Restoran \"Tapas\"  Zenica, Bosnien": null,
   "Restoran \"Tapas\" Zenica, Bosnien": null,
   "Restoran \"Štefova klet\", Gornja Dubrava 21, Kroatien": [
@@ -4041,6 +4105,10 @@
    63.8256568,
    20.2630745
   ],
+  "SK Rockadens Klubblokal, Moritzvägen 2, Umeå, Schweden": [
+   63.8256568,
+   20.2630745
+  ],
   "SKS Spor Salonu, Türkei": [
    39.960842,
    32.8659271
@@ -4150,6 +4218,7 @@
   "Sc. Gim. \"Radu Selejean\" Sibiu, Rumänien": null,
   "Sc. Gim. Nr.21 Sibiu, Rumänien": null,
   "Sc. Gim. „Grigore Antipa” Botosani, Rumänien": null,
+  "Sc.Gim. \"Radu Selejean\" Sibiu, Rumänien": null,
   "Sc.Gim. \"Samuel Micu\" Sadu, Rumänien": null,
   "Sc.Gim.\"I.L.Caragiale\" Sibiu, Rumänien": null,
   "Sc.Gim.\"Radu Selejean\" Sibiu, Rumänien": null,
@@ -4782,6 +4851,10 @@
    9.5274876
   ],
   "Trieste - I.T.I.S. hall via Pascoli 31, Italien": null,
+  "Trikala, Griechenland": [
+   39.5560869,
+   21.7678844
+  ],
   "Trnava, CVČ V jame, Slowakei": null,
   "Trstenik, izlozbeni salon Doma  kulture, Serbien": null,
   "Tukums, Kuldīgas iela 74, Lettland": [
@@ -5087,6 +5160,10 @@
    54.6494072,
    23.0341468
   ],
+  "Vytauto g. 7, Plungė, Litauen": [
+   55.9129517,
+   21.8434898
+  ],
   "WIDEN Arena, Alksnynų g. 4, Jadvygiškės, Riešės sen., Vilniaus raj., Litauen": [
    54.706758,
    25.3093056
@@ -5375,6 +5452,7 @@
   ],
   "İPEKYOLU GENÇLİK MERKEZİ, Türkei": null,
   "İSKENDERUN GENÇLİK MERKEZİ SALONU, Türkei": null,
+  "İZZET ÜNVER ANADOLU İMAM HATİP LİSESİ SPOR SALONU - GÜNGÖREN, Türkei": null,
   "İdrak Liseyi Sumqayıt, Aserbaidschan": [
    40.6042894,
    49.668119
@@ -5482,6 +5560,7 @@
    40.584719,
    22.9530945
   ],
+  "Εντευκτήριο Ευβοϊκής Βορείου Ηπείρου 55Β Chalkida Evia, Griechenland": null,
   "Εντευκτήριο Π.Σ. Περιστερίου, Αίθουσα Α. Μπέλλος, Δημοσθένους 12 Περιστέρι 12132, Griechenland": [
    38.0121478,
    23.7028441
@@ -5840,6 +5919,10 @@
    48.6222602,
    22.2788658
   ],
+  "м.Ужгород. вул, Дайбозька 4, Ukraine": [
+   48.6267083,
+   22.2973188
+  ],
   "м.Шептицький, вул.Героїв Майдану, Ukraine": [
    49.8260296,
    24.0191285
@@ -5874,6 +5957,7 @@
    40.2072756,
    44.5101449
   ],
+  "Երևան, Մոնթե Մելքոնյան 46/2, 2-րդ հարկ, Armenien": null,
   "Երևան, Շիրազի 4/6, Armenien": [
    40.2017202,
    44.4637455
