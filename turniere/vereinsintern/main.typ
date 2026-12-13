@@ -10,6 +10,7 @@
 // Blitzmeister: Seit Einführung der Blitzjahreswertung ist ihr Sieger der Blitzmeister.
 // Der Osterblitz gehört nicht in die Hall of Fame (Absprache mit Pierre und Frederik).
 #let data = (
+  ("–", "Jugendmeister", "2026"),
   ("Alexander Wittko", "Vereinsmeister", "2026"),
   ("Alexander Wittko", "Pokalsieger", "2026"),
   ("Dominik Dax", "Schnellschachmeister", "2026"),
