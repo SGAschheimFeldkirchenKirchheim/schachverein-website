@@ -13,7 +13,6 @@
   ("Alexander Wittko", "Pokalsieger", "2026"),
   ("Dominik Dax", "Schnellschachmeister", "2026"),
   ("Konrad Keblat", "Jugend-Schnellschachmeister", "2026"),
-  ("Fabian Müller", "Blitzschachmeister", "2025"),
   ("Pierre Tassell", "Blitzserienmeister", "2025"),
   ("Stefans Kasims", "Schnellschachmeister", "2025"),
   ("Pierre Tassell", "Vereinsmeister", "2025"),
