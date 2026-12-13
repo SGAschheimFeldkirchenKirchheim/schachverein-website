@@ -1,0 +1,40 @@
+{
+ "liste": [
+  {
+   "id": "r1",
+   "name": "1. Vorsitzender",
+   "farbe": "#1c2d52"
+  },
+  {
+   "id": "r2",
+   "name": "2. Vorsitzender",
+   "farbe": "#1c2d52"
+  },
+  {
+   "id": "r3",
+   "name": "Spielleiter",
+   "farbe": "#1c2d52"
+  },
+  {
+   "id": "r4",
+   "name": "2. Spielleiter",
+   "farbe": "#1c2d52"
+  },
+  {
+   "id": "r5",
+   "name": "Kassenwart",
+   "farbe": "#1c2d52"
+  },
+  {
+   "id": "r6",
+   "name": "Pressewart",
+   "farbe": "#1c2d52"
+  },
+  {
+   "id": "r7",
+   "name": "Jugendleiter",
+   "farbe": "#1c2d52"
+  }
+ ],
+ "zuweisungen": []
+}

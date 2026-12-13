@@ -280,6 +280,11 @@
       @media (max-width: 600px) { .rechner .r-spiel { grid-template-columns: 1fr; } .rechner .r-spiel span:last-child { text-align: left; } }
 
       .sp-titel-hof a { text-decoration: none; }
+      .sp-raenge { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.3rem 0 .9rem; }
+      .sp-rang { display: inline-block; font-size: .85rem; font-weight: 700; padding: .2rem .7rem; border-radius: 20px;
+        background: var(--rang); color: #fff; }
+      .sp-rang small { font-weight: 400; opacity: .85; }
+      .sp-rang.alt { background: transparent; color: inherit; border: 1px solid var(--border); font-weight: 600; opacity: .8; }
       .sp-name { color: var(--navy); margin: 0.2rem 0 0.8rem; }
       .sp-oben { display: flex; gap: 2.5rem; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
       .sp-links { flex: 1 1 auto; min-width: 0; }
@@ -331,7 +336,7 @@
       .tour-abz.st-gold { background: #d4a017; color: #1b1b1b; }
       .tour-abz.st-legendaer { background: linear-gradient(135deg, #7b4fbf, #c0392b); color: #fff; }
 </style>
-<link href="../design.css?v=7313324c" rel="stylesheet"/>
+<link href="../design.css?v=d50548cc" rel="stylesheet"/>
 <meta content="Yaran Quan | SG AFK" property="og:title"/>
 <meta content="Yaran Quan – Matches and DWZ in the team season." property="og:description"/>
 <meta content="website" property="og:type"/>
@@ -517,7 +522,7 @@
       knopf.addEventListener("click", function () { setze(html.dataset.themeWahl === "dunkel" ? "hell" : "dunkel", true); });
     })();
   </script>
-<script data-pfad="../" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" defer="" src="../konto.js?v=c828351f"></script>
+<script data-pfad="../" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" defer="" src="../konto.js?v=878bf183"></script>
 <script>
 (function () {
   var en = document.documentElement.lang === "en";
