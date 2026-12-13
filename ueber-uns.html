@@ -58,6 +58,14 @@
   .uu-klapp { max-width: var(--text-breite); margin-top: 1rem; }
   .uu-klapp .faq-antwort a.weiter { font-weight: 600; }
 </style><style>
+      .aemter-liste { list-style: none; padding: 0; margin: .8rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; }
+      .aemter-liste li { border: 1px solid var(--border); border-left: 4px solid var(--rang, var(--navy)); border-radius: 8px; padding: .6rem .9rem; background: var(--soft); }
+      .aemter-liste .am-rang { display: block; font-size: .85rem; color: #6b7280; }
+      .aemter-liste .am-wer { font-weight: 600; }
+      .aemter-liste small { color: #6b7280; font-weight: 400; }
+      .aemter-ehem { margin: .4rem 0 1rem; }
+      .aemter-ehem ul { margin: .4rem 0 0; }
+    </style><style>
       .neu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin: 1.2rem 0 2rem; }
       .neu-card { background: #f8f9fa; border-top: 4px solid #27ae60; border-radius: 6px; padding: 1.2rem 1.4rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
       .neu-card h3 { margin-top: 0; }
@@ -65,7 +73,7 @@
       .neu-card a:not(.btn) { color: #3498db; font-weight: bold; text-decoration: none; }
       .neu-card .klein { font-size: 0.9rem; color: var(--muted); }
     </style>
-  <link rel="stylesheet" href="design.css?v=d50548cc">
+  <link rel="stylesheet" href="design.css?v=db3a047c">
   <meta property="og:title" content="Über uns | SG AFK">
   <meta property="og:description" content="Über die SG Aschheim/Feldkirchen/Kirchheim: wer wir sind, wann und wo wir spielen, wie du vorbeikommst und Mitglied wirst.">
   <meta property="og:type" content="website">
@@ -190,7 +198,10 @@
 </div>
 <p style="margin-top:1rem;">Noch Fragen? Vieles beantworten die <a href="faq.html">häufigen Fragen</a>.</p>
 
-
+<h2 id="aemter">Vorstand &amp; Ämter</h2>
+<ul class="aemter-liste"><li style="--rang:#2563eb"><span class="am-rang">Spielleiter</span><span class="am-wer"><a href="spieler/pierre-tassell.html">Pierre Tassell</a> <small>seit 2020</small></span></li><li style="--rang:#2563eb"><span class="am-rang">2. Spielleiter</span><span class="am-wer"><a href="spieler/korbinian-ruff.html">Korbinian Ruff</a> <small>seit 2026</small></span></li></ul>
+<p>Kontakt zum Vorstand und zu allen Ämtern: <a href="mailto:sgafk1952@gmail.com">sgafk1952@gmail.com</a></p>
+<details class="aemter-ehem"><summary>Ehemalige</summary><ul><li>Jugendleiter: <a href="spieler/korbinian-ruff.html">Korbinian Ruff</a> <small>(2022–2026)</small></li></ul></details>
 <h2 id="mitglied">Mitglied werden</h2>
 <div class="preis-grid">
   <div class="preis-card">
@@ -250,7 +261,7 @@
       knopf.addEventListener("click", function () { setze(html.dataset.themeWahl === "dunkel" ? "hell" : "dunkel", true); });
     })();
   </script>
-  <script src="konto.js?v=878bf183" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" data-pfad="" defer></script>
+  <script src="konto.js?v=a44d2e68" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" data-pfad="" defer></script>
 <script>
 (function () {
   var en = document.documentElement.lang === "en";

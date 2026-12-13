@@ -59,6 +59,14 @@
   .uu-klapp { max-width: var(--text-breite); margin-top: 1rem; }
   .uu-klapp .faq-antwort a.weiter { font-weight: 600; }
 </style><style>
+      .aemter-liste { list-style: none; padding: 0; margin: .8rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; }
+      .aemter-liste li { border: 1px solid var(--border); border-left: 4px solid var(--rang, var(--navy)); border-radius: 8px; padding: .6rem .9rem; background: var(--soft); }
+      .aemter-liste .am-rang { display: block; font-size: .85rem; color: #6b7280; }
+      .aemter-liste .am-wer { font-weight: 600; }
+      .aemter-liste small { color: #6b7280; font-weight: 400; }
+      .aemter-ehem { margin: .4rem 0 1rem; }
+      .aemter-ehem ul { margin: .4rem 0 0; }
+    </style><style>
       .neu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin: 1.2rem 0 2rem; }
       .neu-card { background: #f8f9fa; border-top: 4px solid #27ae60; border-radius: 6px; padding: 1.2rem 1.4rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
       .neu-card h3 { margin-top: 0; }
@@ -66,7 +74,7 @@
       .neu-card a:not(.btn) { color: #3498db; font-weight: bold; text-decoration: none; }
       .neu-card .klein { font-size: 0.9rem; color: var(--muted); }
     </style>
-<link href="design.css?v=d50548cc" rel="stylesheet"/>
+<link href="design.css?v=db3a047c" rel="stylesheet"/>
 <meta content="About us | SG AFK" property="og:title"/>
 <meta content="About SG Aschheim/Feldkirchen/Kirchheim: who we are, when and where we play, how you can come along and become a member." property="og:description"/>
 <meta content="website" property="og:type"/>
@@ -177,6 +185,10 @@
 <div class="faq-antwort">You can read about how it all began and what has happened since then in our <a class="weiter" href="geschichte-en.html">club history →</a>. The <a href="dokumente/satzung.pdf">Articles of Association (PDF)</a> are available to read.</div></details>
 </div>
 <p style="margin-top:1rem;">Any more questions? Many of them are answered in the <a href="faq-en.html">FAQs</a>.</p>
+<h2 id="aemter">Board &amp; Offices</h2>
+<ul class="aemter-liste"><li style="--rang:#2563eb"><span class="am-rang">Gamemaster</span><span class="am-wer"><a href="spieler/pierre-tassell-en.html" translate="no">Pierre Tassell</a> <small>since 2020</small></span></li><li style="--rang:#2563eb"><span class="am-rang">2. Game Master</span><span class="am-wer"><a href="spieler/korbinian-ruff-en.html" translate="no">Korbinian Ruff</a> <small>since 2026</small></span></li></ul>
+<p>Contact the Executive Board and all offices: <a href="mailto:sgafk1952@gmail.com">sgafk1952@gmail.com</a></p>
+<details class="aemter-ehem"><summary>Former</summary><ul><li>Youth leader: <a href="spieler/korbinian-ruff-en.html" translate="no">Korbinian Ruff</a> <small>(2022–2026)</small></li></ul></details>
 <h2 id="mitglied">Become a member</h2>
 <div class="preis-grid">
 <div class="preis-card">
@@ -234,7 +246,7 @@
       knopf.addEventListener("click", function () { setze(html.dataset.themeWahl === "dunkel" ? "hell" : "dunkel", true); });
     })();
   </script>
-<script data-pfad="" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" defer="" src="konto.js?v=878bf183"></script>
+<script data-pfad="" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" defer="" src="konto.js?v=a44d2e68"></script>
 <script>
 (function () {
   var en = document.documentElement.lang === "en";
