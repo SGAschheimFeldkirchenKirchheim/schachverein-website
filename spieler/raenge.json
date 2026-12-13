@@ -3,38 +3,65 @@
   {
    "id": "r1",
    "name": "1. Vorsitzender",
-   "farbe": "#1c2d52"
+   "farbe": "#0f766e"
   },
   {
    "id": "r2",
    "name": "2. Vorsitzender",
-   "farbe": "#1c2d52"
+   "farbe": "#0f766e"
   },
   {
    "id": "r3",
    "name": "Spielleiter",
-   "farbe": "#1c2d52"
+   "farbe": "#2563eb"
   },
   {
    "id": "r4",
    "name": "2. Spielleiter",
-   "farbe": "#1c2d52"
+   "farbe": "#2563eb"
   },
   {
    "id": "r5",
    "name": "Kassenwart",
-   "farbe": "#1c2d52"
+   "farbe": "#be185d"
+  },
+  {
+   "id": "r12",
+   "name": "2. Kassenwart",
+   "farbe": "#be185d"
   },
   {
    "id": "r6",
    "name": "Pressewart",
-   "farbe": "#1c2d52"
+   "farbe": "#0f766e"
   },
   {
    "id": "r7",
    "name": "Jugendleiter",
-   "farbe": "#1c2d52"
+   "farbe": "#15803d"
   }
  ],
- "zuweisungen": []
+ "zuweisungen": [
+  {
+   "slug": "korbinian-ruff",
+   "name": "Korbinian Ruff",
+   "rang": "r4",
+   "seit": "2026",
+   "bis": ""
+  },
+  {
+   "slug": "korbinian-ruff",
+   "name": "Korbinian Ruff",
+   "rang": "r7",
+   "seit": "2022",
+   "bis": "2026"
+  },
+  {
+   "slug": "pierre-tassell",
+   "name": "Pierre Tassell",
+   "rang": "r3",
+   "seit": "2020",
+   "bis": ""
+  }
+ ]
 }
