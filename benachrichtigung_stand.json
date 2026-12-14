@@ -1178,7 +1178,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-14T01:50",
+"stand": "2026-12-14T13:26",
 "termine": {
 "2026-12-14|Senioren": {
 "datum": "2026-12-14",
@@ -1197,6 +1197,12 @@
 "spalte": "Verein",
 "text": "Dreikönigsturnier",
 "zeit": ""
+},
+"2027-01-13|Verein": {
+"datum": "2027-01-13",
+"spalte": "Verein",
+"text": "Duke Turnier",
+"zeit": "20:00"
 },
 "2027-01-22|Senioren": {
 "datum": "2027-01-22",
