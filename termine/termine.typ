@@ -13,7 +13,7 @@
   [14.12. #abw[Mo], 19:30 Uhr], [], [], [], [], [], [], [], [MSMM Spielfrei], [],
   [18.12. Fr], table.cell(fill: VereinFarbe)[Weihnachtsblitz], [], [], [], [], [], [], [], [],
   table.cell(colspan: 10, fill: DeepSkyBlue)[#align(center)[#strong("Januar")]],
-  [06.01. Mi], table.cell(fill: VereinFarbe)[Dreikönigsturnier], [], [], [], [], [], [], [], [],
+  [06.01. Mi], table.cell(fill: VereinFarbe)[#link("https://schachclub-garching.de/phocadownload/turniere-scg/3koenig/2027/dreikoenigsturnier_2027.pdf")[#underline[Dreikönigsturnier]]], [], [], [], [], [], [], [], [],
   [13.01. Mi, 20:00 Uhr], table.cell(fill: VereinFarbe)[#link("https://www.schachbezirk-muenchen.de/item/2586-das-spiel-des-duke-schach-und-gin.html")[#underline[Duke Turnier]]], [], [], [], [], [], [], [], [],
   [#strong[22.01. Fr, 19:30 Uhr]], [], [], [], [], [], [], [], [MSMM Runde 3], [],
   [23.01. Sa, 10:00 Uhr], [], [], [], [], [], [], [], [], [Landesliga Süd Runde 4+5],
