@@ -3,17 +3,17 @@
 "2026-12-25|2027-01-06|Weihnachtsferien"
 ],
 "ausschreibungen": {
-"eltern-schueler-turnier_2026.pdf": {
-"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/Ausschreibungen/Eltern-Schueler-Turnier_2026.pdf",
-"titel": "Eltern Schueler Turnier 2026"
+"ausschreibung_the_duke_13.01.27.pdf": {
+"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/Ausschreibungen/Ausschreibung_The_Duke_13.01.27.pdf",
+"titel": "Ausschreibung The Duke 13.01.27"
+},
+"dreikoenigsturnier_2027.pdf": {
+"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/Ausschreibungen/dreikoenigsturnier_2027.pdf",
+"titel": "dreikoenigsturnier 2027"
 },
 "ligapokalturnier 2026_27.pdf": {
 "link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/Ausschreibungen/Ligapokalturnier%202026_27.pdf",
 "titel": "Ligapokalturnier 2026 27"
-},
-"schnellschach-vm und kooperationsturnier mit ebe.pdf": {
-"link": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/Ausschreibungen/Schnellschach-VM%20und%20Kooperationsturnier%20mit%20EBE.pdf",
-"titel": "Schnellschach VM und Kooperationsturnier mit EBE"
 }
 },
 "berichte": {
@@ -1178,7 +1178,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-14T13:28",
+"stand": "2026-12-14T13:32",
 "termine": {
 "2026-12-14|Senioren": {
 "datum": "2026-12-14",
