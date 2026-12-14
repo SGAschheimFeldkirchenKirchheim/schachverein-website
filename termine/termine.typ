@@ -14,6 +14,7 @@
   [18.12. Fr], table.cell(fill: VereinFarbe)[Weihnachtsblitz], [], [], [], [], [], [], [], [],
   table.cell(colspan: 10, fill: DeepSkyBlue)[#align(center)[#strong("Januar")]],
   [06.01. Mi], table.cell(fill: VereinFarbe)[Dreikönigsturnier], [], [], [], [], [], [], [], [],
+  [13.01. Mi, 20:00 Uhr], table.cell(fill: VereinFarbe)[#link("https://www.schachbezirk-muenchen.de/item/2586-das-spiel-des-duke-schach-und-gin.html")[#underline[Duke Turnier]]], [], [], [], [], [], [], [], [],
   [#strong[22.01. Fr, 19:30 Uhr]], [], [], [], [], [], [], [], [MSMM Runde 3], [],
   [23.01. Sa, 10:00 Uhr], [], [], [], [], [], [], [], [], [Landesliga Süd Runde 4+5],
   [24.01. So, 10:00 Uhr], [], [], [], [], [], [], [], [], [U20 MMM, 1.Liga Runde 4+5],
