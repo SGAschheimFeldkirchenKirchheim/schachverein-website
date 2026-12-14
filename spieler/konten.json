@@ -10,7 +10,8 @@
   "jahr": "2003",
   "geburtstag": "2003-12-09",
   "foto": 0,
-  "tour": false
+  "tour": false,
+  "seit": 1795190827263
  },
  {
   "slug": "david-mehlhorn",
@@ -23,7 +24,8 @@
   "jahr": "2004",
   "geburtstag": "",
   "foto": 0,
-  "tour": false
+  "tour": false,
+  "seit": 1795344808154
  },
  {
   "slug": "korbinian-ruff",
@@ -36,7 +38,22 @@
   "jahr": "2002",
   "geburtstag": "2002-03-04",
   "foto": 1795248112007,
-  "tour": true
+  "tour": true,
+  "seit": 1795175231269
+ },
+ {
+  "slug": "lothar-egersdorfer",
+  "name": "Lothar Egersdörfer",
+  "benutzer": "loddar35",
+  "text": "",
+  "lichess": "",
+  "chesscom": "",
+  "gb": "jahr",
+  "jahr": "1970",
+  "geburtstag": "",
+  "foto": 0,
+  "tour": false,
+  "seit": 1797242907111
  },
  {
   "slug": "lothar-egersdorfer",
@@ -62,6 +79,7 @@
   "jahr": "1983",
   "geburtstag": "",
   "foto": 0,
-  "tour": false
+  "tour": false,
+  "seit": 1795768883551
  }
 ]

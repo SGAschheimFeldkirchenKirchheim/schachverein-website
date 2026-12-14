@@ -19,6 +19,8 @@
       }
       document.documentElement.dataset.theme = wahl === "dunkel" ? "dark" : "light";
       document.documentElement.dataset.themeWahl = wahl;
+      /* "Nur für Mitglieder" (sperre.py): angemeldet -> Vorhang sofort weg, ohne Aufblitzen */
+      try { if (localStorage.getItem("afk-sitzung")) document.documentElement.classList.add("ist-mitglied"); } catch (e) {}
     })();
   </script>
 <link href="../style.css?v=c9537c50" rel="stylesheet"/>
@@ -40,6 +42,30 @@
         k.setAttribute("aria-expanded", offen ? "true" : "false");
       });
     </script><style>
+  .ms-sperre { position: relative; }
+  .ms-schloss { display: none; }
+  html:not(.ist-mitglied) .ms-inhalt { filter: blur(6px); pointer-events: none; user-select: none; max-height: 26rem; overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  html:not(.ist-mitglied) .ms-sperre.klein .ms-inhalt { max-height: 11rem; }
+  html:not(.ist-mitglied) .ms-sperre { min-height: 15rem; }
+  html:not(.ist-mitglied) .ms-sperre.klein { min-height: 11rem; }
+  html:not(.ist-mitglied) .ms-schloss { display: flex; position: absolute; inset: 0; align-items: flex-start; justify-content: center; padding: 2.5rem 1rem 0; z-index: 2; }
+  html:not(.ist-mitglied) .ms-sperre.klein .ms-schloss { padding-top: .8rem; }
+  .ms-karte { background: var(--surface, #fff); color: var(--text, inherit); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.4rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,.18); max-width: 26rem; text-align: center; }
+  .ms-karte p { margin: .3rem 0; }
+  .ms-titel { font-weight: 700; font-size: 1.1rem; }
+  .ms-knoepfe { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: .7rem !important; }
+  .ms-sperre.klein .ms-karte { padding: .7rem 1rem; font-size: .92rem; }
+  /* einzelne Zellen (♞/DB): nur ein Schloss */
+  html:not(.ist-mitglied) .ms-zelle > * { display: none !important; }
+  html:not(.ist-mitglied) .ms-zelle::after { content: "🔒"; opacity: .45; font-size: .8em; }
+  html:not(.ist-mitglied) .ms-weg { display: none !important; }
+  html.ist-mitglied .ms-gast { display: none !important; }
+  .ms-schild { font-size: .78rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: #e8a33d; color: #1c2d52; white-space: nowrap; }
+  html.ist-mitglied .ms-schild { display: none; }
+  .ms-vorteile { margin: .6rem 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+</style><style>
       .klein { font-size: 0.85rem; color: #555; }
       .team-grid .team-karte { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
       a.team-karte:hover { border-color: var(--link); box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
@@ -280,6 +306,8 @@
       @media (max-width: 600px) { .rechner .r-spiel { grid-template-columns: 1fr; } .rechner .r-spiel span:last-child { text-align: left; } }
 
       .sp-titel-hof a { text-decoration: none; }
+      .sp-dasbistdu { margin: 1.2rem 0; padding: .9rem 1.2rem; border: 1.5px dashed #e8a33d; border-radius: 12px; background: var(--soft); }
+      .sp-dasbistdu p { margin: .3rem 0; }
       .sp-raenge { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.3rem 0 .9rem; }
       .sp-rang { display: inline-block; font-size: .85rem; font-weight: 700; padding: .2rem .7rem; border-radius: 20px;
         background: var(--rang); color: #fff; }
@@ -336,7 +364,7 @@
       .tour-abz.st-gold { background: #d4a017; color: #1b1b1b; }
       .tour-abz.st-legendaer { background: linear-gradient(135deg, #7b4fbf, #c0392b); color: #fff; }
 </style>
-<link href="../design.css?v=db3a047c" rel="stylesheet"/>
+<link href="../design.css?v=28e7bfd7" rel="stylesheet"/>
 <meta content="Alexander Wittko | SG AFK" property="og:title"/>
 <meta content="Alexander Wittko – Games and DWZ in the team season." property="og:description"/>
 <meta content="website" property="og:type"/>
@@ -420,6 +448,12 @@
 <div class="sp-text" data-kt-text="" hidden=""></div>
 <p class="klein"><a href="https://www.schachbezirk-muenchen.de/component/clm/?view=spieler&amp;saison=16&amp;zps=22061&amp;mglnr=1094&amp;PKZ=NU4349221&amp;Itemid=4164" rel="noopener" target="_blank">View at the Schachbezirk ↗</a></p>
 </div>
+</div>
+<div class="ms-gast sp-dasbistdu">
+<p><b>Is that you, Alexander?</b> With a free account, you get your own profile here (photo, text, "verified" tick) – and you can see everything that is only for members:</p>
+<ul class="ms-vorteile"><li><b>Preparation for the opponents</b> – expected line-up, player cards, opponents' matches (♞/DB)</li><li><b>Forecasts &amp; spreadsheets</b> – who's going up, who's going down – and what if…</li><li><b>All dates</b> – fixture list, club evenings, tournaments – also available as a calendar subscription</li><li><b>Read reports first</b> – the 5 latest reports are for members only</li><li><b>Blitz annual ranking</b> – points, positions, all years</li><li><b>Your own profile</b> – photo, text, Lichess/Chess.com and the "verified" tick</li><li><b>Write reports</b> – directly on the website, with games and images</li><li><b>Lists, surveys, doodle polls</b> – take part and create your own</li><li><b>AFK on Tour</b> – Register your tournaments</li><li><b>Email notifications</b> – new reports, results, appointments</li><li><b>Ranks</b> – e.g., Games Master or Youth Leader on your player page</li></ul>
+<p><button class="kt-btn ms-login" data-ans="reg" type="button">Register Now</button>
+<span class="klein">takes one minute · for all club members</span></p>
 </div>
 <h2 class="panel-titel sp-titel">Games played</h2><details class="sp-saison" open=""><summary><h3>Season 2026/27 <span class="klein">4½ / 7</span></h3></summary>
 <h4><a href="../afk-1-en.html">AFK 1</a> <span class="team-klasse">Bezirksliga</span></h4>
@@ -516,7 +550,7 @@
       knopf.addEventListener("click", function () { setze(html.dataset.themeWahl === "dunkel" ? "hell" : "dunkel", true); });
     })();
   </script>
-<script data-pfad="../" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" defer="" src="../konto.js?v=a44d2e68"></script>
+<script data-pfad="../" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" data-vorteile='[["Gegnervorbereitung", "voraussichtliche Aufstellung, Spielerkarten, Partien der Gegner (♞/DB)"], ["Prognose &amp; Tabellenrechner", "wer steigt auf, wer ab – und was wäre, wenn …"], ["Alle Termine", "Spielplan, Vereinsabende, Turniere – auch als Kalender-Abo"], ["Berichte zuerst lesen", "die 5 neuesten Berichte nur für Mitglieder"], ["Blitzjahreswertung", "Punkte, Platzierungen, alle Jahre"], ["Eigenes Profil", "Foto, Text, Lichess/Chess.com und der Haken „verifiziert“"], ["Berichte schreiben", "direkt auf der Website, mit Partien und Bildern"], ["Listen, Umfragen, Terminfinder", "mitmachen und selbst anlegen"], ["AFK on Tour", "deine Turniere eintragen"], ["Mail-Benachrichtigungen", "neue Berichte, Ergebnisse, Termine"], ["Ränge", "z. B. Spielleiter oder Jugendleiter auf deiner Spielerseite"]]' defer="" src="../konto.js?v=89282fcb"></script>
 <script>
 (function () {
   var en = document.documentElement.lang === "en";

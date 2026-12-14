@@ -18,6 +18,8 @@
       }
       document.documentElement.dataset.theme = wahl === "dunkel" ? "dark" : "light";
       document.documentElement.dataset.themeWahl = wahl;
+      /* "Nur für Mitglieder" (sperre.py): angemeldet -> Vorhang sofort weg, ohne Aufblitzen */
+      try { if (localStorage.getItem("afk-sitzung")) document.documentElement.classList.add("ist-mitglied"); } catch (e) {}
     })();
   </script>
   <link rel="stylesheet" href="../style.css?v=c9537c50">
@@ -39,6 +41,30 @@
         k.setAttribute("aria-expanded", offen ? "true" : "false");
       });
     </script><style>
+  .ms-sperre { position: relative; }
+  .ms-schloss { display: none; }
+  html:not(.ist-mitglied) .ms-inhalt { filter: blur(6px); pointer-events: none; user-select: none; max-height: 26rem; overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  html:not(.ist-mitglied) .ms-sperre.klein .ms-inhalt { max-height: 11rem; }
+  html:not(.ist-mitglied) .ms-sperre { min-height: 15rem; }
+  html:not(.ist-mitglied) .ms-sperre.klein { min-height: 11rem; }
+  html:not(.ist-mitglied) .ms-schloss { display: flex; position: absolute; inset: 0; align-items: flex-start; justify-content: center; padding: 2.5rem 1rem 0; z-index: 2; }
+  html:not(.ist-mitglied) .ms-sperre.klein .ms-schloss { padding-top: .8rem; }
+  .ms-karte { background: var(--surface, #fff); color: var(--text, inherit); border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.4rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,.18); max-width: 26rem; text-align: center; }
+  .ms-karte p { margin: .3rem 0; }
+  .ms-titel { font-weight: 700; font-size: 1.1rem; }
+  .ms-knoepfe { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: .7rem !important; }
+  .ms-sperre.klein .ms-karte { padding: .7rem 1rem; font-size: .92rem; }
+  /* einzelne Zellen (♞/DB): nur ein Schloss */
+  html:not(.ist-mitglied) .ms-zelle > * { display: none !important; }
+  html:not(.ist-mitglied) .ms-zelle::after { content: "🔒"; opacity: .45; font-size: .8em; }
+  html:not(.ist-mitglied) .ms-weg { display: none !important; }
+  html.ist-mitglied .ms-gast { display: none !important; }
+  .ms-schild { font-size: .78rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: #e8a33d; color: #1c2d52; white-space: nowrap; }
+  html.ist-mitglied .ms-schild { display: none; }
+  .ms-vorteile { margin: .6rem 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+</style><style>
       .vergangene-jahre { margin-top: 2.5rem; border-top: 2px solid #e3e6ea; padding-top: 0.5rem; }
       .vergangene-jahre > summary { cursor: pointer; font-size: 1.4rem; font-weight: bold; color: var(--navy); padding: 0.6rem 0; }
       .jahr-archiv { margin: 0.5rem 0 0.5rem 1rem; }
@@ -63,7 +89,7 @@
       .report-img img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
       .report-img figcaption { font-size: 0.85rem; color: #666; margin-top: 0.4rem; }
 </style>
-  <link rel="stylesheet" href="../design.css?v=db3a047c">
+  <link rel="stylesheet" href="../design.css?v=28e7bfd7">
   <meta property="og:title" content="Erfolge bei den Münchner U16 Mannschafts-Meisterschaften und bei den Münchner Schüler-Einzelmeisterschaften | SG AFK">
   <meta property="og:description" content="Bei den diesjährigen Münchner U16 Mannschaftsmeisterschaftenerrang unsere U16 Mannschaft den unerwarteten und beeindruckenden zweiten Rang.">
   <meta property="og:type" content="website">
@@ -198,7 +224,7 @@
       knopf.addEventListener("click", function () { setze(html.dataset.themeWahl === "dunkel" ? "hell" : "dunkel", true); });
     })();
   </script>
-  <script src="../konto.js?v=a44d2e68" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" data-pfad="../" defer></script>
+  <script src="../konto.js?v=89282fcb" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" data-pfad="../" data-vorteile="[[&quot;Gegnervorbereitung&quot;, &quot;voraussichtliche Aufstellung, Spielerkarten, Partien der Gegner (♞/DB)&quot;], [&quot;Prognose &amp; Tabellenrechner&quot;, &quot;wer steigt auf, wer ab – und was wäre, wenn …&quot;], [&quot;Alle Termine&quot;, &quot;Spielplan, Vereinsabende, Turniere – auch als Kalender-Abo&quot;], [&quot;Berichte zuerst lesen&quot;, &quot;die 5 neuesten Berichte nur für Mitglieder&quot;], [&quot;Blitzjahreswertung&quot;, &quot;Punkte, Platzierungen, alle Jahre&quot;], [&quot;Eigenes Profil&quot;, &quot;Foto, Text, Lichess/Chess.com und der Haken „verifiziert“&quot;], [&quot;Berichte schreiben&quot;, &quot;direkt auf der Website, mit Partien und Bildern&quot;], [&quot;Listen, Umfragen, Terminfinder&quot;, &quot;mitmachen und selbst anlegen&quot;], [&quot;AFK on Tour&quot;, &quot;deine Turniere eintragen&quot;], [&quot;Mail-Benachrichtigungen&quot;, &quot;neue Berichte, Ergebnisse, Termine&quot;], [&quot;Ränge&quot;, &quot;z. B. Spielleiter oder Jugendleiter auf deiner Spielerseite&quot;]]" defer></script>
 <script>
 (function () {
   var en = document.documentElement.lang === "en";
