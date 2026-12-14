@@ -575,6 +575,7 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
         {gesamt}
         {ha}
         {f'<dt>Berichte</dt><dd>{len(eigene)} geschrieben</dd>' if eigene else ""}
+        {f'<dt>Registriert</dt><dd>{seit_text(konto.get("seit"))}</dd>' if konto and seit_text(konto.get("seit")) else ""}
         {hof_zeile(p["name"])}
         <div class="sp-gb" data-gb-zeile{"" if geburtstag else " hidden"}><dt>{esc(gb_label)}</dt><dd>{esc(geburtstag)}</dd></div>
       </dl>
@@ -586,12 +587,43 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
     </div>
     {f'<img class="sp-foto" src="../{esc(bild)}" alt="{esc(p["name"])}">' if bild else ""}
     </div>
+    {das_bist_du_html(p["name"])}
     {tour_box}
     {verlauf_html(list(verlauf))}
     {"" if nur_profil else '<h2 class="panel-titel sp-titel">Gespielte Partien</h2>' + partien_html(p, saison_jahr)}
     {prognose_html(p, r_alt, quelle, alter, index, saison_jahr) if PROGNOSE and r_alt and not nur_profil else ""}
     {berichte_html(list(berichte), eigene)}
     """
+
+
+MITGLIEDER = set()     # slugs der aktuellen Vereinsmitglieder (setzt build_site.py)
+REGISTRIERT = None     # slug -> hat ein Konto? (konten.registriert; setzt build_site.py)
+DAS_BIST_DU = True     # Hinweis "Das bist du? Registrier dich …" für Mitglieder ohne Konto (nur Gäste sehen ihn)
+MONATE_LANG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
+
+
+def das_bist_du_html(name):
+    sl = slug(name)
+    if not DAS_BIST_DU or not REGISTRIERT or sl not in MITGLIEDER or REGISTRIERT(sl):
+        return ""
+    import sperre
+    vorname = name.split()[0] if name.split() else name
+    return f"""
+    <div class="ms-gast sp-dasbistdu">
+      <p><b>Das bist du, {esc(vorname)}?</b> Mit einem kostenlosen Konto bekommst du hier dein eigenes Profil
+        (Foto, Text, Haken „verifiziert“) – und siehst alles, was nur für Mitglieder ist:</p>
+      {sperre.vorteile_liste()}
+      <p><button type="button" class="kt-btn ms-login" data-ans="reg">Jetzt registrieren</button>
+        <span class="klein">dauert eine Minute · für alle Vereinsmitglieder</span></p>
+    </div>"""
+
+
+def seit_text(ms):
+    try:
+        d = datetime.datetime.fromtimestamp(int(ms) / 1000)
+    except (TypeError, ValueError, OSError):
+        return ""
+    return f"am {d.day:02d}.{d.month:02d}.{d.year}" if ms else ""
 
 
 RAENGE_VON = None  # wird von build_site.py gesetzt: slug -> [{'name','farbe','seit','bis','aktuell'}] (konten.raenge_von)
@@ -623,6 +655,8 @@ def hof_zeile(name):
 
 STYLES = """<style>
       .sp-titel-hof a { text-decoration: none; }
+      .sp-dasbistdu { margin: 1.2rem 0; padding: .9rem 1.2rem; border: 1.5px dashed #e8a33d; border-radius: 12px; background: var(--soft); }
+      .sp-dasbistdu p { margin: .3rem 0; }
       .sp-raenge { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.3rem 0 .9rem; }
       .sp-rang { display: inline-block; font-size: .85rem; font-weight: 700; padding: .2rem .7rem; border-radius: 20px;
         background: var(--rang); color: #fff; }

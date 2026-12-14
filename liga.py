@@ -17,6 +17,7 @@ import aufstellung as auf        # Meldelisten mit Ergebnissen + Einsatz-Prognos
 import re
 import html
 import json
+import sperre  # "Nur für Mitglieder" (Prognose, Rechner, Prep)
 import os
 from datetime import date, datetime, timedelta
 
@@ -446,7 +447,7 @@ def vorbereitung_html(k):
         knopf += (f' <a class="vorb vorb-db" href="{esc(DATENBANK_URL)}" target="_blank" rel="noopener" '
                   f'data-name="{esc(name)}" onclick="{DATENBANK_JS}" '
                   f'title="{esc(DATENBANK_TEXT)}" aria-label="{esc(DATENBANK_TEXT)}">{esc(DATENBANK_ZEICHEN)}</a>')
-    return knopf
+    return f'<span class="ms-zelle">{knopf}</span>' if sperre.an("prep") else knopf   # Gäste: nur ein Schloss
 
 
 def chance_html(p, neu=False):
@@ -656,7 +657,7 @@ def erwartet_html(d, tlnr):
             <table class="bretter"><tbody>{"".join(zeilen)}</tbody></table>
           </div>""")
     spaeter = m is not naechstes_spiel(d)
-    return f"""
+    return _prep_sperre(f"""
       <div class="erwartet">
         <p class="ew-kopf"><strong>Voraussichtliche Aufstellung gegen {esc(d["kurz"])}</strong>
           <span class="klein">{esc(termin_lang(m))}</span></p>
@@ -666,7 +667,12 @@ def erwartet_html(d, tlnr):
           ⇄ = spielt in dieser Variante statt des genannten Spielers{
           ". Bis zu diesem Spiel kommen noch Runden dazu, die Schätzung wird dann genauer" if spaeter else ""}.
           Nur eine Statistik.</p>
-      </div>"""
+      </div>""")
+
+
+def _prep_sperre(inhalt):
+    return sperre.box(inhalt, "Die voraussichtliche Aufstellung", klein=True) if sperre.an("prep") else inhalt
+
 
 
 def reiter_gegner(d):
@@ -802,6 +808,7 @@ def spielerkarte_dialog(d):
       if (!dlg || !dlg.showModal) return;
       var box = dlg.querySelector(".sp-karte-inhalt"), DATEN = null, laedt = null;
       var VORB = dlg.dataset.vorb, DB = dlg.dataset.db, DBJS = {json.dumps(DATENBANK_JS)};
+      var SPERRE = {json.dumps(sperre.box("", "Spielerkarten", klein=True).replace('class="ms-sperre klein"', 'class="ms-sperre klein ms-nur-schloss"') if sperre.an("prep") else "")};
       var EN = document.documentElement.lang === "en";
       var T = EN ? {{ sp: "Plays for", keine: "No games this season yet.", br: "Bd.", fest: "Locked for", hoeher: "× in higher teams",
                      ab: "locked for {{t}} from the {{n}}. game", lm: "from the BSB league manager (matched by name)", partien: "Games", r: "Rd." }}
@@ -859,6 +866,9 @@ def spielerkarte_dialog(d):
         var b = e.target.closest && e.target.closest(".sp-karte-knopf");
         if (!b) return;
         e.preventDefault(); e.stopPropagation();       // im aufklappbaren Spiel: nicht auf-/zuklappen
+        if (SPERRE && !document.documentElement.classList.contains("ist-mitglied")) {{   // "Nur für Mitglieder" (sperre.py)
+          box.innerHTML = SPERRE; dlg.showModal(); return;
+        }}
         oeffnen(b.dataset.pid);
       }}, true);
       dlg.addEventListener("click", function (e) {{ if (e.target === dlg) dlg.close(); }});
@@ -1313,7 +1323,9 @@ def team_seite(d):
               and not (d.get("archiv") and key in NICHT_IM_ARCHIV)]
     reiter = [r for r in reiter if r[2]]
     knoepfe = "".join(f'<a href="#p-{k}" data-reiter="{k}">{esc(t)}</a>' for k, t, _ in reiter)
-    panels = "".join(f'<section class="panel" id="p-{k}" data-reiter="{k}"><h2 class="panel-titel">{esc(t)}</h2>{inhalt}</section>'
+    gesperrt = {"prognose": "Die Prognose", "rechner": "Den Tabellenrechner"}
+    panels = "".join(f'<section class="panel" id="p-{k}" data-reiter="{k}"><h2 class="panel-titel">{esc(t)}</h2>'
+                     f'{sperre.box(inhalt, gesperrt[k]) if k in gesperrt and sperre.an(k) else inhalt}</section>'
                      for k, t, inhalt in reiter)
     links = [f'<a href="{esc(d["url_liga"])}" target="_blank" rel="noopener">Liga beim {esc(d.get("quelle", "Schachbezirk"))} ↗</a>']
     content = f"""

@@ -10,6 +10,8 @@ build_site.py ruft seite() auf.
 
 import html
 
+import sperre
+
 # ==========================================
 # FRAGEN
 # ==========================================
@@ -38,6 +40,17 @@ FRAGEN = [
         ("Wie werde ich Mitglied?",
          'Mitgliedsantrag <a href="mitgliederantrag.pdf" download>als PDF herunterladen</a>, ausfüllen und am Spielabend '
          'abgeben oder an <a href="mailto:info@sg-afk.de">info@sg-afk.de</a> schicken.'),
+    ]),
+    ("Website & Konto", [
+        ("Warum soll ich mich auf der Website registrieren?",
+         "Mit einem kostenlosen Konto siehst du alles, was nur für Mitglieder ist, und kannst selbst mitmachen:"
+         "{vorteile}"
+         '<p><button type="button" class="kt-btn ms-login" data-ans="reg">Jetzt registrieren</button></p>'),
+        ("Wer kann sich registrieren?",
+         "Alle Vereinsmitglieder – Name und Geburtsdatum werden mit der Mitgliederliste abgeglichen, dann schaltet ein Admin "
+         "das Konto frei. Unter 18 gibt es ein Jugend-Konto: alles lesen, aber kein öffentliches Profil. Unter 16 schalten "
+         'wir erst frei, wenn die Eltern zugestimmt haben (kurz beim Training Bescheid geben oder an '
+         '<a href="mailto:info@sg-afk.de">info@sg-afk.de</a>).'),
     ]),
     ("Spielbetrieb", [
         ("Muss ich Mannschaft spielen?",
@@ -77,9 +90,10 @@ def seite(beitraege=(), spielort=""):
     for thema, fragen in FRAGEN:
         eintraege = "".join(
             f'<details class="faq-eintrag"><summary>{esc(f)}</summary>'
-            f'<div class="faq-antwort">{a.format(beitraege=b_html, spielort=esc(spielort))}</div></details>'
+            f'<div class="faq-antwort">{a.format(beitraege=b_html, spielort=esc(spielort), vorteile=sperre.vorteile_liste())}</div></details>'
             for f, a in fragen)
-        gruppen.append(f'<section class="faq-gruppe"><h2>{esc(thema)}</h2>{eintraege}</section>')
+        anker = f' id="{sperre.FAQ_ANKER}"' if thema == "Website & Konto" else ""
+        gruppen.append(f'<section class="faq-gruppe"{anker}><h2>{esc(thema)}</h2>{eintraege}</section>')
 
     content = f"""
     <h1>Häufige Fragen</h1>

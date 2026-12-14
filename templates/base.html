@@ -18,6 +18,8 @@
       }}
       document.documentElement.dataset.theme = wahl === "dunkel" ? "dark" : "light";
       document.documentElement.dataset.themeWahl = wahl;
+      /* "Nur für Mitglieder" (sperre.py): angemeldet -> Vorhang sofort weg, ohne Aufblitzen */
+      try {{ if (localStorage.getItem("afk-sitzung")) document.documentElement.classList.add("ist-mitglied"); }} catch (e) {{}}
     }})();
   </script>
   <link rel="stylesheet" href="{css_path}style.css">
@@ -104,4 +106,4 @@
   </script>
   {konto_js}
 </body>
-</html>
+</html>

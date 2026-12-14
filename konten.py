@@ -34,12 +34,16 @@ VEREINSMAIL = "info@sg-afk.de"               # Kontakt bei "Vorstand & Ämter" (
 
 PROFILE = {}          # slug -> Profil (nach laden())
 RAENGE = {"liste": [], "zuweisungen": []}   # nach laden()
+JUGEND = set()        # slugs mit Jugend-Konto (nach laden())
 
 
 def script_tag(css_path, nav_path):
     if not AN or not SKRIPT_URL:
         return ""
-    return f'<script src="{css_path}konto.js" data-skript="{SKRIPT_URL}" data-pfad="{nav_path}" defer></script>'
+    import html as _h
+    import sperre
+    return (f'<script src="{css_path}konto.js" data-skript="{SKRIPT_URL}" data-pfad="{nav_path}" '
+            f'data-vorteile="{_h.escape(sperre.vorteile_json(), quote=True)}" defer></script>')
 
 
 def _schluessel():
@@ -115,6 +119,21 @@ def raenge_von(slug):
 
 
 def laden():
+    """Profile holen (siehe _laden). Jugend-Konten (unter 18) stehen nicht in PROFILE, sondern nur in JUGEND:
+    sie haben ein Konto, aber nichts Öffentliches (kein Profil, kein "verifiziert")."""
+    global PROFILE, JUGEND
+    alle = _laden()
+    JUGEND = {s for s, p in alle.items() if p.get("jugend")}
+    PROFILE = {s: p for s, p in alle.items() if not p.get("jugend")}
+    return PROFILE
+
+
+def registriert(slug):
+    """Hat dieses Mitglied ein Konto (auch Jugend)?"""
+    return slug in PROFILE or slug in JUGEND
+
+
+def _laden():
     """Öffentliche Profile holen (sonst letzter Stand). Fotos nur neu laden, wenn sie sich geändert haben."""
     global PROFILE, RAENGE
     alt = _alt_laden()

@@ -1292,7 +1292,7 @@ JS = r"""
     var fm = document.createElement("form");
     fm.className = "tk-int-name";
     fm.innerHTML = '<input name="n" placeholder="' + text + '" maxlength="60" required><button>OK</button>' +
-      (window.AFK_KONTO ? '<small class="tk-int-mitglied">Vereinsmitglied ab 18? <a href="#" data-anmelden>Oben rechts anmelden</a> – dann mit Haken.</small>' : "");
+      (window.AFK_KONTO ? '<small class="tk-int-mitglied">Vereinsmitglied? <a href="#" data-anmelden>Oben rechts anmelden</a> – dann mit Haken.</small>' : "");
     var anm = fm.querySelector("[data-anmelden]");
     if (anm) anm.addEventListener("click", function (ev) { ev.preventDefault(); window.AFK_KONTO.fenster("login"); });
     fm.addEventListener("submit", function (ev) {

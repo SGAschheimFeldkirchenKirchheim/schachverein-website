@@ -7,6 +7,7 @@
   var SCRIPT = document.currentScript;
   var SKRIPT = SCRIPT && SCRIPT.getAttribute("data-skript");
   var PFAD = (SCRIPT && SCRIPT.getAttribute("data-pfad")) || "";
+  var VORTEILE = []; try { VORTEILE = JSON.parse((SCRIPT && SCRIPT.getAttribute("data-vorteile")) || "[]"); } catch (e) {}
   if (!SKRIPT) return;
 
   var KEY = "afk-sitzung", ICH_KEY = "afk-ich", GEB_KEY = "afk-geb2", ICH_MINUTEN = 5, GEB_STUNDEN = 12;
@@ -18,6 +19,7 @@
   function setzeToken(t) {
     try {
       if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY);
+      document.documentElement.classList.toggle("ist-mitglied", !!t);     // "Nur für Mitglieder"-Vorhang (sperre.py)
       localStorage.removeItem(ICH_KEY); localStorage.removeItem(GEB_KEY);
       if (!t) Object.keys(localStorage).forEach(function (k) { if (k.indexOf("afk-c:") === 0 || k === "afk-foto") localStorage.removeItem(k); });   // gespeicherte Seiten beim Abmelden weg
     } catch (e) {}
@@ -165,6 +167,12 @@
     return '<div class="kt-tabs"><button type="button" data-ans="login"' + (an === "login" ? ' class="an"' : "") + ">Anmelden</button>" +
       '<button type="button" data-ans="reg"' + (an === "reg" ? ' class="an"' : "") + ">Registrieren</button></div>";
   }
+  function vorteileHtml(zu) {
+    if (!VORTEILE.length) return "";
+    return '<details class="kt-vorteile"' + (zu ? "" : " open") + '><summary>Was bringt mir ein Konto?</summary><ul class="ms-vorteile">' +
+      VORTEILE.map(function (v) { return "<li><b>" + esc(v[0]) + "</b> – " + esc(v[1]) + "</li>"; }).join("") +
+      "</ul></details>";
+  }
   function feld(name, label, typ, extra) {
     return '<div class="kt-feld"><label for="kt-' + name + '">' + label + '</label><input id="kt-' + name + '" name="' + name +
       '" type="' + (typ || "text") + '" ' + (extra || "") + "><small></small></div>";
@@ -188,7 +196,7 @@
         '<p class="kt-fehler" hidden></p><button type="submit" class="kt-btn voll">Anmelden</button>' +
         '<p class="kt-klein">Passwort vergessen? Melde dich bei einem Admin – du bekommst einen Code.<br>' +
         '<button type="button" class="kt-link" data-ans="code">Code vom Admin einlösen</button></p>' +
-        '<p class="kt-klein">Registrieren können sich Vereinsmitglieder ab 18 Jahren.</p></form>';
+        '<p class="kt-klein">Noch kein Konto? <button type="button" class="kt-link" data-ans="reg">Jetzt registrieren</button> – für alle Vereinsmitglieder.</p></form>';
       var f = box.querySelector("form");
       f.addEventListener("submit", function (ev) {
         ev.preventDefault(); fehler(f, ""); laedt(f, true);
@@ -200,7 +208,7 @@
       });
       setTimeout(function () { f.benutzer.focus(); });
     } else if (art === "reg") {
-      box.innerHTML = tabs("reg") + '<form class="kt-form" novalidate>' +
+      box.innerHTML = tabs("reg") + vorteileHtml(false) + '<form class="kt-form" novalidate>' +
         '<div class="kt-info">Deine Angaben werden mit der Mitgliederliste abgeglichen. Danach bestätigt ein Admin die Registrierung.</div>' +
         '<div class="kt-zwei">' + feld("vorname", "Vorname", "text", 'autocomplete="given-name" required') +
         feld("nachname", "Nachname", "text", 'autocomplete="family-name" required') + "</div>" +
@@ -243,7 +251,8 @@
         if (!m) return hinweis("geb", "Bitte als TT.MM.JJJJ", false);
         var h = new Date(), a = h.getFullYear() - m[3];
         if (h.getMonth() + 1 < +m[2] || (h.getMonth() + 1 === +m[2] && h.getDate() < +m[1])) a--;
-        hinweis("geb", a < 18 ? "Registrieren ist erst ab 18 Jahren möglich." : "", a < 18 ? false : null);
+        hinweis("geb", a < 16 ? "Unter 16: Wir schalten dein Konto frei, sobald deine Eltern zugestimmt haben (kurz Bescheid geben, z. B. beim Training oder an info@sg-afk.de). Dein Profil bleibt bis 18 unsichtbar."
+          : a < 18 ? "Unter 18: Jugend-Konto – du kannst alles lesen, dein Profil bleibt bis 18 unsichtbar." : "", null);
       });
       g.pw2.addEventListener("input", function () { hinweis("pw2", g.pw2.value && g.pw2.value !== g.pw.value ? "Passwörter sind verschieden" : "", g.pw2.value && g.pw2.value !== g.pw.value ? false : null); });
       g.addEventListener("submit", function (ev) {
@@ -262,7 +271,9 @@
             return setTimeout(function () { ansicht("login"); }, 1500);
           }
           box.innerHTML = '<div class="kt-fertig"><h2>Fast geschafft</h2><p>Deine Angaben passen zur Mitgliederliste. ' +
-            "Ein Admin meldet sich kurz bei dir und schaltet dein Konto frei.</p>" +
+            (a.jugend === "u16" ? "Weil du unter 16 bist, brauchen wir noch das Okay deiner Eltern – sag einfach beim Training Bescheid " +
+              "oder lass sie an info@sg-afk.de schreiben. Danach schalten wir dein Konto frei.</p>"
+              : "Ein Admin meldet sich kurz bei dir und schaltet dein Konto frei.</p>") +
             '<p class="kt-klein">Danach kannst du dich mit <b>' + esc(b) + '</b> anmelden.</p>' +
             '<button type="button" class="kt-btn leise" data-kt="zu">Schließen</button></div>';
           box.querySelector("[data-kt=zu]").addEventListener("click", fensterSchliessen);
@@ -368,6 +379,7 @@
       box.innerHTML =
         '<p class="kt-unter">Angemeldet als <b>' + esc(i.benutzer) + '</b> <span class="kt-tag ' + i.stufe + '">' + stufe + "</span> · " +
         'Änderungen siehst du sofort, alle anderen ab morgen früh. <a href="' + PFAD + "spieler/" + esc(i.slug) + '.html">Meine Seite ansehen →</a></p>' +
+        (i.jugend ? '<div class="kt-info">Jugend-Konto: Du kannst alles lesen. Dein Profil (Foto, Text, Links) erscheint erst ab 18 auf der Website – bis dahin siehst nur du es hier.</div>' : "") +
         '<div class="kt-raster"><form class="kt-haupt" novalidate>' +
         '<div class="kt-karte"><h2>Über mich</h2><div class="kt-feld"><textarea name="text" maxlength="600" rows="6">' + esc(p.text) + "</textarea>" +
         '<small><span class="kt-zaehler"></span> · Leerzeile = neuer Absatz, Links werden klickbar.</small></div>' +
@@ -663,7 +675,9 @@
         return '<div class="kt-nutzer">' + liste.map(function (x) {
           return '<div class="kt-karte kt-nk"><div class="kt-nk-kopf"><div><a href="' + PFAD + "spieler/" + esc(x.slug) + '.html"><b>' + esc(x.name) + "</b></a>" +
             (x.ausgetreten ? ' <span class="kt-tag aus">ausgetreten</span>' : x.ausgeblendet ? ' <span class="kt-tag aus">ausgeblendet</span>' : "") +
-            '<br><span class="kt-grau">' + esc(x.benutzer) + " · " + zeitText(x.zuletzt) + "</span></div>" + tag(x.stufe) + "</div>" +
+            (x.jugend ? ' <span class="kt-tag mitglied" title="' + (x.jugend === "u16" ? "unter 16" : "unter 18") + ': Profil öffentlich unsichtbar">Jugend</span>' : "") +
+            '<br><span class="kt-grau">' + esc(x.benutzer) + " · " + zeitText(x.zuletzt) + "</span>" +
+            (x.seit ? '<br><span class="kt-grau">registriert am ' + datumKurz(new Date(x.seit).toISOString()) + "</span>" : "") + "</div>" + tag(x.stufe) + "</div>" +
             '<div class="kt-nk-rechte"><span class="kt-grau">Rechte:</span> ' + rechte(x) + "</div>" +
             '<div class="kt-nk-akt">' + aktionen(x).map(function (b) { return knopf(b, x); }).join("") + "</div></div>";
         }).join("") + "</div>";
@@ -723,7 +737,9 @@
         teil("antraege", offen.length ? offen.map(function (x) {
           return '<div class="kt-karte kt-antrag"><div><b>' + esc(x.name) + '</b><br><span class="kt-grau">Benutzername ' + esc(x.benutzer) + " · " + zeitText(x.seit) + "</span></div>" +
             '<div class="kt-gut">Name und Geburtsdatum stimmen mit der Mitgliederliste überein</div>' +
-            '<div class="kt-zeile"><button type="button" class="kt-btn gruen" data-akt="annehmen" data-ziel="' + esc(x.benutzer) + '">Annehmen</button>' +
+            (x.jugend === "u16" ? '<div class="kt-warn">Unter 16: Erst annehmen, wenn die Eltern zugestimmt haben' + (inh ? "" : " – das kann nur der Inhaber") + ".</div>"
+              : x.jugend ? '<div class="kt-info">Unter 18: wird ein Jugend-Konto (alles lesen, Profil bis 18 unsichtbar).</div>' : "") +
+            '<div class="kt-zeile"><button type="button" class="kt-btn gruen" data-akt="annehmen" data-ziel="' + esc(x.benutzer) + '"' + (x.jugend === "u16" && !inh ? " disabled" : "") + '>Annehmen</button>' +
             '<button type="button" class="kt-btn rot" data-akt="ablehnen" data-ziel="' + esc(x.benutzer) + '">Ablehnen</button></div></div>';
         }).join("") : '<p class="kt-klein links">Keine offenen Anträge.</p>') +
         teil("berichte", "<h3>Warten auf Freigabe</h3>" + (bOffen.length ? bOffen.map(function (e) { return berichtZeile(e, true); }).join("") : '<p class="kt-klein links">Keine Entwürfe.</p>') +
@@ -2022,6 +2038,15 @@
       return '<li><a href="' + PFAD + esc(b.link) + '">' + (b.datum ? "<b>" + esc(datumDe(b.datum)) + "</b> " : "") + esc(b.titel) + "</a></li>";
     }).join("") + "</ul>";
   }
+
+  // "Nur für Mitglieder": Knöpfe im Schloss (sperre.py) öffnen Anmelden/Registrieren
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest(".ms-login");
+    if (!b) return;
+    ev.preventDefault();
+    [].forEach.call(document.querySelectorAll("dialog[open]"), function (d) { d.close(); });   // Team-Fenster/Spielerkarte liegen sonst darüber
+    fenster(b.getAttribute("data-ans") === "reg" ? "reg" : "login");
+  });
 
   // ---------- Start ----------
   ich().then(function (a) {

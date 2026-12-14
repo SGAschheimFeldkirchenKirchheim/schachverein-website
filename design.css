@@ -1029,3 +1029,8 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
   margin: 1rem 0; padding: .7rem 1rem; border-radius: 12px; background: var(--surface); border: 1.5px solid #e8a33d; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
 .rg-speichern span { margin-right: auto; font-weight: 600; color: #e8a33d; }
 .rg-speichern[hidden] { display: none; }
+
+/* Anmelde-Fenster: Vorteile beim Registrieren */
+.kt-vorteile { margin: .2rem 0 .9rem; border: 1px solid var(--line); border-radius: 10px; padding: .5rem .8rem; background: var(--soft); font-size: .9rem; }
+.kt-vorteile summary { cursor: pointer; font-weight: 700; }
+.kt-vorteile .ms-vorteile { margin: .5rem 0 .2rem; }
