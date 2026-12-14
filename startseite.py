@@ -158,6 +158,11 @@ def kopf_html(termine_html):
     </section>"""
 
 
+def _gesperrt(inhalt):
+    import sperre
+    return sperre.box(inhalt, "Die Termine", klein=True) if sperre.an("termine") else inhalt
+
+
 def termine_html(events, team_klasse, plain_text):
     """Glas-Kasten „Diese Woche": nächster Spielabend (Skript) + die nächsten Termine."""
     zeilen = []
@@ -173,9 +178,9 @@ def termine_html(events, team_klasse, plain_text):
     return f"""
         <aside class="st-glas" aria-label="Termine">
           <h2>Diese Woche</h2>
-          <p class="spielabend st-spielabend" id="spielabend" hidden></p>
+          {_gesperrt(f'''<p class="spielabend st-spielabend" id="spielabend" hidden></p>
           <div class="events-grid" data-max="{TERMINE_ANZAHL}">{"".join(zeilen)}</div>
-          <p class="events-empty" id="events-empty" hidden>Gerade keine Termine eingetragen.</p>
+          <p class="events-empty" id="events-empty" hidden>Gerade keine Termine eingetragen.</p>''')}
           <a class="st-mehr" href="termine.html">Alle Termine →</a>
         </aside>"""
 
@@ -187,7 +192,7 @@ def berichte_html(berichte):
         auszug = "" if bild else f'<span class="st-auszug">{r.get("snippet") or ""}</span>'
         karten.append(f"""
         <a class="st-bkarte{"" if bild else " ohne-bild"}" href="berichte/{r['filename']}">{bild}
-          <span class="st-btext"><span class="st-meta">{r['meta']}</span><b translate="no">{r['title']}</b><span translate="no">{auszug}</span>
+          <span class="st-btext"><span class="st-meta">{r['meta']}{' <span class="ms-schild">🔒</span>' if r.get('gesperrt') else ''}</span><b translate="no">{r['title']}</b><span translate="no">{auszug}</span>
           {"" if bild else '<span class="st-weiter">Bericht lesen →</span>'}</span></a>""")
     if not karten:
         return ""

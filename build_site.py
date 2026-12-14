@@ -27,6 +27,7 @@ import spieler  # Spielerseiten spieler/<name>.html (Einstellungen in spieler.py
 import startseite  # Startseite: Aufbau, Texte, Bilder-Ordner (startseite/)
 import englisch  # englische Fassung einzelner Seiten (…-en.html, Wörterbuch uebersetzung/en.json)
 import suche  # seitenweite Suche: suche.html + suche.json (Einstellungen in suche.py)
+import sperre  # "Nur für Mitglieder" (Vorhang): was gesperrt ist + Vorteile-Liste
 import benachrichtigung  # Mail-Benachrichtigungen: Neuigkeiten erkennen und ans Apps Script melden
 
 try:
@@ -289,7 +290,7 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
         css_path=css_path,
         nav_path=nav_path,
         nav=build_nav(nav_path, active, name),
-        extra_styles=GLOBAL_CSS + suche.KNOPF_CSS + extra_styles,
+        extra_styles=GLOBAL_CSS + suche.KNOPF_CSS + sperre.CSS + extra_styles,
         logo=logo,
         head_icon=head_icon,
         description=desc,
@@ -1146,8 +1147,7 @@ def build_termine():
         auswahl = termine_auswahl_pdfs(parsed['rows'])
         filter_html += ('<script type="application/json" id="termine-pdfs">'
                         + json.dumps(auswahl).replace("</", "<\\/") + '</script>')
-    content = f"""{read_hinweis()}
-    <h1>Termine & Spielplan</h1>
+    inhalt = f"""
     {pdf_link}
     {calendar_html}
     {filter_html}
@@ -1157,7 +1157,12 @@ def build_termine():
         {table_html}
       </div>
       <p class="termine-leer" id="termine-leer" hidden>Keine Termine in diesem Zeitraum.</p>
-    </div>
+    </div>"""
+    if sperre.an("termine"):
+        inhalt = sperre.box(inhalt, "Alle Termine")
+    content = f"""{read_hinweis()}
+    <h1>Termine & Spielplan</h1>
+    {inhalt}
     {TERMINE_FILTER_JS if filter_html else ""}"""
 
     styles = """<style>""" + FULL_BLEED_CSS + HINWEIS_CSS + """
@@ -1989,10 +1994,8 @@ def _blitz_seite(folder_path, html_datei, blitz_pdf, jahr, leiste, archiviert=Fa
         <h1 style="margin-top:1rem;">Blitzjahreswertung {jahr or ""}</h1>
     {jahre}
     {hinweis}
-    {pdf_link}
-    <div class="bw-wrap">
-      {table_content}
-    </div>
+    {sperre.box(pdf_link + f'<div class="bw-wrap">{table_content}</div>', "Die Blitzjahreswertung") if sperre.an("blitz")
+     else pdf_link + f'<div class="bw-wrap">{table_content}</div>'}
     """
 
     styles = """<style>
@@ -2847,14 +2850,21 @@ def build_berichte():
                 os.remove(old)
 
     article_styles = "<style>" + NEWS_CSS + ARTICLE_CSS + "</style>"
+    for i, r in enumerate(reports):
+        r['gesperrt'] = i < sperre.berichte_anzahl()      # die neuesten zuerst nur für Mitglieder
 
     for r in reports:
+        koerper = f'<div class="article-content">{r["body"]}</div>'
+        if r['gesperrt']:
+            koerper = ('<p class="ms-gast klein">🔒 Neue Berichte lesen zuerst unsere Mitglieder – '
+                       f'öffentlich wird dieser Bericht, sobald {sperre.berichte_anzahl()} neuere erschienen sind.</p>'
+                       + sperre.box(koerper, "Diesen Bericht"))
         article_content = f"""
         <a href="../berichte.html" style="text-decoration:none;">← Zurück zur Berichte-Übersicht</a>
         <h1 style="margin-top:1rem;">{r['title']}</h1>
         <p class="news-meta">{r['meta_link']}</p>
         <hr style="border:0; border-top:1px solid #eee; margin:1.5rem 0;">
-        <div class="article-content">{r['body']}</div>
+        {koerper}
         {bericht_extras.SKRIPT if r['partien'] else ""}
         {bericht_extras.AUFGABE_SKRIPT if r['aufgaben'] else ""}
         """
@@ -2867,8 +2877,8 @@ def build_berichte():
         <div class="card news-card">
           {thumb_html(r)}
           <h3 translate="no">{r['title']}</h3>
-          <p class="news-meta">{r['meta']}</p>
-          <p class="news-snippet" translate="no">{r['snippet']}</p>
+          <p class="news-meta">{r['meta']}{' <span class="ms-schild">🔒 Mitglieder zuerst</span>' if r.get('gesperrt') else ''}</p>
+          <p class="news-snippet{' ms-weg' if r.get('gesperrt') else ''}" translate="no">{r['snippet']}</p>
           <a href="berichte/{r['filename']}" class="btn">Bericht lesen →</a>
         </div>
         """
@@ -2915,8 +2925,8 @@ def build_berichte():
         <div class="card news-card">
           {thumb_html(r)}
           <h3 translate="no">{r['title']}</h3>
-          <p class="news-meta">{r['meta']}</p>
-          <p class="news-snippet" translate="no">{r['snippet']}</p>
+          <p class="news-meta">{r['meta']}{' <span class="ms-schild">🔒 Mitglieder zuerst</span>' if r.get('gesperrt') else ''}</p>
+          <p class="news-snippet{' ms-weg' if r.get('gesperrt') else ''}" translate="no">{r['snippet']}</p>
           <a href="berichte/{r['filename']}">Weiterlesen →</a>
         </div>
         """)
@@ -3924,6 +3934,8 @@ if __name__ == "__main__":
     build_historie(aktuell, teams, archiv)
     spieler.HOF_TITEL = hof_titel_von if HOF_AUF_SPIELERSEITE else None
     spieler.RAENGE_VON = konten.raenge_von
+    spieler.REGISTRIERT = konten.registriert
+    spieler.MITGLIEDER = {spieler.slug(f"{m.get('vorname', '')} {m.get('nachname', '')}") for m in _geburtstag_liste()}
     build_spieler(aktuell, teams, archiv)
     build_hall_of_fame()   # nach den Spielerseiten (Links auf spieler/…) und der Blitzjahreswertung
     saisons = build_archiv(aktuell, archiv)
