@@ -35,12 +35,11 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-afk-4-r5-zuhause-gegen-bayern-10-vs-fc-bayern-muenchen-10
- -afk-4@sg-afk
+UID:2027-01-29-19-afk-4-hbayern-10-vs-fc-bayern-muenchen-10-afk-4@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:AFK 4: R5 zuhause gegen Bayern 10 – vs. FC Bayern München 10
+SUMMARY:AFK 4: HBayern 10 – vs. FC Bayern München 10
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen FC Bayern München 10\nhttps://sgaschheimfeldki
  rchenkirchheim.github.io/schachverein-website/afk-4.html
@@ -48,13 +47,12 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-18-19-afk-4-r6-auswaerts-gegen-weiss-blau-bei-sv-weiss-blau-all
- ianz-muenchen-1-afk-4@sg-afk
+UID:2027-02-18-19-afk-4-aweiss-blau-1-bei-sv-weiss-blau-allianz-muenchen-1-
+ afk-4@sg-afk
 DTSTAMP:20270218T000000Z
 DTSTART:20270218T180000Z
 DTEND:20270218T210000Z
-SUMMARY:AFK 4: R6 auswärts gegen Weiß-Blau – bei SV Weiß-Blau Allianz 
- München 1
+SUMMARY:AFK 4: AWeiß-Blau 1 – bei SV Weiß-Blau Allianz München 1
 LOCATION:Allianz Sportheim\, Tagungsraum 1. Stock\, Osterwaldstr. 144\, 808
  05 München
 DESCRIPTION:Auswärts bei SV Weiß-Blau Allianz München 1\nhttps://sgaschh
@@ -63,13 +61,12 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-4-r7-zuhause-gegen-sf-muenchen-vs-schachfreunde-muenc
- hen-4-afk-4@sg-afk
+UID:2027-03-12-19-afk-4-hsf-muenchen-4-vs-schachfreunde-muenchen-4-afk-4@sg
+ -afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:AFK 4: R7 zuhause gegen SF München – vs. Schachfreunde München 
- 4
+SUMMARY:AFK 4: HSF München 4 – vs. Schachfreunde München 4
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen Schachfreunde München 4\nhttps://sgaschheimfel
  dkirchenkirchheim.github.io/schachverein-website/afk-4.html
@@ -77,12 +74,11 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-08-19-afk-4-r8-auswaerts-gegen-sendling-bei-sc-sendling-3-afk-4
- @sg-afk
+UID:2027-04-08-19-afk-4-asendling-3-bei-sc-sendling-3-afk-4@sg-afk
 DTSTAMP:20270408T000000Z
 DTSTART:20270408T173000Z
 DTEND:20270408T203000Z
-SUMMARY:AFK 4: R8 auswärts gegen Sendling – bei SC Sendling 3
+SUMMARY:AFK 4: ASendling 3 – bei SC Sendling 3
 LOCATION:ASZ Sendling\, Daiserstraße 37\, 81371 München
 DESCRIPTION:Auswärts bei SC Sendling 3\nhttps://sgaschheimfeldkirchenkirch
  heim.github.io/schachverein-website/afk-4.html
@@ -90,12 +86,11 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-afk-4-r9-zuhause-gegen-neuperlach-vs-1-sk-neuperlach-2-af
- k-4@sg-afk
+UID:2027-04-30-19-afk-4-hneuperlach-2-vs-1-sk-neuperlach-2-afk-4@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:AFK 4: R9 zuhause gegen Neuperlach – vs. 1. SK Neuperlach 2
+SUMMARY:AFK 4: HNeuperlach 2 – vs. 1. SK Neuperlach 2
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen 1. SK Neuperlach 2\nhttps://sgaschheimfeldkirch
  enkirchheim.github.io/schachverein-website/afk-4.html
