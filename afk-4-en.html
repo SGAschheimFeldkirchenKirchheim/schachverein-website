@@ -850,6 +850,14 @@
         });
       });
       dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+      // Link aus dem Terminkalender: afk-2.html#spiele/gegner-12 -> Team-Fenster von Team 12 öffnen
+      function ausAdresse() {
+        var m = location.hash.match(/gegner-(\d+)/);
+        var b = m && document.querySelector('.team-knopf[data-tlnr="' + m[1] + '"]');
+        if (b) b.click();
+      }
+      ausAdresse();
+      window.addEventListener("hashchange", ausAdresse);
     })();
     </script>
 <dialog aria-label="Player Card" class="sp-karte-dlg" data-db="https://database.chessbase.com/" data-url="spielerkarten/345.json" data-vorb="https://players.chessbase.com/en/player/{nach}_{vor}">

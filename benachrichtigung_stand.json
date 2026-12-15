@@ -1178,7 +1178,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-15T10:35",
+"stand": "2026-12-15T10:39",
 "termine": {
 "2026-12-18|Verein": {
 "datum": "2026-12-18",
@@ -1201,7 +1201,7 @@
 "2027-01-22|Senioren": {
 "datum": "2027-01-22",
 "spalte": "Senioren",
-"text": "MSMM Runde 3",
+"text": "R3 zuhause gegen Haar",
 "zeit": "19:30"
 },
 "2027-01-23|Jugend": {
@@ -1219,37 +1219,37 @@
 "2027-01-25|AFK 6": {
 "datum": "2027-01-25",
 "spalte": "AFK 6",
-"text": "MMM Runde 4",
+"text": "R4 auswärts gegen Obermenzing",
 "zeit": "19:00"
 },
 "2027-01-28|AFK 3": {
 "datum": "2027-01-28",
 "spalte": "AFK 3",
-"text": "MMM Runde 5",
+"text": "R5 auswärts gegen Solln",
 "zeit": "19:30"
 },
 "2027-01-29|AFK 1": {
 "datum": "2027-01-29",
 "spalte": "AFK 1",
-"text": "MMM Runde 5",
+"text": "R5 zuhause gegen Bayern",
 "zeit": "19:30"
 },
 "2027-01-29|AFK 2": {
 "datum": "2027-01-29",
 "spalte": "AFK 2",
-"text": "MMM Runde 5",
+"text": "R5 auswärts gegen Forstenried",
 "zeit": "19:00"
 },
 "2027-01-29|AFK 4": {
 "datum": "2027-01-29",
 "spalte": "AFK 4",
-"text": "MMM Runde 5",
+"text": "R5 zuhause gegen Bayern 10",
 "zeit": "19:30"
 },
 "2027-01-29|AFK 5": {
 "datum": "2027-01-29",
 "spalte": "AFK 5",
-"text": "MMM Runde 5",
+"text": "R5 zuhause gegen Markt Schwaben",
 "zeit": "19:30"
 },
 "2027-01-30|Jugend": {
@@ -1261,37 +1261,37 @@
 "2027-02-18|AFK 4": {
 "datum": "2027-02-18",
 "spalte": "AFK 4",
-"text": "MMM Runde 6",
+"text": "R6 auswärts gegen Weiß-Blau",
 "zeit": "19:00"
 },
 "2027-02-19|AFK 1": {
 "datum": "2027-02-19",
 "spalte": "AFK 1",
-"text": "MMM Runde 6",
+"text": "R6 auswärts gegen Münchener SC",
 "zeit": "19:30"
 },
 "2027-02-19|AFK 2": {
 "datum": "2027-02-19",
 "spalte": "AFK 2",
-"text": "MMM Runde 6",
+"text": "R6 zuhause gegen Unterhaching",
 "zeit": "19:30"
 },
 "2027-02-19|AFK 3": {
 "datum": "2027-02-19",
 "spalte": "AFK 3",
-"text": "MMM Runde 6",
+"text": "R6 zuhause gegen Bayern",
 "zeit": "19:30"
 },
 "2027-02-19|AFK 5": {
 "datum": "2027-02-19",
 "spalte": "AFK 5",
-"text": "MMM Runde 6",
+"text": "R6 auswärts gegen Münchener SC",
 "zeit": "19:30"
 },
 "2027-02-19|AFK 6": {
 "datum": "2027-02-19",
 "spalte": "AFK 6",
-"text": "MMM Runde 5",
+"text": "R5 zuhause gegen Unterhaching",
 "zeit": "19:30"
 },
 "2027-02-20|Jugend": {
@@ -1309,92 +1309,92 @@
 "2027-02-24|Senioren": {
 "datum": "2027-02-24",
 "spalte": "Senioren",
-"text": "MSMM Runde 4",
+"text": "R4 auswärts gegen München Südost",
 "zeit": "19:30"
 },
 "2027-03-09|AFK 6": {
 "datum": "2027-03-09",
 "spalte": "AFK 6",
-"text": "MMM Runde 6",
+"text": "R6 auswärts gegen Kirchseeon",
 "zeit": "19:30"
 },
 "2027-03-12|AFK 1": {
 "datum": "2027-03-12",
 "spalte": "AFK 1",
-"text": "MMM Runde 7",
+"text": "R7 zuhause gegen Deisenhofen",
 "zeit": "19:30"
 },
 "2027-03-12|AFK 2": {
 "datum": "2027-03-12",
 "spalte": "AFK 2",
-"text": "MMM Runde 7",
+"text": "R7 auswärts gegen Poing",
 "zeit": "19:00"
 },
 "2027-03-12|AFK 3": {
 "datum": "2027-03-12",
 "spalte": "AFK 3",
-"text": "MMM Runde 7",
+"text": "R7 auswärts gegen Deisenhofen",
 "zeit": "19:30"
 },
 "2027-03-12|AFK 4": {
 "datum": "2027-03-12",
 "spalte": "AFK 4",
-"text": "MMM Runde 7",
+"text": "R7 zuhause gegen SF München",
 "zeit": "19:30"
 },
 "2027-03-12|AFK 5": {
 "datum": "2027-03-12",
 "spalte": "AFK 5",
-"text": "MMM Runde 7",
+"text": "R7 zuhause gegen München Südost",
 "zeit": "19:30"
 },
 "2027-03-19|Senioren": {
 "datum": "2027-03-19",
 "spalte": "Senioren",
-"text": "MSMM Runde 5",
+"text": "R5 zuhause gegen Solln",
 "zeit": "19:30"
 },
 "2027-04-06|AFK 1": {
 "datum": "2027-04-06",
 "spalte": "AFK 1",
-"text": "MMM Runde 8",
+"text": "R8 auswärts gegen Schwabing",
 "zeit": "19:30"
 },
 "2027-04-08|AFK 4": {
 "datum": "2027-04-08",
 "spalte": "AFK 4",
-"text": "MMM Runde 8",
+"text": "R8 auswärts gegen Sendling",
 "zeit": "19:30"
 },
 "2027-04-09|AFK 2": {
 "datum": "2027-04-09",
 "spalte": "AFK 2",
-"text": "MMM Runde 8",
+"text": "R8 zuhause gegen Schwabing",
 "zeit": "19:30"
 },
 "2027-04-09|AFK 3": {
 "datum": "2027-04-09",
 "spalte": "AFK 3",
-"text": "MMM Runde 8",
+"text": "R8 zuhause gegen Eching",
 "zeit": "19:30"
 },
 "2027-04-09|AFK 5": {
 "datum": "2027-04-09",
 "spalte": "AFK 5",
-"text": "MMM Runde 8",
+"text": "R8 auswärts gegen Tarrasch",
 "zeit": "19:30"
 },
 "2027-04-09|AFK 6": {
 "datum": "2027-04-09",
 "spalte": "AFK 6",
-"text": "MMM Runde 7",
+"text": "R7 zuhause gegen Dachau",
 "zeit": "19:30"
 },
 "2027-04-13|Senioren": {
 "datum": "2027-04-13",
 "spalte": "Senioren",
-"text": "MSMM Runde 6",
-"zeit": "19:00"
+"text": "R6 auswärts gegen Schwabing",
+"zeit": "19:30"
 },
 "2027-04-17|Jugend": {
 "datum": "2027-04-17",
@@ -1411,37 +1411,37 @@
 "2027-04-27|AFK 2": {
 "datum": "2027-04-27",
 "spalte": "AFK 2",
-"text": "MMM Runde 9",
+"text": "R9 auswärts gegen Neuperlach",
 "zeit": "19:30"
 },
 "2027-04-30|AFK 1": {
 "datum": "2027-04-30",
 "spalte": "AFK 1",
-"text": "MMM Runde 9",
+"text": "R9 zuhause gegen SU München",
 "zeit": "19:30"
 },
 "2027-04-30|AFK 3": {
 "datum": "2027-04-30",
 "spalte": "AFK 3",
-"text": "MMM Runde 9",
+"text": "R9 auswärts gegen Garching",
 "zeit": "19:30"
 },
 "2027-04-30|AFK 4": {
 "datum": "2027-04-30",
 "spalte": "AFK 4",
-"text": "MMM Runde 9",
+"text": "R9 zuhause gegen Neuperlach",
 "zeit": "19:30"
 },
 "2027-04-30|AFK 5": {
 "datum": "2027-04-30",
 "spalte": "AFK 5",
-"text": "MMM Runde 9",
+"text": "R9 zuhause gegen Garching",
 "zeit": "19:30"
 },
 "2027-05-14|Senioren": {
 "datum": "2027-05-14",
 "spalte": "Senioren",
-"text": "MSMM Runde 7",
+"text": "R7 zuhause gegen Münchener SC",
 "zeit": "19:30"
 },
 "2027-11-19|Verein": {
