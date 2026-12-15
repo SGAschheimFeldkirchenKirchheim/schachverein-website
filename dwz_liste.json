@@ -1,0 +1,733 @@
+{
+"stand": "2026-12-15",
+"spieler": [
+{
+"vorname": "Eduard",
+"nachname": "Abud",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Johann",
+"nachname": "Alt",
+"dwz": 1743,
+"index": null,
+"elo": 1820
+},
+{
+"vorname": "Johannes",
+"nachname": "Aumüller",
+"dwz": 1609,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Dani",
+"nachname": "Begzich",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Christian",
+"nachname": "Braun",
+"dwz": 2081,
+"index": null,
+"elo": 2245
+},
+{
+"vorname": "Stefan",
+"nachname": "Cazacu",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Andras",
+"nachname": "Centgraf",
+"dwz": 1820,
+"index": null,
+"elo": 1788
+},
+{
+"vorname": "Ronny",
+"nachname": "Damaske",
+"dwz": 1907,
+"index": null,
+"elo": 1983
+},
+{
+"vorname": "Dominik",
+"nachname": "Dax",
+"dwz": 1752,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Liam",
+"nachname": "Egersdörfer",
+"dwz": 1454,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Lothar",
+"nachname": "Egersdörfer",
+"dwz": 1681,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Nils",
+"nachname": "Egersdörfer",
+"dwz": 1224,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Hans Joerg",
+"nachname": "Eiberweiser",
+"dwz": 1662,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Ralf",
+"nachname": "Eisl",
+"dwz": 1706,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Aiman",
+"nachname": "El Sewisy",
+"dwz": 1748,
+"index": null,
+"elo": 1689
+},
+{
+"vorname": "Leopold",
+"nachname": "Elger",
+"dwz": 1723,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Helmut",
+"nachname": "Englmann",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Kerem",
+"nachname": "Ertürk",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Peter",
+"nachname": "Esser",
+"dwz": 1909,
+"index": null,
+"elo": 1908
+},
+{
+"vorname": "Philipp",
+"nachname": "Esser",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Simon",
+"nachname": "Esser",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Eric Zhiyuan",
+"nachname": "Fan",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Tobias",
+"nachname": "Felser",
+"dwz": 1715,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Bastian",
+"nachname": "Fischer",
+"dwz": 1657,
+"index": null,
+"elo": 1648
+},
+{
+"vorname": "Liam Alexander",
+"nachname": "Ganga",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Jörg",
+"nachname": "Gerstenberg",
+"dwz": 1826,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Lars",
+"nachname": "Goldbeck",
+"dwz": 2400,
+"index": null,
+"elo": 2406
+},
+{
+"vorname": "Christian",
+"nachname": "Graf",
+"dwz": 2033,
+"index": null,
+"elo": 1955
+},
+{
+"vorname": "Valentin",
+"nachname": "Gritsch",
+"dwz": 1437,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Maximilian",
+"nachname": "Gubarev",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Helmut",
+"nachname": "Gundel",
+"dwz": 1617,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Horst",
+"nachname": "Hahn",
+"dwz": 1748,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Hanspeter",
+"nachname": "Hecht",
+"dwz": 1835,
+"index": null,
+"elo": 1869
+},
+{
+"vorname": "Kilian",
+"nachname": "Herold",
+"dwz": 1512,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Kian",
+"nachname": "Herrmann",
+"dwz": 1618,
+"index": null,
+"elo": 1516
+},
+{
+"vorname": "Nils",
+"nachname": "Heuwinkel",
+"dwz": 1296,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Vasyl",
+"nachname": "Hez",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Jonathan",
+"nachname": "Hix",
+"dwz": 1659,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Finlay",
+"nachname": "Hoffmann",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Emil",
+"nachname": "Janeba",
+"dwz": 1900,
+"index": null,
+"elo": 1750
+},
+{
+"vorname": "Vitus",
+"nachname": "Karasz",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Jakob",
+"nachname": "Karpen",
+"dwz": 1824,
+"index": null,
+"elo": 1761
+},
+{
+"vorname": "Emil",
+"nachname": "Kasims",
+"dwz": 1763,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Stefans",
+"nachname": "Kasims",
+"dwz": 2129,
+"index": null,
+"elo": 2002
+},
+{
+"vorname": "Konrad",
+"nachname": "Keblat",
+"dwz": 1699,
+"index": null,
+"elo": 1662
+},
+{
+"vorname": "Niklas",
+"nachname": "Keichel",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Christoph",
+"nachname": "Keil",
+"dwz": 1920,
+"index": null,
+"elo": 1932
+},
+{
+"vorname": "Emrah",
+"nachname": "Kocak",
+"dwz": 1631,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Niklas",
+"nachname": "Köppel",
+"dwz": 1415,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Arthur",
+"nachname": "Krumm",
+"dwz": 2037,
+"index": null,
+"elo": 1984
+},
+{
+"vorname": "Aleksandr",
+"nachname": "Kurochkin",
+"dwz": 1174,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Andrei",
+"nachname": "Kurochkin",
+"dwz": 1458,
+"index": null,
+"elo": 1565
+},
+{
+"vorname": "Corbinian Benedikt",
+"nachname": "Lanz",
+"dwz": 1542,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Stepan",
+"nachname": "Lettetskii",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Ralf",
+"nachname": "Liebich",
+"dwz": 1652,
+"index": null,
+"elo": 1713
+},
+{
+"vorname": "Maximilian",
+"nachname": "Loose",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Quirin",
+"nachname": "Magori",
+"dwz": 1661,
+"index": null,
+"elo": 1756
+},
+{
+"vorname": "Anton",
+"nachname": "Mai",
+"dwz": 2160,
+"index": null,
+"elo": 2005
+},
+{
+"vorname": "Philipp Leon",
+"nachname": "Mai",
+"dwz": 1557,
+"index": null,
+"elo": null
+},
+{
+"vorname": "David",
+"nachname": "Mehlhorn",
+"dwz": 2149,
+"index": null,
+"elo": 2044
+},
+{
+"vorname": "Alexander",
+"nachname": "Meißner",
+"dwz": 1762,
+"index": null,
+"elo": 1655
+},
+{
+"vorname": "Gaurav Singh",
+"nachname": "Mudan",
+"dwz": 1793,
+"index": null,
+"elo": 1709
+},
+{
+"vorname": "Fabian",
+"nachname": "Müller",
+"dwz": 2096,
+"index": null,
+"elo": 2046
+},
+{
+"vorname": "Peter",
+"nachname": "Mur",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Gabriel",
+"nachname": "Nakhla",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Matthias",
+"nachname": "Naumann",
+"dwz": 1779,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Alexis",
+"nachname": "Neumann",
+"dwz": 1646,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Rolf",
+"nachname": "Nicolay",
+"dwz": 1558,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Bernd",
+"nachname": "Nowotny",
+"dwz": 1796,
+"index": null,
+"elo": 1644
+},
+{
+"vorname": "Cédric",
+"nachname": "Oberhofer",
+"dwz": 2287,
+"index": null,
+"elo": 2289
+},
+{
+"vorname": "Rudolf",
+"nachname": "Oster",
+"dwz": 1968,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Hajun",
+"nachname": "Park",
+"dwz": 1578,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Sandra",
+"nachname": "Phung",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Sophia",
+"nachname": "Phung",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Stefan",
+"nachname": "Phung",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Daniel",
+"nachname": "Pohl",
+"dwz": 1559,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Niklas Ernst",
+"nachname": "Potteck",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Frederik",
+"nachname": "Prause",
+"dwz": 1990,
+"index": null,
+"elo": 2083
+},
+{
+"vorname": "Yaran",
+"nachname": "Quan",
+"dwz": 1807,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Jasper",
+"nachname": "Rademacher",
+"dwz": 1792,
+"index": null,
+"elo": 1719
+},
+{
+"vorname": "Jakob",
+"nachname": "Regner",
+"dwz": 1559,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Jakob",
+"nachname": "Richter",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Laura",
+"nachname": "Röll",
+"dwz": 1629,
+"index": null,
+"elo": 1576
+},
+{
+"vorname": "Lea",
+"nachname": "Röll",
+"dwz": 1638,
+"index": null,
+"elo": 1617
+},
+{
+"vorname": "Lorenz",
+"nachname": "Röll",
+"dwz": 1472,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Nicolas Cardalda",
+"nachname": "Rudenko",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Korbinian",
+"nachname": "Ruff",
+"dwz": 1783,
+"index": null,
+"elo": 1721
+},
+{
+"vorname": "Alexander",
+"nachname": "Schmidt",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Raphael Ferreira",
+"nachname": "Schramm",
+"dwz": 1283,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Andreas",
+"nachname": "Schwarz",
+"dwz": 1372,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Georg",
+"nachname": "Schweiger",
+"dwz": 2062,
+"index": null,
+"elo": 2070
+},
+{
+"vorname": "Rainer",
+"nachname": "Seidl",
+"dwz": 1742,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Anxin",
+"nachname": "Shao",
+"dwz": 1479,
+"index": null,
+"elo": 1573
+},
+{
+"vorname": "Charles",
+"nachname": "Shen",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Pierre",
+"nachname": "Tassell",
+"dwz": 2077,
+"index": null,
+"elo": 2003
+},
+{
+"vorname": "Armin",
+"nachname": "Tobisch",
+"dwz": 2004,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Stefan",
+"nachname": "Vasylevskyi",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Dieter",
+"nachname": "Vischer",
+"dwz": 1792,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Elias",
+"nachname": "Wachsmuth",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Alexander",
+"nachname": "Wittko",
+"dwz": 1996,
+"index": null,
+"elo": 1906
+},
+{
+"vorname": "Martin Mingrui",
+"nachname": "Xie",
+"dwz": 1187,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Yifan",
+"nachname": "Xu",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Yisu",
+"nachname": "Yan",
+"dwz": null,
+"index": null,
+"elo": null
+},
+{
+"vorname": "Luis Jiayi",
+"nachname": "Zhang",
+"dwz": null,
+"index": null,
+"elo": null
+}
+]
+}
