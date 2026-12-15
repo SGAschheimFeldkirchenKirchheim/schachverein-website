@@ -27,6 +27,7 @@ import spieler  # Spielerseiten spieler/<name>.html (Einstellungen in spieler.py
 import startseite  # Startseite: Aufbau, Texte, Bilder-Ordner (startseite/)
 import englisch  # englische Fassung einzelner Seiten (…-en.html, Wörterbuch uebersetzung/en.json)
 import suche  # seitenweite Suche: suche.html + suche.json (Einstellungen in suche.py)
+import dwzliste  # DWZ-Liste aller Mitglieder (dwz-liste.html)
 import sperre  # "Nur für Mitglieder" (Vorhang): was gesperrt ist + Vorteile-Liste
 import benachrichtigung  # Mail-Benachrichtigungen: Neuigkeiten erkennen und ans Apps Script melden
 
@@ -157,6 +158,7 @@ SUBNAV = {
 
 # Unterseiten, bei denen im Menü der übergeordnete Reiter markiert wird
 ACTIVE_PARENT = {
+    "dwz-liste.html": "mannschaften.html",
     einreichen.SEITE: "berichte.html",
     "ausschreibungen.html": "turniere.html",
     turnierkalender.SEITE: "turniere.html",
@@ -2957,7 +2959,7 @@ MEMBER_FALLBACK = "80+"                  # falls Abruf scheitert und noch kein C
 # Zahlenleiste: (große Zahl/Wort, Beschriftung, Link oder None); {members} wird ersetzt
 # {teams} = Zahl der Mannschaften mit Liga-Daten (sonst MANNSCHAFTEN_FALLBACK)
 STATS = [
-    ("{members}", "Mitglieder", DSB_VEREIN_URL),
+    ("{members}", "Mitglieder", "dwz-liste.html"),     # eigene DWZ-Liste (dort Link zum Schachbund)
     ("{teams}", "Mannschaften", "mannschaften.html"),
 ]
 MANNSCHAFTEN_FALLBACK = "6"
@@ -3688,6 +3690,18 @@ def saisons_verknuepfen(aktuell, teams, archiv):
                                              else "mannschaften.html")
 
 
+def build_dwz_liste():
+    """dwz-liste.html: alle Mitglieder mit DWZ (nach den Spielerseiten: Links + Verlauf)."""
+    try:
+        dsb = dsb_liste()
+    except Exception as e:
+        print(f"Hinweis: DSB-Liste nicht abrufbar ({e}) - DWZ-Liste mit letztem Stand.")
+        dsb = []
+    dwzliste.bauen(dsb, render_page,
+                   lambda vor, nach: (lambda t: (t[0], t[1]) if t else ("", ""))(spieler.DSB_SEITE.get((vor, nach))),
+                   spieler.verlauf_laden())
+
+
 def build_spieler(aktuell, teams, archiv):
     """Spielerseiten (spieler/*.html) über alle Saisons; alte Seiten von Spielern, die nicht mehr
     vorkommen, werden gelöscht. Muss VOR den Teamseiten laufen (liga.SPIELER_SEITEN)."""
@@ -3886,6 +3900,7 @@ if __name__ == "__main__":
     aktuell, teams, archiv = saisons_laden()
     SUBNAV["mannschaften.html"] = [(liga.seite_datei(d), d["kurz"]) for d in teams if d["kurz"] not in jugend_kurznamen()]
     SUBNAV["mannschaften.html"].append((historie.SEITE + "#mannschaften", "Historie"))
+    SUBNAV["mannschaften.html"].append((dwzliste.SEITE, dwzliste.TITEL))
     if os.environ.get("GITHUB_ACTIONS"):     # in der Verwaltung angenommene AFK-on-Tour-Anträge eintragen (vor den Spielerseiten)
         try:
             import turnierorte_pruefen
@@ -3937,6 +3952,7 @@ if __name__ == "__main__":
     spieler.REGISTRIERT = konten.registriert
     spieler.MITGLIEDER = {spieler.slug(f"{m.get('vorname', '')} {m.get('nachname', '')}") for m in _geburtstag_liste()}
     build_spieler(aktuell, teams, archiv)
+    build_dwz_liste()
     build_hall_of_fame()   # nach den Spielerseiten (Links auf spieler/…) und der Blitzjahreswertung
     saisons = build_archiv(aktuell, archiv)
     build_index(upcoming, news, teams)
