@@ -596,6 +596,7 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
     """
 
 
+DSB_SEITE = {}         # (vorname, nachname) aus der DSB-Liste -> (Spielerseite, slug); füllt bauen() (für die DWZ-Liste)
 MITGLIEDER = set()     # slugs der aktuellen Vereinsmitglieder (setzt build_site.py)
 REGISTRIERT = None     # slug -> hat ein Konto? (konten.registriert; setzt build_site.py)
 DAS_BIST_DU = True     # Hinweis "Das bist du? Registrier dich …" für Mitglieder ohne Konto (nur Gäste sehen ihn)
@@ -729,10 +730,12 @@ def bauen(spieler, dsb_liste, render_page, liga_styles, saison_jahr, berichte=()
     for sl_k, k in konten.items():          # registrierte Mitglieder ohne Mannschaftseinsätze bekommen auch eine Seite
         if not any(slug(p["name"]) == sl_k for p in alle.values()):
             alle["konto:" + sl_k] = {"name": k["name"], "meldungen": [], "partien": [], "url": ""}
+    DSB_SEITE.clear()
     for p in alle.values():
         dsb = dsb_finden(p["name"], idx)
         sl = slug(p["name"])
         if dsb:
+            DSB_SEITE[(dsb.get("vorname") or "", dsb.get("nachname") or "")] = (seite(p["name"]), sl)
             verlauf_eintragen(verlauf, sl, _int(dsb.get("dwz")), heute)
         tour = (tour_seiten(p["name"]) if tour_seiten and TOUR_LINK else "") or ""
         k = konten.get(sl)
