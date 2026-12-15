@@ -164,6 +164,10 @@
   "Abovyan Hanrapetutyan 1/85, Armenien": null,
   "Academia Ivan, Rumänien": null,
   "Academia de Xadrez da Maia, Portugal": null,
+  "Academia do Lumiar, Largo Júlio Castilho, 3, Portugal": [
+   10.617145,
+   -61.26275
+  ],
   "Aflagrandi 40, 107 Reykjavik, Island": [
    64.148172,
    -21.9635294
@@ -310,6 +314,7 @@
    37.9755648,
    23.7348324
   ],
+  "AŞF-nin mənzil qərargahı (Bakı, K.Səfərəliyeva küç. 16E, \"Time\" Biznes Mərkəzi), Aserbaidschan": null,
   "BACAU, Rumänien": [
    46.5560493,
    26.9153557
@@ -389,6 +394,11 @@
    50.2801792,
    9.3704249
   ],
+  "Bad Woerishofen, Deutschland": [
+   48.0048187,
+   10.5926373
+  ],
+  "Bad Zwischenahn, Wandelhalle am See, Deutschland": null,
   "Baden, Schweiz": [
    47.4736827,
    8.3086822
@@ -582,6 +592,7 @@
    56.1999121,
    24.7571107
   ],
+  "Bischofsgruen im Hotel Kaiseralm, Deutschland": null,
   "Bisham Abbey National Sports Centre, Bisham Village, Marlow Rd, Bisham, SL7 1RR, England": [
    51.5584604,
    -0.7759016
@@ -709,6 +720,10 @@
   "Brühl, Deutschland": [
    50.8291313,
    6.9037057
+  ],
+  "Brăila, Rumänien": [
+   45.2716092,
+   27.9742932
   ],
   "Brčko, Bosnien": [
    44.8771222,
@@ -1030,6 +1045,7 @@
   "Centro de Convívio e Desportivo Vítor Oliveira - Matosinhos, Portugal": null,
   "Centro del Agua y la Salud de Albox, Spanien": null,
   "Centro diurno Fondazione Vita Serena, Schweiz": null,
+  "Centrul Cultural - Academician Eugen Simion - Dumbraveni, Rumänien": null,
   "Centrul Multidisciplinar Azami Training Campina, Aleea Verii, Nr. 7, Rumänien": [
    44.41672,
    26.0569497
@@ -1452,6 +1468,10 @@
    45.1498336,
    18.9467749
   ],
+  "Dzirnavu iela 13, Kuldīga, Lettland": [
+   56.9654682,
+   21.9648409
+  ],
   "DÜZCE BELEDİYESİ KÜLTÜR MERKEZİ SATRANÇ SALONU, Türkei": null,
   "DÜZİÇİ SPIR SALONU, Türkei": null,
   "Dürnstein, Österreich": [
@@ -1481,6 +1501,10 @@
   "EA Hotel Populus, U Staré Cihelny 2182/11, 130 00 Praha 3 – Žižkov, Česko, Tschechien": [
    48.9730176,
    14.5043262
+  ],
+  "EB 2, 3 Dr. Acácio de Azevedo, Oliveira do Bairro, Portugal": [
+   40.5138208,
+   -8.4928163
   ],
   "EDREMİT GİRNE KOLEJİ, Türkei": null,
   "EGE PERLA AVM, Türkei": null,
@@ -2049,6 +2073,10 @@
    48.2079638,
    16.423162
   ],
+  "Heidelberg, Deutschland": [
+   49.4093582,
+   8.694724
+  ],
   "Heidenau, Deutschland": [
    50.9735851,
    13.8753917
@@ -2255,6 +2283,7 @@
    39.9162838,
    -8.6294936
   ],
+  "Hotel RIN Airport Otopeni, Rumänien": null,
   "Hotel Relax - U Drsů, Tschechien": null,
   "Hotel Restaurant Rheinfels, Rhigass 8, CH-8260 Stein am Rhein, Schweiz": [
    47.6597858,
@@ -2352,6 +2381,10 @@
    46.772369,
    23.627975
   ],
+  "Ijentea kalea, 1 - 20003 Donostia / San Sebastián, Spanien": [
+   43.3218214,
+   -1.9860733
+  ],
   "Ilirska Bistrica, Slowenien": [
    45.5772229,
    14.297034
@@ -2389,6 +2422,10 @@
    18.0794173
   ],
   "J. Basanavičiaus g. 12, Šilalė, 75136 Šilalės r. sav., Litauen": null,
+  "J. Kubiliaus g. 2, Vilnius, Litauen": [
+   54.7081429,
+   25.2967379
+  ],
   "Jablonec nad Nisou, Městská hala, Tschechien": [
    50.7326971,
    15.1792755
@@ -2611,6 +2648,10 @@
    -1.8518439
   ],
   "King in the North Chess Club, England": null,
+  "Kings School Gloucester, England": [
+   51.8720489,
+   0.8771188
+  ],
   "Kingston Upon Thames, England": [
    51.4096275,
    -0.3062621
@@ -2711,6 +2752,10 @@
   "Kočevje, Slowenien": [
    45.6307761,
    14.8681495
+  ],
+  "Kragujevac, Serbien": [
+   44.0131786,
+   20.9196353
   ],
   "Kragujevac, gradsko udruženje penzionera, Serbien": [
    44.8678629,
@@ -2985,6 +3030,7 @@
    -3.0362628
   ],
   "Local Clubs, Griechenland": null,
+  "Local Sociocultural Vega de San Mateo, Spanien": null,
   "London Mindsports Centre 21 Dalling Road, Hammersmith, London W6 0JD, England": [
    51.4936381,
    -0.2350354
@@ -3191,6 +3237,10 @@
    42.8370642,
    -2.6862439
   ],
+  "Meran, Deutschland": [
+   52.4508094,
+   13.4733
+  ],
   "Mercado Central de Abastos Plaza Doña Blanca, Jerez, Spanien": [
    36.6816936,
    -6.1377402
@@ -3370,6 +3420,10 @@
   ],
   "Nis - OS Dusan Radovic, Serbien": null,
   "Nizami rayonu., B.Çobanzadə küçəsi 61.Bakcell Arenanın yaxınlığı, Aserbaidschan": null,
+  "Niš, Serbien": [
+   43.3211301,
+   21.8959232
+  ],
   "Norra Köpmangatan 12 A, 2tr    GÄVLE, Schweden": [
    60.6750132,
    17.1467019
@@ -3489,6 +3543,10 @@
    48.222814,
    16.3564905
   ],
+  "Osnovna škola \"Grigor Vitez\", Sveti Ivan Žabno, Trg Karla Lukaša 7, Kroatien": [
+   45.9468716,
+   16.6037087
+  ],
   "Osnovna škola Dušan Radović - Niš, Serbien": null,
   "Osnovna škola Lepoglava, Kroatien": [
    46.2071802,
@@ -3556,6 +3614,11 @@
   "Pabellón Polideportivo Universitario, C/ Pedro Cerbuna, 12 Zaragoza, Spanien": [
    41.6312111,
    -0.929653
+  ],
+  "Pabellón, padel 46813 Cerdà (Valencia), Spanien": null,
+  "Pabellón, padel 46813 Cerdà, Spanien": [
+   38.9858731,
+   -0.5739568
   ],
   "Paderborn, Deutschland": [
    51.7177044,
@@ -3682,6 +3745,10 @@
   ],
   "Pensiunea MARGO, loc. Lilieci, Jud Bacau  (km 10, soseaua Bacäu Piatra Neamt ), Rumänien": null,
   "Pensiunea Pusca si Cureaua Lata str.22 Decembrie nr.56 Turda, Rumänien": null,
+  "Penzionerski dom, Kac, Serbien": [
+   45.3000459,
+   19.9420836
+  ],
   "Penzión Adrián, Námestie L. Berku 199, Bardejov, Bardejovská Nová Ves, Slowakei": [
    49.3019987,
    21.3172008
@@ -3848,6 +3915,10 @@
    52.4009309,
    13.0591397
   ],
+  "Potsdam- Babelsberg, Deutschland": [
+   52.3914035,
+   13.0929636
+  ],
   "Potsdam-Babelsberg, Deutschland": [
    52.3914035,
    13.0929636
@@ -3857,6 +3928,10 @@
    13.0929636
   ],
   "Pozarevac - hotel \"Dunav\", Serbien": null,
+  "Praceta Quinta Nova da Telha 6, 2830-498 Barreiro, Portugal": [
+   38.6499539,
+   -9.0627627
+  ],
   "Prague, Londynska 41 (UNYP main campus), Tschechien": null,
   "Prague, Tschechien": [
    50.0874654,
@@ -3870,6 +3945,10 @@
   "Praha 8-Bohnice, Tschechien": [
    50.1230611,
    14.4464291
+  ],
+  "Praha, EA Hotel Populus, Václavské náměstí, Tschechien": [
+   50.0815867,
+   14.4271699
   ],
   "Praha, Tschechien": [
    50.0874654,
@@ -4257,6 +4336,10 @@
   ],
   "Salon Municipal de Capileira, Spanien": null,
   "Salon multiusos (antigua Renault en el recinto ferial), Spanien": null,
+  "Salsomaggiore Terme (PR), Italien": [
+   44.814762,
+   9.979576
+  ],
   "Salzburg, Österreich": [
    47.7981346,
    13.0464806
@@ -4285,10 +4368,16 @@
    41.3241016,
    2.0511278
   ],
+  "Sant Rafael Rest. - Pizz Es Tancó, Spanien": null,
+  "Sant Rafael. Rest. Pizzería Es Tancó., Spanien": null,
   "Santurtzi (Bizkaia) SPAIN, Spanien": null,
   "Sarajevo, Bosnien": [
    43.8570713,
    18.4126147
+  ],
+  "Sarvijaakonkatu 24 L2, Tampere, Finnland": [
+   61.4948677,
+   23.8084207
   ],
   "Sastamala, Finnland": [
    61.3402939,
@@ -4355,6 +4444,10 @@
   "Seiffen, Deutschland": [
    50.65,
    13.45
+  ],
+  "Selna, Kroatien": [
+   45.1885777,
+   18.161892
   ],
   "Semeli Hotel Nicosia, Zypern": [
    35.1580453,
@@ -4675,6 +4768,10 @@
    46.2500455,
    20.1465034
   ],
+  "Szadai Székely Bertalan Általános Iskola, Ungarn": [
+   47.6363891,
+   19.3142769
+  ],
   "Szeged, Mako, Szentes, Csongrad, Ulles, Morahalom, Hodmezovasarhely, Ungarn": [
    46.4171344,
    20.3196068
@@ -4794,6 +4891,10 @@
    32.0852997,
    34.7818064
   ],
+  "Telki, Általános Iskola, Ungarn": [
+   46.1369859,
+   18.326461
+  ],
   "Telocvična Alexia, J. Kollára 4, Nové Mesto nad Váhom (vchod z hlavnej cesty), Slowakei": null,
   "Tennis Golf Hotel Höllrigl 2542 Kottingbrunn, Hauptstraße 29, Österreich": [
    47.9536048,
@@ -4807,6 +4908,7 @@
    44.5119179,
    33.493807
   ],
+  "Testnevelési Egyetem, London vagy Párizs terem, Ungarn": null,
   "Testnevelési Egyetem, Ungarn": [
    47.4924385,
    19.0255643
@@ -5348,6 +5450,10 @@
    40.1831927,
    44.5068138
   ],
+  "Yerevan, Khanjyan 50, Armenien": [
+   40.1787321,
+   44.5237797
+  ],
   "Yerevan, S. Taroneci 11, Armenien": null,
   "Yerevan, TIGRAN PETROSYAN CHESS HOUSE, Khanjyan St., 50 Building, Armenien": null,
   "Yerevan, street Nor Aresh 5, building 2, Armenien": [
@@ -5497,6 +5603,10 @@
    14.6587234
   ],
   "mun. Chisinau, str. V.Lupu 14, SSS N7, Moldau": null,
+  "online, Rumänien": [
+   47.1320394,
+   27.596903
+  ],
   "online, Slowakei": [
    48.6991496,
    21.2688321
@@ -5518,6 +5628,7 @@
   ],
   "ÇANAKKALE SPORCU GELİŞİM MERKEZİ, Türkei": null,
   "ÇATALCA GENÇLİK MERKEZİ, Türkei": null,
+  "ÇAVDIR KAPALI SPOR SALONU, Türkei": null,
   "ÇORUM KAPALI SPOR SALONU, Türkei": null,
   "ÖDEMİŞ GENÇLİK MERKEZİ, Türkei": null,
   "ÖRNEK MİLLET BAHÇESİ, Türkei": null,
@@ -5526,6 +5637,7 @@
   "ÖZEL EREN FEN VE TEKNOLOJİ LİSESİ SPOR SALONU, Türkei": null,
   "ÖZEL SİN KOLEJİ SPOR SALONU, Türkei": null,
   "ÚMČ Praha 5, Štefánikova 13, zasedací místnost 6. patro, Tschechien": null,
+  "Újfehértó Debreceni út 10., Ungarn": null,
   "Čačak, prostorije kluba Cara Lazara 33, Serbien": null,
   "Čelákovice, Tschechien": [
    50.1607829,
@@ -5717,11 +5829,19 @@
   ],
   "ΟΙΚΙΑ ΜΑΝΟΥ ΧΑΤΖΙΔΑΚΙ, Griechenland": null,
   "ΠΑΝΑΧΑΪΚΟΝ ΠΛΑΤΕΙΑ ΥΨΗΛΩΝ ΑΛΩΝΙΩΝ ΠΑΤΡΑ, Griechenland": null,
+  "ΠΟΕΔ, Παγκυπρια Οργανωση Ελληνων Δασκαλων, Zypern": [
+   35.1485946,
+   33.377394
+  ],
   "Πάρκο της Ειρήνης, Πανεπιστήμιο Πατρών, Griechenland": [
    38.3668365,
    21.4780494
   ],
   "Παπάφθ 22, Θεςςαλονίκθ 54639, Griechenland": null,
+  "Παπακυριαζή 63, Λάρισα, Griechenland": [
+   39.6372115,
+   22.41972
+  ],
   "Πνευματικό Κέντρο Μεγαλόπολης \"Ο Πολύβιος\", Griechenland": null,
   "Πρότυπα Εκπαιδευτήρια Θεσ/νίκης | Ελαιώνων 24, Πυλαία, Griechenland": [
    40.6012456,
@@ -5835,6 +5955,10 @@
    50.156021,
    24.033279
   ],
+  "М. КАМ'ЯНЕЦЬ-ПОДІЛЬСЬКИЙ, ВУЛ. ЛЕСІ УКРАЇНКИ 8, Ukraine": [
+   50.5220601,
+   30.5905797
+  ],
   "М. КАМ'ЯНЕЦЬ-ПОДІЛЬСЬКИЙ, ВУЛ. ОГІЄНКА 61, Ukraine": [
    48.6751154,
    26.587103
@@ -5926,6 +6050,7 @@
    49.9923181,
    36.2310146
   ],
+  "Хотел \"Метропол Палас\" - сала \"Никола Тесла\", Serbien": null,
   "Хотел \"Свети Стефан\" - Дворови, Bosnien": [
    44.8067195,
    19.2639075
@@ -5958,6 +6083,10 @@
   "гр. София, Bulgarien": [
    42.6944255,
    23.3327751
+  ],
+  "гр. София, кв. Хиподрума, бул. Цар Борис III 17, Читалище \"Средец 1926\", Bulgarien": [
+   42.6858259,
+   23.2988599
   ],
   "гр. Хаджидимово, Хотел \"Катерина\", Bulgarien": [
    41.5671098,
@@ -6099,6 +6228,10 @@
    44.5131322
   ],
   "քաղաք Մասիս, Armenien": null,
+  "ք․ Երևան, Խանջյան 50, Armenien": [
+   40.1787321,
+   44.5237797
+  ],
   "ք․ Երևան, Շևչենկո 34, Armenien": [
    40.1570136,
    44.483239
