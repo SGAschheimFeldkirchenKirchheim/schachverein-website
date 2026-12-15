@@ -382,21 +382,33 @@ def typst_inline_to_html(txt):
     if link_m:
         label = typst_inline_to_html(link_m.group(2))
         roh = link_m.group(1)
+        kl = ' class="spiel"' if 'class="ha ' in label else ""   # Mannschaftsspiel (termine_gen.py)
+        if kl:
+            label = re.sub(r' (\d+)$', r'&nbsp;\1', label)          # "Bayern 10" nicht umbrechen
         if roh.startswith(SITE_URL):           # eigene Seite (z. B. Spiel -> Gegner-Fenster): gleicher Tab, relativ
-            return f'<a href="{htmllib.escape(roh[len(SITE_URL):], quote=True)}">{label}</a>'
+            return f'<a{kl} href="{htmllib.escape(roh[len(SITE_URL):], quote=True)}">{label}</a>'
         url = htmllib.escape(roh, quote=True)
         return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
 
     # Terminkalender: #abw[...] = Abweichung (orange), #strong[...] = Spielabend (fett)
     txt = re.sub(r'#abw\[([^\]]*)\]', '\x01\\1\x02', txt)
     txt = re.sub(r'#strike\[([^\]]*)\]', '\x05\\1\x06', txt)          # abgesagt/verschoben (termine_gen.py)
+    ha = []                                                              # Etikett H/A eines Mannschaftsspiels
+    def _ha(m):
+        ha.append((m.group(1), m.group(2)))
+        return f'\x07{len(ha) - 1}\x07'
+    txt = re.sub(r'#ha\(\s*"([HA])"\s*,\s*"(\d*)"\s*\)\s*', _ha, txt)
     txt = re.sub(r'^#strong\[(.*)\]$', '\x03\\1\x04', txt, flags=re.DOTALL)
     txt = re.sub(r'#strong\s*\(\s*"(.*?)"\s*\)', r'\1', txt, flags=re.DOTALL)
     txt = re.sub(r'#align\s*\([^)]*\)\[(.*)\]', r'\1', txt, flags=re.DOTALL)
     txt = re.sub(r'#(?:strong|underline|emph)\[(.*)\]', r'\1', txt, flags=re.DOTALL)
     txt = txt.replace('*', '').strip()
-    return (htmllib.escape(txt, quote=False).replace('\x01', '<b class="abw">').replace('\x02', '</b>')
-            .replace('\x03', '<strong>').replace('\x04', '</strong>').replace('\x05', '<s>').replace('\x06', '</s>'))
+    aus = (htmllib.escape(txt, quote=False).replace('\x01', '<b class="abw">').replace('\x02', '</b>')
+           .replace('\x03', '<strong>').replace('\x04', '</strong>').replace('\x05', '<s>').replace('\x06', '</s>'))
+    for i, (x, r) in enumerate(ha):
+        tip = (f"Runde {r} · " if r else "") + ("Heimspiel" if x == "H" else "Auswärtsspiel")
+        aus = aus.replace(f'\x07{i}\x07', f'<span class="ha ha-{x.lower()}" title="{tip}">{x}</span>')
+    return aus
 
 
 def parse_typst_table(typst_content):
