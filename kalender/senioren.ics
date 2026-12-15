@@ -35,12 +35,11 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-22-19-senioren-r3-zuhause-gegen-haar-vs-sc-haar-1931-1-senioren
- @sg-afk
+UID:2027-01-22-19-senioren-hhaar-1-vs-sc-haar-1931-1-senioren@sg-afk
 DTSTAMP:20270122T000000Z
 DTSTART:20270122T183000Z
 DTEND:20270122T213000Z
-SUMMARY:Senioren: R3 zuhause gegen Haar – vs. SC Haar 1931 1
+SUMMARY:Senioren: HHaar 1 – vs. SC Haar 1931 1
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen SC Haar 1931 1\nhttps://sgaschheimfeldkirchenki
  rchheim.github.io/schachverein-website/senioren.html
@@ -48,13 +47,12 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-24-19-senioren-r4-auswaerts-gegen-muenchen-suedost-bei-sk-muenc
- hen-suedost-1-senioren@sg-afk
+UID:2027-02-24-19-senioren-amuenchen-suedost-1-bei-sk-muenchen-suedost-1-se
+ nioren@sg-afk
 DTSTAMP:20270224T000000Z
 DTSTART:20270224T183000Z
 DTEND:20270224T213000Z
-SUMMARY:Senioren: R4 auswärts gegen München Südost – bei SK München S
- üdost 1
+SUMMARY:Senioren: AMünchen Südost 1 – bei SK München Südost 1
 LOCATION:Ara-Gebäude (Eingang Arastraße) - 1. StockArastraße 285579 Neub
  ibergLageplan siehe www.schachklub.info (Spiellokale)Routenplaner
 DESCRIPTION:Auswärts bei SK München Südost 1\nhttps://sgaschheimfeldkirc
@@ -63,12 +61,11 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-19-19-senioren-r5-zuhause-gegen-solln-vs-tsv-solln-1-senioren@s
- g-afk
+UID:2027-03-19-19-senioren-hsolln-1-vs-tsv-solln-1-senioren@sg-afk
 DTSTAMP:20270319T000000Z
 DTSTART:20270319T183000Z
 DTEND:20270319T213000Z
-SUMMARY:Senioren: R5 zuhause gegen Solln – vs. TSV Solln 1
+SUMMARY:Senioren: HSolln 1 – vs. TSV Solln 1
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen TSV Solln 1\nhttps://sgaschheimfeldkirchenkirch
  heim.github.io/schachverein-website/senioren.html
@@ -76,13 +73,12 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-13-19-senioren-r6-auswaerts-gegen-schwabing-bei-sg-schwabing-mu
- enchen-nord-2-senioren@sg-afk
+UID:2027-04-13-19-senioren-aschwabing-2-bei-sg-schwabing-muenchen-nord-2-se
+ nioren@sg-afk
 DTSTAMP:20270413T000000Z
 DTSTART:20270413T173000Z
 DTEND:20270413T203000Z
-SUMMARY:Senioren: R6 auswärts gegen Schwabing – bei SG Schwabing Münche
- n Nord 2
+SUMMARY:Senioren: ASchwabing 2 – bei SG Schwabing München Nord 2
 LOCATION:ASZ Milbertshofen\, Schleißheimerstr. 378\, 80809 München\, barr
  ierefrei
 DESCRIPTION:Auswärts bei SG Schwabing München Nord 2\nhttps://sgaschheimf
@@ -91,13 +87,12 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-14-19-senioren-r7-zuhause-gegen-muenchener-sc-vs-muenchener-sc-
- 1836-2-senioren@sg-afk
+UID:2027-05-14-19-senioren-hmuenchener-sc-2-vs-muenchener-sc-1836-2-seniore
+ n@sg-afk
 DTSTAMP:20270514T000000Z
 DTSTART:20270514T173000Z
 DTEND:20270514T203000Z
-SUMMARY:Senioren: R7 zuhause gegen Münchener SC – vs. Münchener SC 1836
-  2
+SUMMARY:Senioren: HMünchener SC 2 – vs. Münchener SC 1836 2
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen Münchener SC 1836 2\nhttps://sgaschheimfeldkir
  chenkirchheim.github.io/schachverein-website/senioren.html

@@ -35,11 +35,11 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-22-19-r3-zuhause-gegen-haar-senioren-alle@sg-afk
+UID:2027-01-22-19-hhaar-1-senioren-alle@sg-afk
 DTSTAMP:20270122T000000Z
 DTSTART:20270122T183000Z
 DTEND:20270122T213000Z
-SUMMARY:R3 zuhause gegen Haar (Senioren)
+SUMMARY:HHaar 1 (Senioren)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -62,56 +62,56 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-25-19-r4-auswaerts-gegen-obermenzing-afk-6-alle@sg-afk
+UID:2027-01-25-19-aobermenzing-1-afk-6-alle@sg-afk
 DTSTAMP:20270125T000000Z
 DTSTART:20270125T180000Z
 DTEND:20270125T210000Z
-SUMMARY:R4 auswärts gegen Obermenzing (AFK 6)
+SUMMARY:AObermenzing 1 (AFK 6)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-28-19-r5-auswaerts-gegen-solln-afk-3-alle@sg-afk
+UID:2027-01-28-19-asolln-2-afk-3-alle@sg-afk
 DTSTAMP:20270128T000000Z
 DTSTART:20270128T183000Z
 DTEND:20270128T213000Z
-SUMMARY:R5 auswärts gegen Solln (AFK 3)
+SUMMARY:ASolln 2 (AFK 3)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-r5-auswaerts-gegen-forstenried-afk-2-alle@sg-afk
+UID:2027-01-29-19-aforstenried-1-afk-2-alle@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T180000Z
 DTEND:20270129T210000Z
-SUMMARY:R5 auswärts gegen Forstenried (AFK 2)
+SUMMARY:AForstenried 1 (AFK 2)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-r5-zuhause-gegen-bayern-afk-1-alle@sg-afk
+UID:2027-01-29-19-hbayern-4-afk-1-alle@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:R5 zuhause gegen Bayern (AFK 1)
+SUMMARY:HBayern 4 (AFK 1)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-r5-zuhause-gegen-bayern-10-afk-4-alle@sg-afk
+UID:2027-01-29-19-hbayern-10-afk-4-alle@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:R5 zuhause gegen Bayern 10 (AFK 4)
+SUMMARY:HBayern 10 (AFK 4)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-r5-zuhause-gegen-markt-schwaben-afk-5-alle@sg-afk
+UID:2027-01-29-19-hmarkt-schwaben-2-afk-5-alle@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:R5 zuhause gegen Markt Schwaben (AFK 5)
+SUMMARY:HMarkt Schwaben 2 (AFK 5)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -125,47 +125,56 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-18-19-r6-auswaerts-gegen-weiss-blau-afk-4-alle@sg-afk
+UID:2027-02-18-19-aweiss-blau-1-afk-4-alle@sg-afk
 DTSTAMP:20270218T000000Z
 DTSTART:20270218T180000Z
 DTEND:20270218T210000Z
-SUMMARY:R6 auswärts gegen Weiß-Blau (AFK 4)
+SUMMARY:AWeiß-Blau 1 (AFK 4)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-r6-auswaerts-gegen-muenchener-sc-afk-1-afk-5-alle@sg-afk
+UID:2027-02-19-19-amuenchener-sc-3-afk-1-alle@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:R6 auswärts gegen Münchener SC (AFK 1\, AFK 5)
+SUMMARY:AMünchener SC 3 (AFK 1)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-r6-zuhause-gegen-unterhaching-afk-2-alle@sg-afk
+UID:2027-02-19-19-hunterhaching-2-afk-2-alle@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:R6 zuhause gegen Unterhaching (AFK 2)
+SUMMARY:HUnterhaching 2 (AFK 2)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-r6-zuhause-gegen-bayern-afk-3-alle@sg-afk
+UID:2027-02-19-19-hbayern-8-afk-3-alle@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:R6 zuhause gegen Bayern (AFK 3)
+SUMMARY:HBayern 8 (AFK 3)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-r5-zuhause-gegen-unterhaching-afk-6-alle@sg-afk
+UID:2027-02-19-19-amuenchener-sc-5-afk-5-alle@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:R5 zuhause gegen Unterhaching (AFK 6)
+SUMMARY:AMünchener SC 5 (AFK 5)
+URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
+ ermine.html
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-19-19-hunterhaching-3-afk-6-alle@sg-afk
+DTSTAMP:20270219T000000Z
+DTSTART:20270219T183000Z
+DTEND:20270219T213000Z
+SUMMARY:HUnterhaching 3 (AFK 6)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -188,137 +197,137 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-24-19-r4-auswaerts-gegen-muenchen-suedost-senioren-alle@sg-afk
+UID:2027-02-24-19-amuenchen-suedost-1-senioren-alle@sg-afk
 DTSTAMP:20270224T000000Z
 DTSTART:20270224T183000Z
 DTEND:20270224T213000Z
-SUMMARY:R4 auswärts gegen München Südost (Senioren)
+SUMMARY:AMünchen Südost 1 (Senioren)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-09-19-r6-auswaerts-gegen-kirchseeon-afk-6-alle@sg-afk
+UID:2027-03-09-19-akirchseeon-2-afk-6-alle@sg-afk
 DTSTAMP:20270309T000000Z
 DTSTART:20270309T183000Z
 DTEND:20270309T213000Z
-SUMMARY:R6 auswärts gegen Kirchseeon (AFK 6)
+SUMMARY:AKirchseeon 2 (AFK 6)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-r7-auswaerts-gegen-poing-afk-2-alle@sg-afk
+UID:2027-03-12-19-apoing-1-afk-2-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T180000Z
 DTEND:20270312T210000Z
-SUMMARY:R7 auswärts gegen Poing (AFK 2)
+SUMMARY:APoing 1 (AFK 2)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-r7-zuhause-gegen-deisenhofen-afk-1-alle@sg-afk
+UID:2027-03-12-19-hdeisenhofen-1-afk-1-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:R7 zuhause gegen Deisenhofen (AFK 1)
+SUMMARY:HDeisenhofen 1 (AFK 1)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-r7-auswaerts-gegen-deisenhofen-afk-3-alle@sg-afk
+UID:2027-03-12-19-adeisenhofen-2-afk-3-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:R7 auswärts gegen Deisenhofen (AFK 3)
+SUMMARY:ADeisenhofen 2 (AFK 3)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-r7-zuhause-gegen-sf-muenchen-afk-4-alle@sg-afk
+UID:2027-03-12-19-hsf-muenchen-4-afk-4-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:R7 zuhause gegen SF München (AFK 4)
+SUMMARY:HSF München 4 (AFK 4)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-r7-zuhause-gegen-muenchen-suedost-afk-5-alle@sg-afk
+UID:2027-03-12-19-hmuenchen-suedost-5-afk-5-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:R7 zuhause gegen München Südost (AFK 5)
+SUMMARY:HMünchen Südost 5 (AFK 5)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-19-19-r5-zuhause-gegen-solln-senioren-alle@sg-afk
+UID:2027-03-19-19-hsolln-1-senioren-alle@sg-afk
 DTSTAMP:20270319T000000Z
 DTSTART:20270319T183000Z
 DTEND:20270319T213000Z
-SUMMARY:R5 zuhause gegen Solln (Senioren)
+SUMMARY:HSolln 1 (Senioren)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-06-19-r8-auswaerts-gegen-schwabing-afk-1-alle@sg-afk
+UID:2027-04-06-19-aschwabing-1-afk-1-alle@sg-afk
 DTSTAMP:20270406T000000Z
 DTSTART:20270406T173000Z
 DTEND:20270406T203000Z
-SUMMARY:R8 auswärts gegen Schwabing (AFK 1)
+SUMMARY:ASchwabing 1 (AFK 1)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-08-19-r8-auswaerts-gegen-sendling-afk-4-alle@sg-afk
+UID:2027-04-08-19-asendling-3-afk-4-alle@sg-afk
 DTSTAMP:20270408T000000Z
 DTSTART:20270408T173000Z
 DTEND:20270408T203000Z
-SUMMARY:R8 auswärts gegen Sendling (AFK 4)
+SUMMARY:ASendling 3 (AFK 4)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-r8-zuhause-gegen-schwabing-afk-2-alle@sg-afk
+UID:2027-04-09-19-hschwabing-2-afk-2-alle@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:R8 zuhause gegen Schwabing (AFK 2)
+SUMMARY:HSchwabing 2 (AFK 2)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-r8-zuhause-gegen-eching-afk-3-alle@sg-afk
+UID:2027-04-09-19-heching-2-afk-3-alle@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:R8 zuhause gegen Eching (AFK 3)
+SUMMARY:HEching 2 (AFK 3)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-r8-auswaerts-gegen-tarrasch-afk-5-alle@sg-afk
+UID:2027-04-09-19-atarrasch-6-afk-5-alle@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:R8 auswärts gegen Tarrasch (AFK 5)
+SUMMARY:ATarrasch 6 (AFK 5)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-r7-zuhause-gegen-dachau-afk-6-alle@sg-afk
+UID:2027-04-09-19-hdachau-4-afk-6-alle@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:R7 zuhause gegen Dachau (AFK 6)
+SUMMARY:HDachau 4 (AFK 6)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-13-19-r6-auswaerts-gegen-schwabing-senioren-alle@sg-afk
+UID:2027-04-13-19-aschwabing-2-senioren-alle@sg-afk
 DTSTAMP:20270413T000000Z
 DTSTART:20270413T173000Z
 DTEND:20270413T203000Z
-SUMMARY:R6 auswärts gegen Schwabing (Senioren)
+SUMMARY:ASchwabing 2 (Senioren)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
@@ -341,56 +350,56 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-27-19-r9-auswaerts-gegen-neuperlach-afk-2-alle@sg-afk
+UID:2027-04-27-19-aneuperlach-1-afk-2-alle@sg-afk
 DTSTAMP:20270427T000000Z
 DTSTART:20270427T173000Z
 DTEND:20270427T203000Z
-SUMMARY:R9 auswärts gegen Neuperlach (AFK 2)
+SUMMARY:ANeuperlach 1 (AFK 2)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-r9-zuhause-gegen-su-muenchen-afk-1-alle@sg-afk
+UID:2027-04-30-19-hsu-muenchen-1-afk-1-alle@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:R9 zuhause gegen SU München (AFK 1)
+SUMMARY:HSU München 1 (AFK 1)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-r9-auswaerts-gegen-garching-afk-3-alle@sg-afk
+UID:2027-04-30-19-agarching-7-afk-3-alle@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:R9 auswärts gegen Garching (AFK 3)
+SUMMARY:AGarching 7 (AFK 3)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-r9-zuhause-gegen-neuperlach-afk-4-alle@sg-afk
+UID:2027-04-30-19-hneuperlach-2-afk-4-alle@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:R9 zuhause gegen Neuperlach (AFK 4)
+SUMMARY:HNeuperlach 2 (AFK 4)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-r9-zuhause-gegen-garching-afk-5-alle@sg-afk
+UID:2027-04-30-19-hgarching-8-afk-5-alle@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:R9 zuhause gegen Garching (AFK 5)
+SUMMARY:HGarching 8 (AFK 5)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-14-19-r7-zuhause-gegen-muenchener-sc-senioren-alle@sg-afk
+UID:2027-05-14-19-hmuenchener-sc-2-senioren-alle@sg-afk
 DTSTAMP:20270514T000000Z
 DTSTART:20270514T173000Z
 DTEND:20270514T203000Z
-SUMMARY:R7 zuhause gegen Münchener SC (Senioren)
+SUMMARY:HMünchener SC 2 (Senioren)
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
