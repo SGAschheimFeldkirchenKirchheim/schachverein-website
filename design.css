@@ -1034,3 +1034,18 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
 .kt-vorteile { margin: .2rem 0 .9rem; border: 1px solid var(--line); border-radius: 10px; padding: .5rem .8rem; background: var(--soft); font-size: .9rem; }
 .kt-vorteile summary { cursor: pointer; font-weight: 700; }
 .kt-vorteile .ms-vorteile { margin: .5rem 0 .2rem; }
+
+/* Verwaltung → Termine */
+.tm-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem .8rem; }
+.tm-raster label, .tm-serie label { display: flex; flex-direction: column; gap: .2rem; font-size: .88rem; color: var(--muted, #6b7280); }
+.tm-raster .tm-breit { grid-column: 1 / -1; }
+.tm-spalten { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: .8rem 0 .4rem; align-items: center; }
+.tm-spalten span { font-size: .88rem; color: var(--muted, #6b7280); }
+.tm-serie { display: flex; gap: .8rem; flex-wrap: wrap; margin: .5rem 0; }
+.tm-zurueck { display: block; margin: .5rem 0; }
+.tm-monat { margin: 1.6rem 0 .5rem; }
+.tm-zeile { display: grid; grid-template-columns: 8.5rem 1fr auto; gap: .8rem; align-items: center; padding: .7rem 1rem; }
+.tm-zeile.tm-weg .tm-titel { text-decoration: line-through; opacity: .7; }
+.tm-knoepfe { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end; }
+.tm-log { padding-left: 1.1rem; display: grid; gap: .35rem; }
+@media (max-width: 700px) { .tm-raster { grid-template-columns: 1fr 1fr; } .tm-zeile { grid-template-columns: 1fr; } .tm-knoepfe { justify-content: flex-start; } }
