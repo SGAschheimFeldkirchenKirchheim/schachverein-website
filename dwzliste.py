@@ -16,7 +16,9 @@ DATEI = "dwz_liste.json"         # letzter Stand vom Schachbund (mit committen)
 DSB_LINK = "https://www.schachbund.de/dwz-vereine/22061.html"
 OHNE_DWZ_ZEIGEN = True           # Mitglieder ohne DWZ unten mit "–"
 ELO_ZEIGEN = True
-INDEX_ZEIGEN = True              # Anzahl ausgewerteter Turniere (DWZ-Index)
+INDEX_ZEIGEN = False             # Anzahl ausgewerteter Turniere (DWZ-Index) – liefert die DSB-Vereinsliste nicht
+AENDERUNG_ZEIGEN = False         # Spalte "±" (Veränderung bei der letzten Auswertung, aus dwz_verlauf.json)
+TITEL_ZEIGEN = True              # FIDE-Titel (GM, IM, FM, CM, WGM …) vor dem Namen
 # -----------------------------------
 
 esc = html.escape
@@ -34,7 +36,7 @@ def laden(dsb):
     if dsb:
         eintraege = [{"vorname": p.get("vorname") or "", "nachname": p.get("nachname") or "",
                       "dwz": _int(p.get("dwz")), "index": _int(p.get("dwz_index") or p.get("index")),
-                      "elo": _int(p.get("elo"))} for p in dsb]
+                      "elo": _int(p.get("elo")), "titel": _titel(p.get("titel"))} for p in dsb]
         stand = datetime.date.today().isoformat()
         with open(DATEI, "w", encoding="utf-8") as f:
             json.dump({"stand": stand, "spieler": eintraege}, f, ensure_ascii=False, indent=0)
@@ -45,6 +47,14 @@ def laden(dsb):
         return d.get("spieler", []), d.get("stand", ""), False
     except (OSError, ValueError):
         return [], "", False
+
+
+def _titel(t):
+    """'FM', 'fm', 'FIDE Master' … -> 'FM'; nichts/'-' -> ''."""
+    t = str(t or "").strip().upper()
+    lang = {"GRANDMASTER": "GM", "INTERNATIONAL MASTER": "IM", "FIDE MASTER": "FM", "CANDIDATE MASTER": "CM"}
+    t = lang.get(t, t)
+    return t if 1 < len(t) <= 4 and t.isalpha() and t.endswith("M") else ""
 
 
 def _veraenderung(punkte):
@@ -85,6 +95,8 @@ def bauen(dsb, render_page, seite_von, verlauf):
         if e["dwz"]:
             platz += 1
         link = f'<a href="{esc(pfad)}">{esc(name)}</a>' if pfad else esc(name)
+        if TITEL_ZEIGEN and e.get("titel"):
+            link = f'<span class="dl-titel">{esc(e["titel"])}</span> {link}'
         if diff:
             d = datetime.date.fromisoformat(wann).strftime("%d.%m.%Y") if wann else ""
             pfeil = f'<span class="dl-{"plus" if diff > 0 else "minus"}" title="seit {d}">{diff:+d}</span>'
@@ -93,21 +105,24 @@ def bauen(dsb, render_page, seite_von, verlauf):
         rows.append(f'<tr><td data-s="{platz if e["dwz"] else ""}">{platz if e["dwz"] else ""}</td>'
                     f'<td class="dl-name" data-s="{esc(e["nachname"].lower() + " " + e["vorname"].lower(), quote=True)}">{link}</td>'
                     f'{zelle(e["dwz"])}'
-                    f'<td data-s="{diff if diff is not None else 0}">{pfeil}</td>'
+                    + (f'<td data-s="{diff if diff is not None else 0}">{pfeil}</td>' if AENDERUNG_ZEIGEN else "")
                     + (zelle(e["index"]) if INDEX_ZEIGEN else "")
                     + (zelle(e["elo"]) if ELO_ZEIGEN else "") + "</tr>")
     kopf = ('<th data-typ="zahl" data-start="auf" aria-sort="ascending">#</th><th data-typ="text" data-start="auf">Name</th>'
-            '<th data-typ="zahl">DWZ</th><th data-typ="zahl" title="Veränderung bei der letzten Auswertung">±</th>'
+            '<th data-typ="zahl">DWZ</th>'
+            + ('<th data-typ="zahl" title="Veränderung bei der letzten Auswertung">±</th>' if AENDERUNG_ZEIGEN else "")
             + ('<th data-typ="zahl" title="Anzahl ausgewerteter Turniere">Index</th>' if INDEX_ZEIGEN else "")
             + ('<th data-typ="zahl">Elo</th>' if ELO_ZEIGEN else ""))
     stand_txt = datetime.date.fromisoformat(stand).strftime("%d.%m.%Y") if stand else "?"
     content = f"""
+    <div class="dl-kopf">
     <a href="mannschaften.html" class="dl-zurueck">← Mannschaften</a>
     <h1>{esc(TITEL)}</h1>
     <p class="lead">Alle {len(eintraege)} Mitglieder mit ihrer aktuellen DWZ – {len(mit)} mit Wertung{f", Ø {schnitt}" if schnitt else ""}.
       Spaltenkopf anklicken zum Sortieren.</p>
     <p class="dl-stand">Stand: {stand_txt}{"" if frisch else " (Schachbund gerade nicht erreichbar – letzter Stand)"} ·
       <a href="{esc(DSB_LINK)}" target="_blank" rel="noopener">Offizielle Liste beim Schachbund ↗</a></p>
+    </div>
     <div class="table-responsive"><table class="dl-tab"><thead><tr>{kopf}</tr></thead><tbody>
       {"".join(rows)}
     </tbody></table></div>
@@ -121,8 +136,11 @@ def bauen(dsb, render_page, seite_von, verlauf):
 CSS = """<style>
   .dl-zurueck { text-decoration: none; }
   .dl-stand { color: #6b7280; font-size: .92rem; }
-  .dl-tab { width: 100%; max-width: 820px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .dl-tab th, .dl-tab td { padding: .45rem .6rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  .dl-tab { width: 100%; max-width: 680px; margin: 0 auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .dl-tab th, .dl-tab td { padding: .45rem .8rem; border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
+  .dl-kopf { max-width: 680px; margin: 0 auto; }
+  .dl-titel { display: inline-block; font-size: .75rem; font-weight: 700; padding: .05rem .35rem; border-radius: 4px;
+    background: #e8a33d; color: #1c2d52; margin-right: .2rem; vertical-align: .08em; }
   .dl-tab th.dl-name, .dl-tab td.dl-name, .dl-tab th:nth-child(2) { text-align: left; }
   .dl-tab thead th { background: var(--accent, #1c2d52); color: #fff; cursor: pointer; user-select: none; position: sticky; top: 0; }
   .dl-tab thead th[aria-sort="ascending"]::after { content: " ▲"; font-size: .7em; }
