@@ -391,11 +391,35 @@ def fest_html(d, tlnr, name):
     wo = ", ".join(f"{k} {v}×" for k, v in s["wo"].items())
     if s["gesperrt"]:
         tip = f"Festgespielt: {s['n']}× in höheren Mannschaften ({wo}) – darf hier nicht mehr spielen"
-        return f' <span class="fest-tag gesperrt" title="{esc(tip)}">gesperrt</span>'
+        return _fest_knopf(name, s, "fest-tag gesperrt", "gesperrt", tip)
     rest = grenze - s["n"]
     tip = (f"{s['n']}× in höheren Mannschaften ({wo}) – "
            + ("der nächste Einsatz dort macht ihn hier fest" if rest == 0 else f"noch {rest + 1}× bis festgespielt"))
-    return f' <span class="fest-tag{" knapp" if rest == 0 else ""}" title="{esc(tip)}">{s["n"]}× höher</span>'
+    return _fest_knopf(name, s, "fest-tag" + (" knapp" if rest == 0 else ""), f"{s['n']}× höher", tip)
+
+
+_FEST_NR = [0]
+
+
+def _fest_knopf(name, s, klasse, text, tip):
+    """Etikett als Knopf: Klick öffnet ein kleines Feld mit den einzelnen Einsätzen (Runde, Team, Gegner, Link zum Prüfen)."""
+    liste = s.get("e") or []
+    if not liste:                                    # alte festgespielt.json ohne Einzeleinsätze: nur Tooltip
+        return f' <span class="{klasse}" title="{esc(tip)}">{text}</span>'
+    _FEST_NR[0] += 1
+    pid = f"fest-{_FEST_NR[0]}"
+    zeilen = "".join(
+        f'<tr><td>R{esc(str(r))}</td><td>{esc(team)}</td><td>{("Br. " + esc(str(br))) if br else ""}</td>'
+        f'<td>{esc(geg) or "–"}</td><td><b>{esc(erg)}</b></td>'
+        f'<td>{f"""<a href="{esc(url)}" target="_blank" rel="noopener">prüfen ↗</a>""" if url else ""}</td></tr>'
+        for r, team, br, geg, erg, url in liste)
+    grenze = s.get("g") or 3
+    unten = (f"Mehr als {grenze} Einsätze in höheren Mannschaften → festgespielt." if s["gesperrt"]
+             else f"Ab dem {grenze + 1}. Einsatz oben ist er hier festgespielt.")
+    return (f' <button type="button" class="{klasse} fest-knopf" title="{esc(tip)} – klicken für Details" popovertarget="{pid}">{text}</button>'
+            f'<div popover id="{pid}" class="fest-pop"><b>{esc(name)}</b> – {s["n"]}× in höheren Mannschaften'
+            f'<table class="fest-pop-tab"><tbody>{zeilen}</tbody></table>'
+            f'<p class="klein">{unten}</p><button type="button" class="fest-zu" popovertarget="{pid}" popovertargetaction="hide">Schließen</button></div>')
 
 
 FEST_HINWEIS = ("„gesperrt“ = festgespielt (mehr als {g} Einsätze in höheren Mannschaften{q}) – fällt aus der Prognose. "
@@ -1656,6 +1680,17 @@ STYLES = """<style>
         border-radius: 4px; background: rgba(128,128,128,.18); color: #888; white-space: nowrap; vertical-align: 0.1em; }
       .fest-tag.knapp { background: rgba(230,160,20,.2); color: #c98a0a; }
       .fest-tag.gesperrt { background: rgba(200,50,50,.2); color: #d04444; }
+      button.fest-knopf { border: 0; font: inherit; cursor: pointer; }
+      button.fest-knopf:hover { filter: brightness(1.25); text-decoration: underline; }
+      .fest-pop { max-width: min(560px, 92vw); padding: 1rem 1.2rem; border-radius: 12px; border: 1px solid rgba(128,128,128,.35);
+        background: var(--surface); color: var(--text); border-color: var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.45); text-align: left; }
+      .fest-pop::backdrop { background: rgba(0,0,0,.35); }
+      .fest-pop-tab { width: 100%; border-collapse: collapse; margin: .6rem 0; font-size: .9rem; }
+      .fest-pop-tab td { padding: .3rem .5rem; border-top: 1px solid var(--line); white-space: nowrap; }
+      .fest-pop-tab td:nth-child(2), .fest-pop-tab td:nth-child(4) { white-space: normal; }
+      .fest-pop-tab td { text-align: left; vertical-align: top; }
+      .fest-zu { float: right; cursor: pointer; font: inherit; font-size: .85rem; padding: .25rem .8rem; border-radius: 8px;
+        border: 1px solid var(--line); background: var(--soft, #e4edf8); color: var(--soft-text, inherit); }
       .wir-zeile { margin: 0.2rem 0 0.4rem; font-size: 0.92rem; }
       .erwartet td.prep { white-space: nowrap; width: 1%; text-align: left; padding-left: 0; }
       .erwartet td.prep a.vorb:first-child { margin-left: 0; }
