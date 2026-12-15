@@ -18,8 +18,9 @@ TYP_DATEI = os.path.join("termine", "termine.typ")
 SPALTEN = ["Verein", "AFK 1", "AFK 2", "AFK 3", "AFK 4", "AFK 5", "AFK 6", "Senioren", "Jugend"]
 AUTO_SPALTEN = {"AFK 1": "AFK 1", "AFK 2": "AFK 2", "AFK 3": "AFK 3", "AFK 4": "AFK 4",   # Mannschaft (kurz) -> Spalte
                 "AFK 5": "AFK 5", "AFK 6": "AFK 6", "Senioren": "Senioren"}
-AUTO_TEXT = "R{r} {ort} gegen {gegner}"     # {r} Runde, {ort} zuhause/auswärts, {gegner} Kurzname mit Nummer
-ORT_TEXT = {True: "zuhause", False: "auswärts"}
+AUTO_TEXT = "{gegner}"                     # Zellentext; davor steht ein kleines Etikett H (Heim, grün) / A (auswärts)
+ORT_TEXT = {True: "H", False: "A"}         # Runde + Heim/auswärts stehen im Tooltip des Etiketts
+GEGNER_IMMER_MIT_NUMMER = True             # "Bayern 6" statt "Bayern" (sonst nur, wenn der Verein mehrfach in der Liga ist)
 HAND_MMM = re.compile(r"^\s*(MMM|MSMM)\s+Runde\s+\d+(\s*[+/&-]\s*\d+)?\s*$", re.I)   # wird durch die Automatik ersetzt
 SITE_URL = "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/"
 NORMAL_TAG, NORMAL_ZEIT = "Fr", "19:30"     # Spielabend fett, Abweichungen orange (#abw in package.typ)
@@ -64,11 +65,12 @@ def mmm_termine(teams, liga):
                 continue
             heim = m["h"] == d["eigen"]
             gegner_nr = m["g"] if heim else m["h"]
-            gegner = liga.gegner_kuerzel(liga.name_von(d, gegner_nr), mit_nummer=liga.mit_nummer_noetig(d, gegner_nr))
+            gegner = liga.gegner_kuerzel(liga.name_von(d, gegner_nr), mit_nummer=GEGNER_IMMER_MIT_NUMMER or liga.mit_nummer_noetig(d, gegner_nr))
             aus.append({
                 "datum_sort": tag.strftime("%Y%m%d"), "datum": tag.strftime("%d.%m."), "wochentag": WOCHENTAGE[tag.weekday()],
                 "monat_idx": tag.month, "jahr": tag.year, "uhrzeit": dt[11:16] if len(dt) >= 16 else "",
-                spalte: AUTO_TEXT.format(r=m.get("r"), ort=ORT_TEXT[heim], gegner=gegner),
+                spalte: AUTO_TEXT.format(r=m.get("r"), gegner=gegner),
+                "teil_extra": {spalte: {"ha": ORT_TEXT[heim], "r": m.get("r")}},
                 "links": {spalte: f"{SITE_URL}{liga.seite_datei(d)}#spiele/gegner-{gegner_nr}"},
                 "auto": True,
             })
@@ -142,8 +144,16 @@ def merge_gleiche_termine(termine):
     return [merged[k] for k in reihenfolge]
 
 
+# Etikett H/A für Mannschaftsspiele (die Website macht daraus <span class="ha">)
+HA_TYPST = ('#let ha(x, r) = box(fill: if x == "H" { rgb("#2e9e5b") } else { luma(150) }, inset: (x: 3pt, y: 1pt), radius: 2pt,'
+            ' text(size: 7pt, weight: "bold", fill: white, x))\n')
+
+
 def teil_inhalt(teil):
     c = escape_typst(teil["text"])
+    if teil.get("ha"):                             # Mannschaftsspiel: Etikett H/A + Gegner, Link ohne Unterstrich
+        c = f'#ha("{teil["ha"]}", "{teil.get("r") or ""}") {c}'
+        return f'#link("{escape_typst_string(teil["link"])}")[{c}]' if teil["link"] else c
     if teil.get("strike"):                         # abgesagt / verschoben: durchgestrichen + Hinweis, ohne Link
         return f"#strike[{c}]{escape_typst(teil.get('zusatz', ''))}"
     return f'#link("{escape_typst_string(teil["link"])}")[#underline[{c}]]' if teil["link"] else c
@@ -173,7 +183,7 @@ def termin_zelle(t):
 def typst(termine, heute):
     cols = ["Termin"] + SPALTEN
     monate = sorted({(d.year, d.month) for t in termine if (d := _datum(t)) and (d.year, d.month) >= (heute.year, heute.month)})
-    out = [FILE_MARKER, '#import "package.typ": *\n', "#align(center)[", "#table(", "  align: center,",
+    out = [FILE_MARKER, '#import "package.typ": *\n', HA_TYPST, "#align(center)[", "#table(", "  align: center,",
            f"  columns: {len(cols)},", "  stroke: 1pt + black,",
            "  table.header(\n    " + ", ".join(f"[* {escape_typst(c)} *]" for c in cols) + "\n  ),"]
     for jahr, mon in monate:
