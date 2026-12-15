@@ -6,728 +6,832 @@
 "nachname": "Abud",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Johann",
 "nachname": "Alt",
 "dwz": 1743,
 "index": null,
-"elo": 1820
+"elo": 1820,
+"titel": ""
 },
 {
 "vorname": "Johannes",
 "nachname": "Aumüller",
 "dwz": 1609,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Dani",
 "nachname": "Begzich",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Christian",
 "nachname": "Braun",
 "dwz": 2081,
 "index": null,
-"elo": 2245
+"elo": 2245,
+"titel": ""
 },
 {
 "vorname": "Stefan",
 "nachname": "Cazacu",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Andras",
 "nachname": "Centgraf",
 "dwz": 1820,
 "index": null,
-"elo": 1788
+"elo": 1788,
+"titel": ""
 },
 {
 "vorname": "Ronny",
 "nachname": "Damaske",
 "dwz": 1907,
 "index": null,
-"elo": 1983
+"elo": 1983,
+"titel": ""
 },
 {
 "vorname": "Dominik",
 "nachname": "Dax",
 "dwz": 1752,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Liam",
 "nachname": "Egersdörfer",
 "dwz": 1454,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Lothar",
 "nachname": "Egersdörfer",
 "dwz": 1681,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Nils",
 "nachname": "Egersdörfer",
 "dwz": 1224,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Hans Joerg",
 "nachname": "Eiberweiser",
 "dwz": 1662,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Ralf",
 "nachname": "Eisl",
 "dwz": 1706,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Aiman",
 "nachname": "El Sewisy",
 "dwz": 1748,
 "index": null,
-"elo": 1689
+"elo": 1689,
+"titel": ""
 },
 {
 "vorname": "Leopold",
 "nachname": "Elger",
 "dwz": 1723,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Helmut",
 "nachname": "Englmann",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Kerem",
 "nachname": "Ertürk",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Peter",
 "nachname": "Esser",
 "dwz": 1909,
 "index": null,
-"elo": 1908
+"elo": 1908,
+"titel": ""
 },
 {
 "vorname": "Philipp",
 "nachname": "Esser",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Simon",
 "nachname": "Esser",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Eric Zhiyuan",
 "nachname": "Fan",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Tobias",
 "nachname": "Felser",
 "dwz": 1715,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Bastian",
 "nachname": "Fischer",
 "dwz": 1657,
 "index": null,
-"elo": 1648
+"elo": 1648,
+"titel": ""
 },
 {
 "vorname": "Liam Alexander",
 "nachname": "Ganga",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Jörg",
 "nachname": "Gerstenberg",
 "dwz": 1826,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Lars",
 "nachname": "Goldbeck",
 "dwz": 2400,
 "index": null,
-"elo": 2406
+"elo": 2406,
+"titel": "IM"
 },
 {
 "vorname": "Christian",
 "nachname": "Graf",
 "dwz": 2033,
 "index": null,
-"elo": 1955
+"elo": 1955,
+"titel": ""
 },
 {
 "vorname": "Valentin",
 "nachname": "Gritsch",
 "dwz": 1437,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Maximilian",
 "nachname": "Gubarev",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Helmut",
 "nachname": "Gundel",
 "dwz": 1617,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Horst",
 "nachname": "Hahn",
 "dwz": 1748,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Hanspeter",
 "nachname": "Hecht",
 "dwz": 1835,
 "index": null,
-"elo": 1869
+"elo": 1869,
+"titel": ""
 },
 {
 "vorname": "Kilian",
 "nachname": "Herold",
 "dwz": 1512,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Kian",
 "nachname": "Herrmann",
 "dwz": 1618,
 "index": null,
-"elo": 1516
+"elo": 1516,
+"titel": ""
 },
 {
 "vorname": "Nils",
 "nachname": "Heuwinkel",
 "dwz": 1296,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Vasyl",
 "nachname": "Hez",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Jonathan",
 "nachname": "Hix",
 "dwz": 1659,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Finlay",
 "nachname": "Hoffmann",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Emil",
 "nachname": "Janeba",
 "dwz": 1900,
 "index": null,
-"elo": 1750
+"elo": 1750,
+"titel": ""
 },
 {
 "vorname": "Vitus",
 "nachname": "Karasz",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Jakob",
 "nachname": "Karpen",
 "dwz": 1824,
 "index": null,
-"elo": 1761
+"elo": 1761,
+"titel": ""
 },
 {
 "vorname": "Emil",
 "nachname": "Kasims",
 "dwz": 1763,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Stefans",
 "nachname": "Kasims",
 "dwz": 2129,
 "index": null,
-"elo": 2002
+"elo": 2002,
+"titel": ""
 },
 {
 "vorname": "Konrad",
 "nachname": "Keblat",
 "dwz": 1699,
 "index": null,
-"elo": 1662
+"elo": 1662,
+"titel": ""
 },
 {
 "vorname": "Niklas",
 "nachname": "Keichel",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Christoph",
 "nachname": "Keil",
 "dwz": 1920,
 "index": null,
-"elo": 1932
+"elo": 1932,
+"titel": ""
 },
 {
 "vorname": "Emrah",
 "nachname": "Kocak",
 "dwz": 1631,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Niklas",
 "nachname": "Köppel",
 "dwz": 1415,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Arthur",
 "nachname": "Krumm",
 "dwz": 2037,
 "index": null,
-"elo": 1984
+"elo": 1984,
+"titel": ""
 },
 {
 "vorname": "Aleksandr",
 "nachname": "Kurochkin",
 "dwz": 1174,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Andrei",
 "nachname": "Kurochkin",
 "dwz": 1458,
 "index": null,
-"elo": 1565
+"elo": 1565,
+"titel": ""
 },
 {
 "vorname": "Corbinian Benedikt",
 "nachname": "Lanz",
 "dwz": 1542,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Stepan",
 "nachname": "Lettetskii",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Ralf",
 "nachname": "Liebich",
 "dwz": 1652,
 "index": null,
-"elo": 1713
+"elo": 1713,
+"titel": ""
 },
 {
 "vorname": "Maximilian",
 "nachname": "Loose",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Quirin",
 "nachname": "Magori",
 "dwz": 1661,
 "index": null,
-"elo": 1756
+"elo": 1756,
+"titel": ""
 },
 {
 "vorname": "Anton",
 "nachname": "Mai",
 "dwz": 2160,
 "index": null,
-"elo": 2005
+"elo": 2005,
+"titel": ""
 },
 {
 "vorname": "Philipp Leon",
 "nachname": "Mai",
 "dwz": 1557,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "David",
 "nachname": "Mehlhorn",
 "dwz": 2149,
 "index": null,
-"elo": 2044
+"elo": 2044,
+"titel": ""
 },
 {
 "vorname": "Alexander",
 "nachname": "Meißner",
 "dwz": 1762,
 "index": null,
-"elo": 1655
+"elo": 1655,
+"titel": ""
 },
 {
 "vorname": "Gaurav Singh",
 "nachname": "Mudan",
 "dwz": 1793,
 "index": null,
-"elo": 1709
+"elo": 1709,
+"titel": ""
 },
 {
 "vorname": "Fabian",
 "nachname": "Müller",
 "dwz": 2096,
 "index": null,
-"elo": 2046
+"elo": 2046,
+"titel": ""
 },
 {
 "vorname": "Peter",
 "nachname": "Mur",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Gabriel",
 "nachname": "Nakhla",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Matthias",
 "nachname": "Naumann",
 "dwz": 1779,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Alexis",
 "nachname": "Neumann",
 "dwz": 1646,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Rolf",
 "nachname": "Nicolay",
 "dwz": 1558,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Bernd",
 "nachname": "Nowotny",
 "dwz": 1796,
 "index": null,
-"elo": 1644
+"elo": 1644,
+"titel": ""
 },
 {
 "vorname": "Cédric",
 "nachname": "Oberhofer",
 "dwz": 2287,
 "index": null,
-"elo": 2289
+"elo": 2289,
+"titel": "FM"
 },
 {
 "vorname": "Rudolf",
 "nachname": "Oster",
 "dwz": 1968,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Hajun",
 "nachname": "Park",
 "dwz": 1578,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Sandra",
 "nachname": "Phung",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Sophia",
 "nachname": "Phung",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Stefan",
 "nachname": "Phung",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Daniel",
 "nachname": "Pohl",
 "dwz": 1559,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Niklas Ernst",
 "nachname": "Potteck",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Frederik",
 "nachname": "Prause",
 "dwz": 1990,
 "index": null,
-"elo": 2083
+"elo": 2083,
+"titel": ""
 },
 {
 "vorname": "Yaran",
 "nachname": "Quan",
 "dwz": 1807,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Jasper",
 "nachname": "Rademacher",
 "dwz": 1792,
 "index": null,
-"elo": 1719
+"elo": 1719,
+"titel": ""
 },
 {
 "vorname": "Jakob",
 "nachname": "Regner",
 "dwz": 1559,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Jakob",
 "nachname": "Richter",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Laura",
 "nachname": "Röll",
 "dwz": 1629,
 "index": null,
-"elo": 1576
+"elo": 1576,
+"titel": ""
 },
 {
 "vorname": "Lea",
 "nachname": "Röll",
 "dwz": 1638,
 "index": null,
-"elo": 1617
+"elo": 1617,
+"titel": ""
 },
 {
 "vorname": "Lorenz",
 "nachname": "Röll",
 "dwz": 1472,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Nicolas Cardalda",
 "nachname": "Rudenko",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Korbinian",
 "nachname": "Ruff",
 "dwz": 1783,
 "index": null,
-"elo": 1721
+"elo": 1721,
+"titel": ""
 },
 {
 "vorname": "Alexander",
 "nachname": "Schmidt",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Raphael Ferreira",
 "nachname": "Schramm",
 "dwz": 1283,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Andreas",
 "nachname": "Schwarz",
 "dwz": 1372,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Georg",
 "nachname": "Schweiger",
 "dwz": 2062,
 "index": null,
-"elo": 2070
+"elo": 2070,
+"titel": "CM"
 },
 {
 "vorname": "Rainer",
 "nachname": "Seidl",
 "dwz": 1742,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Anxin",
 "nachname": "Shao",
 "dwz": 1479,
 "index": null,
-"elo": 1573
+"elo": 1573,
+"titel": ""
 },
 {
 "vorname": "Charles",
 "nachname": "Shen",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Pierre",
 "nachname": "Tassell",
 "dwz": 2077,
 "index": null,
-"elo": 2003
+"elo": 2003,
+"titel": ""
 },
 {
 "vorname": "Armin",
 "nachname": "Tobisch",
 "dwz": 2004,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Stefan",
 "nachname": "Vasylevskyi",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Dieter",
 "nachname": "Vischer",
 "dwz": 1792,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Elias",
 "nachname": "Wachsmuth",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Alexander",
 "nachname": "Wittko",
 "dwz": 1996,
 "index": null,
-"elo": 1906
+"elo": 1906,
+"titel": ""
 },
 {
 "vorname": "Martin Mingrui",
 "nachname": "Xie",
 "dwz": 1187,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Yifan",
 "nachname": "Xu",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Yisu",
 "nachname": "Yan",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 },
 {
 "vorname": "Luis Jiayi",
 "nachname": "Zhang",
 "dwz": null,
 "index": null,
-"elo": null
+"elo": null,
+"titel": ""
 }
 ]
 }

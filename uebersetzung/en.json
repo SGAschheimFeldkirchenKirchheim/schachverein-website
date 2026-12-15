@@ -185,6 +185,7 @@
  "<input name=\"neu\" type=\"checkbox\"/> nur neue": "<input name=\"neu\" type=\"checkbox\"/> Only new ones",
  "<input name=\"semester\" type=\"checkbox\"/> nur in Semesterferien": "<input name=\"semester\" type=\"checkbox\"/> Only during semester breaks",
  "<span class=\"chance neu\" title=\"noch keine Einsätze bekannt\">neu</span>": "<span class=\"chance neu\" title=\"no games known yet\">new</span>",
+ "<span class=\"dl-titel\">IM</span> Lars Goldbeck": "<span class=\"dl-titel\">IM</span> Lars Goldbeck",
  "<span class=\"gs-marke\">AFK §N: erstes Auftreten in einem Mannschaftswettbewerb (SC Aschheim)</span>": "<span class=\"gs-marke\">AFK §N: first appearance in a team competition (SC Aschheim)</span>",
  "<span class=\"gs-marke\">Erfolg</span> = Meilenstein der Saison.": "<span class=\"gs-marke\">Success</span> = milestone of the season.",
  "<span class=\"gs-marke\">Erste bekannte Saison unserer Seniorenmannschaft</span>": "<span class=\"gs-marke\">First known season of our senior team</span>",
