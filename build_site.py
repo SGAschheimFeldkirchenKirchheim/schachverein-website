@@ -389,13 +389,14 @@ def typst_inline_to_html(txt):
 
     # Terminkalender: #abw[...] = Abweichung (orange), #strong[...] = Spielabend (fett)
     txt = re.sub(r'#abw\[([^\]]*)\]', '\x01\\1\x02', txt)
+    txt = re.sub(r'#strike\[([^\]]*)\]', '\x05\\1\x06', txt)          # abgesagt/verschoben (termine_gen.py)
     txt = re.sub(r'^#strong\[(.*)\]$', '\x03\\1\x04', txt, flags=re.DOTALL)
     txt = re.sub(r'#strong\s*\(\s*"(.*?)"\s*\)', r'\1', txt, flags=re.DOTALL)
     txt = re.sub(r'#align\s*\([^)]*\)\[(.*)\]', r'\1', txt, flags=re.DOTALL)
     txt = re.sub(r'#(?:strong|underline|emph)\[(.*)\]', r'\1', txt, flags=re.DOTALL)
     txt = txt.replace('*', '').strip()
     return (htmllib.escape(txt, quote=False).replace('\x01', '<b class="abw">').replace('\x02', '</b>')
-            .replace('\x03', '<strong>').replace('\x04', '</strong>'))
+            .replace('\x03', '<strong>').replace('\x04', '</strong>').replace('\x05', '<s>').replace('\x06', '</s>'))
 
 
 def parse_typst_table(typst_content):

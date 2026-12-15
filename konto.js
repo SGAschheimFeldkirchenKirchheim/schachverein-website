@@ -127,8 +127,8 @@
       '<a href="' + PFAD + "spieler/" + esc(a.ich.slug) + '.html">Meine Seite ansehen</a>' +
       ((a.listen && a.listen.length) || a.ich.darf.listen ? '<a href="' + PFAD + 'listen.html">Listen' + (a.listen && a.listen.length ? " (" + a.listen.length + ")" : "") + "</a>" : "") +
       ((a.umfragen && a.umfragen.length) || a.ich.darf.terminfinder ? '<a href="' + PFAD + 'umfrage.html">Umfragen' + (a.umfragen && a.umfragen.length ? " (" + a.umfragen.length + ")" : "") + "</a>" : "") +
-      (a.ich.darf.verwaltung || a.ich.darf.turniere || a.ich.darf.listen || a.ich.darf.terminfinder ? '<a href="' + PFAD + "verwaltung.html" +
-        (!a.ich.darf.verwaltung ? (a.ich.darf.turniere ? "#turniere" : a.ich.darf.listen ? "#listen" : "#terminfinder") : a.offenTurniere && !a.offenAntraege && !a.offenBerichte ? "#turniere" : a.offenBerichte && !a.offenAntraege ? "#berichte" : "") + '">' +
+      (a.ich.darf.verwaltung || a.ich.darf.turniere || a.ich.darf.listen || a.ich.darf.terminfinder || a.ich.darf.termine ? '<a href="' + PFAD + "verwaltung.html" +
+        (!a.ich.darf.verwaltung ? (a.ich.darf.termine ? "#termine" : a.ich.darf.turniere ? "#turniere" : a.ich.darf.listen ? "#listen" : "#terminfinder") : a.offenTurniere && !a.offenAntraege && !a.offenBerichte ? "#turniere" : a.offenBerichte && !a.offenAntraege ? "#berichte" : "") + '">' +
         "Verwaltung" + (a.offen ? ' <span class="kt-zahl innen">' + a.offen + "</span>" : "") + "</a>" : "") +
       '<button type="button" data-kt="abmelden">Abmelden</button></div>');
     KNOPF.parentNode.appendChild(m);
@@ -495,9 +495,10 @@
     var d = Math.round(t / 86400);
     return d === 1 ? "gestern" : d < 14 ? "vor " + d + " Tagen" : d < 60 ? "vor " + Math.round(d / 7) + " Wochen" : "vor " + Math.round(d / 30) + " Monaten";
   }
+  var RECHT_NAME = { terminfinder: "umfragen" };   // Anzeige-Name eines Rechts (intern bleibt der Schlüssel)
   function seiteVerwaltung(box) {
     if (!token()) return bitteAnmelden(box, "Die Verwaltung ist nur für Admins.");
-    var reiter = (location.hash || "#antraege").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
+    var reiter = (location.hash || "#antraege").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
     function holen() {      // eine Sammelanfrage; älteres Apps Script ohne m_verwaltung: wie früher 5 Anfragen
       return api("m_verwaltung").then(function (v) {
         if (v.ok || v.fehler !== "Unbekannte Anfrage") return v;
@@ -513,10 +514,11 @@
         TURNIERE = r[2].ok ? r[2] : { offen: [], rueckfrage: [], angenommen: [], alt: r[2].fehler === "Unbekannte Anfrage", kein: true };
         LISTEN = r[3].ok ? r[3] : { listen: [], alt: r[3].fehler === "Unbekannte Anfrage", kein: !r[0].ok };
         UMF = r[4].ok ? r[4] : { umfragen: [], nutzer: [], alt: r[4].fehler === "Unbekannte Anfrage", kein: !r[0].ok };
-        NUR_TURNIERE = !r[0].ok;                        // kein Admin: nur die Reiter seiner Rechte (turniere, listen, terminfinder)
-        if (NUR_TURNIERE && !r[2].ok && !r[3].ok && !r[4].ok) return bitteAnmelden(box, r[0].fehler || "Kein Zugriff.");
+        NUR_TURNIERE = !r[0].ok;                        // kein Admin: nur die Reiter seiner Rechte (turniere, listen, terminfinder, termine)
+        DARF_TERMINE = !!(r[5] && r[5].ok);
+        if (NUR_TURNIERE && !r[2].ok && !r[3].ok && !r[4].ok && !DARF_TERMINE) return bitteAnmelden(box, r[0].fehler || "Kein Zugriff.");
         NUTZER = r[0].ok ? r[0] : { nutzer: [], rechte: [], ich: "", inhaber: false };
-        if (NUR_TURNIERE && ["turniere", "listen", "terminfinder"].indexOf(reiter) < 0) reiter = r[2].ok ? "turniere" : r[3].ok ? "listen" : "terminfinder";
+        if (NUR_TURNIERE && ["turniere", "listen", "terminfinder", "termine"].indexOf(reiter) < 0) reiter = DARF_TERMINE ? "termine" : r[2].ok ? "turniere" : r[3].ok ? "listen" : "terminfinder";
         BERICHTE = r[1].ok ? r[1] : { offen: [], online: [] };
         // frische Daten, während jemand gerade tippt: übernehmen, aber nicht neu zeichnen (Eingaben bleiben)
         var a = document.activeElement;
@@ -665,9 +667,9 @@
       function knopf(b, x) { return '<button type="button" class="kt-mini ' + (b[2] || "") + '" data-akt="' + b[0] + '" data-ziel="' + esc(x.benutzer) + '">' + b[1] + "</button>"; }
       function rechte(x) {
         if (x.stufe !== "mitglied") return '<span class="kt-recht">alle</span>';
-        if (!inh) return x.rechte.length ? x.rechte.map(function (r) { return '<span class="kt-recht">' + esc(r) + "</span>"; }).join("") : "–";
+        if (!inh) return x.rechte.length ? x.rechte.map(function (r) { return '<span class="kt-recht">' + esc(RECHT_NAME[r] || r) + "</span>"; }).join("") : "–";
         return a.rechte.map(function (r) {
-          return '<label class="kt-recht-wahl"><input type="checkbox" data-recht="' + r + '" data-ziel="' + esc(x.benutzer) + '"' + (x.rechte.indexOf(r) >= 0 ? " checked" : "") + "> " + esc(r) + "</label>";
+          return '<label class="kt-recht-wahl"><input type="checkbox" data-recht="' + r + '" data-ziel="' + esc(x.benutzer) + '"' + (x.rechte.indexOf(r) >= 0 ? " checked" : "") + "> " + esc(RECHT_NAME[r] || r) + "</label>";
         }).join("");
       }
       function nutzerListe(liste) {
@@ -721,18 +723,18 @@
         '<p class="kt-klein links">Änderungen übernimmt der nächste Build (startet von selbst, ein paar Minuten). Einen neuen Ort sucht er auf der Karte, ' +
         "neue Turniere kommen über das Formular auf der AFK-on-Tour-Seite.</p>");
       if (reiter === "turniere" && !TOUR) { TOUR = "laedt"; api("m_tour_daten").then(function (r) { TOUR = r.ok ? r : { fehlerText: r.fehler || "Nicht geladen" }; zeichnen(); }); }
-      var listenTeil = teil("listen", ""), umfTeil = teil("terminfinder", "");
+      var listenTeil = teil("listen", ""), umfTeil = teil("terminfinder", ""), termTeil = DARF_TERMINE ? teil("termine", "") : "";
       if (NUR_TURNIERE) {
         box.innerHTML = '<p class="kt-meldung" hidden></p><div class="kt-reiter" role="tablist">' +
-          (TURNIERE.kein ? "" : r("turniere", "Turniere", tOffen)) + (LISTEN.kein ? "" : r("listen", "Listen")) + (UMF.kein ? "" : r("terminfinder", "Terminfinder")) + "</div>" +
-          (TURNIERE.kein ? "" : turnierTeil) + (LISTEN.kein ? "" : listenTeil) + (UMF.kein ? "" : umfTeil);
+          (DARF_TERMINE ? r("termine", "Termine") : "") + (TURNIERE.kein ? "" : r("turniere", "Turniere", tOffen)) + (LISTEN.kein ? "" : r("listen", "Listen")) + (UMF.kein ? "" : r("terminfinder", "Umfragen")) + "</div>" +
+          termTeil + (TURNIERE.kein ? "" : turnierTeil) + (LISTEN.kein ? "" : listenTeil) + (UMF.kein ? "" : umfTeil);
       } else
       box.innerHTML = '<p class="kt-unter">Angemeldet als <b>' + esc(a.ich) + "</b> " + tag(inh ? "inhaber" : "admin") + "</p>" +
         '<div class="kt-karte kt-mmm">' + mmmHtml() + "</div>" +
         '<p class="kt-meldung" hidden></p>' +
         '<div class="kt-reiter" role="tablist">' + r("antraege", "Anträge", offen.length) + r("berichte", "Berichte", bOffen.length) +
-        r("turniere", "Turniere", tOffen) + r("listen", "Listen") + r("terminfinder", "Terminfinder") +
-        r("nutzer", "Nutzer (" + aktiv.length + ")") + r("weg", "Ausgeblendet / ausgetreten (" + weg.length + ")") + (inh ? r("raenge", "Ränge") + r("mails", "Mails") : "") + "</div>" + turnierTeil + listenTeil + umfTeil +
+        r("termine", "Termine") + r("turniere", "Turniere", tOffen) + r("listen", "Listen") + r("terminfinder", "Umfragen") +
+        r("nutzer", "Nutzer (" + aktiv.length + ")") + r("weg", "Ausgeblendet / ausgetreten (" + weg.length + ")") + (inh ? r("raenge", "Ränge") + r("mails", "Mails") : "") + "</div>" + termTeil + turnierTeil + listenTeil + umfTeil +
         (inh ? teil("mails", "") + teil("raenge", "") : "") +
         teil("antraege", offen.length ? offen.map(function (x) {
           return '<div class="kt-karte kt-antrag"><div><b>' + esc(x.name) + '</b><br><span class="kt-grau">Benutzername ' + esc(x.benutzer) + " · " + zeitText(x.seit) + "</span></div>" +
@@ -746,13 +748,15 @@
           '<h3 style="margin-top:1.8rem">Online</h3>' + (bOnline.length ? '<div class="kt-karte kt-tabelle-rahmen"><table class="kt-tab">' + bOnline.map(function (e) { return berichtZeile(e, false); }).join("") + "</table></div>"
             : '<p class="kt-klein links">Keine.</p>') +
           '<p class="kt-klein links">Hier stehen alle Berichte von diesem und letztem Jahr. „Zurückziehen“ macht einen Bericht wieder zum Entwurf; endgültig löschen geht bei Entwürfen.</p>') +
-        teil("nutzer", nutzerListe(aktiv) + '<p class="kt-klein links">' + (inh ? "Rechte: <b>geburtstage</b> = alle Geburtstage sehen, <b>berichte</b> = Berichte ohne Freigabe veröffentlichen, <b>turniere</b> = AFK-on-Tour-Anträge annehmen, <b>listen</b> = Listen (Sommerfest …) anlegen, <b>terminfinder</b> = Terminfinder-Umfragen anlegen und festlegen. Admins haben alle Rechte."
+        teil("nutzer", nutzerListe(aktiv) + '<p class="kt-klein links">' + (inh ? "Rechte: <b>geburtstage</b> = alle Geburtstage sehen, <b>berichte</b> = Berichte ohne Freigabe veröffentlichen, <b>turniere</b> = AFK-on-Tour-Anträge annehmen, <b>listen</b> = Listen (Sommerfest …) anlegen, <b>umfragen</b> = Umfragen (Terminfinder) anlegen und festlegen, <b>termine</b> = Termine anlegen, ändern und absagen. Admins haben alle Rechte."
           : "Stufen und Rechte kann nur der Inhaber ändern.") + "</p>") +
         teil("weg", nutzerListe(weg) + '<p class="kt-klein links">Ausgetreten = steht nicht mehr in der Mitgliederliste. Diese Konten können sich nicht anmelden; das Profil ist ausgeblendet.</p>');
       if (box.querySelector('[data-r="listen"].kt-reiter-inhalt')) listenVerwaltung(box, LISTEN, zeichnen, fertig);
       if (box.querySelector('[data-r="terminfinder"].kt-reiter-inhalt')) umfragenVerwaltung(box, UMF, zeichnen, fertig);
       if (inh && reiter === "mails" && !MAILS) { MAILS = "laedt"; api("n_admin", {}).then(function (m) { MAILS = m.ok ? m : { fehlerText: m.fehler || "Nicht geladen" }; zeichnen(); }); }
       if (inh && reiter === "raenge" && !RAENGE) { RAENGE = "laedt"; api("m_raenge").then(function (x) { RAENGE = x.ok ? x : { fehlerText: x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt die Ränge noch nicht – einmal „Alles aktualisieren“ (lädt das Apps Script hoch)." : x.fehler || "Nicht geladen" }; zeichnen(); }); }
+      if (DARF_TERMINE && reiter === "termine" && !TERMINE) { TERMINE = "laedt"; api("m_termine").then(function (x) { TERMINE = x.ok ? x : { fehlerText: x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt die Termine noch nicht – einmal „Alles aktualisieren“ (lädt das Apps Script hoch)." : x.fehler || "Nicht geladen" }; zeichnen(); }); }
+      if (DARF_TERMINE) termineVerwaltung(box.querySelector('[data-r="termine"].kt-reiter-inhalt'), TERMINE === "laedt" ? null : TERMINE, function (x) { TERMINE = null; fertig(x); });
       if (inh) raengeVerwaltung(box.querySelector('[data-r="raenge"].kt-reiter-inhalt'), RAENGE === "laedt" ? null : RAENGE, function (x) { RAENGE = null; fertig(x); });
       if (inh) mailsVerwaltung(box.querySelector('[data-r="mails"].kt-reiter-inhalt'), MAILS === "laedt" ? null : MAILS, laden, function (r) { MAILS = null; fertig(r); });
       if (alteMeldung) { var m2 = box.querySelector(".kt-meldung"); m2.textContent = alteMeldung[0]; m2.className = alteMeldung[1]; m2.hidden = false; }
@@ -763,6 +767,7 @@
           if (reiter === "berichte" && !BERICHTE.voll) return zeichnen();
           if (reiter === "mails" && !MAILS) return zeichnen();
           if (reiter === "raenge" && !RAENGE) return zeichnen();
+          if (reiter === "termine" && !TERMINE) return zeichnen();
           [].forEach.call(box.querySelectorAll(".kt-reiter button"), function (x) { x.classList.toggle("an", x === b); });
           [].forEach.call(box.querySelectorAll(".kt-reiter-inhalt"), function (x) { x.hidden = x.getAttribute("data-r") !== reiter; });
         });
@@ -1962,6 +1967,119 @@
             });
         }
         S.geaendert = true; neu();
+      });
+    });
+  }
+
+  // Verwaltung → Reiter "Termine" (Recht "termine"): anlegen, ändern, absagen/verschieben, Serien, Protokoll
+  function termineVerwaltung(teil, T, fertig) {
+    if (!teil) return;
+    if (!T) { teil.innerHTML = '<p class="kt-klein links">Lädt …</p>'; return; }
+    if (T.fehlerText) { teil.innerHTML = '<p class="kt-warn">' + esc(T.fehlerText) + "</p>"; return; }
+    var MON = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+    var E = T.edit || null;       // Termin, der gerade bearbeitet wird
+    function titel(t) { for (var i = 0; i < T.spalten.length; i++) if (t[T.spalten[i]]) return t[T.spalten[i]]; return ""; }
+    function spaltenVon(t) { return T.spalten.filter(function (s) { return t[s]; }); }
+    function linkVon(t) { var l = t.links || {}; for (var k in l) if (l[k]) return l[k]; return ""; }
+    function iso(t) { var s = t.datum_sort || ""; return s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8); }
+    function isoBis(t) { var s = t.bis || ""; return s ? s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8) : ""; }
+    var w = E || {};
+    var formular =
+      '<div class="kt-karte tm-form"><h3 style="margin-top:0">' + (E ? "Termin bearbeiten" : "Neuer Termin") + "</h3>" +
+      '<div class="tm-raster">' +
+      '<label>Datum<input class="nl-feld" type="date" data-tf="datum" value="' + esc(E ? iso(E) : "") + '"></label>' +
+      '<label>bis (mehrtägig)<input class="nl-feld" type="date" data-tf="bis" value="' + esc(E ? isoBis(E) : "") + '"></label>' +
+      '<label>Uhrzeit<input class="nl-feld" type="time" data-tf="uhrzeit" value="' + esc(w.uhrzeit || "") + '"></label>' +
+      '<label class="tm-breit">Titel<input class="nl-feld" data-tf="titel" maxlength="80" value="' + esc(E ? titel(E) : "") + '" placeholder="z. B. Vereinsabend, Weihnachtsblitz"></label>' +
+      '<label class="tm-breit">Link (optional)<input class="nl-feld" data-tf="link" value="' + esc(E ? linkVon(E) : "") + '" placeholder="https://… (Ausschreibung, chess-results …)"></label>' +
+      '<label class="tm-breit">Ort (optional)<input class="nl-feld" data-tf="ort" maxlength="100" value="' + esc(w.ort || "") + '" placeholder="z. B. Gymnasium Kirchheim – ohne Link wird daraus ein Google-Maps-Link"></label>' +
+      "</div>" +
+      '<div class="tm-spalten"><span>Spalte(n):</span>' + T.spalten.map(function (s) {
+        return '<label><input type="checkbox" data-tsp="' + esc(s) + '"' + (E && E[s] ? " checked" : "") + "> " + esc(s) + "</label>";
+      }).join("") + "</div>" +
+      (E ? "" : '<div class="tm-serie"><label>Wiederholen <select class="nl-feld" data-tf="serie"><option value="">nein</option><option value="woche">jede Woche</option>' +
+        '<option value="2wochen">alle 2 Wochen</option><option value="monat">jeden Monat (gleicher Wochentag, z. B. 2. Freitag)</option></select></label>' +
+        '<label>bis <input class="nl-feld" type="date" data-tf="serie_bis"></label></div>') +
+      (E && E.status ? '<label class="tm-zurueck"><input type="checkbox" data-tf="normal"> wieder als normalen Termin zeigen (statt „' + esc(E.status) + "“)</label>" : "") +
+      '<div class="kt-zeile"><button type="button" class="kt-btn gruen" data-tm="speichern">' + (E ? "Änderung speichern" : "Termin anlegen") + "</button>" +
+      (E ? '<button type="button" class="kt-btn leise" data-tm="abbrechen">Abbrechen</button>' : "") + "</div>" +
+      '<p class="kt-klein links">Mehrere Spalten = derselbe Termin steht bei allen. Mannschaftsspiele (MMM) kommen automatisch vom Bezirk und stehen nicht hier.</p></div>';
+
+    var gruppen = {}, reihen = [];
+    T.termine.forEach(function (t) {
+      var k = (t.datum_sort || "").slice(0, 6);
+      if (!gruppen[k]) { gruppen[k] = []; reihen.push(k); }
+      gruppen[k].push(t);
+    });
+    var liste = reihen.map(function (k) {
+      return '<h3 class="tm-monat">' + MON[+k.slice(4, 6) - 1] + " " + k.slice(0, 4) + "</h3>" + gruppen[k].map(function (t) {
+        var st = t.status === "abgesagt" ? '<span class="kt-tag aus">abgesagt</span>' : t.status === "verschoben" ? '<span class="kt-tag aus">verschoben' + (t.neu ? " auf " + esc(t.neu) : "") + "</span>" : "";
+        var bis = t.bis ? " – " + t.bis.slice(6, 8) + "." + t.bis.slice(4, 6) + "." : "";
+        return '<div class="kt-karte tm-zeile' + (t.status ? " tm-weg" : "") + '" data-tid="' + esc(t.id) + '">' +
+          '<div class="tm-wann"><b>' + esc(t.wochentag || "") + " " + esc(t.datum || "") + bis + "</b>" + (t.uhrzeit ? "<br>" + esc(t.uhrzeit) + " Uhr" : "") + "</div>" +
+          '<div class="tm-was"><b class="tm-titel">' + esc(titel(t)) + "</b> " + st + (t.serie ? ' <span class="kt-grau">(Serie)</span>' : "") +
+          '<br><span class="kt-grau">' + spaltenVon(t).map(esc).join(", ") + (t.ort ? " · " + esc(t.ort) : "") + (linkVon(t) ? ' · <a href="' + esc(linkVon(t)) + '" target="_blank" rel="noopener">Link</a>' : "") + "</span></div>" +
+          '<div class="kt-akt tm-knoepfe"><button type="button" class="kt-mini" data-tm="bearbeiten">Bearbeiten</button>' +
+          (t.status ? '<button type="button" class="kt-mini" data-tm="normal">Wieder normal</button>'
+            : '<button type="button" class="kt-mini" data-tm="absagen">Absagen</button><button type="button" class="kt-mini" data-tm="verschieben">Verschieben</button>') +
+          '<button type="button" class="kt-mini rot" data-tm="loeschen">Löschen</button>' +
+          (t.serie ? '<button type="button" class="kt-mini rot" data-tm="serie_weg">Serie ab hier löschen</button>' : "") + "</div></div>";
+      }).join("");
+    }).join("");
+    var log = (T.log || []).slice(0, 25).map(function (x) {
+      var d = new Date(x.wann), wann = ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + ". " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+      return '<li><span class="kt-grau">' + wann + " · " + esc(x.wer) + "</span> " + esc(x.text) +
+        (x.rueck ? ' <button type="button" class="kt-mini" data-tm="rueck" data-nr="' + x.nr + '">Rückgängig</button>' : "") + "</li>";
+    }).join("");
+    teil.innerHTML = formular + (liste || '<p class="kt-klein links">Keine kommenden Termine.</p>') +
+      '<h3 style="margin-top:2rem">Protokoll</h3>' + (log ? '<ul class="tm-log">' + log + "</ul>" : '<p class="kt-klein links">Noch keine Änderungen.</p>') +
+      '<p class="kt-klein links">Jede Änderung startet den Website-Build – nach ein paar Minuten ist sie online.</p>';
+
+    function senden(knopf, daten) {
+      if (knopf) knopf.disabled = true;
+      api("m_termin", daten).then(function (r) { if (knopf) knopf.disabled = false; if (r.ok) T.edit = null; fertig(r); });
+    }
+    function wert(n) { var x = teil.querySelector('[data-tf="' + n + '"]'); return x ? (x.type === "checkbox" ? x.checked : x.value.trim()) : ""; }
+    function finde(el) { var id = el.closest("[data-tid]").getAttribute("data-tid"); return T.termine.filter(function (t) { return t.id === id; })[0]; }
+    function datumAusText(s) {          // "19.2.2027" / "19.02." / "2027-02-19" -> "2027-02-19"
+      s = (s || "").trim(); var m;
+      if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return s;
+      if ((m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})?$/))) {
+        var j = m[3] ? (m[3].length === 2 ? "20" + m[3] : m[3]) : String(new Date().getFullYear());
+        var iso = j + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[1]).slice(-2);
+        if (!m[3] && iso < new Date().toISOString().slice(0, 10)) iso = (+j + 1) + iso.slice(4);
+        return iso;
+      }
+      return null;
+    }
+    [].forEach.call(teil.querySelectorAll("button[data-tm]"), function (b) {
+      b.addEventListener("click", function () {
+        var a = b.getAttribute("data-tm"), t;
+        if (a === "speichern") {
+          return senden(b, { aktion: "speichern", termin: { id: E ? E.id : "", datum: wert("datum"), bis: wert("bis"), uhrzeit: wert("uhrzeit"), titel: wert("titel"),
+            link: wert("link"), ort: wert("ort"), statusZuruecksetzen: !!wert("normal"),
+            spalten: [].map.call(teil.querySelectorAll("[data-tsp]:checked"), function (x) { return x.getAttribute("data-tsp"); }) },
+            serie: { art: wert("serie"), bis: wert("serie_bis") } });
+        }
+        if (a === "abbrechen") { T.edit = null; return termineVerwaltung(teil, T, fertig); }
+        if (a === "rueck") {
+          if (!confirm("Diese Änderung rückgängig machen?")) return;
+          return senden(b, { aktion: "rueckgaengig", nr: +b.getAttribute("data-nr") });
+        }
+        t = finde(b);
+        if (a === "bearbeiten") { T.edit = t; termineVerwaltung(teil, T, fertig); teil.querySelector(".tm-form").scrollIntoView({ behavior: "smooth" }); return; }
+        if (a === "absagen") { if (confirm("„" + titel(t) + "“ am " + t.datum + " absagen? Er bleibt durchgestrichen sichtbar.")) senden(b, { aktion: "status", id: t.id, status: "abgesagt" }); return; }
+        if (a === "normal") return senden(b, { aktion: "status", id: t.id, status: "" });
+        if (a === "verschieben") {
+          var neu = prompt("„" + titel(t) + "“ verschieben auf welches Datum? (z. B. 19.02.2027)\nLeer lassen = nur als „verschoben“ markieren, neuer Termin folgt.", "");
+          if (neu === null) return;
+          var iso = neu.trim() ? datumAusText(neu) : "";
+          if (iso === null) return alert("Datum nicht erkannt – bitte z. B. 19.02.2027 eingeben.");
+          var zeit = iso ? prompt("Uhrzeit am neuen Tag? (leer = wie bisher" + (t.uhrzeit ? ", " + t.uhrzeit : "") + ")", t.uhrzeit || "") : "";
+          return senden(b, { aktion: "status", id: t.id, status: "verschoben", neu: iso, uhrzeit: zeit === null ? undefined : (zeit || t.uhrzeit || "") });
+        }
+        if (a === "loeschen") { if (confirm("„" + titel(t) + "“ am " + t.datum + " endgültig löschen?\n(Fällt er nur aus: lieber „Absagen“ – dann sehen alle, dass er nicht stattfindet.)")) senden(b, { aktion: "loeschen", id: t.id }); return; }
+        if (a === "serie_weg") { if (confirm("Alle Termine dieser Serie ab " + t.datum + " löschen?")) senden(b, { aktion: "loeschen", id: t.id, serie: true }); return; }
       });
     });
   }

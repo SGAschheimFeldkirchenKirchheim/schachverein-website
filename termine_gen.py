@@ -9,6 +9,7 @@ Gibt es termine_db.json nicht, bleibt termine.typ wie es ist.
 import json
 import os
 import re
+from urllib.parse import quote
 from datetime import date, datetime
 
 # ---------- Einstellungen ----------
@@ -74,6 +75,33 @@ def mmm_termine(teams, liga):
     return aus
 
 
+def _dm(s):
+    return f"{s[6:8]}.{s[4:6]}." if len(s or "") == 8 else (s or "")
+
+
+def mit_zusaetzen(t):
+    """Felder aus der Verwaltung (bis, Ort, abgesagt/verschoben) in Text/Link der Spalten einarbeiten."""
+    t = dict(t)
+    t["links"] = dict(t.get("links") or {})
+    t["teil_extra"] = {}
+    for s in SPALTEN:
+        if not t.get(s):
+            continue
+        text = t[s] + (f" (bis {_dm(t['bis'])})" if t.get("bis") else "") + (f" · {t['ort']}" if t.get("ort") else "")
+        if t.get("ort") and not t["links"].get(s):
+            t["links"][s] = "https://www.google.com/maps/search/?api=1&query=" + quote(t["ort"])
+        extra = {}
+        if t.get("status") == "abgesagt":
+            extra = {"strike": True, "zusatz": " (abgesagt)"}
+        elif t.get("status") == "verschoben":
+            extra = {"strike": True, "zusatz": f" (verschoben{' auf ' + t['neu'] if t.get('neu') else ''})"}
+        if extra:
+            t["links"].pop(s, None)          # abgesagt: kein Link mehr
+        t[s] = text
+        t["teil_extra"][s] = extra
+    return t
+
+
 def mit_automatik(db, teams, liga):
     """Hand-Einträge "MMM Runde N" in den Automatik-Spalten raus, automatische Spiele rein."""
     auto = mmm_termine(teams, liga)
@@ -88,7 +116,7 @@ def mit_automatik(db, teams, liga):
                 t["links"].pop(s, None)
         if any(t.get(s) for s in SPALTEN):
             neu.append(t)
-    return neu + auto
+    return [mit_zusaetzen(t) for t in neu] + auto
 
 
 # ---------- Typst (wie im Termine-Programm) ----------
@@ -99,7 +127,7 @@ def merge_gleiche_termine(termine):
         if key not in merged:
             merged[key] = {"datum": t.get("datum", ""), "wochentag": t.get("wochentag", ""), "uhrzeit": t.get("uhrzeit", ""), "teile": {}}
             reihenfolge.append(key)
-        ziel, links = merged[key], t.get("links") or {}
+        ziel, links, extras = merged[key], t.get("links") or {}, t.get("teil_extra") or {}
         for col in SPALTEN:
             wert = t.get(col)
             if not wert:
@@ -108,7 +136,7 @@ def merge_gleiche_termine(termine):
             link = links.get(col, "")
             da = next((p for p in teile if p["text"] == wert), None)
             if da is None:
-                teile.append({"text": wert, "link": link})
+                teile.append(dict({"text": wert, "link": link}, **extras.get(col, {})))
             elif not da["link"] and link:
                 da["link"] = link
     return [merged[k] for k in reihenfolge]
@@ -116,6 +144,8 @@ def merge_gleiche_termine(termine):
 
 def teil_inhalt(teil):
     c = escape_typst(teil["text"])
+    if teil.get("strike"):                         # abgesagt / verschoben: durchgestrichen + Hinweis, ohne Link
+        return f"#strike[{c}]{escape_typst(teil.get('zusatz', ''))}"
     return f'#link("{escape_typst_string(teil["link"])}")[#underline[{c}]]' if teil["link"] else c
 
 
