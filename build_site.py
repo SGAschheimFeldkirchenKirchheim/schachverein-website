@@ -27,6 +27,7 @@ import spieler  # Spielerseiten spieler/<name>.html (Einstellungen in spieler.py
 import startseite  # Startseite: Aufbau, Texte, Bilder-Ordner (startseite/)
 import englisch  # englische Fassung einzelner Seiten (…-en.html, Wörterbuch uebersetzung/en.json)
 import suche  # seitenweite Suche: suche.html + suche.json (Einstellungen in suche.py)
+import termine_gen  # termine/termine.typ aus termine_db.json + MMM-Spiele automatisch
 import dwzliste  # DWZ-Liste aller Mitglieder (dwz-liste.html)
 import sperre  # "Nur für Mitglieder" (Vorhang): was gesperrt ist + Vorteile-Liste
 import benachrichtigung  # Mail-Benachrichtigungen: Neuigkeiten erkennen und ans Apps Script melden
@@ -380,7 +381,10 @@ def typst_inline_to_html(txt):
     link_m = re.match(r'#link\(\s*"([^"]*)"\s*\)\[(.*)\]\s*$', txt, re.DOTALL)
     if link_m:
         label = typst_inline_to_html(link_m.group(2))
-        url = htmllib.escape(link_m.group(1), quote=True)
+        roh = link_m.group(1)
+        if roh.startswith(SITE_URL):           # eigene Seite (z. B. Spiel -> Gegner-Fenster): gleicher Tab, relativ
+            return f'<a href="{htmllib.escape(roh[len(SITE_URL):], quote=True)}">{label}</a>'
+        url = htmllib.escape(roh, quote=True)
         return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
 
     # Terminkalender: #abw[...] = Abweichung (orange), #strong[...] = Spielabend (fett)
@@ -3918,6 +3922,7 @@ if __name__ == "__main__":
     if senioren.LIGA_TEAM_KURZ not in {d["kurz"] for d in teams}:   # Senioren ohne Tabellenrechner-Daten: eigene Seite
         SUBNAV["mannschaften.html"].append(("senioren.html", "Senioren"))
     build_dokumente()
+    termine_gen.erzeugen(teams, liga, _heute_deutsch())   # termine.typ aus termine_db.json + Mannschaftsspiele vom Bezirk
     upcoming = build_termine()
     build_oberlandquartett()
     build_blitzjahreswertung()
