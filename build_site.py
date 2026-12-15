@@ -3910,7 +3910,21 @@ def _fehler_melden(typ, wert, tb):
     sys.__excepthook__(typ, wert, tb)
 
 
+class _Uhr:
+    """Zeitmessung im Log: _uhr("Abschnitt") gibt aus, wie lange seit dem letzten Aufruf vergangen ist."""
+    def __init__(self):
+        import time as _t
+        self._t = _t
+        self.start = self.letzt = _t.time()
+
+    def __call__(self, was):
+        jetzt = self._t.time()
+        print(f"⏱ {was}: {jetzt - self.letzt:.0f} s")
+        self.letzt = jetzt
+
+
 if __name__ == "__main__":
+    _uhr = _Uhr()
     if os.environ.get("GITHUB_ACTIONS"):
         sys.excepthook = _fehler_melden
     # Teams zuerst laden: das Untermenü "Mannschaften" steht auf jeder Seite
@@ -3930,22 +3944,28 @@ if __name__ == "__main__":
     konten.synchronisieren(_geburtstag_liste(), spieler.slug)
     konten.laden()
     konten.seiten_bauen(render_page)
+    _uhr("Konten/Saisons")
     WEITERLEITUNGEN.update({"mein-profil.html", "verwaltung.html", "listen.html", "umfrage.html", "mitmachen.html", "mail.html"})   # nicht in die Sitemap
     build_chessresults()
+    _uhr("chess-results")
     if senioren.LIGA_TEAM_KURZ not in {d["kurz"] for d in teams}:   # Senioren ohne Tabellenrechner-Daten: eigene Seite
         SUBNAV["mannschaften.html"].append(("senioren.html", "Senioren"))
     build_dokumente()
     termine_gen.erzeugen(teams, liga, _heute_deutsch())   # termine.typ aus termine_db.json + Mannschaftsspiele vom Bezirk
     upcoming = build_termine()
+    _uhr("Termine")
     build_oberlandquartett()
     build_blitzjahreswertung()
+    _uhr("Oberland/Blitz")
     turnierkalender.bauen(render_page, skript_url=einreichen.SKRIPT_URL)   # vor den Übersichten: die Karte "Extern" zeigt die Anzahl
     suche.zusatz(turnierkalender.SEITE, " · ".join(f"{e['name']} {e.get('ort', '')}" for e in turnierkalender.LETZTE_EVENTS))
     turnierorte.bauen(render_page, einreichen.SKRIPT_URL, ACTIVE_PARENT)
+    _uhr("Turnierkalender/-orte")
     build_turniere_overview()
     build_ausschreibungen()
     build_ueber_uns()
     news = build_berichte()
+    _uhr("Turniere/Über uns/Berichte")
     saisons_verknuepfen(aktuell, teams, archiv)
     # Einsätze früherer Saisons für die Prognose (Gewichtung siehe aufstellung.py)
     ereignisse = {j: liga.auf.saison_ereignisse(ts) for j, ts in archiv.items()}
@@ -3965,19 +3985,26 @@ if __name__ == "__main__":
     build_faq()
     liga.EXTRA_KARTEN = extra + [jugend.mannschaften_karte(j_termine), historie.karte()]
     build_historie(aktuell, teams, archiv)
+    _uhr("Jugend/Senioren/FAQ/Historie")
     spieler.HOF_TITEL = hof_titel_von if HOF_AUF_SPIELERSEITE else None
     spieler.RAENGE_VON = konten.raenge_von
     spieler.REGISTRIERT = konten.registriert
     spieler.MITGLIEDER = {spieler.slug(f"{m.get('vorname', '')} {m.get('nachname', '')}") for m in _geburtstag_liste()}
     build_spieler(aktuell, teams, archiv)
+    _uhr("Spielerseiten")
     build_dwz_liste()
+    _uhr("DWZ-Liste")
     build_hall_of_fame()   # nach den Spielerseiten (Links auf spieler/…) und der Blitzjahreswertung
     saisons = build_archiv(aktuell, archiv)
+    _uhr("Hall of Fame/Archiv")
     build_index(upcoming, news, teams)
     build_404()
     build_static_pages(skip={"mannschaften"} if build_mannschaften(teams, saisons) else set())
+    _uhr("Startseite/Mannschaften")
     suche.bauen(render_page)   # nach allen Seiten (Suchindex)
+    _uhr("Suche")
     englisch.alles_schreiben()   # englische Fassungen (…-en.html), Einstellungen in englisch.py
+    _uhr("Englisch")
     # Profil: "Berichte, in denen du vorkommst" (öffentliche Daten, das Profil filtert im Browser)
     with open(os.path.join("spieler", "meine.json"), "w", encoding="utf-8") as f:
         json.dump(benachrichtigung.meine_json(ALLE_BERICHTE, spieler.slug), f, ensure_ascii=False)
@@ -3991,5 +4018,7 @@ if __name__ == "__main__":
         mmm_faellig.status_schreiben("mmm_offen.json")
     except Exception as e:
         print(f"mmm_offen.json nicht geschrieben: {e}")
+    _uhr("Benachrichtigungen/MMM")
     build_sitemap()   # zuletzt, damit alle erzeugten Seiten enthalten sind
+    print(f"⏱ gesamt: {_uhr._t.time() - _uhr.start:.0f} s")
     print("Build erfolgreich abgeschlossen!")

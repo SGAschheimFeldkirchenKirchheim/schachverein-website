@@ -23,6 +23,10 @@ ORDNER = "uebersetzung"
 WOERTERBUCH = os.path.join(ORDNER, "en.json")
 EIGENE = os.path.join(ORDNER, "eigene.json")
 FEHLT = os.path.join(ORDNER, "fehlt.json")
+VERSUCHT = os.path.join(ORDNER, "versucht.json")   # Stücke, deren Übersetzung durch die Prüfung fiel -> Datum
+NEU_VERSUCHEN_TAGE = 30        # so lange wird ein durchgefallenes Stück nicht erneut beim Dienst angefragt
+# Höchstens so viele Sekunden pro Build beim Übersetzungsdienst (bei normalen Uploads kurz, nachts länger)
+ZEIT_PUSH_S, ZEIT_SONST_S = 20, 120
 
 # Alle Seiten bekommen eine englische Fassung, außer diesen (Pfad relativ zum Website-Ordner;
 # ein Eintrag mit "/" am Ende gilt für den ganzen Ordner)
@@ -622,15 +626,32 @@ def _pruefen(de, en):
     return all(w in en for w in GESCHUETZT if re.search(r"(?<![\w])" + re.escape(w) + r"(?![\w])", de))
 
 
+def _versucht_laden():
+    try:
+        with open(VERSUCHT, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
 def mymemory_nachholen():
-    """Ohne DeepL: fehlende Stücke über MyMemory (kostenlos, ohne Konto/Kreditkarte). -> Anzahl."""
+    """Ohne DeepL: fehlende Stücke über MyMemory (kostenlos, ohne Konto/Kreditkarte). -> Anzahl.
+    Stücke, deren Übersetzung kürzlich durch die Prüfung fiel, werden übersprungen (sonst bei jedem Build
+    dieselben ~160 Anfragen umsonst); dazu ein Zeitlimit pro Build."""
     if not _fehlt or os.environ.get("UEBERSETZEN", "1") == "0":
         return 0
-    import requests
+    import requests, time, datetime
+    heute = datetime.date.today()
+    grenze = (heute - datetime.timedelta(days=NEU_VERSUCHEN_TAGE)).isoformat()
+    versucht = {k: v for k, v in _versucht_laden().items() if v >= grenze and k in _fehlt}
+    ende = time.time() + (ZEIT_PUSH_S if os.environ.get("GITHUB_EVENT_NAME") == "push" else ZEIT_SONST_S)
     n = 0
     for de in list(_fehlt):
-        if len(de.encode("utf-8")) > 480:
-            continue                                   # zu lang für den Dienst -> bleibt in fehlt.json
+        if len(de.encode("utf-8")) > 480 or de in versucht:
+            continue                                   # zu lang / kürzlich durchgefallen -> bleibt in fehlt.json
+        if time.time() > ende:
+            print("Hinweis: Zeitlimit fürs Übersetzen erreicht – Rest beim nächsten Build.")
+            break
         try:
             r = requests.get("https://api.mymemory.translated.net/get", timeout=20,
                              params={"q": de, "langpair": "de|en-GB", "de": MYMEMORY_MAIL})
@@ -649,6 +670,14 @@ def mymemory_nachholen():
             _neu[de] = en
             _fehlt.pop(de, None)
             n += 1
+        else:
+            versucht[de] = heute.isoformat()
+    try:
+        os.makedirs(ORDNER, exist_ok=True)
+        with open(VERSUCHT, "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(versucht.items())), f, ensure_ascii=False, indent=1)
+    except OSError:
+        pass
     return n
 
 
@@ -721,14 +750,16 @@ def alles_schreiben():
     if not _seiten:
         return
     en_dateien = set(_seiten)
-    for name, (html, _) in _seiten.items():     # 1. Durchgang: fehlende Stücke sammeln
-        seite_uebersetzen(html, name, en_dateien)
+    fertig = {}
+    for name, (html, nav_path) in _seiten.items():     # 1. Durchgang: übersetzen + fehlende Stücke sammeln
+        fertig[name] = seite_uebersetzen(einbauen_en(html, name, nav_path), name, en_dateien)
     neu = deepl_nachholen()
     if neu:
         print(f"Englisch: {neu} Textstücke automatisch übersetzt.")
         _fehlt.clear()
-    for name, (html, nav_path) in _seiten.items():   # 2. Durchgang: schreiben
-        en = seite_uebersetzen(einbauen_en(html, name, nav_path), name, en_dateien)
+        for name, (html, nav_path) in _seiten.items():   # 2. Durchgang nur, wenn neue Übersetzungen dazukamen
+            fertig[name] = seite_uebersetzen(einbauen_en(html, name, nav_path), name, en_dateien)
+    for name, en in fertig.items():
         with open(en_name(name), "w", encoding="utf-8") as f:
             f.write(en)
     speichern()
