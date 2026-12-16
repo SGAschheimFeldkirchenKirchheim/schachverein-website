@@ -697,6 +697,10 @@
    45.7795805,
    10.425873
   ],
+  "Brezno, Slowakei": [
+   48.8053349,
+   19.6409612
+  ],
   "Briga Novarese, Italien": [
    45.7314994,
    8.4560971
@@ -793,6 +797,7 @@
    47.1717258,
    8.1069422
   ],
+  "BÜYÜADA ŞEHİR MURAT YÜKSEL İLKOKULU - ADALAR, Türkei": null,
   "Böblingen, Deutschland": [
    48.684969,
    9.0113444
@@ -835,6 +840,10 @@
    39.4789816,
    -0.4017234
   ],
+  "C/Pastor Miguel Blanco Ferrer, Local 1. San Fernando, Spanien": [
+   36.4646672,
+   -6.1983492
+  ],
   "CA Monteolivete, Spanien": [
    39.4593043,
    -0.3638668
@@ -873,6 +882,7 @@
   ],
   "CNGL - sala CDI, Rumänien": null,
   "CS Micul Print str Dorobantilor colt cu str Franceza, Rumänien": null,
+  "CSC Luis Gonzaga 2ª planta, Spanien": null,
   "CVČ Domino-Chrenová, Topoľova 1, 94901 Nitra, Slowakei": [
    48.3162273,
    18.0708367
@@ -1242,6 +1252,10 @@
    12.7013542
   ],
   "Copthall Girls School NW7, England": null,
+  "Coralici-Cazin, Bosnien": [
+   44.9838082,
+   15.9074303
+  ],
   "Cork Chess Club, Cork, Irland": [
    51.9005542,
    -8.4649707
@@ -1261,6 +1275,10 @@
   "County Arts Club, Norwich, England": [
    52.6285576,
    1.2923954
+  ],
+  "Cox Green Community Centre, Highfield Lane, Cox Green, Maidenhead, Berks SL6 3AX, England": [
+   51.4152417,
+   -0.7332224
   ],
   "Coín (Málaga), Spanien": [
    36.6612396,
@@ -1295,6 +1313,7 @@
    41.6200024,
    -4.7259906
   ],
+  "Cəlilabad rayonu H.Əliyev Mərkəzi, Aserbaidschan": null,
   "Cəlilabad şəhər H.Əliyev prospekti H.Əliyev mərkəzi, Aserbaidschan": null,
   "DDM Varnsdorf, Otáhalova 1260, Tschechien": [
    50.9100513,
@@ -1355,6 +1374,10 @@
   "Dn[pro, Cosmonauts Street, 8, Ukraine": [
    47.5707526,
    34.3886233
+  ],
+  "Dnipro, Ukraine": [
+   49.6243131,
+   31.6666824
   ],
   "Dnipro, Yevhena Konovaltsia st., 6, Ukraine": [
    49.5503327,
@@ -1557,6 +1580,7 @@
    62.2996078,
    -7.0910428
   ],
+  "En ligne - Lichess, Schweiz": null,
   "English School Nicosia, Zypern": [
    35.1505785,
    33.3503173
@@ -1736,6 +1760,10 @@
    18.2850636
   ],
   "Fuat Erten İlköğretim Okulu, Türkei": null,
+  "Fuentepelayo, Spanien": [
+   41.2219305,
+   -4.1762088
+  ],
   "Fábrica Centro Ciência Viva de Aveiro, Portugal": [
    40.6381021,
    -8.6577436
@@ -1867,6 +1895,10 @@
    45.9198183,
    15.8986398
   ],
+  "Gornja Koprivna-Cazin, Bosnien": [
+   45.009009,
+   15.9551162
+  ],
   "Gort, Irland": [
    53.0671685,
    -8.8141817
@@ -1899,6 +1931,10 @@
   "Greek-French School Ursulines: Psychari 10, Neo Psychiko, 154 51, Athens, Griechenland": [
    37.9755648,
    23.7348324
+  ],
+  "Green Village, Ramat HaSharon, Israel": [
+   32.1396795,
+   34.8358517
   ],
   "Greifswald, Deutschland": [
    54.095791,
@@ -2001,6 +2037,10 @@
    16.5490073
   ],
   "Halle (Westf.), Nordrhein-Westfalen, Deutschland": [
+   52.0447282,
+   8.3391899
+  ],
+  "Halle, Nordrhein-Westfalen, Deutschland": [
    52.0447282,
    8.3391899
   ],
@@ -2329,6 +2369,7 @@
    43.1720952,
    16.4417156
   ],
+  "HÜVİYETBEKİR İLKOKULU SPOR SALONU - BEYOĞLU, Türkei": null,
   "Hôtel Alpha Palmiers, Rue du Petit-Chêne 34 · 1003 Lausanne +41 21 55 55 999, Schweiz": null,
   "Húsavík, Island": [
    66.0433168,
@@ -2896,6 +2937,10 @@
    44.238366,
    9.6912326
   ],
+  "La Virgen del Camino (León), Spanien": [
+   42.5816647,
+   -5.6437418
+  ],
   "Lage, Deutschland": [
    51.9914084,
    8.7919583
@@ -3175,6 +3220,14 @@
    47.1686803,
    27.5132414
   ],
+  "Mannheim, Deutschland": [
+   49.4892913,
+   8.4673098
+  ],
+  "Mansfeld, Deutschland": [
+   51.5929057,
+   11.4529104
+  ],
   "Maraco Perú. Avenida de Andalucía, 11. Sevilla., Spanien": [
    37.3952072,
    -5.9905699
@@ -3307,6 +3360,10 @@
   "Muenchen, Deutschland": [
    48.1371079,
    11.5753822
+  ],
+  "Multifunctional Center of Komotini (Polyleitourgiko ), Grigoriou Marasli 1, Griechenland": [
+   41.1223624,
+   25.4152048
   ],
   "Multimedijalna sala UCG - Podgorica, Montenegro": null,
   "Multimedijalna sala Univerzitetskog sportskog centra u Podgorici, Montenegro": null,
@@ -3615,6 +3672,7 @@
    41.6312111,
    -0.929653
   ],
+  "Pabellón de Garrapinillos, situado en la calle Zaragoza 40 de Garrapinillos, Spanien": null,
   "Pabellón, padel 46813 Cerdà (Valencia), Spanien": null,
   "Pabellón, padel 46813 Cerdà, Spanien": [
    38.9858731,
@@ -3784,6 +3842,10 @@
   "Pforzheim, Deutschland": [
    48.890934,
    8.7025509
+  ],
+  "Pharae Palace Hotel, Griechenland": [
+   37.025013,
+   22.1171383
   ],
   "Piacenza, Italien": [
    44.8476352,
@@ -4227,6 +4289,7 @@
    24.1809861
   ],
   "Rīgas Ziemeļvalstu ģimnāzija, Rīga, Paula Lejiņa iela 12, 23.kabinets, Lettland": null,
+  "Rīgas Ziemeļvalstu ģimnāzija, Rīga, Paula Lejiņa ielā 12, Aktu zālē, Lettland": null,
   "Rīgas ielā 8, Liepāja, Lettland": [
    56.5151981,
    21.015192
@@ -4399,6 +4462,7 @@
   "Sc.Gim. \"Samuel Micu\" Sadu, Rumänien": null,
   "Sc.Gim.\"I.L.Caragiale\" Sibiu, Rumänien": null,
   "Sc.Gim.\"Radu Selejean\" Sibiu, Rumänien": null,
+  "Sc.Gim.\"Samuel Micu\" Sadu, Rumänien": null,
   "Sc.Gim.Nr.2 Cisnadie, Rumänien": null,
   "Sc.Gim.Nr.21 Sibiu, Rumänien": null,
   "Scandic Hotel Continental, Vasagatan 22, Schweden": [
@@ -4692,6 +4756,10 @@
    54.3096314,
    13.0820846
   ],
+  "Straße der Jugend 41, 39517 Tangerhütte, Deutschland": [
+   52.4352468,
+   11.769371
+  ],
   "Stredisko kultúry Bratislava – Nové Mesto, Vajnorská 21, Slowakei": [
    48.161343,
    17.1308108
@@ -4848,6 +4916,10 @@
   "TUNCELİ MÜZESİ, Türkei": [
    39.1044253,
    39.5471528
+  ],
+  "TUZLA MAHİR İZ ANADOLU İMAM HATİP LİSESİ - TUZLA, Türkei": [
+   40.8359191,
+   29.302538
   ],
   "TUŞBA ÇOK AMAÇLI SPOR SALONU, Türkei": null,
   "Taha Akgül Kapalı Spor Salonu, Türkei": [
@@ -5598,10 +5670,15 @@
   "https://maps.app.goo.gl/b7H2h4oNMgcW7MSi6, Spanien": null,
   "https://maps.app.goo.gl/nrhhDgbTNXAbMCcX6, Griechenland": null,
   "https://sahinscoala.org/event/cupa-sah-in-scoala-adservio-editia-a-iv-a/, Rumänien": null,
+  "kiyv, Ukraine": [
+   50.4064923,
+   30.5195949
+  ],
   "klubovna ŠACHklubu Tábor, Světlogorská 2771, Sídliště nad Lužnicí, Tábor, Tschechien": [
    49.4141533,
    14.6587234
   ],
+  "kuhinja oš Dragutina Lermana Požeška45 Brestovac, Kroatien": null,
   "mun. Chisinau, str. V.Lupu 14, SSS N7, Moldau": null,
   "online, Rumänien": [
    47.1320394,
@@ -5761,6 +5838,10 @@
    24.0400259
   ],
   "ΕΝΤΕΥΚΤΗΡΙΟ ΑΣΟΑ(ΙΩΑΝΝΗ ΒΑΣΙΛΕΙΑΔΗ 38 ΑΙΓΙΟ), Griechenland": null,
+  "ΕΣ Θεσσαλονίκης | Παπαντωνίου 14, Κηφισιά, Καλαμαριά, Griechenland": [
+   40.584719,
+   22.9530945
+  ],
   "ΕΥΕΛΠΙΔΩΝ 2 ΑΘΗΝΑ, Griechenland": [
    37.9944691,
    23.7341367
@@ -5784,6 +5865,10 @@
   "Εντευκτήριο Φοίνικα: Παπαστράτου 14, Πειραιάς, 13ο Γυμνάσιο Πειραιά, Griechenland": [
    37.9525411,
    23.6430217
+  ],
+  "ΖΗΣΙΜΟΠΟΥΛΟΥ 69 - Π.ΦΑΛΗΡΟ, Griechenland": [
+   37.9354517,
+   23.6993909
   ],
   "Ζηνοδότου 22 Παγκράτι, Αθήνα, Griechenland": [
    37.9686199,
@@ -6203,6 +6288,10 @@
   "Կոմիտաս 37, Armenien": [
    40.2072756,
    44.5101449
+  ],
+  "Կոռնիձոր, Armenien": [
+   39.5474151,
+   46.5305995
   ],
   "Մալիշկա, Armenien": [
    39.7383027,
