@@ -280,6 +280,9 @@ def _int(x):
         return None
 
 
+ALLE_MITGLIEDER_SEITE = True   # True: jedes Mitglied der DSB-Vereinsliste bekommt eine Spielerseite (auch ohne Mannschaft)
+
+
 def sammeln(teams, seite_datei, name_von):
     """Alle eigenen Spieler aus Brettern und Meldelisten (aktuelle Saison + Archiv) -> {slug: {...}}.
     seite_datei(d) = Pfad der Teamseite ab Website-Wurzel; name_von(d, tlnr) aus liga.py."""
@@ -570,7 +573,8 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
     {raenge_html(p["name"])}
     <div class="sp-kopf">
       <dl>
-        {f'<dt>DWZ</dt><dd>{r_alt or "–"}</dd>' if r_alt or not nur_profil else ""}
+        {'<dt>Verein</dt><dd>Mitglied der SG AFK</dd>' if nur_profil else ""}
+        {f'<dt>DWZ</dt><dd>{r_alt or ("noch keine" if nur_profil else "–")}</dd>'}
         {f"<dt>ELO</dt><dd>{elo}</dd>" if elo else ""}
         {gesamt}
         {ha}
@@ -590,7 +594,7 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
     {das_bist_du_html(p["name"])}
     {tour_box}
     {verlauf_html(list(verlauf))}
-    {"" if nur_profil else '<h2 class="panel-titel sp-titel">Gespielte Partien</h2>' + partien_html(p, saison_jahr)}
+    {'<p class="klein sp-leer">Noch keine Partien in der Mannschaftsmeisterschaft.</p>' if nur_profil else '<h2 class="panel-titel sp-titel">Gespielte Partien</h2>' + partien_html(p, saison_jahr)}
     {prognose_html(p, r_alt, quelle, alter, index, saison_jahr) if PROGNOSE and r_alt and not nur_profil else ""}
     {berichte_html(list(berichte), eigene)}
     """
@@ -730,6 +734,13 @@ def bauen(spieler, dsb_liste, render_page, liga_styles, saison_jahr, berichte=()
     for sl_k, k in konten.items():          # registrierte Mitglieder ohne Mannschaftseinsätze bekommen auch eine Seite
         if not any(slug(p["name"]) == sl_k for p in alle.values()):
             alle["konto:" + sl_k] = {"name": k["name"], "meldungen": [], "partien": [], "url": ""}
+    if ALLE_MITGLIEDER_SEITE:                # alle Vereinsmitglieder laut DSB-Liste, auch ohne Meldung in einer Mannschaft
+        da = {slug(p["name"]) for p in alle.values()}
+        for d in dsb_liste or []:
+            name = f'{(d.get("vorname") or "").strip()} {(d.get("nachname") or "").strip()}'.strip()
+            if name and slug(name) not in da and name.lower() not in KEIN_SPIELER:
+                da.add(slug(name))
+                alle["dsb:" + slug(name)] = {"name": name, "meldungen": [], "partien": [], "url": ""}
     DSB_SEITE.clear()
     for p in alle.values():
         dsb = dsb_finden(p["name"], idx)
