@@ -128,6 +128,10 @@
    46.7037803,
    13.661408
   ],
+  "ACLO sportcentrum Groningen, Niederlande": [
+   53.2388141,
+   6.5309704
+  ],
   "AFI Ploiesti, Strada Calomfirescu, Nr. 2, zona Cinema City, Rumänien": null,
   "AFYONKARAHİSAR SPOR KOMPLEKSİ ÇİĞİLTEPE SALONU, Türkei": null,
   "AGRIGENTO, Italien": [
@@ -230,6 +234,10 @@
    54.8737282,
    23.9351331
   ],
+  "Amadora, Portugal": [
+   38.758959,
+   -9.2365233
+  ],
   "American Academy - Larnaca, Zypern": [
    34.9174543,
    33.6282224
@@ -302,6 +310,10 @@
    48.0649248,
    20.7532452
   ],
+  "Av. Libertadores de Timor Loro Sae * 2840-168 Seixal, Portugal": [
+   38.6117281,
+   -9.1071928
+  ],
   "Av. das Descobertas 59, 2780-053 Oeiras, Portugal": [
    38.6822826,
    -9.3203704
@@ -309,6 +321,11 @@
   "Av. marques de pombal, 42 2700-571 Amadora, Portugal": [
    38.7634802,
    -9.2341181
+  ],
+  "Avenida General Humberto Delgado, N.º 146 * Farinheiras * 2840-254 Arrentela, Portugal": null,
+  "Avenida Vale de Milhaços, N.º 221, 2855-388 CORROIOS, Portugal": [
+   38.6321834,
+   -9.1604691
   ],
   "Averof 4, Chalandri, 152 32, Athens, Griechenland": [
    37.9755648,
@@ -524,6 +541,10 @@
    50.8419553,
    0.4709063
   ],
+  "Beysukent Koleji, Türkei": [
+   39.8837759,
+   32.7065797
+  ],
   "Bezmerov, Tschechien": [
    49.3298197,
    17.3348198
@@ -531,6 +552,10 @@
   "Bezměrov, Tschechien": [
    49.3298197,
    17.3348198
+  ],
+  "Biasca, Schweiz": [
+   46.3606274,
+   8.9714023
   ],
   "Białystok, Polen": [
    53.127505,
@@ -693,6 +718,10 @@
    53.0758196,
    8.8071646
   ],
+  "Bremen-Lesum, Eldon-Burke Haus, Deutschland": [
+   53.173449,
+   8.6794785
+  ],
   "Brescia, Italien": [
    45.7795805,
    10.425873
@@ -777,6 +806,7 @@
    48.8461007,
    17.2287837
   ],
+  "Buharkent İlçe Spor Salonu, Türkei": null,
   "Buje, Kroatien": [
    45.4083871,
    13.6587529
@@ -793,6 +823,7 @@
    50.9575365,
    -0.1332853
   ],
+  "Bursa / Yıldırım Belediyesi Naim Süleymanoğlu Spor Kompleksi, Türkei": null,
   "Businesspark Sursee, Allee 1A, 6210 Sursee, Schweiz": [
    47.1717258,
    8.1069422
@@ -1232,6 +1263,10 @@
    40.9770165,
    -8.5702001
   ],
+  "Colégio do Ave: R. do Alto da Bandeira, 4835-014 Guimarães, Portugal": [
+   41.4406133,
+   -8.3133712
+  ],
   "Comedor Cafetería Campus Viriato ( Av. Requejo – Zamora), Spanien": null,
   "Complejo Multideportivo La Pechina, Spanien": null,
   "Complejo Turístico Rural Nazaret, Moguer, Spanien": [
@@ -1315,6 +1350,7 @@
   ],
   "Cəlilabad rayonu H.Əliyev Mərkəzi, Aserbaidschan": null,
   "Cəlilabad şəhər H.Əliyev prospekti H.Əliyev mərkəzi, Aserbaidschan": null,
+  "DDM Beroun, Tschechien": null,
   "DDM Varnsdorf, Otáhalova 1260, Tschechien": [
    50.9100513,
    14.6256388
@@ -2891,6 +2927,10 @@
    41.6764975,
    44.8228835
   ],
+  "Kuća Milanovića - Banja Luka, Bosnien": [
+   44.7731642,
+   17.1935526
+  ],
   "Kyiv, Obolonskyi av., 21-B, Ukraine": [
    50.5147645,
    30.4987779
@@ -2976,6 +3016,10 @@
   "Largo Egas Moniz 26, 2835-732 Santo António da Charneca, Portugal": [
    38.6251939,
    -9.032261
+  ],
+  "Larisa, Griechenland": [
+   39.6383092,
+   22.4160706
   ],
   "Las Palmas, Gran Canaria, Spanien": [
    28.0744336,
@@ -3066,6 +3110,10 @@
    56.2454958,
    23.6173736
   ],
+  "Ljubljana, Bravničarjeva ulica 13, Slowenien": [
+   46.0843873,
+   14.4810119
+  ],
   "Ljubuški, Bosnien": [
    43.1963022,
    17.5447857
@@ -3139,6 +3187,7 @@
   ],
   "MAKRINITSIS 152, Griechenland": null,
   "MANAVGAT BAHÇEŞEHİR KOLEJİ, Türkei": null,
+  "MARMARİS BELEDİYESİ YÜZME EĞİTİM MERKEZİ VE İNDİGO SATRANÇ EĞİTİM MERKEZİ SALONU, Türkei": null,
   "MAVİGÜN KOLEJİ, Türkei": null,
   "MBA OKULLARI GAZİEMİR KAMPÜSÜ, Türkei": null,
   "MBA OKULLARI ÜMRANİYE KAMPÜSÜ, Türkei": null,
@@ -3260,6 +3309,10 @@
   "Masarykova 22/3, Zagreb, Kroatien": [
    45.81033,
    15.9713191
+  ],
+  "Masarykova 42, Michalovce, Slowakei": [
+   48.7558102,
+   21.9079135
   ],
   "Masarykova 668/29, Teplice, Tschechien": [
    50.6438928,
@@ -3797,6 +3850,10 @@
    56.9570522,
    24.1080286
   ],
+  "Pav. Mun. Torre Marinha - Rua Ind. Futebol Clube Torrense, 2840-614 Seixal, Portugal": [
+   38.559388,
+   -9.0992659
+  ],
   "Payerne, Schweiz": [
    46.8208047,
    6.939126
@@ -4156,6 +4213,7 @@
    46.4293881,
    16.3002043
   ],
+  "Restoran Atomska Banja - Gornja Trepča, Serbien": null,
   "Restoran ESNAF, kaj Tri Biseri, Opstina Aerodrom, Nordmazedonien": [
    41.9678028,
    21.509022
@@ -4224,6 +4282,10 @@
    40.8774698,
    -8.5042064
   ],
+  "Rua Camilo Castelo Branco, nº23 - Cavaquinhas - Arrentela - Seixal, Portugal": [
+   38.633299,
+   -9.1059495
+  ],
   "Rua Moinho de Vento 88, Leça da Palmeira, Portugal": [
    41.1887827,
    -8.70098
@@ -4231,6 +4293,10 @@
   "Rua Prof. Mário Chicó n.5, Telheiras, Portugal": [
    38.7618496,
    -9.1685984
+  ],
+  "Rua Ricardo Jorge, 2196, Pinhal do General, 2865-329 FERNÃO FERRO, Portugal": [
+   38.559461,
+   -9.0969536
   ],
   "Rudolfa Fizira 6, Velika Gorica, Kroatien": [
    45.7337005,
@@ -4339,6 +4405,7 @@
    39.960842,
    32.8659271
   ],
+  "SKS por Salonu, Türkei": null,
   "SPMC College, Rabat, Malta": [
    35.8818906,
    14.3988213
@@ -4422,6 +4489,10 @@
   "Sandanski BUL, The Sports Hall / GPS: 41.55265, 23.27262, Bulgarien": [
    43.7992895,
    26.0270427
+  ],
+  "Sankt Vith, Belgien": [
+   50.2803881,
+   6.1258953
   ],
   "Sant Boi de Llobregat, Can Massallera, Carrer Mallorca 30 Sant Boi de Llobregat, Spanien": [
    41.3420587,
@@ -4567,6 +4638,10 @@
    19.8133997
   ],
   "Shumen  SCC Shumen, Bulgarien": null,
+  "Shusha, Aserbaidschan": [
+   39.7632567,
+   46.7511501
+  ],
   "Sibiu, Hotel My Continental, Rumänien": null,
   "Sibiu, Rumänien": [
    45.7973912,
@@ -4772,6 +4847,10 @@
    50.5109033,
    18.3004547
   ],
+  "Strážkovice, Tschechien": [
+   48.8988715,
+   14.5695512
+  ],
   "Studenski dom Stjepan radić, Restoran 2, Kroatien": [
    45.784963,
    15.9468221
@@ -4822,6 +4901,7 @@
    45.9003739,
    16.8440193
   ],
+  "Svitavy, Multikulturní centrum Fabrika Svitavy, Tschechien": null,
   "Svitavy, Multikulturní centrum Fabrika, Tschechien": null,
   "Swansea, Wales": [
    51.6195955,
@@ -5118,6 +5198,10 @@
    21.7678844
   ],
   "Trnava, CVČ V jame, Slowakei": null,
+  "Trnava-Modranka Denné centrum, Dedinská 9, Slowakei": [
+   48.3499352,
+   17.6073754
+  ],
   "Trojanovice, Tschechien": [
    49.5203949,
    18.2380031
@@ -5384,6 +5468,10 @@
   "Viseu, Portugal": [
    40.6574713,
    -7.9138664
+  ],
+  "Vitez, Bosnien": [
+   44.1507747,
+   17.7915356
   ],
   "Vitoria - Gasteiz, Spanien": [
    42.8505845,
@@ -5693,6 +5781,10 @@
    14.2747738
   ],
   "sahovski klub - stara charshija, Nordmazedonien": null,
+  "sokolovna Buštěhrad, Tschechien": [
+   50.1579496,
+   14.1871464
+  ],
   "sportski aerodrom Malo Konjari, Nordmazedonien": null,
   "str. Regele Ferdinand, nr. 37, Cluj-Napoca (Palatul Szeki), Rumänien": null,
   "var, Deutschland": [
@@ -5882,6 +5974,10 @@
    38.0424501,
    23.6836948
   ],
+  "Καρπάθου 8, ΠΕΤΡΟΥΠΟΛΗ, Griechenland": [
+   38.0434827,
+   23.6834256
+  ],
   "Καρπάθου 8, Πετρούπολη, Griechenland": [
    38.0434827,
    23.6834256
@@ -5927,6 +6023,7 @@
    39.6372115,
    22.41972
   ],
+  "Παπαναστασίου 14, Ηλιούπολη (πολύ κοντά στο σταθμό του Μετρό «Άλιμος»), Griechenland": null,
   "Πνευματικό Κέντρο Μεγαλόπολης \"Ο Πολύβιος\", Griechenland": null,
   "Πρότυπα Εκπαιδευτήρια Θεσ/νίκης | Ελαιώνων 24, Πυλαία, Griechenland": [
    40.6012456,
@@ -6006,6 +6103,10 @@
   "Київ, Ukraine": [
    50.4500336,
    30.5241361
+  ],
+  "Київ, Оболонський пр-т, 21-Б, Ukraine": [
+   49.5434186,
+   25.5936058
   ],
   "Київ, Пр-т Оболонський, 21-б, ТРЦ DREAM berry, Ukraine": null,
   "Київ, вул. Генерала Алмазова 18/7, Ukraine": [
@@ -6135,6 +6236,10 @@
    49.9923181,
    36.2310146
   ],
+  "Хмельницький, Ukraine": [
+   49.4196404,
+   26.9793793
+  ],
   "Хотел \"Метропол Палас\" - сала \"Никола Тесла\", Serbien": null,
   "Хотел \"Свети Стефан\" - Дворови, Bosnien": [
    44.8067195,
@@ -6257,6 +6362,10 @@
    40.2714761,
    44.6333951
   ],
+  "Արարատյան Հայրապետական թեմի առաջնորդարան, Armenien": [
+   40.1774525,
+   44.50207
+  ],
   "Արտաշատ, Armenien": [
    39.9566633,
    44.5471007
@@ -6276,6 +6385,10 @@
    44.5101449
   ],
   "Երևան, ՀԱԹ, Բ2, 82 մանկապարտեզի մասնաշենք, Armenien": null,
+  "Երևան, Մինաս Ավետիսյան 89, Armenien": [
+   40.2059241,
+   44.5486249
+  ],
   "Երևան, Մոնթե Մելքոնյան 46/2, 2-րդ հարկ, Armenien": null,
   "Երևան, Շիրազի 4/6, Armenien": [
    40.2017202,
