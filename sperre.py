@@ -10,19 +10,23 @@ import json
 
 # ---------- Einstellungen ----------
 SPERREN = {
-    "termine": True,     # termine.html + "Diese Woche" auf der Startseite
-    "berichte": 5,       # die N neuesten Berichte (0 = keine); ältere sind öffentlich
-    "blitz": True,       # Blitzjahreswertung (alle Jahre)
-    "prognose": True,    # Reiter "Prognose" der Mannschaften
-    "rechner": True,     # Reiter "Tabellenrechner"
-    "prep": True,        # Gegnervorbereitung: voraussichtliche Aufstellung, ♞/DB, Spielerkarten
+    "termine": False,     # termine.html + "Diese Woche" auf der Startseite
+    "berichte": 0,       # die N neuesten Berichte (0 = keine, alle öffentlich); ältere sind öffentlich
+    "blitz": False,       # Blitzjahreswertung (alle Jahre)
+    "prognose": False,    # Reiter "Prognose" der Mannschaften
+    "rechner": False,     # Reiter "Tabellenrechner"
+    "prep": False,        # Gegnervorbereitung: voraussichtliche Aufstellung, ♞/DB, Spielerkarten
 }
-VORTEILE = [             # (Titel, Erklärung) – im Anmelde-Fenster (Registrieren), in der FAQ und auf der Spielerseite
-    ("Gegnervorbereitung", "voraussichtliche Aufstellung, Spielerkarten, Partien der Gegner (♞/DB)"),
-    ("Prognose & Tabellenrechner", "wer steigt auf, wer ab – und was wäre, wenn …"),
-    ("Alle Termine", "Spielplan, Vereinsabende, Turniere – auch als Kalender-Abo"),
-    ("Berichte zuerst lesen", f"die {SPERREN['berichte']} neuesten Berichte nur für Mitglieder"),
-    ("Blitzjahreswertung", "Punkte, Platzierungen, alle Jahre"),
+# (Titel, Erklärung) – im Anmelde-Fenster (Registrieren), in der FAQ und auf der Spielerseite.
+# Gesperrte Bereiche erscheinen nur, wenn sie oben auf True/Zahl stehen.
+VORTEILE = [v for an_, v in [
+    (SPERREN["prep"], ("Gegnervorbereitung", "voraussichtliche Aufstellung, Spielerkarten, Partien der Gegner (♞/DB)")),
+    (SPERREN["prognose"] or SPERREN["rechner"], ("Prognose & Tabellenrechner", "wer steigt auf, wer ab – und was wäre, wenn …")),
+    (SPERREN["termine"], ("Alle Termine", "Spielplan, Vereinsabende, Turniere – auch als Kalender-Abo")),
+    (SPERREN["berichte"], ("Berichte zuerst lesen", f"die {SPERREN['berichte']} neuesten Berichte nur für Mitglieder")),
+    (SPERREN["blitz"], ("Blitzjahreswertung", "Punkte, Platzierungen, alle Jahre")),
+] if an_] + [
+    ("Dein Brett live", "bei Vereinsturnieren siehst du sofort Brett, Farbe und Gegner"),
     ("Eigenes Profil", "Foto, Text, Lichess/Chess.com und der Haken „verifiziert“"),
     ("Berichte schreiben", "direkt auf der Website, mit Partien und Bildern"),
     ("Listen, Umfragen, Terminfinder", "mitmachen und selbst anlegen"),
