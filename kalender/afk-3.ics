@@ -8,108 +8,82 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-18-ganztag-weihnachtsblitz-afk-3@sg-afk
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Weihnachtsblitz
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-06-ganztag-dreikoenigsturnier-afk-3@sg-afk
-DTSTAMP:20270106T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
+UID:2026-01-06-ganztag-dreikoenigsturnier-afk-3@sg-afk
+DTSTAMP:20260106T000000Z
+DTSTART;VALUE=DATE:20260106
+DTEND;VALUE=DATE:20260107
 SUMMARY:Dreikönigsturnier
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-13-20-duke-turnier-afk-3@sg-afk
-DTSTAMP:20270113T000000Z
-DTSTART:20270113T190000Z
-DTEND:20270113T220000Z
+UID:2026-01-13-20-duke-turnier-afk-3@sg-afk
+DTSTAMP:20260113T000000Z
+DTSTART:20260113T190000Z
+DTEND:20260113T220000Z
 SUMMARY:Duke Turnier
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-15-ganztag-neujahrsblitz-gymnasium-kirchheim-afk-3@sg-afk
-DTSTAMP:20270115T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
+UID:2026-01-15-ganztag-neujahrsblitz-gymnasium-kirchheim-afk-3@sg-afk
+DTSTAMP:20260115T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
 SUMMARY:Neujahrsblitz · Gymnasium Kirchheim
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-28-19-afk-3-asolln-2-bei-tsv-solln-2-afk-3@sg-afk
-DTSTAMP:20270128T000000Z
-DTSTART:20270128T183000Z
-DTEND:20270128T213000Z
-SUMMARY:AFK 3: ASolln 2 – bei TSV Solln 2
-LOCATION:Gaststätte Herterichstuben\, Herterichstr. 139\, 81476 München
-DESCRIPTION:Auswärts bei TSV Solln 2\nhttps://sgaschheimfeldkirchenkirchhe
- im.github.io/schachverein-website/afk-3.html
+UID:2026-01-28-19-afk-3-asolln-2-afk-3@sg-afk
+DTSTAMP:20260128T000000Z
+DTSTART:20260128T183000Z
+DTEND:20260128T213000Z
+SUMMARY:AFK 3: ASolln 2
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-3-hbayern-8-vs-fc-bayern-muenchen-8-afk-3@sg-afk
-DTSTAMP:20270219T000000Z
-DTSTART:20270219T183000Z
-DTEND:20270219T213000Z
-SUMMARY:AFK 3: HBayern 8 – vs. FC Bayern München 8
-LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen FC Bayern München 8\nhttps://sgaschheimfeldkir
- chenkirchheim.github.io/schachverein-website/afk-3.html
+UID:2026-02-19-19-afk-3-hbayern-8-afk-3@sg-afk
+DTSTAMP:20260219T000000Z
+DTSTART:20260219T183000Z
+DTEND:20260219T213000Z
+SUMMARY:AFK 3: HBayern 8
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-3-adeisenhofen-2-bei-sf-deisenhofen-2-afk-3@sg-afk
-DTSTAMP:20270312T000000Z
-DTSTART:20270312T183000Z
-DTEND:20270312T213000Z
-SUMMARY:AFK 3: ADeisenhofen 2 – bei SF Deisenhofen 2
-LOCATION:Evangelisches Gemeindehaus\, Alpenstr. 16\, 82041 Oberhaching\, (g
- egenüber dem Rathaus)
-DESCRIPTION:Auswärts bei SF Deisenhofen 2\nhttps://sgaschheimfeldkirchenki
- rchheim.github.io/schachverein-website/afk-3.html
+UID:2026-03-12-19-afk-3-adeisenhofen-2-afk-3@sg-afk
+DTSTAMP:20260312T000000Z
+DTSTART:20260312T183000Z
+DTEND:20260312T213000Z
+SUMMARY:AFK 3: ADeisenhofen 2
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-afk-3-heching-2-vs-sc-eching-2-afk-3@sg-afk
-DTSTAMP:20270409T000000Z
-DTSTART:20270409T173000Z
-DTEND:20270409T203000Z
-SUMMARY:AFK 3: HEching 2 – vs. SC Eching 2
-LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen SC Eching 2\nhttps://sgaschheimfeldkirchenkirch
- heim.github.io/schachverein-website/afk-3.html
+UID:2026-04-09-19-afk-3-heching-2-afk-3@sg-afk
+DTSTAMP:20260409T000000Z
+DTSTART:20260409T173000Z
+DTEND:20260409T203000Z
+SUMMARY:AFK 3: HEching 2
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-afk-3-agarching-7-bei-sc-garching-1980-7-afk-3@sg-afk
-DTSTAMP:20270430T000000Z
-DTSTART:20270430T173000Z
-DTEND:20270430T203000Z
-SUMMARY:AFK 3: AGarching 7 – bei SC Garching 1980 7
-LOCATION:Bürgerhaus Garching - Clubräume\, Bürgerplatz 9\, 85748 Garchin
- g\, Eingang gegenüber der Kreissparkasse - nicht durch das Bürgerhaus
-DESCRIPTION:Auswärts bei SC Garching 1980 7\nhttps://sgaschheimfeldkirchen
- kirchheim.github.io/schachverein-website/afk-3.html
+UID:2026-04-30-19-afk-3-agarching-7-afk-3@sg-afk
+DTSTAMP:20260430T000000Z
+DTSTART:20260430T173000Z
+DTEND:20260430T203000Z
+SUMMARY:AFK 3: AGarching 7
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-11-19-18-mathenacht-afk-3@sg-afk
-DTSTAMP:20271119T000000Z
-DTSTART:20271119T170000Z
-DTEND:20271119T200000Z
+UID:2026-11-19-18-mathenacht-afk-3@sg-afk
+DTSTAMP:20261119T000000Z
+DTSTART:20261119T170000Z
+DTEND:20261119T200000Z
 SUMMARY:Mathenacht
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
