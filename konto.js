@@ -2522,6 +2522,15 @@
     });
   }
 
+  // Termine-Tabelle: Kopfzeile klebt direkt unter dem (selbst klebenden) Seitenkopf
+  (function () {
+    var t = document.getElementById("termine-druck"), kopf = document.querySelector("header.kopf");
+    if (!t || !kopf) return;
+    function setzen() { document.documentElement.style.setProperty("--tab-top", Math.max(0, Math.round(kopf.getBoundingClientRect().bottom) - 1) + "px"); }
+    setzen();
+    window.addEventListener("scroll", setzen, { passive: true });
+    window.addEventListener("resize", setzen);
+  })();
   // ---------- Start ----------
   liveReiter();
   ich().then(function (a) {
