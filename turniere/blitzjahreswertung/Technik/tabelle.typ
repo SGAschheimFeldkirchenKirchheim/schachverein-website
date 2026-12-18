@@ -10,6 +10,9 @@
   grau: rgb("#9ca3af"),
 )
 
+// Name + grauer Zusatz für Nicht-Mitglieder
+#let _name(s) = if s.at("gast", default: false) [#s.name #text(size: 0.75em, fill: farben.grau)[(noch kein Vereinsmitglied)]] else [#s.name]
+
 #let _kopfzelle(inhalt, fill: farben.kopf) = table.cell(fill: fill)[#inhalt]
 
 #let _titelzeile(titel, spalten) = table.cell(colspan: spalten, fill: farben.blau)[
@@ -76,7 +79,7 @@
   let zellen = ()
   for s in w.spieler {
     zellen.push(str(s.rang))
-    zellen.push(s.name)
+    zellen.push(_name(s))
     for (i, p) in s.einzel.enumerate() {
       if ist-gespielt(turniere-liste.at(i)) {
         zellen.push(_punkt-zelle(p, i in s.gewertet))
@@ -129,7 +132,7 @@
   let zellen = ()
   for s in turnier-rangliste(turnier.daten, mitglieder-db) {
     zellen.push(str(s.platz))
-    zellen.push(s.name)
+    zellen.push(_name(s))
     zellen.push(_punkt-zelle(s.punkte, true))
   }
 

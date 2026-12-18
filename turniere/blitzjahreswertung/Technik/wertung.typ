@@ -5,10 +5,16 @@
 
 #let ist-gespielt(t) = t.at("gespielt", default: true)
 
-#let spieler-name(id, mitglieder-db) = {
+//   Gäste: "MatyasB": (punkte: 18, platz: 18, name: "Matyas Balint")  <- Name aus chess-results
+#let spieler-name(id, mitglieder-db, e: none) = {
   let m = mitglieder-db.at(id, default: none)
-  if m == none { id } else { m.Vorname + " " + m.Nachname }
+  if m != none { m.Vorname + " " + m.Nachname }
+  else if type(e) == dictionary and "name" in e { e.name }
+  else { id }
 }
+// nicht (mehr) in der DSB-Mitgliederliste -> wird mit "(noch kein Vereinsmitglied)" angezeigt;
+// sobald jemand Mitglied wird, verschwindet der Zusatz von selbst
+#let ist-gast(id, mitglieder-db) = id not in mitglieder-db
 
 // Rangliste eines Turniers, sortiert nach chess-results-Platz.
 // Ohne explizites "platz" gilt die Reihenfolge in der Datei.
@@ -16,7 +22,7 @@
   let liste = ()
   for (i, (id, e)) in daten.pairs().enumerate() {
     let platz = if type(e) == dictionary and "platz" in e { e.platz } else { i + 1 }
-    liste.push((id: id, name: spieler-name(id, mitglieder-db), punkte: eintrag-punkte(e), platz: platz))
+    liste.push((id: id, name: spieler-name(id, mitglieder-db, e: e), gast: ist-gast(id, mitglieder-db), punkte: eintrag-punkte(e), platz: platz))
   }
   liste.sorted(key: x => x.platz)
 }
@@ -49,9 +55,12 @@
     let moeglich = teilgenommen.map(x => x.at(1)) + (sieg-punkte,) * offen
     let maximal = moeglich.sorted(key: x => -x).slice(0, calc.min(beste, moeglich.len())).sum(default: 0)
 
+    let mit-name = turniere-liste.filter(t => id in t.daten).map(t => t.daten.at(id))
+      .filter(e => type(e) == dictionary and "name" in e)
     spieler.push((
       id: id,
-      name: spieler-name(id, mitglieder-db),
+      name: spieler-name(id, mitglieder-db, e: mit-name.at(0, default: none)),
+      gast: ist-gast(id, mitglieder-db),
       einzel: einzel,
       gewertet: gewertet,
       teilnahmen: teilgenommen.len(),
