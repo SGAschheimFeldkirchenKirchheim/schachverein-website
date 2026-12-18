@@ -1059,3 +1059,34 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
 .tm-knoepfe { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end; }
 .tm-log { padding-left: 1.1rem; display: grid; gap: .35rem; }
 @media (max-width: 700px) { .tm-raster { grid-template-columns: 1fr 1fr; } .tm-zeile { grid-template-columns: 1fr; } .tm-knoepfe { justify-content: flex-start; } }
+
+/* Verwaltung: Seitenleiste mit Bereichen + Übersicht (Kacheln) */
+.kt-verw { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2rem; align-items: start; }
+.kt-verw .kt-reiter.kt-seiten { flex-direction: column; flex-wrap: nowrap; gap: .1rem; border-bottom: 0; border-right: 1px solid var(--line);
+  padding-right: .8rem; margin: 0; position: sticky; top: 5.5rem; }
+.kt-verw .kt-seiten button { display: flex; justify-content: space-between; align-items: center; text-align: left; border: 0; border-radius: 8px;
+  padding: .45rem .75rem; font-weight: 500; }
+.kt-verw .kt-seiten button:hover { background: var(--soft); color: var(--head); }
+.kt-verw .kt-seiten button.an { background: color-mix(in srgb, var(--link-c) 16%, transparent); color: var(--head); font-weight: 600; }
+.kt-gruppe { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); padding: 1rem .75rem .25rem; }
+.kt-reiter-wahl { display: none; }
+.kt-verw-inhalt { min-width: 0; }
+.kt-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: .8rem; }
+.kt-kachel { text-align: left; font: inherit; color: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; padding: .95rem 1.1rem; transition: border-color .15s; }
+.kt-kachel:hover { border-color: var(--link-c); }
+.kt-kachel b { display: block; font-size: 1.75rem; line-height: 1.15; color: var(--head); }
+.kt-kachel span { font-size: .88rem; color: var(--muted); }
+.kt-kachel.offen { border-color: #e0675c; box-shadow: inset 0 0 0 1px #e0675c; }
+.kt-mmm:has(.kt-mmm-zeile) { padding: .6rem 1rem; font-size: .92rem; }
+.kt-mmm-punkt { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--muted); margin-right: .5rem; vertical-align: .1em; }
+.kt-menue-trenner { border-top: 1px solid var(--line); margin: .3rem 0; }
+.kt-zahl.innen.leise { background: var(--soft); color: var(--muted); }
+@media (max-width: 760px) {
+  .kt-verw { grid-template-columns: 1fr; gap: 1rem; }
+  .kt-verw .kt-seiten { display: none; }
+  .kt-reiter-wahl { display: block; width: 100%; }
+}
+.kt-verw:has(.kt-seiten > button:only-of-type) { grid-template-columns: 1fr; }
+.kt-verw:has(.kt-seiten > button:only-of-type) .kt-seiten,
+.kt-verw:has(.kt-seiten > button:only-of-type) .kt-reiter-wahl { display: none; }

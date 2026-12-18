@@ -123,12 +123,14 @@
     if (document.querySelector(".kt-menue")) return menueSchliessen();
     var m = el('<div class="kt-menue" role="menu">' +
       '<div class="kt-menue-kopf">Angemeldet als <b>' + esc(a.ich.benutzer) + "</b></div>" +
-      '<a href="' + PFAD + 'mein-profil.html">Mein Profil</a>' +
-      '<a href="' + PFAD + "spieler/" + esc(a.ich.slug) + '.html">Meine Seite ansehen</a>' +
-      ((a.listen && a.listen.length) || a.ich.darf.listen ? '<a href="' + PFAD + 'listen.html">Listen' + (a.listen && a.listen.length ? " (" + a.listen.length + ")" : "") + "</a>" : "") +
-      ((a.umfragen && a.umfragen.length) || a.ich.darf.terminfinder ? '<a href="' + PFAD + 'umfrage.html">Umfragen' + (a.umfragen && a.umfragen.length ? " (" + a.umfragen.length + ")" : "") + "</a>" : "") +
+      '<a href="' + PFAD + 'mein-profil.html">Profil bearbeiten</a>' +
+      '<a href="' + PFAD + "spieler/" + esc(a.ich.slug) + '.html">Meine Spielerseite</a>' +
+      ((a.listen && a.listen.length) || a.ich.darf.listen || (a.umfragen && a.umfragen.length) || a.ich.darf.terminfinder ? '<div class="kt-menue-trenner"></div>' : "") +
+      ((a.listen && a.listen.length) || a.ich.darf.listen ? '<a href="' + PFAD + 'listen.html">Listen' + (a.listen && a.listen.length ? ' <span class="kt-zahl innen leise">' + a.listen.length + "</span>" : "") + "</a>" : "") +
+      ((a.umfragen && a.umfragen.length) || a.ich.darf.terminfinder ? '<a href="' + PFAD + 'umfrage.html">Umfragen' + (a.umfragen && a.umfragen.length ? ' <span class="kt-zahl innen leise">' + a.umfragen.length + "</span>" : "") + "</a>" : "") +
+      '<div class="kt-menue-trenner"></div>' +
       (a.ich.darf.verwaltung || a.ich.darf.turniere || a.ich.darf.listen || a.ich.darf.terminfinder || a.ich.darf.termine ? '<a href="' + PFAD + "verwaltung.html" +
-        (!a.ich.darf.verwaltung ? (a.ich.darf.termine ? "#termine" : a.ich.darf.turniere ? "#turniere" : a.ich.darf.listen ? "#listen" : "#terminfinder") : a.offenTurniere && !a.offenAntraege && !a.offenBerichte ? "#turniere" : a.offenBerichte && !a.offenAntraege ? "#berichte" : "") + '">' +
+        (!a.ich.darf.verwaltung ? (a.ich.darf.termine ? "#termine" : a.ich.darf.turniere ? "#turniere" : a.ich.darf.listen ? "#listen" : "#terminfinder") : "") + '">' +
         "Verwaltung" + (a.offen ? ' <span class="kt-zahl innen">' + a.offen + "</span>" : "") + "</a>" : "") +
       '<button type="button" data-kt="abmelden">Abmelden</button></div>');
     KNOPF.parentNode.appendChild(m);
@@ -498,7 +500,7 @@
   var RECHT_NAME = { terminfinder: "umfragen" };   // Anzeige-Name eines Rechts (intern bleibt der Schlüssel)
   function seiteVerwaltung(box) {
     if (!token()) return bitteAnmelden(box, "Die Verwaltung ist nur für Admins.");
-    var reiter = (location.hash || "#antraege").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
+    var reiter = (location.hash || "#start").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
     function holen() {      // eine Sammelanfrage; älteres Apps Script ohne m_verwaltung: wie früher 5 Anfragen
       return api("m_verwaltung").then(function (v) {
         if (v.ok || v.fehler !== "Unbekannte Anfrage") return v;
@@ -633,6 +635,15 @@
       function zeile(x, cls, wann) {
         return '<div class="' + cls + '"><b>' + wann + "</b> · " + esc(x.s.kurz) + ": " + kurzName(x.s.h) + " – " + kurzName(x.s.g) + "</div>";
       }
+      var erkl = "Fragt " + MMM.nach_stunden + " h nach Spielbeginn alle 15 Min. beim Bezirk nach, nachts " + MMM.nacht[0] + "–" + MMM.nacht[1] +
+        " Uhr Pause, längstens " + MMM.max_tage + " Tage – danach nur noch der tägliche Abgleich.";
+      if (!laeuft.length) {                    // ruht: eine Zeile, Erklärung im Tooltip
+        bald.sort(function (x, y) { return x.von - y.von; });
+        var nx = bald[0] || spaeter;
+        return '<div class="kt-mmm-zeile" title="' + esc(erkl) + '"><span class="kt-mmm-punkt"></span><b>MMM live</b> <span class="kt-grau">ruht' +
+          (nx ? " · Abfragen ab " + dat(nx.von, true) + " (" + esc(nx.s.kurz) + ": " + esc(nx.s.h) + " – " + esc(nx.s.g) + ")" +
+            (bald.length > 1 ? " · +" + (bald.length - 1) + " weitere diese Woche" : "") : "") + "</span></div>";
+      }
       var nacht = jetzt.getHours() >= MMM.nacht[0] && jetzt.getHours() < MMM.nacht[1];
       var kopf = laeuft.length ? '<span class="kt-gut">' + (nacht ? "Nachtpause bis " + MMM.nacht[1] + " Uhr" : "aktiv") + " (" + laeuft.length + (laeuft.length === 1 ? " Spiel" : " Spiele") + ")</span>"
         : '<span class="kt-grau">ruht' + (!bald.length && spaeter ? " – nächstes Spiel: " + dat(spaeter.von, true) : "") + "</span>";
@@ -724,17 +735,42 @@
         "neue Turniere kommen über das Formular auf der AFK-on-Tour-Seite.</p>");
       if (reiter === "turniere" && !TOUR) { TOUR = "laedt"; api("m_tour_daten").then(function (r) { TOUR = r.ok ? r : { fehlerText: r.fehler || "Nicht geladen" }; zeichnen(); }); }
       var listenTeil = teil("listen", ""), umfTeil = teil("terminfinder", ""), termTeil = DARF_TERMINE ? teil("termine", "") : "";
+      function gruppe(t) { return '<span class="kt-gruppe">' + t + "</span>"; }
+      // Seitenleiste (Bereiche) + Inhalt; auf dem Handy wird die Leiste zu einem Auswahlfeld
+      function leiste(knoepfe, inhalt) {
+        return '<div class="kt-verw"><nav class="kt-reiter kt-seiten" role="tablist">' + knoepfe + "</nav>" +
+          '<select class="nl-feld kt-reiter-wahl" aria-label="Bereich"></select><div class="kt-verw-inhalt">' + inhalt + "</div></div>";
+      }
+      function kachel(ziel, zahl, text, offenDa) {
+        return '<button type="button" class="kt-kachel' + (offenDa ? " offen" : "") + '" data-geh="' + ziel + '"><b>' + zahl + "</b><span>" + text + "</span></button>";
+      }
+      var WOCHE = Date.now() - 7 * 864e5, neu = aktiv.filter(function (x) { return x.seit && x.seit >= WOCHE; }).length;
+      var zuTun = offen.length + bOffen.length + (tOffen || 0);
+      var startTeil = teil("start",
+        '<p class="kt-klein links" style="margin-top:0">' + (zuTun ? "Das wartet auf dich:" : "Alles erledigt – gerade wartet nichts auf dich.") + "</p>" +
+        '<div class="kt-kacheln">' +
+        kachel("antraege", offen.length, offen.length === 1 ? "Antrag offen" : "Anträge offen", offen.length) +
+        kachel("berichte", bOffen.length, "Berichte warten auf Freigabe", bOffen.length) +
+        kachel("turniere", tOffen || 0, "Turniermeldungen offen", tOffen) +
+        kachel("nutzer", aktiv.length, "Nutzer" + (neu ? " · " + neu + " neu diese Woche" : "")) +
+        kachel("termine", "+", "Termine anlegen und ändern") +
+        kachel("listen", (LISTEN.listen || []).length, "Listen") +
+        kachel("terminfinder", (UMF.umfragen || []).length, "Umfragen") +
+        "</div>");
       if (NUR_TURNIERE) {
-        box.innerHTML = '<p class="kt-meldung" hidden></p><div class="kt-reiter" role="tablist">' +
-          (DARF_TERMINE ? r("termine", "Termine") : "") + (TURNIERE.kein ? "" : r("turniere", "Turniere", tOffen)) + (LISTEN.kein ? "" : r("listen", "Listen")) + (UMF.kein ? "" : r("terminfinder", "Umfragen")) + "</div>" +
-          termTeil + (TURNIERE.kein ? "" : turnierTeil) + (LISTEN.kein ? "" : listenTeil) + (UMF.kein ? "" : umfTeil);
+        box.innerHTML = '<p class="kt-meldung" hidden></p>' + leiste(
+          (DARF_TERMINE ? r("termine", "Termine") : "") + (TURNIERE.kein ? "" : r("turniere", "Turniere", tOffen)) + (LISTEN.kein ? "" : r("listen", "Listen")) + (UMF.kein ? "" : r("terminfinder", "Umfragen")),
+          termTeil + (TURNIERE.kein ? "" : turnierTeil) + (LISTEN.kein ? "" : listenTeil) + (UMF.kein ? "" : umfTeil));
       } else
       box.innerHTML = '<p class="kt-unter">Angemeldet als <b>' + esc(a.ich) + "</b> " + tag(inh ? "inhaber" : "admin") + "</p>" +
         '<div class="kt-karte kt-mmm">' + mmmHtml() + "</div>" +
         '<p class="kt-meldung" hidden></p>' +
-        '<div class="kt-reiter" role="tablist">' + r("antraege", "Anträge", offen.length) + r("berichte", "Berichte", bOffen.length) +
-        r("termine", "Termine") + r("turniere", "Turniere", tOffen) + r("listen", "Listen") + r("terminfinder", "Umfragen") +
-        r("nutzer", "Nutzer (" + aktiv.length + ")") + r("weg", "Ausgeblendet / ausgetreten (" + weg.length + ")") + (inh ? r("raenge", "Ränge") + r("mails", "Mails") : "") + "</div>" + termTeil + turnierTeil + listenTeil + umfTeil +
+        leiste(r("start", "Übersicht", zuTun) +
+        gruppe("Mitglieder") + r("antraege", "Anträge", offen.length) + r("nutzer", "Nutzer") +
+        (weg.length || reiter === "weg" ? r("weg", "Ausgeblendet (" + weg.length + ")") : "") + (inh ? r("raenge", "Ränge") + r("mails", "Mails") : "") +
+        gruppe("Inhalte") + r("berichte", "Berichte", bOffen.length) + r("termine", "Termine") + r("turniere", "Turniere", tOffen) +
+        r("listen", "Listen") + r("terminfinder", "Umfragen"),
+        startTeil + termTeil + turnierTeil + listenTeil + umfTeil +
         (inh ? teil("mails", "") + teil("raenge", "") : "") +
         teil("antraege", offen.length ? offen.map(function (x) {
           return '<div class="kt-karte kt-antrag"><div><b>' + esc(x.name) + '</b><br><span class="kt-grau">Benutzername ' + esc(x.benutzer) + " · " + zeitText(x.seit) + "</span></div>" +
@@ -750,7 +786,7 @@
           '<p class="kt-klein links">Hier stehen alle Berichte von diesem und letztem Jahr. „Zurückziehen“ macht einen Bericht wieder zum Entwurf; endgültig löschen geht bei Entwürfen.</p>') +
         teil("nutzer", nutzerListe(aktiv) + '<p class="kt-klein links">' + (inh ? "Rechte: <b>geburtstage</b> = alle Geburtstage sehen, <b>berichte</b> = Berichte ohne Freigabe veröffentlichen, <b>turniere</b> = AFK-on-Tour-Anträge annehmen, <b>listen</b> = Listen (Sommerfest …) anlegen, <b>umfragen</b> = Umfragen (Terminfinder) anlegen und festlegen, <b>termine</b> = Termine anlegen, ändern und absagen. Admins haben alle Rechte."
           : "Stufen und Rechte kann nur der Inhaber ändern.") + "</p>") +
-        teil("weg", nutzerListe(weg) + '<p class="kt-klein links">Ausgetreten = steht nicht mehr in der Mitgliederliste. Diese Konten können sich nicht anmelden; das Profil ist ausgeblendet.</p>');
+        teil("weg", nutzerListe(weg) + '<p class="kt-klein links">Ausgetreten = steht nicht mehr in der Mitgliederliste. Diese Konten können sich nicht anmelden; das Profil ist ausgeblendet.</p>'));
       if (box.querySelector('[data-r="listen"].kt-reiter-inhalt')) listenVerwaltung(box, LISTEN, zeichnen, fertig);
       if (box.querySelector('[data-r="terminfinder"].kt-reiter-inhalt')) umfragenVerwaltung(box, UMF, zeichnen, fertig);
       if (inh && reiter === "mails" && !MAILS) { MAILS = "laedt"; api("n_admin", {}).then(function (m) { MAILS = m.ok ? m : { fehlerText: m.fehler || "Nicht geladen" }; zeichnen(); }); }
@@ -760,9 +796,23 @@
       if (inh) raengeVerwaltung(box.querySelector('[data-r="raenge"].kt-reiter-inhalt'), RAENGE === "laedt" ? null : RAENGE, function (x) { RAENGE = null; fertig(x); });
       if (inh) mailsVerwaltung(box.querySelector('[data-r="mails"].kt-reiter-inhalt'), MAILS === "laedt" ? null : MAILS, laden, function (r) { MAILS = null; fertig(r); });
       if (alteMeldung) { var m2 = box.querySelector(".kt-meldung"); m2.textContent = alteMeldung[0]; m2.className = alteMeldung[1]; m2.hidden = false; }
+      var wahl = box.querySelector(".kt-reiter-wahl"), grp = "";
+      if (wahl) {
+        [].forEach.call(box.querySelectorAll(".kt-seiten > *"), function (x) {
+          if (x.classList.contains("kt-gruppe")) { grp = x.textContent; return; }
+          var o = document.createElement("option");
+          var z = x.querySelector("em"); o.value = x.getAttribute("data-r"); o.textContent = (grp ? grp + " · " : "") + x.firstChild.textContent.trim() + (z ? " (" + z.textContent + ")" : "");
+          o.selected = o.value === reiter; wahl.appendChild(o);
+        });
+        wahl.addEventListener("change", function () { var k = box.querySelector('.kt-seiten button[data-r="' + wahl.value + '"]'); if (k) k.click(); });
+      }
+      [].forEach.call(box.querySelectorAll("[data-geh]"), function (k) {
+        k.addEventListener("click", function () { var b = box.querySelector('.kt-seiten button[data-r="' + k.getAttribute("data-geh") + '"]'); if (b) { b.click(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+      });
       [].forEach.call(box.querySelectorAll(".kt-reiter button"), function (b) {
         b.addEventListener("click", function () {
           reiter = b.getAttribute("data-r"); history.replaceState(null, "", "#" + reiter);
+          if (wahl) wahl.value = reiter;
           if (reiter === "turniere" && (!TOUR || TURNIERE.kurz)) return zeichnen();
           if (reiter === "berichte" && !BERICHTE.voll) return zeichnen();
           if (reiter === "mails" && !MAILS) return zeichnen();
