@@ -2081,10 +2081,11 @@
       return '<li><span class="kt-grau">' + wann + " · " + esc(x.wer) + "</span> " + esc(x.text) +
         (x.rueck ? ' <button type="button" class="kt-mini" data-tm="rueck" data-nr="' + x.nr + '">Rückgängig</button>' : "") + "</li>";
     }).join("");
-    teil.innerHTML = formular + (liste || '<p class="kt-klein links">Keine kommenden Termine.</p>') +
+    teil.innerHTML = '<div data-lv-verw></div>' + formular + (liste || '<p class="kt-klein links">Keine kommenden Termine.</p>') +
       '<h3 style="margin-top:2rem">Protokoll</h3>' + (log ? '<ul class="tm-log">' + log + "</ul>" : '<p class="kt-klein links">Noch keine Änderungen.</p>') +
       '<p class="kt-klein links">Jede Änderung startet den Website-Build – nach ein paar Minuten ist sie online.</p>';
 
+    liveVerwaltung(teil.querySelector("[data-lv-verw]"));
     function senden(knopf, daten) {
       if (knopf) knopf.disabled = true;
       api("m_termin", daten).then(function (r) { if (knopf) knopf.disabled = false; if (r.ok) T.edit = null; fertig(r); });
@@ -2216,7 +2217,191 @@
     fenster(b.getAttribute("data-ans") === "reg" ? "reg" : "login");
   });
 
+  // ---------- Live-Turnier (chess-results über das Apps Script) ----------
+  var LIVE_FARBE_VEREIN = /aschheim|feldkirchen|kirchheim|\bafk\b/i;   // eigene Spieler in der Tabelle hervorheben
+  function liveReiter() {
+    var nav = document.querySelector(".kopf nav");
+    if (!nav) return;
+    fetch(PFAD + "live.json?" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; }).then(function (j) {
+        if (!j || !j.aktiv) return;
+        var heute = new Date(), iso = heute.getFullYear() + "-" + ("0" + (heute.getMonth() + 1)).slice(-2) + "-" + ("0" + heute.getDate()).slice(-2);
+        if (j.bis && iso > j.bis) return;
+        var hier = /live(-en)?\.html$/.test(location.pathname);
+        var a = el('<a class="nav-live' + (j.art === "wochen" ? " ruhig" : "") + '" href="' + PFAD + 'live.html"' + (hier ? ' aria-current="page"' : "") +
+          ' title="' + esc(j.name || "") + '"><span class="live-punkt"></span>' + (j.art === "wochen" ? "" : "LIVE") + '<span class="nav-live-name">' + (j.art === "wochen" ? "" : " · ") + esc(j.kurz || j.name || "Turnier") + "</span></a>");
+        var erst = nav.querySelector(":scope > a, :scope > .nav-gruppe");
+        nav.insertBefore(a, erst ? erst.nextSibling : null);
+        // Handy: Navigation steckt im Burger -> schmale Leiste unter dem Kopf
+        var kopf = document.querySelector("header.kopf");
+        if (kopf && !hier) kopf.insertAdjacentElement("afterend", el('<a class="lv-leiste' + (j.art === "wochen" ? " ruhig" : "") + '" href="' + PFAD + 'live.html"><span class="live-punkt"></span>' +
+          (j.art === "wochen" ? "" : "LIVE: ") + esc(j.kurz || j.name || "Turnier") + " – Paarungen →</a>"));
+      });
+  }
+  function liveNorm(s) {
+    return String(s || "").toLowerCase().replace(/\b(gm|im|fm|cm|wgm|wim|wfm|wcm|nm|ag|af)\b/g, " ").replace(/[^a-zäöüß\s-]/g, " ")
+      .split(/[\s-]+/).filter(function (x) { return x.length > 1; });
+  }
+  function liveGleich(name, ich) {
+    var a = liveNorm(name), b = liveNorm(ich);
+    return b.length >= 2 && b.every(function (x) { return a.indexOf(x) >= 0; });
+  }
+  function seiteLive(box, konto) {
+    var D = null, REITER = "runde", ALT = {}, LETZTE = 0, TIMER = null, TITEL = document.title, FEHLER = 0;
+    var ICH = konto && konto.ich ? konto.ich.name : "";
+    box.innerHTML = '<p class="kt-klein links">Lädt den aktuellen Stand …</p>';
+    function spalten(t) {          // leere Spalten weg
+      var nutz = t.kopf.map(function (_, i) { return t.zeilen.some(function (z) { return (z[i] || "").trim(); }); });
+      return nutz;
+    }
+    function idx(kopf, re) { var r = []; kopf.forEach(function (k, i) { if (re.test(k)) r.push(i); }); return r; }
+    var EIGENE = {};
+    function eigeneMerken(t) {
+      if (!t) return;
+      var n = idx(t.kopf, /^(name|teilnehmer|spieler|weiß|weiss|schwarz|white|black)/i)[0], v = idx(t.kopf, /verein|club|ort/i)[0];
+      if (n == null || v == null) return;
+      t.zeilen.forEach(function (z) { if (LIVE_FARBE_VEREIN.test(z[v] || "")) EIGENE[z[n]] = 1; });
+    }
+    function tabelle(t, mitIch) {
+      if (!t) return '<p class="kt-klein links">Noch nichts da.</p>';
+      var nutz = spalten(t), namen = idx(t.kopf, /^(name|teilnehmer|spieler|weiß|weiss|schwarz|white|black)/i);
+      var paarung = t.kopf.some(function (k) { return /ergebnis|result/i.test(k); });
+      var neben = t.kopf.map(function (k) { return /^(nr|snr|elo|dwz|land|wtg\d*|typ|gr|fed|rtg|ratg)\.?$/i.test(k.trim()) || (paarung && /^(pkt|pts)\.?$/i.test(k.trim())); });
+      var kopf = t.kopf.map(function (k, i) { return nutz[i] ? "<th" + (neben[i] ? ' class="lv-neben"' : "") + ">" + esc(k) + "</th>" : ""; }).join("");
+      var body = t.zeilen.map(function (z) {
+        var mein = mitIch && ICH && namen.some(function (i) { return liveGleich(z[i], ICH); });
+        var eigen = namen.some(function (i) { return EIGENE[z[i]]; });
+        return '<tr class="' + (mein ? "lv-ich" : eigen ? "lv-eigen" : "") + '">' + z.map(function (c, i) {
+          if (!nutz[i]) return "";
+          var n = namen.indexOf(i) >= 0;
+          return '<td class="' + (n ? "name" + (EIGENE[c] ? " eigen" : "") : "") + (neben[i] ? " lv-neben" : "") + '">' + esc(c) + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+      return '<div class="lv-tab-rahmen"><table class="lv-tab"><thead><tr>' + kopf + "</tr></thead><tbody>" + body + "</tbody></table></div>";
+    }
+    function meinBrett(p) {
+      if (!ICH || !p) return "";
+      var namen = idx(p.kopf, /^(name|teilnehmer|spieler|weiß|weiss|schwarz|white|black)/i), br = idx(p.kopf, /^(br|bo|brett|tisch)\.?$/i)[0], erg = idx(p.kopf, /ergebnis|result|erg/i)[0];
+      for (var j = 0; j < p.zeilen.length; j++) {
+        var z = p.zeilen[j];
+        for (var k = 0; k < namen.length; k++) {
+          if (liveGleich(z[namen[k]], ICH)) {
+            var gegner = z[namen[1 - k]] || "spielfrei", weiss = k === 0;
+            return '<div class="lv-mein"><span class="kt-grau">Runde ' + D.runde + " · dein Brett</span><b>Brett " + esc(br != null ? z[br] : "?") + "</b>" +
+              "<span>Du spielst mit <b>" + (weiss ? "Weiß" : "Schwarz") + "</b> gegen <b>" + esc(gegner) + "</b>" +
+              (erg != null && z[erg] && /\d|½|\+/.test(z[erg]) ? " · Ergebnis " + esc(z[erg]) : "") + "</span></div>";
+          }
+        }
+      }
+      return "";
+    }
+    function zeichnen() {
+      if (!D) return;
+      if (!D.aktiv) { box.innerHTML = '<div class="kt-karte"><p style="margin:0">Gerade läuft kein Live-Turnier. Die Ergebnisse vergangener Turniere stehen unter <a href="' + PFAD + 'turniere.html">Turniere</a>.</p></div>'; return; }
+      eigeneMerken(D.tabelle);
+      var status = D.fertig ? '<span class="lv-chip fertig">Endstand</span>'
+        : D.runde > D.gewertet ? '<span class="lv-chip an"><span class="live-punkt"></span>Runde ' + D.runde + " läuft</span>"
+        : '<span class="lv-chip">Warten auf Runde ' + (D.runde + 1) + "</span>";
+      var runden = [];
+      for (var i = 1; i <= Math.max(D.runde, D.gewertet); i++) runden.push(i);
+      box.innerHTML =
+        '<div class="lv-kopf"><div><div class="lv-name">' + esc(D.name) + "</div>" +
+        '<div class="lv-runde">' + (D.runde ? "Runde " + D.runde + (D.gesamt ? " von " + D.gesamt : "") : "Noch nicht ausgelost") + " " + status + "</div></div>" +
+        '<div class="lv-stand kt-grau">aktualisiert <span data-lv-alter>gerade eben</span><br><a href="' + esc(D.link) + '" target="_blank" rel="noopener">bei chess-results ↗</a></div></div>' +
+        meinBrett(D.paarungen) +
+        '<div class="kt-reiter lv-reiter">' +
+        '<button type="button" data-lv="runde"' + (REITER === "runde" ? ' class="an"' : "") + ">Paarungen R" + (D.runde || "–") + "</button>" +
+        '<button type="button" data-lv="tabelle"' + (REITER === "tabelle" ? ' class="an"' : "") + ">Tabelle" + (D.gewertet ? " nach R" + D.gewertet : "") + "</button>" +
+        (runden.length > 1 ? '<button type="button" data-lv="frueher"' + (REITER === "frueher" ? ' class="an"' : "") + ">Frühere Runden</button>" : "") + "</div>" +
+        '<div data-lv-teil="runde"' + (REITER === "runde" ? "" : " hidden") + ">" + tabelle(D.paarungen, true) + "</div>" +
+        '<div data-lv-teil="tabelle"' + (REITER === "tabelle" ? "" : " hidden") + ">" + tabelle(D.tabelle, true) + "</div>" +
+        '<div data-lv-teil="frueher"' + (REITER === "frueher" ? "" : " hidden") + '><div class="lv-runden">' +
+        runden.filter(function (r) { return r !== D.runde; }).map(function (r) { return '<button type="button" class="kt-mini" data-lv-rd="' + r + '">R' + r + "</button>"; }).join("") +
+        '</div><div data-lv-alt><p class="kt-klein links">Runde wählen.</p></div></div>' +
+        '<p class="kt-klein links">' + (D.takt >= 86400 ? "Der Stand wird einmal am Tag von chess-results geholt."
+          : "Die Seite aktualisiert sich von selbst (" + ({ 30: "alle 30 Sekunden", 60: "jede Minute", 300: "alle 5 Minuten", 3600: "jede Stunde" }[D.takt] || "regelmäßig") + ") – du musst nichts neu laden.") +
+        (Object.keys(EIGENE).length ? " Fett: Spieler der SG AFK." : "") + "</p>";
+      [].forEach.call(box.querySelectorAll("[data-lv]"), function (b) {
+        b.addEventListener("click", function () { REITER = b.getAttribute("data-lv"); zeichnen(); });
+      });
+      [].forEach.call(box.querySelectorAll("[data-lv-rd]"), function (b) {
+        b.addEventListener("click", function () {
+          var rd = +b.getAttribute("data-lv-rd"), ziel = box.querySelector("[data-lv-alt]");
+          [].forEach.call(box.querySelectorAll("[data-lv-rd]"), function (x) { x.classList.toggle("an", x === b); });
+          if (ALT[rd]) { ziel.innerHTML = "<h3>Runde " + rd + "</h3>" + tabelle(ALT[rd], true); return; }
+          ziel.innerHTML = '<p class="kt-klein links">Lädt Runde ' + rd + " …</p>";
+          api("live", { rd: rd }).then(function (x) { if (x.ok) { ALT[rd] = x.paarungen; ziel.innerHTML = "<h3>Runde " + rd + "</h3>" + tabelle(x.paarungen, true); } else ziel.innerHTML = '<p class="kt-warn">' + esc(x.fehler || "Fehler") + "</p>"; });
+        });
+      });
+    }
+    function hinweisNeueRunde(r) {
+      var t = el('<div class="lv-toast">Runde ' + r + " ist ausgelost!</div>");
+      document.body.appendChild(t); setTimeout(function () { t.remove(); }, 6000);
+      try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+      var an = 0, blink = setInterval(function () { document.title = an++ % 2 ? TITEL : "● Runde " + r + " ist da"; if (an > 12 || !document.hidden && an > 4) { clearInterval(blink); document.title = TITEL; } }, 1000);
+    }
+    function holen() {
+      api("live").then(function (x) {
+        if (!x || !x.ok) { FEHLER++; if (!D) box.innerHTML = '<p class="kt-warn">Gerade nicht erreichbar (' + esc((x && x.fehler) || "keine Verbindung") + "). Neuer Versuch läuft …</p>"; }
+        else {
+          FEHLER = 0;
+          if (D && D.aktiv && x.runde > (D.runde || 0) && x.paarungen) { hinweisNeueRunde(x.runde); REITER = "runde"; }
+          D = x; LETZTE = Date.now(); zeichnen();
+        }
+        clearTimeout(TIMER);
+        var takt = Math.min(D && D.takt ? D.takt : 30, 3600) * 1000 * (FEHLER ? Math.min(4, 1 + FEHLER) : 1);
+        if (D && (D.fertig || !D.aktiv)) takt = 300000;
+        TIMER = setTimeout(holen, document.hidden ? Math.max(takt, 60000) : takt);
+      });
+    }
+    setInterval(function () {
+      var s = box.querySelector("[data-lv-alter]"); if (!s || !LETZTE) return;
+      var sek = Math.round((Date.now() - LETZTE) / 1000);
+      s.textContent = sek < 10 ? "gerade eben" : "vor " + (sek < 60 ? sek + " s" : Math.round(sek / 60) + " min");
+    }, 5000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - LETZTE > 20000) holen(); });
+    holen();
+  }
+  // Verwaltung -> Termine: Kasten "Live-Turnier"
+  function liveVerwaltung(ziel) {
+    if (!ziel) return;
+    ziel.innerHTML = '<div class="kt-karte lv-admin"><h3 style="margin-top:0">Live-Turnier</h3><p class="kt-klein links">Lädt …</p></div>';
+    api("m_live", { aktion: "zeigen" }).then(function (x) {
+      var k = x.ok ? x.live : null, heute = new Date().toISOString().slice(0, 10);
+      var kasten = ziel.querySelector(".lv-admin");
+      if (!x.ok) { kasten.innerHTML = '<h3 style="margin-top:0">Live-Turnier</h3><p class="kt-klein links">' + esc(x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt das Live-Turnier noch nicht – einmal „Alles aktualisieren“." : x.fehler || "Nicht geladen") + "</p>"; return; }
+      kasten.innerHTML = '<h3 style="margin-top:0">Live-Turnier' + (k ? ' <span class="lv-chip an"><span class="live-punkt"></span>läuft</span>' : "") + "</h3>" +
+        (k ? '<p style="margin:.2rem 0 .8rem"><b>' + esc(k.name) + '</b> <span class="kt-grau">· bis ' + esc(k.bis) + " · " + (k.art === "wochen" ? "über Wochen" : "ein Abend") + '</span> · <a href="' + PFAD + 'live.html">Live-Seite ansehen</a></p>' : "") +
+        '<div class="tm-raster"><label class="tm-breit">chess-results-Link<input class="nl-feld" data-lv-f="url" placeholder="https://chess-results.com/tnr1234567.aspx…" value="' + (k ? "https://chess-results.com/tnr" + esc(k.tnr) + ".aspx" : "") + '"></label>' +
+        '<label>Name im Reiter (optional)<input class="nl-feld" data-lv-f="kurz" maxlength="24" placeholder="z. B. Weihnachtsblitz"></label>' +
+        '<label>Art<select class="nl-feld" data-lv-f="art"><option value="abend"' + (!k || k.art !== "wochen" ? " selected" : "") + '>ein Abend (Reiter leuchtet)</option><option value="wochen"' + (k && k.art === "wochen" ? " selected" : "") + ">über Wochen, z. B. Vereinspokal (Reiter dezent)</option></select></label>" +
+        '<label>sichtbar bis<input class="nl-feld" type="date" data-lv-f="bis" value="' + esc(k ? k.bis : heute) + '"></label>' +
+        '<label>Aktualisieren<select class="nl-feld" data-lv-f="takt">' + [[30, "alle 30 Sekunden"], [60, "jede Minute"], [300, "alle 5 Minuten"], [3600, "jede Stunde"], [86400, "1× am Tag"]].map(function (o) {
+          var an = k ? +k.takt === o[0] || (!k.takt && o[0] === (k.art === "wochen" ? 86400 : 30)) : o[0] === 30;
+          return '<option value="' + o[0] + '"' + (an ? " selected" : "") + ">" + o[1] + "</option>";
+        }).join("") + "</select></label></div>" +
+        '<div class="kt-zeile"><button type="button" class="kt-btn gruen" data-lv-a="setzen">' + (k ? "Ändern" : "Live schalten") + "</button>" +
+        (k ? '<button type="button" class="kt-btn rot" data-lv-a="beenden">Beenden</button>' : "") + "</div>" +
+        '<p class="kt-klein links">Der Reiter „LIVE“ erscheint in ein, zwei Minuten oben in der Navigation und verschwindet nach dem „sichtbar bis“-Tag von selbst.</p>';
+      kasten.querySelector('[data-lv-f="art"]').addEventListener("change", function () {
+        kasten.querySelector('[data-lv-f="takt"]').value = this.value === "wochen" ? "86400" : "30";
+      });
+      [].forEach.call(kasten.querySelectorAll("[data-lv-a]"), function (b) {
+        b.addEventListener("click", function () {
+          var a = b.getAttribute("data-lv-a"), w = function (n) { return kasten.querySelector('[data-lv-f="' + n + '"]').value.trim(); };
+          if (a === "beenden" && !confirm("Live-Turnier beenden? Der Reiter verschwindet.")) return;
+          b.disabled = true;
+          api("m_live", a === "beenden" ? { aktion: "beenden" } : { aktion: "setzen", url: w("url"), kurz: w("kurz"), art: w("art"), bis: w("bis"), takt: +w("takt") }).then(function (r) {
+            b.disabled = false; meldung(document.getElementById("kt-seite") || ziel, r.ok ? r.meldung : r.fehler, r.ok ? "gut" : "schlecht");
+            if (r.ok) liveVerwaltung(ziel);
+          });
+        });
+      });
+    });
+  }
+
   // ---------- Start ----------
+  liveReiter();
   ich().then(function (a) {
     knopfZeigen(a);
     var seite = document.getElementById("kt-seite");
@@ -2228,6 +2413,7 @@
       if (art === "umfrage") seiteUmfrage(seite);
       if (art === "mitmachen") seiteMitmachen(seite);
       if (art === "mail") seiteMail(seite);
+      if (art === "live") seiteLive(seite, a);
     }
     spielerseite(a);
     startseite(a);

@@ -1090,3 +1090,47 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
 .kt-verw:has(.kt-seiten > button:only-of-type) { grid-template-columns: 1fr; }
 .kt-verw:has(.kt-seiten > button:only-of-type) .kt-seiten,
 .kt-verw:has(.kt-seiten > button:only-of-type) .kt-reiter-wahl { display: none; }
+
+/* Live-Turnier: Reiter in der Navigation + Seite live.html */
+.nav-live { display: inline-flex; align-items: center; gap: .35rem; color: #fff !important; background: #d9443b; border-radius: 999px;
+  padding: .2rem .7rem !important; font-size: .92em; font-weight: 700; animation: lv-glow 1.8s ease-in-out infinite; text-decoration: none; white-space: nowrap; }
+.nav-live.ruhig { background: transparent; color: inherit !important; border: 1px solid #d9443b; animation: none; font-weight: 600; }
+.nav-live .live-punkt, .lv-chip .live-punkt { background: #fff; }
+.nav-live.ruhig .live-punkt { background: #d9443b; }
+.live-punkt { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #d9443b; animation: lv-puls 1.2s ease-in-out infinite; }
+@keyframes lv-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(217,68,59,.55); } 50% { box-shadow: 0 0 14px 3px rgba(217,68,59,.55); } }
+@keyframes lv-puls { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .nav-live, .live-punkt { animation: none; } }
+.lv-kopf { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 1rem; }
+.lv-name { font-family: var(--serif, inherit); font-size: 1.5rem; font-weight: 700; color: var(--head); }
+.lv-runde { font-size: 1.05rem; margin-top: .2rem; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.lv-stand { text-align: right; font-size: .85rem; }
+.lv-chip { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px;
+  background: var(--soft); color: var(--muted); }
+.lv-chip.an { background: #d9443b; color: #fff; }
+.lv-chip.fertig { background: rgba(46,158,91,.18); color: #2e9e5b; }
+.lv-mein { display: grid; gap: .15rem; padding: 1rem 1.2rem; border-radius: 14px; margin: 0 0 1.2rem;
+  background: color-mix(in srgb, var(--link-c) 14%, var(--surface)); border: 1px solid var(--link-c); }
+.lv-mein b { color: var(--head); } .lv-mein > b { font-size: 1.6rem; }
+.lv-tab-rahmen { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.lv-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.lv-tab th { text-align: left; font-size: .78rem; color: var(--muted); font-weight: 600; padding: .55rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.lv-tab td { padding: .5rem .6rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.lv-tab tr:last-child td { border-bottom: 0; }
+.lv-tab td.name { white-space: normal; min-width: 9rem; }
+.lv-tab td.eigen { font-weight: 700; color: var(--head); }
+.lv-tab tr.lv-ich td { background: color-mix(in srgb, var(--link-c) 18%, transparent); }
+.lv-runden { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+.lv-runden .an { background: var(--link-c); color: #fff; }
+.lv-toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: #d9443b; color: #fff; font-weight: 700;
+  padding: .8rem 1.3rem; border-radius: 12px; z-index: 9999; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+@media (max-width: 600px) { .lv-stand { text-align: left; } .lv-tab { font-size: .85rem; } }
+
+.lv-leiste { display: none; align-items: center; justify-content: center; gap: .5rem; background: #d9443b; color: #fff !important; font-weight: 700;
+  padding: .5rem 1rem; text-decoration: none; font-size: .92rem; }
+.lv-leiste .live-punkt { background: #fff; }
+.lv-leiste.ruhig { background: var(--soft); color: var(--head) !important; font-weight: 600; }
+.lv-leiste.ruhig .live-punkt { background: #d9443b; }
+@media (max-width: 1100px) { .lv-leiste { display: flex; } }
+@media (max-width: 700px) { .lv-tab .lv-neben { display: none; } .lv-tab td, .lv-tab th { padding: .5rem .45rem; } }
+@media (max-width: 1380px) and (min-width: 1101px) { .nav-live:not(.ruhig) .nav-live-name { display: none; } }
