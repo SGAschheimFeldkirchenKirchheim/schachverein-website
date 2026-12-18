@@ -1,9 +1,9 @@
 #let turnier-links = (
-  neujahrsblitz: "https://s1.chess-results.com/tnr1330567.aspx?lan=0&art=1&SNode=S0",
-  osterblitz: "https://s1.chess-results.com/tnr1503471.aspx?lan=0&art=1&SNode=S0",
-  sommerblitz: "https://s3.chess-results.com/tnr1458814.aspx?lan=0&art=1&turdet=YES&SNode=S0",
-  herbstblitz: "https://s1.chess-results.com/tnr1505138.aspx?lan=0&art=1&SNode=S0",
-  weihnachtsblitz: "https://s3.chess-results.com/tnr1569350.aspx?lan=1",
+  neujahrsblitz: "https://chess-results.com/tnr1330567.aspx?lan=0&art=1",
+  osterblitz: "https://chess-results.com/tnr1503471.aspx?lan=0&art=1",
+  sommerblitz: "https://chess-results.com/tnr1458814.aspx?lan=0&art=1",
+  herbstblitz: "https://chess-results.com/tnr1505138.aspx?lan=0&art=1",
+  weihnachtsblitz: "https://chess-results.com/tnr1569350.aspx?lan=0&art=1",
 )
 
 #let stand = "18.12.2026"
