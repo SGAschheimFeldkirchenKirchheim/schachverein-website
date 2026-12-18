@@ -665,7 +665,7 @@ def render_table_inner_html(parsed, today=TODAY):
         elif r.get('date'):
             vor(r['date'].isoformat())
         if r['kind'] == 'month':
-            out.append(f'<tr class="monat-row"{dm}><td colspan="{r["colspan"]}" class="monat-header">{r["text"]}</td></tr>')
+            out.append(f'<tr class="monat-row"{dm}><td colspan="{r["colspan"]}" class="monat-header"><span class="monat-name">{r["text"]}</span></td></tr>')   # span: bleibt beim Seitwärtsscrollen sichtbar
             continue
         past = r.get('date') is not None and r['date'] < today
         tr_cls = (' class="past"' if past else '') + dm

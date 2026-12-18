@@ -1171,8 +1171,11 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
   #termine-druck .table-responsive { max-height: calc(100vh - 7rem); overflow: auto; -webkit-overflow-scrolling: touch; }
   #termine-druck .custom-tabelle { overflow: visible; }
   #termine-druck .custom-tabelle thead th { top: 0; }
-  #termine-druck .custom-tabelle td:first-child, #termine-druck .custom-tabelle thead th:first-child { position: sticky; left: 0; z-index: 5; background: var(--surface); }
+  #termine-druck .custom-tabelle td:first-child:not([colspan]), #termine-druck .custom-tabelle thead th:first-child { position: sticky; left: 0; z-index: 5; background: var(--surface); }   /* Monatszeilen (colspan) behalten ihre Farbe */
   #termine-druck .custom-tabelle thead th:first-child { z-index: 7; background: var(--accent); }
-  #termine-druck .custom-tabelle td.monat-header { position: static; }
+}
+@media (max-width: 1379px) {   /* Monatsname klebt links im sichtbaren Bereich statt in der (unsichtbaren) Tabellenmitte */
+  #termine-druck .custom-tabelle td.monat-header { text-align: left; }
+  #termine-druck .monat-name { display: inline-block; position: sticky; left: 0; padding: 0 1rem; }
 }
 @media print { #termine-druck .custom-tabelle thead th { position: static; } }
