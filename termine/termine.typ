@@ -11,8 +11,6 @@
   table.header(
     [* Termin *], [* Verein *], [* AFK 1 *], [* AFK 2 *], [* AFK 3 *], [* AFK 4 *], [* AFK 5 *], [* AFK 6 *], [* Senioren *], [* Jugend *]
   ),
-  table.cell(colspan: 10, fill: DeepSkyBlue)[#align(center)[#strong("Dezember")]],
-  [18.12. Fr], table.cell(fill: VereinFarbe)[Weihnachtsblitz], [], [], [], [], [], [], [], [],
   table.cell(colspan: 10, fill: DeepSkyBlue)[#align(center)[#strong("Januar")]],
   [06.01. Mi], table.cell(fill: VereinFarbe)[#link("https://schachclub-garching.de/phocadownload/turniere-scg/3koenig/2027/dreikoenigsturnier_2027.pdf")[#underline[Dreikönigsturnier]]], [], [], [], [], [], [], [], [],
   [13.01. Mi, 20:00 Uhr], table.cell(fill: VereinFarbe)[#link("https://www.schachbezirk-muenchen.de/item/2586-das-spiel-des-duke-schach-und-gin.html")[#underline[Duke Turnier]]], [], [], [], [], [], [], [], [],

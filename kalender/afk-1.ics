@@ -8,114 +8,82 @@ X-WR-TIMEZONE:Europe/Berlin
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:2026-12-18-ganztag-weihnachtsblitz-afk-1@sg-afk
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-SUMMARY:Weihnachtsblitz
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
-END:VEVENT
-BEGIN:VEVENT
-UID:2027-01-06-ganztag-dreikoenigsturnier-afk-1@sg-afk
-DTSTAMP:20270106T000000Z
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270107
+UID:2026-01-06-ganztag-dreikoenigsturnier-afk-1@sg-afk
+DTSTAMP:20260106T000000Z
+DTSTART;VALUE=DATE:20260106
+DTEND;VALUE=DATE:20260107
 SUMMARY:Dreikönigsturnier
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-13-20-duke-turnier-afk-1@sg-afk
-DTSTAMP:20270113T000000Z
-DTSTART:20270113T190000Z
-DTEND:20270113T220000Z
+UID:2026-01-13-20-duke-turnier-afk-1@sg-afk
+DTSTAMP:20260113T000000Z
+DTSTART:20260113T190000Z
+DTEND:20260113T220000Z
 SUMMARY:Duke Turnier
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-15-ganztag-neujahrsblitz-gymnasium-kirchheim-afk-1@sg-afk
-DTSTAMP:20270115T000000Z
-DTSTART;VALUE=DATE:20270115
-DTEND;VALUE=DATE:20270116
+UID:2026-01-15-ganztag-neujahrsblitz-gymnasium-kirchheim-afk-1@sg-afk
+DTSTAMP:20260115T000000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
 SUMMARY:Neujahrsblitz · Gymnasium Kirchheim
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-afk-1-hbayern-4-vs-fc-bayern-muenchen-4-afk-1@sg-afk
-DTSTAMP:20270129T000000Z
-DTSTART:20270129T183000Z
-DTEND:20270129T213000Z
-SUMMARY:AFK 1: HBayern 4 – vs. FC Bayern München 4
-LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen FC Bayern München 4\nhttps://sgaschheimfeldkir
- chenkirchheim.github.io/schachverein-website/afk-1.html
+UID:2026-01-29-19-afk-1-hbayern-4-afk-1@sg-afk
+DTSTAMP:20260129T000000Z
+DTSTART:20260129T183000Z
+DTEND:20260129T213000Z
+SUMMARY:AFK 1: HBayern 4
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-1-amuenchener-sc-3-bei-muenchener-sc-1836-3-afk-1@sg-
- afk
-DTSTAMP:20270219T000000Z
-DTSTART:20270219T183000Z
-DTEND:20270219T213000Z
-SUMMARY:AFK 1: AMünchener SC 3 – bei Münchener SC 1836 3
-LOCATION:Alten- und Service-Zentrum Harlaching\, Rotbuchenstraße 32\, 8154
- 7 München\, Am Spielort bei ´´ASZ Harlaching´´ klingeln und die Haust
- ür öffnet sich automatisch. Im Eingangsbereich den Schalter rechts druck
- en und die Tür zum ASZ öffnet sich. Man braucht (und soll) keine Tür mi
- t der Klinke öffnen.
-DESCRIPTION:Auswärts bei Münchener SC 1836 3\nhttps://sgaschheimfeldkirch
- enkirchheim.github.io/schachverein-website/afk-1.html
+UID:2026-02-19-19-afk-1-amuenchener-sc-3-afk-1@sg-afk
+DTSTAMP:20260219T000000Z
+DTSTART:20260219T183000Z
+DTEND:20260219T213000Z
+SUMMARY:AFK 1: AMünchener SC 3
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-1-hdeisenhofen-1-vs-sf-deisenhofen-1-afk-1@sg-afk
-DTSTAMP:20270312T000000Z
-DTSTART:20270312T183000Z
-DTEND:20270312T213000Z
-SUMMARY:AFK 1: HDeisenhofen 1 – vs. SF Deisenhofen 1
-LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen SF Deisenhofen 1\nhttps://sgaschheimfeldkirchen
- kirchheim.github.io/schachverein-website/afk-1.html
+UID:2026-03-12-19-afk-1-hdeisenhofen-1-afk-1@sg-afk
+DTSTAMP:20260312T000000Z
+DTSTART:20260312T183000Z
+DTEND:20260312T213000Z
+SUMMARY:AFK 1: HDeisenhofen 1
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-06-19-afk-1-aschwabing-1-bei-sg-schwabing-muenchen-nord-1-afk-1
- @sg-afk
-DTSTAMP:20270406T000000Z
-DTSTART:20270406T173000Z
-DTEND:20270406T203000Z
-SUMMARY:AFK 1: ASchwabing 1 – bei SG Schwabing München Nord 1
-LOCATION:ASZ Milbertshofen\, Schleißheimerstr. 378\, 80809 München\, barr
- ierefrei
-DESCRIPTION:Auswärts bei SG Schwabing München Nord 1\nhttps://sgaschheimf
- eldkirchenkirchheim.github.io/schachverein-website/afk-1.html
+UID:2026-04-06-19-afk-1-aschwabing-1-afk-1@sg-afk
+DTSTAMP:20260406T000000Z
+DTSTART:20260406T173000Z
+DTEND:20260406T203000Z
+SUMMARY:AFK 1: ASchwabing 1
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-afk-1-hsu-muenchen-1-vs-schach-union-muenchen-1-afk-1@sg-
- afk
-DTSTAMP:20270430T000000Z
-DTSTART:20270430T173000Z
-DTEND:20270430T203000Z
-SUMMARY:AFK 1: HSU München 1 – vs. Schach-Union München 1
-LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen Schach-Union München 1\nhttps://sgaschheimfeld
- kirchenkirchheim.github.io/schachverein-website/afk-1.html
+UID:2026-04-30-19-afk-1-hsu-muenchen-1-afk-1@sg-afk
+DTSTAMP:20260430T000000Z
+DTSTART:20260430T173000Z
+DTEND:20260430T203000Z
+SUMMARY:AFK 1: HSU München 1
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-11-19-18-mathenacht-afk-1@sg-afk
-DTSTAMP:20271119T000000Z
-DTSTART:20271119T170000Z
-DTEND:20271119T200000Z
+UID:2026-11-19-18-mathenacht-afk-1@sg-afk
+DTSTAMP:20261119T000000Z
+DTSTART:20261119T170000Z
+DTEND:20261119T200000Z
 SUMMARY:Mathenacht
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
