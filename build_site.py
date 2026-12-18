@@ -1749,6 +1749,12 @@ def _blitz_jahr(code):
     return int(m.group(1)) if m else None
 
 
+def _bw_name(s):
+    """Name; Nicht-Mitglieder (Gäste) mit grauem Zusatz – verschwindet, sobald sie in der DSB-Liste stehen."""
+    n = htmllib.escape(s["name"])
+    return n + (' <small class="bw-gast">(noch kein Vereinsmitglied)</small>' if s.get("gast") else "")
+
+
 def build_blitzjahreswertung():
     """Aktuelles Jahr -> blitzjahreswertung.html, abgeschlossene Jahre (archiv/<Jahr>/, angelegt vom
     Jahresabschluss im Programm BlitzJahresWertung) -> blitzjahreswertung-<Jahr>.html, mit Jahresleiste."""
@@ -1839,7 +1845,7 @@ def _bw_gesamt_html(d):
             + ('<th title="höchstmögliche Endpunktzahl">Max.</th>' if mit_max else "") + "</tr>")
     zeilen = []
     for s in w["spieler"]:
-        zellen = [_bw_platz(s["rang"]), f'<td class="bw-name">{htmllib.escape(s["name"])}</td>']
+        zellen = [_bw_platz(s["rang"]), f'<td class="bw-name">{_bw_name(s)}</td>']
         for i, p in enumerate(s["einzel"]):
             if not turniere[i]["gespielt"]:
                 zellen.append('<td class="bw-offen"></td>')
@@ -1870,7 +1876,7 @@ def _bw_gesamt_html(d):
 
 
 def _bw_turnier_html(t):
-    zeilen = "".join(f'<tr>{_bw_platz(s["platz"])}<td class="bw-name">{htmllib.escape(s["name"])}</td>'
+    zeilen = "".join(f'<tr>{_bw_platz(s["platz"])}<td class="bw-name">{_bw_name(s)}</td>'
                      f'<td>{"<span class=bw-punkte>" + str(s["punkte"]) + "</span>" if s["punkte"] else s["punkte"]}</td></tr>'
                      for s in t["rangliste"])
     link = (f'<p class="bw-legende"><a href="{htmllib.escape(t["url"])}" target="_blank" rel="noopener">'

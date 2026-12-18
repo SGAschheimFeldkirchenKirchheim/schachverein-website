@@ -1134,3 +1134,6 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
 @media (max-width: 1100px) { .lv-leiste { display: flex; } }
 @media (max-width: 700px) { .lv-tab .lv-neben { display: none; } .lv-tab td, .lv-tab th { padding: .5rem .45rem; } }
 @media (max-width: 1380px) and (min-width: 1101px) { .nav-live:not(.ruhig) .nav-live-name { display: none; } }
+
+/* Blitzjahreswertung: Spieler ohne Vereinsmitgliedschaft */
+.bw-gast { color: var(--muted); font-weight: 400; font-size: .78em; white-space: nowrap; }
