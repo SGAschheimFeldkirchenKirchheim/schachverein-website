@@ -518,6 +518,13 @@ def parse_typst_table(typst_content):
 DATE_RE = re.compile(r'^\s*(\d{1,2})\.(\d{1,2})\.')
 
 
+def _sicher_datum(j, m, t):
+    try:
+        return datetime.date(j, m, t)
+    except ValueError:            # 29.02. in einem Nicht-Schaltjahr
+        return datetime.date(j, m, 28)
+
+
 def assign_dates(rows, today=TODAY):
     """
     Setzt für jede Zeile mit Datum ('02.10. Fr, 18:00 Uhr') ein echtes date-Objekt.
@@ -525,12 +532,12 @@ def assign_dates(rows, today=TODAY):
     beginnt ein neues Jahr. Die Saison startet im Herbst (ab Juli = laufendes Jahr).
     """
     year = today.year if today.month >= 7 else today.year - 1
-    prev_month = None
+    prev_month, jahr_fest = None, False
     for r in rows:
         if r['kind'] == 'month':                  # "November 2027": Jahr steht dabei (Termine über ein Jahr hinaus)
             jm = re.search(r'\b(20\d\d)\b', r.get('text', ''))
             if jm:
-                year, prev_month = int(jm.group(1)), None
+                year, prev_month, jahr_fest = int(jm.group(1)), None, True
             continue
         if r['kind'] != 'row':
             continue
@@ -540,6 +547,11 @@ def assign_dates(rows, today=TODAY):
         if not dm:
             continue
         day, month = int(dm.group(1)), int(dm.group(2))
+        if prev_month is None and not jahr_fest:
+            # erstes Datum: das Jahr nehmen, in dem es am nächsten an heute liegt (sonst wird z. B. am 19.12.,
+            # wenn der letzte Dezember-Termin vorbei ist, "06.01." fälschlich zum 06.01. des laufenden Jahres)
+            year = min((today.year - 1, today.year, today.year + 1),
+                       key=lambda j: abs((_sicher_datum(j, month, day) - today).days))
         if prev_month is not None and month < prev_month:
             year += 1
         prev_month = month
