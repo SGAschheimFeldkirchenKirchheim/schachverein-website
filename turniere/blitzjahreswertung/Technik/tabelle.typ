@@ -20,9 +20,12 @@
   #pad(y: 4pt)[#titel]
 ]
 
-#let _turnier-titel(t) = {
+// Spaltenkopf: darf vor "blitz" umbrechen ("Weihnachts-" / "blitz"), sonst ragen lange Namen in die Nachbarspalte
+#let _kopf-name(name) = name.replace(regex("(?i)(.)(blitz)$"), m => m.captures.at(0) + "\u{00AD}" + m.captures.at(1))
+#let _turnier-titel(t, kopf: false) = {
   let url = t.at("url", default: none)
-  if url != none and url != "" { link(url)[#t.name] } else { t.name }
+  let n = if kopf { _kopf-name(t.name) } else { t.name }
+  if url != none and url != "" { link(url)[#n] } else { n }
 }
 
 #let _punkt-zelle(p, gewertet) = {
@@ -58,11 +61,11 @@
   let spalten = (auto, auto)
   for t in turniere-liste {
     if ist-gespielt(t) {
-      headers.push(_kopfzelle[*#_turnier-titel(t)*])
+      headers.push(_kopfzelle[#set text(size: 0.9em); *#_turnier-titel(t, kopf: true)*])
     } else {
       headers.push(_kopfzelle(fill: farben.offen)[
         #set text(fill: farben.grau, size: 0.85em)
-        *#t.name* \ #text(size: 0.85em)[ausstehend]
+        *#_kopf-name(t.name)* \ #text(size: 0.85em)[ausstehend]
       ])
     }
     spalten.push(1fr)
