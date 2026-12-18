@@ -2031,14 +2031,15 @@
     function titel(t) { for (var i = 0; i < T.spalten.length; i++) if (t[T.spalten[i]]) return t[T.spalten[i]]; return ""; }
     function spaltenVon(t) { return T.spalten.filter(function (s) { return t[s]; }); }
     function linkVon(t) { var l = t.links || {}; for (var k in l) if (l[k]) return l[k]; return ""; }
+    function dmy(k) { return k ? ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date(k + "T12:00:00").getDay()] + ", " + k.slice(8, 10) + "." + k.slice(5, 7) + "." + k.slice(0, 4) : ""; }
     function iso(t) { var s = t.datum_sort || ""; return s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8); }
     function isoBis(t) { var s = t.bis || ""; return s ? s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8) : ""; }
     var w = E || {};
     var formular =
       '<div class="kt-karte tm-form"><h3 style="margin-top:0">' + (E ? "Termin bearbeiten" : "Neuer Termin") + "</h3>" +
       '<div class="tm-raster">' +
-      '<label>Datum<input class="nl-feld" type="date" data-tf="datum" value="' + esc(E ? iso(E) : "") + '"></label>' +
-      '<label>bis (mehrtägig)<input class="nl-feld" type="date" data-tf="bis" value="' + esc(E ? isoBis(E) : "") + '"></label>' +
+      '<label>Datum<input class="nl-feld tm-kal-feld" data-tf="datum" data-kal readonly placeholder="Datum wählen" data-iso="' + esc(E ? iso(E) : "") + '" value="' + esc(dmy(E ? iso(E) : "")) + '"></label>' +
+      '<label>bis (mehrtägig)<input class="nl-feld tm-kal-feld" data-tf="bis" data-kal readonly placeholder="optional" data-iso="' + esc(E ? isoBis(E) : "") + '" value="' + esc(dmy(E ? isoBis(E) : "")) + '"></label>' +
       '<label>Uhrzeit<input class="nl-feld" type="time" data-tf="uhrzeit" value="' + esc(w.uhrzeit || "") + '"></label>' +
       '<label class="tm-breit">Titel<input class="nl-feld" data-tf="titel" maxlength="80" value="' + esc(E ? titel(E) : "") + '" placeholder="z. B. Vereinsabend, Weihnachtsblitz"></label>' +
       '<label class="tm-breit">Link (optional)<input class="nl-feld" data-tf="link" value="' + esc(E ? linkVon(E) : "") + '" placeholder="https://… (Ausschreibung, chess-results …)"></label>' +
@@ -2049,7 +2050,7 @@
       }).join("") + "</div>" +
       (E ? "" : '<div class="tm-serie"><label>Wiederholen <select class="nl-feld" data-tf="serie"><option value="">nein</option><option value="woche">jede Woche</option>' +
         '<option value="2wochen">alle 2 Wochen</option><option value="monat">jeden Monat (gleicher Wochentag, z. B. 2. Freitag)</option></select></label>' +
-        '<label>bis <input class="nl-feld" type="date" data-tf="serie_bis"></label></div>') +
+        '<label>bis <input class="nl-feld tm-kal-feld" data-tf="serie_bis" data-kal readonly placeholder="Enddatum" data-iso="' + esc("") + '" value="' + esc(dmy("")) + '"></label></div>') +
       (E && E.status ? '<label class="tm-zurueck"><input type="checkbox" data-tf="normal"> wieder als normalen Termin zeigen (statt „' + esc(E.status) + "“)</label>" : "") +
       '<div class="kt-zeile"><button type="button" class="kt-btn gruen" data-tm="speichern">' + (E ? "Änderung speichern" : "Termin anlegen") + "</button>" +
       (E ? '<button type="button" class="kt-btn leise" data-tm="abbrechen">Abbrechen</button>' : "") + "</div>" +
@@ -2090,7 +2091,74 @@
       if (knopf) knopf.disabled = true;
       api("m_termin", daten).then(function (r) { if (knopf) knopf.disabled = false; if (r.ok) T.edit = null; fertig(r); });
     }
-    function wert(n) { var x = teil.querySelector('[data-tf="' + n + '"]'); return x ? (x.type === "checkbox" ? x.checked : x.value.trim()) : ""; }
+    function wert(n) { var x = teil.querySelector('[data-tf="' + n + '"]'); return x ? (x.type === "checkbox" ? x.checked : x.hasAttribute("data-kal") ? x.getAttribute("data-iso") || "" : x.value.trim()) : ""; }
+    // ---- eigener Kalender: groß, deutsch, zeigt vorhandene Termine (damit nichts doppelt belegt wird)
+    var BELEGT = {};                       // "YYYY-MM-DD" -> ["Vereinsabend (Verein)", …]
+    T.termine.forEach(function (t) {
+      var von = iso(t), bis = t.bis ? isoBis(t) : von, d = new Date(von + "T12:00:00"), ende = new Date(bis + "T12:00:00"), n = 0;
+      while (d <= ende && n++ < 40) {
+        var k = d.toISOString().slice(0, 10);
+        (BELEGT[k] = BELEGT[k] || []).push(titel(t) + " (" + spaltenVon(t).join(", ") + ")" + (t.status ? " – " + t.status : "") + (t.uhrzeit ? " · " + t.uhrzeit : ""));
+        d.setDate(d.getDate() + 1);
+      }
+    });
+    var POP = null;
+    function kalZu() { if (POP) { POP.remove(); POP = null; document.removeEventListener("mousedown", kalAussen, true); } }
+    function kalAussen(e) { if (POP && !POP.contains(e.target) && !e.target.hasAttribute("data-kal")) kalZu(); }
+    function belegtHinweis(feld) {
+      var h = feld.parentNode.querySelector(".tm-belegt"), k = feld.getAttribute("data-iso");
+      if (!h) { h = document.createElement("span"); h.className = "tm-belegt"; feld.parentNode.appendChild(h); }
+      var b = k && feld.getAttribute("data-tf") === "datum" ? (BELEGT[k] || []).filter(function (x) { return !E || x.indexOf(titel(E)) !== 0; }) : [];
+      h.innerHTML = b.length ? "An dem Tag steht schon: " + b.map(esc).join("; ") : "";
+    }
+    function kalAuf(feld) {
+      kalZu();
+      var jz = new Date(), heute = jz.getFullYear() + "-" + ("0" + (jz.getMonth() + 1)).slice(-2) + "-" + ("0" + jz.getDate()).slice(-2);
+      var gew = feld.getAttribute("data-iso");
+      var start = gew || (feld.getAttribute("data-tf") !== "datum" && wert("datum")) || heute;
+      var J = +start.slice(0, 4), M = +start.slice(5, 7) - 1;
+      POP = document.createElement("div"); POP.className = "tm-kal";
+      function malen() {
+        var erster = new Date(J, M, 1), off = (erster.getDay() + 6) % 7, tage = new Date(J, M + 1, 0).getDate();
+        var z = '<div class="tm-kal-kopf"><button type="button" data-k="-1" aria-label="Monat zurück">‹</button><b>' + MON[M] + " " + J +
+          '</b><button type="button" data-k="1" aria-label="Monat vor">›</button></div><div class="tm-kal-raster">' +
+          ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(function (w) { return '<span class="tm-kal-wt">' + w + "</span>"; }).join("");
+        for (var i = 0; i < off; i++) z += "<span></span>";
+        for (var t = 1; t <= tage; t++) {
+          var k = J + "-" + ("0" + (M + 1)).slice(-2) + "-" + ("0" + t).slice(-2), b = BELEGT[k];
+          z += '<button type="button" data-tag="' + k + '" class="' + (k === gew ? "gew " : "") + (k === heute ? "heute " : "") + (b ? "belegt" : "") + '"' +
+            (b ? ' title="' + esc(b.join("\n")) + '"' : "") + ">" + t + (b ? '<i></i>' : "") + "</button>";
+        }
+        z += '</div><div class="tm-kal-fuss"><span class="kt-grau"><i class="tm-kal-punkt"></i> schon belegt (antippen zeigt was)</span>' +
+          '<span><button type="button" data-k="heute">Heute</button>' + (feld.getAttribute("data-tf") !== "datum" ? '<button type="button" data-k="leer">Leeren</button>' : "") + "</span></div>" +
+          '<div class="tm-kal-info"></div>';
+        POP.innerHTML = z;
+      }
+      malen();
+      POP.addEventListener("click", function (e) {
+        e.preventDefault();                                  // liegt im <label>: sonst öffnet der Klick den Kalender neu
+        var b = e.target.closest("button"); if (!b) return;
+        var k = b.getAttribute("data-k"), tag = b.getAttribute("data-tag");
+        if (k === "-1" || k === "1") { M += +k; if (M < 0) { M = 11; J--; } if (M > 11) { M = 0; J++; } malen(); return; }
+        if (k === "heute") tag = heute;
+        if (k === "leer") tag = "";
+        if (tag != null) {
+          feld.setAttribute("data-iso", tag); feld.value = dmy(tag); belegtHinweis(feld); kalZu();
+        }
+      });
+      POP.addEventListener("mouseover", function (e) {
+        var b = e.target.closest("[data-tag]"), info = POP.querySelector(".tm-kal-info");
+        if (info) info.textContent = b && BELEGT[b.getAttribute("data-tag")] ? dmy(b.getAttribute("data-tag")) + ": " + BELEGT[b.getAttribute("data-tag")].join("; ") : "";
+      });
+      feld.parentNode.style.position = "relative";
+      feld.parentNode.appendChild(POP);
+      setTimeout(function () { document.addEventListener("mousedown", kalAussen, true); }, 0);
+    }
+    [].forEach.call(teil.querySelectorAll("[data-kal]"), function (f) {
+      f.addEventListener("click", function () { kalAuf(f); });
+      f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kalAuf(f); } if (e.key === "Escape") kalZu(); });
+      belegtHinweis(f);
+    });
     function finde(el) { var id = el.closest("[data-tid]").getAttribute("data-tid"); return T.termine.filter(function (t) { return t.id === id; })[0]; }
     function datumAusText(s) {          // "19.2.2027" / "19.02." / "2027-02-19" -> "2027-02-19"
       s = (s || "").trim(); var m;
@@ -2247,7 +2315,7 @@
     return b.length >= 2 && b.every(function (x) { return a.indexOf(x) >= 0; });
   }
   function seiteLive(box, konto) {
-    var D = null, REITER = "runde", ALT = {}, LETZTE = 0, TIMER = null, TITEL = document.title, FEHLER = 0;
+    var D = null, REITER = "runde", ALT = {}, LETZTE = 0, TIMER = null, TITEL = document.title, FEHLER = 0, NACH = 0;
     var ICH = konto && konto.ich ? konto.ich.name : "";
     box.innerHTML = '<p class="kt-klein links">Lädt den aktuellen Stand …</p>';
     function spalten(t) {          // leere Spalten weg
@@ -2311,10 +2379,15 @@
         meinBrett(D.paarungen) +
         '<div class="kt-reiter lv-reiter">' +
         '<button type="button" data-lv="runde"' + (REITER === "runde" ? ' class="an"' : "") + ">Paarungen R" + (D.runde || "–") + "</button>" +
-        '<button type="button" data-lv="tabelle"' + (REITER === "tabelle" ? ' class="an"' : "") + ">" + (D.start ? "Teilnehmer" : "Tabelle" + (D.gewertet ? " nach R" + D.gewertet : "")) + "</button>" +
+        '<button type="button" data-lv="tabelle"' + (REITER === "tabelle" ? ' class="an"' : "") + ">" + (D.start ? "Teilnehmer" : "Tabelle" + (D.gewertet === 1 ? " nach R1" : "")) + "</button>" +
         (runden.length > 1 ? '<button type="button" data-lv="frueher"' + (REITER === "frueher" ? ' class="an"' : "") + ">Frühere Runden</button>" : "") + "</div>" +
         '<div data-lv-teil="runde"' + (REITER === "runde" ? "" : " hidden") + ">" + tabelle(D.paarungen, true) + "</div>" +
-        '<div data-lv-teil="tabelle"' + (REITER === "tabelle" ? "" : " hidden") + ">" + tabelle(D.tabelle, true) + "</div>" +
+        '<div data-lv-teil="tabelle"' + (REITER === "tabelle" ? "" : " hidden") + ">" +
+        (D.gewertet > 1 ? '<div class="lv-runden"><span class="kt-grau" style="align-self:center">Stand nach</span>' +
+          runden.filter(function (r) { return r <= D.gewertet; }).map(function (r) {
+            return '<button type="button" class="kt-mini' + ((NACH || D.gewertet) === r ? " an" : "") + '" data-lv-nach="' + r + '">R' + r + "</button>";
+          }).join("") + "</div>" : "") +
+        '<div data-lv-tab>' + (NACH && NACH < D.gewertet ? '<p class="kt-klein links">Lädt …</p>' : tabelle(D.tabelle, true)) + "</div></div>" +
         '<div data-lv-teil="frueher"' + (REITER === "frueher" ? "" : " hidden") + '><div class="lv-runden">' +
         runden.filter(function (r) { return r !== D.runde; }).map(function (r) { return '<button type="button" class="kt-mini" data-lv-rd="' + r + '">R' + r + "</button>"; }).join("") +
         '</div><div data-lv-alt><p class="kt-klein links">Runde wählen.</p></div></div>' +
@@ -2324,6 +2397,14 @@
       [].forEach.call(box.querySelectorAll("[data-lv]"), function (b) {
         b.addEventListener("click", function () { REITER = b.getAttribute("data-lv"); zeichnen(); });
       });
+      [].forEach.call(box.querySelectorAll("[data-lv-nach]"), function (b) {
+        b.addEventListener("click", function () {
+          var n = +b.getAttribute("data-lv-nach");
+          NACH = n >= D.gewertet ? 0 : n;
+          zeichnen();
+        });
+      });
+      if (NACH && NACH < D.gewertet && REITER === "tabelle") standNach(NACH);
       [].forEach.call(box.querySelectorAll("[data-lv-rd]"), function (b) {
         b.addEventListener("click", function () {
           var rd = +b.getAttribute("data-lv-rd"), ziel = box.querySelector("[data-lv-alt]");
@@ -2332,6 +2413,47 @@
           ziel.innerHTML = '<p class="kt-klein links">Lädt Runde ' + rd + " …</p>";
           api("live", { rd: rd }).then(function (x) { if (x.ok) { ALT[rd] = x.paarungen; ziel.innerHTML = "<h3>Runde " + rd + "</h3>" + tabelle(x.paarungen, true); } else ziel.innerHTML = '<p class="kt-warn">' + esc(x.fehler || "Fehler") + "</p>"; });
         });
+      });
+    }
+    // Tabelle nach Runde n: chess-results liefert nur den aktuellen Stand -> aus den Paarungen R1..n selbst rechnen
+    function rundeHolen(rd) {
+      if (ALT[rd]) return Promise.resolve(ALT[rd]);
+      return api("live", { rd: rd }).then(function (x) { if (x.ok && x.paarungen) ALT[rd] = x.paarungen; return x.ok ? x.paarungen : null; });
+    }
+    function wert(t) { t = String(t || "").trim(); return t === "½" ? 0.5 : t === "+" ? 1 : t === "-" ? 0 : parseFloat(t.replace(",", ".").replace("½", ".5")) || 0; }
+    function standNach(n) {
+      var ziel = box.querySelector("[data-lv-tab]");
+      var rd = []; for (var i = 1; i <= n; i++) rd.push(i);
+      Promise.all(rd.map(rundeHolen)).then(function (alle) {
+        if (NACH !== n) return;                                  // inzwischen andere Runde gewählt
+        var P = {};
+        function sp(name) { if (!(name in P)) P[name] = 0; }
+        alle.forEach(function (p) {
+          if (!p) return;
+          var nm = idx(p.kopf, /^(name|teilnehmer|spieler|weiß|weiss|schwarz|white|black)/i), e = idx(p.kopf, /ergebnis|result|erg/i)[0];
+          if (nm.length < 2 || e == null) return;
+          p.zeilen.forEach(function (z) {
+            var w = (z[nm[0]] || "").trim(), b = (z[nm[1]] || "").trim(), r = (z[e] || "").trim();
+            if (!w) return;
+            sp(w);
+            var frei = !b || /spielfrei|bye|nicht ausgelost|not paired/i.test(b);
+            var m = r.match(/^([0-9½+-]|[01][.,]5)\s*[-:]\s*([0-9½+-]|[01][.,]5)$/);
+            if (frei) { P[w] += wert(m ? m[1] : r); return; }
+            sp(b);
+            if (!m) return;                                     // noch nicht gespielt
+            var teile = [m[1], m[2]];
+            P[w] += wert(teile[0]); P[b] += wert(teile[1]);
+          });
+        });
+        var liste = Object.keys(P).map(function (n2) { return { n: n2, p: P[n2] }; })
+          .sort(function (a, b) { return b.p - a.p || a.n.localeCompare(b.n); });
+        function zahl(x) { return String(x).replace(".5", "½").replace(/^0½$/, "½"); }
+        var rang = 0;
+        var t = { kopf: ["Rg.", "Name", "Pkt."], zeilen: liste.map(function (x, i) {
+          if (!i || x.p !== liste[i - 1].p) rang = i + 1;          // punktgleich = gleicher Platz
+          return [String(rang), x.n, zahl(x.p)];
+        }) };
+        ziel.innerHTML = tabelle(t, true) + '<p class="kt-klein links">Stand nach Runde ' + n + " – aus den Paarungen berechnet. Punktgleiche stehen alphabetisch; die Feinwertung gibt es nur in der aktuellen Tabelle von chess-results.</p>";
       });
     }
     function hinweisNeueRunde(r) {

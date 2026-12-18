@@ -1135,5 +1135,28 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
 @media (max-width: 700px) { .lv-tab .lv-neben { display: none; } .lv-tab td, .lv-tab th { padding: .5rem .45rem; } }
 @media (max-width: 1380px) and (min-width: 1101px) { .nav-live:not(.ruhig) .nav-live-name { display: none; } }
 
+/* Verwaltung -> Termine: eigener Kalender */
+.tm-kal-feld { cursor: pointer; }
+.tm-belegt { font-size: .82rem; color: #e0a03c; min-height: 0; }
+.tm-belegt:empty { display: none; }
+.tm-kal { position: absolute; top: 100%; left: 0; z-index: 50; margin-top: .35rem; width: 21rem; max-width: 92vw; padding: .9rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.4); color: var(--text); }
+.tm-kal-kopf { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+.tm-kal-kopf b { font-size: 1.05rem; color: var(--head); }
+.tm-kal-kopf button, .tm-kal-fuss button { font: inherit; background: none; border: 0; color: var(--link-c); cursor: pointer; padding: .3rem .6rem; border-radius: 8px; }
+.tm-kal-kopf button { font-size: 1.4rem; line-height: 1; }
+.tm-kal-kopf button:hover, .tm-kal-fuss button:hover { background: var(--soft); }
+.tm-kal-raster { display: grid; grid-template-columns: repeat(7, 1fr); gap: .2rem; text-align: center; }
+.tm-kal-wt { font-size: .75rem; color: var(--muted); padding: .2rem 0; }
+.tm-kal-raster button { position: relative; font: inherit; font-size: .95rem; height: 2.5rem; border: 0; border-radius: 9px; background: none; color: var(--text); cursor: pointer; }
+.tm-kal-raster button:hover { background: var(--soft); }
+.tm-kal-raster button.heute { box-shadow: inset 0 0 0 1.5px var(--link-c); }
+.tm-kal-raster button.gew { background: var(--link-c); color: #fff; font-weight: 700; }
+.tm-kal-raster button.belegt { font-weight: 600; }
+.tm-kal-raster button i, .tm-kal-punkt { position: absolute; left: 50%; bottom: .3rem; width: .38rem; height: .38rem; margin-left: -.19rem; border-radius: 50%; background: #e0a03c; }
+.tm-kal-punkt { position: static; display: inline-block; margin: 0 .2rem 0 0; vertical-align: .05em; }
+.tm-kal-fuss { display: flex; justify-content: space-between; align-items: center; margin-top: .5rem; font-size: .8rem; gap: .5rem; }
+.tm-kal-info { font-size: .82rem; color: #e0a03c; margin-top: .4rem; min-height: 1.1em; }
+
 /* Blitzjahreswertung: Spieler ohne Vereinsmitgliedschaft */
 .bw-gast { color: var(--muted); font-weight: 400; font-size: .78em; white-space: nowrap; }
