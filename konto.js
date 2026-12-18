@@ -2263,10 +2263,10 @@
       t.zeilen.forEach(function (z) { if (LIVE_FARBE_VEREIN.test(z[v] || "")) EIGENE[z[n]] = 1; });
     }
     function tabelle(t, mitIch) {
-      if (!t) return '<p class="kt-klein links">Noch nichts da.</p>';
+      if (!t) return '<p class="kt-klein links">Noch nichts da – sobald die Runde bei chess-results ausgelost ist, erscheint sie hier von selbst.</p>';
       var nutz = spalten(t), namen = idx(t.kopf, /^(name|teilnehmer|spieler|weiß|weiss|schwarz|white|black)/i);
       var paarung = t.kopf.some(function (k) { return /ergebnis|result/i.test(k); });
-      var neben = t.kopf.map(function (k) { return /^(nr|snr|elo|dwz|land|wtg\d*|typ|gr|fed|rtg|ratg)\.?$/i.test(k.trim()) || (paarung && /^(pkt|pts)\.?$/i.test(k.trim())); });
+      var neben = t.kopf.map(function (k) { return /^(nr|snr|elo|dwz|land|wtg\d*|typ|gr|fed|rtg|ratg|fideid|fide-id)\.?$/i.test(k.trim()) || (paarung && /^(pkt|pts)\.?$/i.test(k.trim())); });
       var kopf = t.kopf.map(function (k, i) { return nutz[i] ? "<th" + (neben[i] ? ' class="lv-neben"' : "") + ">" + esc(k) + "</th>" : ""; }).join("");
       var body = t.zeilen.map(function (z) {
         var mein = mitIch && ICH && namen.some(function (i) { return liveGleich(z[i], ICH); });
@@ -2311,7 +2311,7 @@
         meinBrett(D.paarungen) +
         '<div class="kt-reiter lv-reiter">' +
         '<button type="button" data-lv="runde"' + (REITER === "runde" ? ' class="an"' : "") + ">Paarungen R" + (D.runde || "–") + "</button>" +
-        '<button type="button" data-lv="tabelle"' + (REITER === "tabelle" ? ' class="an"' : "") + ">Tabelle" + (D.gewertet ? " nach R" + D.gewertet : "") + "</button>" +
+        '<button type="button" data-lv="tabelle"' + (REITER === "tabelle" ? ' class="an"' : "") + ">" + (D.start ? "Teilnehmer" : "Tabelle" + (D.gewertet ? " nach R" + D.gewertet : "")) + "</button>" +
         (runden.length > 1 ? '<button type="button" data-lv="frueher"' + (REITER === "frueher" ? ' class="an"' : "") + ">Frühere Runden</button>" : "") + "</div>" +
         '<div data-lv-teil="runde"' + (REITER === "runde" ? "" : " hidden") + ">" + tabelle(D.paarungen, true) + "</div>" +
         '<div data-lv-teil="tabelle"' + (REITER === "tabelle" ? "" : " hidden") + ">" + tabelle(D.tabelle, true) + "</div>" +
