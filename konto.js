@@ -129,6 +129,7 @@
       ((a.listen && a.listen.length) || a.ich.darf.listen ? '<a href="' + PFAD + 'listen.html">Listen' + (a.listen && a.listen.length ? ' <span class="kt-zahl innen leise">' + a.listen.length + "</span>" : "") + "</a>" : "") +
       ((a.umfragen && a.umfragen.length) || a.ich.darf.terminfinder ? '<a href="' + PFAD + 'umfrage.html">Umfragen' + (a.umfragen && a.umfragen.length ? ' <span class="kt-zahl innen leise">' + a.umfragen.length + "</span>" : "") + "</a>" : "") +
       '<div class="kt-menue-trenner"></div>' +
+      (a.ich.darf.vorstand ? '<a href="' + PFAD + 'vorstand.html">Vorstands-Ordner</a>' : "") +
       (a.ich.darf.verwaltung || a.ich.darf.turniere || a.ich.darf.listen || a.ich.darf.terminfinder || a.ich.darf.termine ? '<a href="' + PFAD + "verwaltung.html" +
         (!a.ich.darf.verwaltung ? (a.ich.darf.termine ? "#termine" : a.ich.darf.turniere ? "#turniere" : a.ich.darf.listen ? "#listen" : "#terminfinder") : "") + '">' +
         "Verwaltung" + (a.offen ? ' <span class="kt-zahl innen">' + a.offen + "</span>" : "") + "</a>" : "") +
@@ -497,7 +498,7 @@
     var d = Math.round(t / 86400);
     return d === 1 ? "gestern" : d < 14 ? "vor " + d + " Tagen" : d < 60 ? "vor " + Math.round(d / 7) + " Wochen" : "vor " + Math.round(d / 30) + " Monaten";
   }
-  var RECHT_NAME = { terminfinder: "umfragen" };   // Anzeige-Name eines Rechts (intern bleibt der Schlüssel)
+  var RECHT_NAME = { terminfinder: "umfragen", vorstand: "vorstands-ordner" };   // Anzeige-Name eines Rechts (intern bleibt der Schlüssel)
   function seiteVerwaltung(box) {
     if (!token()) return bitteAnmelden(box, "Die Verwaltung ist nur für Admins.");
     var reiter = (location.hash || "#start").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
@@ -2212,35 +2213,121 @@
     var zahl = NL_THEMEN.map(function (t) { return t[1] + ": " + (M.themen[t[0]] || 0); }).join(" · ");
     teil.innerHTML =
       '<div class="kt-karte"><h3 style="margin-top:0">Stand</h3>' +
-      "<p>" + (M.eingerichtet ? '<span class="ls-status sichtbar">Versand eingerichtet</span>' : '<span class="ls-status beendet">Versand noch nicht eingerichtet</span>') + "</p>" +
       "<p><b>" + M.abonnenten + "</b> bestätigte Abonnenten" + (M.unbestaetigt ? ", " + M.unbestaetigt + " noch nicht bestätigt" : "") + " · <b>" + M.warteschlange + "</b> Neuigkeiten warten</p>" +
       '<p class="kt-klein links">' + esc(zahl) + "</p>" +
       (st ? '<p class="kt-klein links">Letzter Lauf: ' + zeitKurz(st.zeit) + (st.fehler ? ' – <span class="kt-warn">' + esc(st.fehler) + "</span>" : " – " + (st.mails || 0) + " Mails" + (st.rest != null ? ", heute noch " + st.rest + " möglich" : "")) + "</p>" : "") +
-      '<div class="kt-zeile"><button type="button" class="kt-btn leise" data-m="test">Testmail an mich</button><button type="button" class="kt-btn leise" data-m="jetzt">Jetzt verschicken</button></div></div>' +
-      '<div class="kt-karte"><h3 style="margin-top:0">Einrichtung (einmal)</h3>' +
-      '<p class="kt-klein links">Die Mails verschickt ein kleines Mail-Script im Vereinskonto (Ordner MailScript, Anleitung in LIESMICH.txt). Hier nur zwei Dinge eintragen:</p>' +
-      '<p><b>1. Schlüssel</b> – erzeugen und im Mail-Script als Skripteigenschaft <code>SCHLUESSEL</code> eintragen:</p>' +
-      '<div class="kt-zeile"><button type="button" class="kt-btn leise" data-m="schluessel">' + (M.eingerichtet ? "Neuen Schlüssel erzeugen" : "Schlüssel erzeugen") + '</button><input class="nl-feld" data-m="schl" readonly placeholder="(wird nur einmal angezeigt)" style="min-width:22rem"></div>' +
-      '<p style="margin-top:1rem"><b>2. Adresse des Mail-Scripts</b> (Web-App-URL, endet auf /exec):</p>' +
-      '<div class="kt-zeile"><input class="nl-feld" data-m="url" value="' + esc(M.url) + '" placeholder="https://script.google.com/macros/s/…/exec" style="min-width:26rem"><button type="button" class="kt-btn leise" data-m="urlspeichern">Speichern</button></div></div>';
+      '<div class="kt-zeile"><button type="button" class="kt-btn leise" data-m="test">Testmail an mich</button><button type="button" class="kt-btn leise" data-m="jetzt">Jetzt verschicken</button></div>' +
+      '<p class="kt-klein links">Absender: <b>' + esc(M.absender || "sgafk1952@gmail.com") + '</b> (Google erlaubt ca. 100 Empfänger pro Tag)</p></div>';
     function aktion(art, daten, knopf) {
       knopf.disabled = true;
       var d = { aktion: art };
       for (var k in daten) d[k] = daten[k];
       api("n_admin", d).then(function (r) {
         knopf.disabled = false;
-        if (r.ok && r.schluessel) { var f = teil.querySelector('[data-m="schl"]'); f.value = r.schluessel; f.select(); return meldung(teil.closest("#kt-seite") || teil, r.meldung, "gut"); }
         if (r.ok && art === "jetzt") r.meldung = r.mails ? r.mails + " Mails verschickt." : (r.info || "Nichts zu verschicken.");
         fertig(r);
       });
     }
     teil.querySelector('[data-m="test"]').addEventListener("click", function (ev) { aktion("test", {}, ev.target); });
     teil.querySelector('[data-m="jetzt"]').addEventListener("click", function (ev) { aktion("jetzt", {}, ev.target); });
-    teil.querySelector('[data-m="schluessel"]').addEventListener("click", function (ev) {
-      if (M.eingerichtet && !confirm("Neuen Schlüssel erzeugen? Danach musst du ihn auch im Mail-Script ändern, sonst gehen keine Mails mehr raus.")) return;
-      aktion("schluessel", {}, ev.target);
-    });
-    teil.querySelector('[data-m="urlspeichern"]').addEventListener("click", function (ev) { aktion("url", { url: teil.querySelector('[data-m="url"]').value }, ev.target); });
+  }
+
+  // ---------- Seite "vorstand.html": Vorstands-Ordner (Google Drive des Vereinskontos, Ordner.gs) ----------
+  var VO_MAX = 25 * 1024 * 1024;
+  function voDatum(ms) { var d = new Date(ms); return zweistellig(d.getDate()) + "." + zweistellig(d.getMonth() + 1) + "." + d.getFullYear(); }
+  function voGroesse(b) { return !b ? "" : b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + " KB" : (b / 1048576).toFixed(1).replace(".", ",") + " MB"; }
+  function voArt(d) {
+    var n = d.name.toLowerCase(), t = d.typ || "";
+    if (/pdf$/.test(t) || /\.pdf$/.test(n)) return "PDF";
+    if (/document|word/.test(t) || /\.(docx?|odt|rtf)$/.test(n)) return "DOC";
+    if (/spreadsheet|excel/.test(t) || /\.(xlsx?|ods|csv)$/.test(n)) return "XLS";
+    if (/presentation|powerpoint/.test(t) || /\.(pptx?|odp)$/.test(n)) return "PPT";
+    if (/^image\//.test(t)) return "BILD";
+    if (/zip|compressed/.test(t) || /\.(zip|7z|rar)$/.test(n)) return "ZIP";
+    return (n.match(/\.(\w{1,4})$/) || [0, "DATEI"])[1].toUpperCase();
+  }
+  function seiteVorstand(box, a) {
+    if (!a) { box.innerHTML = '<div class="kt-karte"><p>Bitte zuerst <a href="#" data-login>anmelden</a>.</p></div>'; box.querySelector("[data-login]").addEventListener("click", function (ev) { ev.preventDefault(); fenster("login"); }); return; }
+    if (!a.ich.darf.vorstand) { box.innerHTML = '<div class="kt-karte"><p>Der Vorstands-Ordner ist nur für Vorstandsmitglieder (Recht „vorstands-ordner“).</p></div>'; return; }
+    var aktuell = (location.hash || "").slice(1), stand = null;
+    function laden(id, still) {
+      if (!still) box.innerHTML = '<div class="kt-karte"><p class="kt-klein links">Lädt …</p></div>';
+      return schnell("vo:" + (id || ""), function () { return api("o_liste", { ordner: id || "" }); }, function (r) {
+        if (!r || !r.ok) return box.innerHTML = '<div class="kt-karte"><p class="kt-warn">' + esc((r && r.fehler) || "Nicht geladen") + "</p></div>";
+        stand = r; zeichnen(r);
+      });
+    }
+    function geh(id) { aktuell = id || ""; history.replaceState(null, "", location.pathname + (aktuell ? "#" + aktuell : "")); laden(aktuell); }
+    function zeichnen(r) {
+      var pfad = '<nav class="vo-pfad"><a href="#" data-geh="">Vorstands-Ordner</a>' + r.pfad.map(function (p) {
+        return ' <span>›</span> <a href="#" data-geh="' + esc(p.id) + '">' + esc(p.name) + "</a>"; }).join("") + "</nav>";
+      var zeilen = r.ordner.map(function (o) {
+        return '<li class="vo-zeile vo-ordner"><a href="#" data-geh="' + esc(o.id) + '"><span class="vo-icon">▸</span><span class="vo-name">' + esc(o.name) + "</span></a>" +
+          '<span class="vo-info">' + voDatum(o.zeit) + '</span><button type="button" class="vo-weg" data-weg="' + esc(o.id) + '" data-name="' + esc(o.name) + '" title="Ordner löschen">×</button></li>';
+      }).concat(r.dateien.map(function (d) {
+        return '<li class="vo-zeile"><a href="#" data-datei="' + esc(d.id) + '" title="' + esc(d.notiz) + '"><span class="vo-icon vo-art">' + esc(voArt(d)) + '</span><span class="vo-name">' + esc(d.name) + "</span></a>" +
+          '<span class="vo-info">' + (d.google ? "Google" : voGroesse(d.groesse)) + " · " + voDatum(d.zeit) + "</span>" +
+          '<button type="button" class="vo-weg" data-weg="' + esc(d.id) + '" data-name="' + esc(d.name) + '" title="Datei löschen">×</button></li>';
+      })).join("");
+      box.innerHTML = '<div class="kt-karte">' + pfad +
+        '<div class="kt-zeile vo-knoepfe"><label class="kt-btn">Dateien hochladen<input type="file" multiple hidden data-hoch></label>' +
+        '<button type="button" class="kt-btn leise" data-neu>Neuer Ordner</button>' +
+        '<a class="kt-btn leise" href="' + esc(r.drive) + '" target="_blank" rel="noopener">In Google Drive öffnen</a></div>' +
+        '<p class="kt-klein links vo-status" hidden></p>' +
+        (zeilen ? '<ul class="vo-liste">' + zeilen + "</ul>" : '<p class="kt-klein links">Dieser Ordner ist leer.</p>') +
+        "</div>" + '<p class="kt-klein links">Nur sichtbar für den Inhaber und Mitglieder mit dem Recht „vorstands-ordner“. Klick auf eine Datei: PDFs und Bilder öffnen sich, alles andere wird heruntergeladen. Gelöschtes liegt noch 30 Tage im Papierkorb von Google Drive.</p>';
+      box.querySelectorAll("[data-geh]").forEach(function (x) { x.addEventListener("click", function (ev) { ev.preventDefault(); geh(x.getAttribute("data-geh")); }); });
+      box.querySelectorAll("[data-datei]").forEach(function (x) { x.addEventListener("click", function (ev) { ev.preventDefault(); oeffnen(x); }); });
+      box.querySelectorAll("[data-weg]").forEach(function (x) { x.addEventListener("click", function () {
+        if (!confirm("„" + x.getAttribute("data-name") + "“ löschen?")) return;
+        x.disabled = true;
+        api("o_weg", { id: x.getAttribute("data-weg") }).then(fertig);
+      }); });
+      box.querySelector("[data-neu]").addEventListener("click", function () {
+        var n = prompt("Name des neuen Ordners:");
+        if (n && n.trim()) api("o_neu", { ordner: r.id, name: n.trim() }).then(fertig);
+      });
+      box.querySelector("[data-hoch]").addEventListener("change", function (ev) { hochladen(Array.prototype.slice.call(ev.target.files || []), r.id); });
+    }
+    function status(t) { var p = box.querySelector(".vo-status"); if (p) { p.hidden = !t; p.textContent = t || ""; } }
+    function fertig(r) {
+      laden(aktuell, true).then(function () { if (r) meldung(box, r.ok ? r.meldung : r.fehler, r.ok ? "gut" : "schlecht"); });
+    }
+    function hochladen(liste, ordner) {
+      var ok = 0, fehler = [];
+      function naechste(i) {
+        if (i >= liste.length) { fertig({ ok: !fehler.length, meldung: ok + (ok === 1 ? " Datei" : " Dateien") + " hochgeladen.", fehler: fehler.join(" · ") }); return; }
+        var f = liste[i];
+        if (f.size > VO_MAX) { fehler.push(f.name + ": zu groß (höchstens 25 MB)"); return naechste(i + 1); }
+        status("Lade hoch: " + f.name + " (" + (i + 1) + "/" + liste.length + ") …");
+        var rd = new FileReader();
+        rd.onload = function () {
+          var b64 = String(rd.result).split(",")[1] || "";
+          api("o_hoch", { ordner: ordner, name: f.name, typ: f.type || "application/octet-stream", daten: b64 }).then(function (r) {
+            if (r.ok) ok++; else fehler.push(f.name + ": " + r.fehler);
+            naechste(i + 1);
+          });
+        };
+        rd.onerror = function () { fehler.push(f.name + ": nicht lesbar"); naechste(i + 1); };
+        rd.readAsDataURL(f);
+      }
+      naechste(0);
+    }
+    function oeffnen(x) {
+      var fenster2 = null, name = x.querySelector(".vo-name").textContent;
+      status("Öffne „" + name + "“ …");
+      api("o_datei", { id: x.getAttribute("data-datei") }).then(function (r) {
+        status("");
+        if (!r.ok) return meldung(box, r.fehler, "schlecht");
+        var bin = atob(r.daten), arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        var url = URL.createObjectURL(new Blob([arr], { type: r.typ }));
+        if (/^(application\/pdf|image\/)/.test(r.typ)) fenster2 = window.open(url, "_blank");
+        if (!fenster2) { var l = document.createElement("a"); l.href = url; l.download = r.name; document.body.appendChild(l); l.click(); l.remove(); }
+        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      });
+    }
+    laden(aktuell);
   }
 
   // ---------- Seite "mail.html": Links aus den Benachrichtigungs-Mails (bestätigen / abbestellen) ----------
@@ -2545,6 +2632,7 @@
       if (art === "mitmachen") seiteMitmachen(seite);
       if (art === "mail") seiteMail(seite);
       if (art === "live") seiteLive(seite, a);
+      if (art === "vorstand") seiteVorstand(seite, a);
     }
     spielerseite(a);
     startseite(a);
