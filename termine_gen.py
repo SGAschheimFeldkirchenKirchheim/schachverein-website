@@ -23,6 +23,7 @@ ORT_TEXT = {True: "H", False: "A"}         # Runde + Heim/auswärts stehen im To
 GEGNER_IMMER_MIT_NUMMER = True             # "Bayern 6" statt "Bayern" (sonst nur, wenn der Verein mehrfach in der Liga ist)
 HAND_MMM = re.compile(r"^\s*(MMM|MSMM)\s+Runde\s+\d+(\s*[+/&-]\s*\d+)?\s*$", re.I)   # wird durch die Automatik ersetzt
 SITE_URL = "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/"
+DATUM_UMBRUCH = True                       # PDF: Uhrzeit in eine eigene Zeile ("12.03. Fr" / "19:30 Uhr"); Website bleibt einzeilig
 NORMAL_TAG, NORMAL_ZEIT = "Fr", "19:30"     # Spielabend fett, Abweichungen orange (#abw in package.typ)
 ABWEICHUNG_SPALTEN = ["AFK 1", "AFK 2", "AFK 3", "AFK 4", "AFK 5", "AFK 6", "Senioren"]
 SPLIT_RICHTUNG = "untereinander"
@@ -170,7 +171,7 @@ def baue_zelle(teile, fill=""):
         return f"table.cell({f[:-2]})[{c}]" if fill else f"[{c}]"
     zellen = [f"grid.cell(inset: 5pt)[{teil_inhalt(t)}]" for t in teile]
     spalten = "1fr" if SPLIT_RICHTUNG == "untereinander" else ", ".join(["1fr"] * len(teile))
-    return f"table.cell({f}inset: 0pt)[#grid(columns: ({spalten},), align: center, {', '.join(zellen)})]"
+    return f"table.cell({f}inset: 0pt)[#grid(columns: ({spalten},), align: center + horizon, {', '.join(zellen)})]"
 
 
 def termin_zelle(t):
@@ -178,14 +179,14 @@ def termin_zelle(t):
     spiel = any(t["teile"].get(c) for c in ABWEICHUNG_SPALTEN)
     tag_txt = f"#abw[{escape_typst(wt)}]" if spiel and wt != NORMAL_TAG else escape_typst(wt)
     zeit_txt = (f"#abw[{escape_typst(zeit)}]" if spiel and zeit != NORMAL_ZEIT else escape_typst(zeit)) if zeit else ""
-    inhalt = f"{escape_typst(datum)} {tag_txt}" + (f", {zeit_txt} Uhr" if zeit else "")
+    inhalt = f"{escape_typst(datum)} {tag_txt}" + ((f" \\ {zeit_txt}~Uhr" if DATUM_UMBRUCH else f", {zeit_txt} Uhr") if zeit else "")
     return f"[#strong[{inhalt}]]" if spiel and wt == NORMAL_TAG and zeit == NORMAL_ZEIT else f"[{inhalt}]"
 
 
 def typst(termine, heute):
     cols = ["Termin"] + SPALTEN
     monate = sorted({(d.year, d.month) for t in termine if (d := _datum(t)) and (d.year, d.month) >= (heute.year, heute.month)})
-    out = [FILE_MARKER, '#import "package.typ": *\n', HA_TYPST, "#align(center)[", "#table(", "  align: center,",
+    out = [FILE_MARKER, '#import "package.typ": *\n', HA_TYPST, "#align(center)[", "#table(", "  align: center + horizon,",
            f"  columns: {len(cols)},", "  stroke: 1pt + black,",
            "  table.header(\n    " + ", ".join(f"[* {escape_typst(c)} *]" for c in cols) + "\n  ),"]
     for jahr, mon in monate:
