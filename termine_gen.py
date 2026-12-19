@@ -26,6 +26,8 @@ SITE_URL = "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-websit
 NORMAL_TAG, NORMAL_ZEIT = "Fr", "19:30"     # Spielabend fett, Abweichungen orange (#abw in package.typ)
 ABWEICHUNG_SPALTEN = ["AFK 1", "AFK 2", "AFK 3", "AFK 4", "AFK 5", "AFK 6", "Senioren"]
 SPLIT_RICHTUNG = "untereinander"
+ORT_ZEIGEN = False                         # True = Ort aus der Verwaltung hinter den Titel schreiben (" · Ort")
+ORT_ALS_KARTENLINK = False                 # True = ohne eigenen Link auf Google Maps (Ort) verlinken
 FILE_MARKER = "// AUTO-GENERATED: termine_db (Website-Build, termine_gen.py)"
 # -----------------------------------
 
@@ -89,8 +91,8 @@ def mit_zusaetzen(t):
     for s in SPALTEN:
         if not t.get(s):
             continue
-        text = t[s] + (f" (bis {_dm(t['bis'])})" if t.get("bis") else "") + (f" · {t['ort']}" if t.get("ort") else "")
-        if t.get("ort") and not t["links"].get(s):
+        text = t[s] + (f" (bis {_dm(t['bis'])})" if t.get("bis") else "") + (f" · {t['ort']}" if ORT_ZEIGEN and t.get("ort") else "")
+        if ORT_ALS_KARTENLINK and t.get("ort") and not t["links"].get(s):
             t["links"][s] = "https://www.google.com/maps/search/?api=1&query=" + quote(t["ort"])
         extra = {}
         if t.get("status") == "abgesagt":
