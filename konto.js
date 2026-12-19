@@ -130,8 +130,8 @@
       ((a.umfragen && a.umfragen.length) || a.ich.darf.terminfinder ? '<a href="' + PFAD + 'umfrage.html">Umfragen' + (a.umfragen && a.umfragen.length ? ' <span class="kt-zahl innen leise">' + a.umfragen.length + "</span>" : "") + "</a>" : "") +
       '<div class="kt-menue-trenner"></div>' +
       (a.ich.darf.vorstand ? '<a href="' + PFAD + 'vorstand.html">Vorstands-Ordner</a>' : "") +
-      (a.ich.darf.verwaltung || a.ich.darf.turniere || a.ich.darf.listen || a.ich.darf.terminfinder || a.ich.darf.termine ? '<a href="' + PFAD + "verwaltung.html" +
-        (!a.ich.darf.verwaltung ? (a.ich.darf.termine ? "#termine" : a.ich.darf.turniere ? "#turniere" : a.ich.darf.listen ? "#listen" : "#terminfinder") : "") + '">' +
+      (a.ich.darf.verwaltung || a.ich.darf.turniere || a.ich.darf.listen || a.ich.darf.terminfinder || a.ich.darf.termine || a.ich.darf.mitgliederdaten ? '<a href="' + PFAD + "verwaltung.html" +
+        (!a.ich.darf.verwaltung ? (a.ich.darf.termine ? "#termine" : a.ich.darf.turniere ? "#turniere" : a.ich.darf.listen ? "#listen" : a.ich.darf.terminfinder ? "#terminfinder" : "#daten") : "") + '">' +
         "Verwaltung" + (a.offen ? ' <span class="kt-zahl innen">' + a.offen + "</span>" : "") + "</a>" : "") +
       '<button type="button" data-kt="abmelden">Abmelden</button></div>');
     KNOPF.parentNode.appendChild(m);
@@ -372,6 +372,44 @@
       });
     }
     var NL_KARTE = null, FOTO_V = null;
+    var D_NAME = { "E-Mail": "E-Mail-Adresse", Telefon: "Telefonnummer", Adresse: "Anschrift", IBAN: "Bankverbindung (für den Beitrag)" };
+    function datenKarte(D) {
+      if (!D || !D.fehlt || !D.fehlt.length) return "";
+      var offen = D.fehlt.filter(function (f) { return !D.gemeldet[f]; }), formular = offen.filter(function (f) { return D.meldbar.indexOf(f) >= 0; });
+      var gem = D.fehlt.filter(function (f) { return D.gemeldet[f]; });
+      if (!offen.length) return '<div class="kt-info">Danke – deine Angaben (' + esc(gem.map(function (f) { return D_NAME[f] || f; }).join(", ")) + ") sind angekommen und werden demnächst eingetragen.</div>";
+      return '<div class="kt-karte kt-daten"><h2>Bei dir fehlen noch Angaben</h2>' +
+        '<p class="kt-klein links" style="margin-top:0">In unserer Mitgliederverwaltung fehlt: <b>' + esc(offen.map(function (f) { return D_NAME[f] || f; }).join(", ")) + "</b>. " +
+        "Trag es hier ein – das geht direkt an den Verein und wird von Hand übernommen. Auf der Website wird davon nichts öffentlich angezeigt.</p>" +
+        (formular.length ? '<form class="kt-daten-form" novalidate>' +
+          (formular.indexOf("E-Mail") >= 0 ? feld("d_mail", "E-Mail", "email", 'autocomplete="email"') : "") +
+          (formular.indexOf("Telefon") >= 0 ? feld("d_tel", "Telefon", "tel", 'autocomplete="tel" placeholder="z. B. 0171 1234567"') : "") +
+          (formular.indexOf("Adresse") >= 0 ? feld("d_str", "Straße und Hausnummer", "text", 'autocomplete="street-address"') +
+            '<div class="kt-zwei">' + feld("d_plz", "PLZ", "text", 'inputmode="numeric" maxlength="5" autocomplete="postal-code"') + feld("d_ort", "Ort", "text", 'autocomplete="address-level2"') + "</div>" : "") +
+          '<button type="submit" class="kt-btn">An den Verein schicken</button></form>' : "") +
+        (offen.indexOf("IBAN") >= 0 ? '<p class="kt-klein links">Bankverbindung: bitte <b>nicht</b> über die Website, sondern mit dem <a href="' + PFAD + 'mitgliederantrag.pdf">Mitgliedsantrag (SEPA-Mandat)</a> oder direkt beim Kassier.</p>' : "") +
+        (gem.length ? '<p class="kt-klein links">Schon gemeldet, wird demnächst eingetragen: ' + esc(gem.map(function (f) { return D_NAME[f] || f; }).join(", ")) + ".</p>" : "") +
+        "</div>";
+    }
+    function datenFormular() {
+      var f = box.querySelector(".kt-daten-form");
+      if (!f) return;
+      f.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var w = function (n) { var x = f.querySelector('[name="' + n + '"]'); return x ? x.value.trim() : ""; };
+        var d = {};
+        if (w("d_mail")) d["E-Mail"] = w("d_mail");
+        if (w("d_tel")) d.Telefon = w("d_tel");
+        if (w("d_str") || w("d_plz") || w("d_ort")) d.Adresse = { str: w("d_str"), plz: w("d_plz"), ort: w("d_ort") };
+        var k = f.querySelector("button"); k.disabled = true;
+        api("m_daten_melden", { daten: d }).then(function (r) {
+          k.disabled = false;
+          var karte = box.querySelector(".kt-daten");
+          meldung(karte, r.ok ? r.meldung : r.fehler, r.ok ? "gut" : "schlecht");
+          if (r.ok) { try { localStorage.removeItem(ICH_KEY); } catch (e) {} f.remove(); }
+        });
+      });
+    }
     function malen(a) {
       GEZEICHNET = true;
       var i = a.ich, p = a.profil, jahr = i.jahr, gbDatum = datumText(i.geburtstag);
@@ -382,9 +420,7 @@
       box.innerHTML =
         '<p class="kt-unter">Angemeldet als <b>' + esc(i.benutzer) + '</b> <span class="kt-tag ' + i.stufe + '">' + stufe + "</span> · " +
         'Änderungen siehst du sofort, alle anderen ab morgen früh. <a href="' + PFAD + "spieler/" + esc(i.slug) + '.html">Meine Seite ansehen →</a></p>' +
-        (a.fehltDaten && a.fehltDaten.length ? '<div class="kt-info">In unserer Mitgliederverwaltung fehlt bei dir noch: <b>' +
-          esc(a.fehltDaten.map(function (f) { return { IBAN: "Bankverbindung (für den Beitrag)", Adresse: "Anschrift" }[f] || f; }).join(", ")) +
-          '</b>. Schick es bitte an <a href="mailto:info@sg-afk.de?subject=' + encodeURIComponent("Meine Daten für die Mitgliederverwaltung") + '">info@sg-afk.de</a> oder sag Bescheid am Spielabend – danke!</div>' : "") +
+        datenKarte(a.daten) +
         (i.jugend ? '<div class="kt-info">Jugend-Konto: Du kannst alles lesen. Dein Profil (Foto, Text, Links) erscheint erst ab 18 auf der Website – bis dahin siehst nur du es hier.</div>' : "") +
         '<div class="kt-raster"><form class="kt-haupt" novalidate>' +
         '<div class="kt-karte"><h2>Über mich</h2><div class="kt-feld"><textarea name="text" maxlength="600" rows="6">' + esc(p.text) + "</textarea>" +
@@ -416,6 +452,7 @@
       if (NL_KARTE) box.querySelector(".nl-box").replaceWith(NL_KARTE);      // Mail-Kasten nur einmal laden
       else nlKarte(NL_KARTE = box.querySelector(".nl-box"));
       if (FOTO_V !== (p.fotoV || 0)) { FOTO_V = p.fotoV || 0; FOTO = ""; fotoLaden(a); }
+      datenFormular();
       var f = box.querySelector(".kt-haupt"), z = box.querySelector(".kt-zaehler");
       function zaehlen() { z.textContent = f.text.value.length + " / 600 Zeichen"; }
       f.text.addEventListener("input", zaehlen); zaehlen();
@@ -504,7 +541,7 @@
   var RECHT_NAME = { terminfinder: "umfragen", vorstand: "vorstands-ordner" };   // Anzeige-Name eines Rechts (intern bleibt der Schlüssel)
   function seiteVerwaltung(box) {
     if (!token()) return bitteAnmelden(box, "Die Verwaltung ist nur für Admins.");
-    var reiter = (location.hash || "#start").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, MDATEN = null, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
+    var reiter = (location.hash || "#start").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, MDATEN = null, DARF_DATEN = false, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
     function holen() {      // eine Sammelanfrage; älteres Apps Script ohne m_verwaltung: wie früher 5 Anfragen
       return api("m_verwaltung").then(function (v) {
         if (v.ok || v.fehler !== "Unbekannte Anfrage") return v;
@@ -522,9 +559,9 @@
         UMF = r[4].ok ? r[4] : { umfragen: [], nutzer: [], alt: r[4].fehler === "Unbekannte Anfrage", kein: !r[0].ok };
         NUR_TURNIERE = !r[0].ok;                        // kein Admin: nur die Reiter seiner Rechte (turniere, listen, terminfinder, termine)
         DARF_TERMINE = !!(r[5] && r[5].ok);
-        if (NUR_TURNIERE && !r[2].ok && !r[3].ok && !r[4].ok && !DARF_TERMINE) return bitteAnmelden(box, r[0].fehler || "Kein Zugriff.");
+        if (NUR_TURNIERE && !r[2].ok && !r[3].ok && !r[4].ok && !DARF_TERMINE && !DARF_DATEN) return bitteAnmelden(box, r[0].fehler || "Kein Zugriff.");
         NUTZER = r[0].ok ? r[0] : { nutzer: [], rechte: [], ich: "", inhaber: false };
-        if (NUR_TURNIERE && ["turniere", "listen", "terminfinder", "termine"].indexOf(reiter) < 0) reiter = DARF_TERMINE ? "termine" : r[2].ok ? "turniere" : r[3].ok ? "listen" : "terminfinder";
+        if (NUR_TURNIERE && ["turniere", "listen", "terminfinder", "termine", "daten"].indexOf(reiter) < 0) reiter = DARF_TERMINE ? "termine" : r[2].ok ? "turniere" : r[3].ok ? "listen" : r[4].ok ? "terminfinder" : "daten";
         BERICHTE = r[1].ok ? r[1] : { offen: [], online: [] };
         // frische Daten, während jemand gerade tippt: übernehmen, aber nicht neu zeichnen (Eingaben bleiben)
         var a = document.activeElement;
@@ -763,8 +800,8 @@
         "</div>");
       if (NUR_TURNIERE) {
         box.innerHTML = '<p class="kt-meldung" hidden></p>' + leiste(
-          (DARF_TERMINE ? r("termine", "Termine") : "") + (TURNIERE.kein ? "" : r("turniere", "Turniere", tOffen)) + (LISTEN.kein ? "" : r("listen", "Listen")) + (UMF.kein ? "" : r("terminfinder", "Umfragen")),
-          termTeil + (TURNIERE.kein ? "" : turnierTeil) + (LISTEN.kein ? "" : listenTeil) + (UMF.kein ? "" : umfTeil));
+          (DARF_TERMINE ? r("termine", "Termine") : "") + (TURNIERE.kein ? "" : r("turniere", "Turniere", tOffen)) + (LISTEN.kein ? "" : r("listen", "Listen")) + (UMF.kein ? "" : r("terminfinder", "Umfragen")) + (DARF_DATEN ? r("daten", "Mitgliederdaten") : ""),
+          termTeil + (TURNIERE.kein ? "" : turnierTeil) + (LISTEN.kein ? "" : listenTeil) + (UMF.kein ? "" : umfTeil) + (DARF_DATEN ? teil("daten", "") : ""));
       } else
       box.innerHTML = '<p class="kt-unter">Angemeldet als <b>' + esc(a.ich) + "</b> " + tag(inh ? "inhaber" : "admin") + "</p>" +
         '<div class="kt-karte kt-mmm">' + mmmHtml() + "</div>" +
@@ -788,7 +825,7 @@
           '<h3 style="margin-top:1.8rem">Online</h3>' + (bOnline.length ? '<div class="kt-karte kt-tabelle-rahmen"><table class="kt-tab">' + bOnline.map(function (e) { return berichtZeile(e, false); }).join("") + "</table></div>"
             : '<p class="kt-klein links">Keine.</p>') +
           '<p class="kt-klein links">Hier stehen alle Berichte von diesem und letztem Jahr. „Zurückziehen“ macht einen Bericht wieder zum Entwurf; endgültig löschen geht bei Entwürfen.</p>') +
-        teil("nutzer", nutzerListe(aktiv) + '<p class="kt-klein links">' + (inh ? "Rechte: <b>geburtstage</b> = alle Geburtstage sehen, <b>berichte</b> = Berichte ohne Freigabe veröffentlichen, <b>turniere</b> = AFK-on-Tour-Anträge annehmen, <b>listen</b> = Listen (Sommerfest …) anlegen, <b>umfragen</b> = Umfragen (Terminfinder) anlegen und festlegen, <b>termine</b> = Termine anlegen, ändern und absagen. Admins haben alle Rechte – außer <b>vorstands-ordner</b> (Protokolle, Kassenberichte …), das bekommt nur, wer es hier angehakt hat."
+        teil("nutzer", nutzerListe(aktiv) + '<p class="kt-klein links">' + (inh ? "Rechte: <b>geburtstage</b> = alle Geburtstage sehen, <b>berichte</b> = Berichte ohne Freigabe veröffentlichen, <b>turniere</b> = AFK-on-Tour-Anträge annehmen, <b>listen</b> = Listen (Sommerfest …) anlegen, <b>umfragen</b> = Umfragen (Terminfinder) anlegen und festlegen, <b>termine</b> = Termine anlegen, ändern und absagen. Admins haben alle Rechte – außer <b>vorstands-ordner</b> (Protokolle, Kassenberichte …), das bekommt nur, wer es hier angehakt hat. Ebenso <b>mitgliederdaten</b> = Kontaktdaten aus WISO (E-Mail, Telefon, Adresse) unter „Mitgliederdaten“ sehen."
           : "Stufen und Rechte kann nur der Inhaber ändern.") + "</p>") +
         teil("weg", nutzerListe(weg) + '<p class="kt-klein links">Ausgetreten = steht nicht mehr in der Mitgliederliste. Diese Konten können sich nicht anmelden; das Profil ist ausgeblendet.</p>'));
       if (box.querySelector('[data-r="listen"].kt-reiter-inhalt')) listenVerwaltung(box, LISTEN, zeichnen, fertig);
@@ -798,7 +835,7 @@
       if (DARF_TERMINE && reiter === "termine" && !TERMINE) { TERMINE = "laedt"; api("m_termine").then(function (x) { TERMINE = x.ok ? x : { fehlerText: x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt die Termine noch nicht – einmal „Alles aktualisieren“ (lädt das Apps Script hoch)." : x.fehler || "Nicht geladen" }; zeichnen(); }); }
       if (DARF_TERMINE) termineVerwaltung(box.querySelector('[data-r="termine"].kt-reiter-inhalt'), TERMINE === "laedt" ? null : TERMINE, function (x) { TERMINE = null; fertig(x); });
       if (inh) raengeVerwaltung(box.querySelector('[data-r="raenge"].kt-reiter-inhalt'), RAENGE === "laedt" ? null : RAENGE, function (x) { RAENGE = null; fertig(x); });
-      if (reiter === "daten" && !MDATEN && !NUR_TURNIERE) { MDATEN = "laedt"; api("m_mitgliederdaten").then(function (x) { MDATEN = x.ok ? x : { fehlerText: x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt die Mitgliederdaten noch nicht – einmal update_all laufen lassen." : x.fehler || "Nicht geladen" }; zeichnen(); }); }
+      if (reiter === "daten" && !MDATEN && (!NUR_TURNIERE || DARF_DATEN)) { MDATEN = "laedt"; api("m_mitgliederdaten").then(function (x) { MDATEN = x.ok ? x : { fehlerText: x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt die Mitgliederdaten noch nicht – einmal update_all laufen lassen." : x.fehler || "Nicht geladen" }; zeichnen(); }); }
       mitgliederdatenVerwaltung(box.querySelector('[data-r="daten"].kt-reiter-inhalt'), MDATEN === "laedt" ? null : MDATEN);
       if (inh) mailsVerwaltung(box.querySelector('[data-r="mails"].kt-reiter-inhalt'), MAILS === "laedt" ? null : MAILS, laden, function (r) { MAILS = null; fertig(r); });
       if (alteMeldung) { var m2 = box.querySelector(".kt-meldung"); m2.textContent = alteMeldung[0]; m2.className = alteMeldung[1]; m2.hidden = false; }
@@ -913,7 +950,7 @@
       });
     }
     box.innerHTML = '<p class="kt-klein links">Lädt …</p>';
-    laden();
+    ich().then(function (x) { DARF_DATEN = !!(x && x.ich && x.ich.darf.mitgliederdaten); laden(); });
   }
 
   // ---------- Listen (Sommerfest, Zusagen, Helfer …) ----------
@@ -2210,33 +2247,77 @@
     });
   }
 
-  // Verwaltung → Reiter "Mitgliederdaten": was in WISO MeinVerein fehlt (kommt wöchentlich von wiso.py, nur fehlt/vorhanden)
-  var MD_ALLE = false;
+  // Verwaltung → Reiter "Mitgliederdaten": Stand aus WISO MeinVerein (wöchentlich von wiso.py). Kontaktdaten eines
+  // Mitglieds nur auf Klick und nur mit Recht "mitgliederdaten" (jeder Abruf wird protokolliert).
+  var MD_ALLE = false, MD_OFFEN = {}, MD_DETAIL = {}, MD_SUCHE = "";
+  function mdDetailHtml(r) {
+    if (!r) return '<p class="kt-klein links">Lädt …</p>';
+    if (!r.ok) return '<p class="kt-warn">' + esc(r.fehler) + "</p>";
+    var m = r.mitglied, g = r.gemeldet;
+    function zeile(t, w) { return "<dt>" + t + "</dt><dd>" + (w || '<span class="md-fehlt">fehlt</span>') + "</dd>"; }
+    return '<dl class="md-detail">' +
+      zeile("E-Mail", m.mail ? '<a href="mailto:' + esc(m.mail) + '">' + esc(m.mail) + "</a>" : "") +
+      zeile("Telefon", m.tel.map(function (t) { return '<a href="tel:' + esc(t.replace(/[^\d+]/g, "")) + '">' + esc(t) + "</a>"; }).join(" · ")) +
+      zeile("Adresse", m.str || m.ort ? esc(m.str) + "<br>" + esc((m.plz + " " + m.ort).trim()) : "") +
+      zeile("Geburtstag", esc(datumDe(m.g))) +
+      zeile("Mitglied", (m.seit ? "seit " + esc(datumDe(m.seit)) : "") + (m.ende ? " · Austritt " + esc(datumDe(m.ende)) : "") || "–") +
+      zeile("Beitrag", esc(m.zahlart || "–") + " · SEPA-Mandat " + (m.mandat ? "vorhanden" : "<b>keins</b>")) +
+      zeile("Antrag", m.antrag ? "in WISO abgelegt" : "") +
+      (m.slug ? zeile("Website", '<a href="' + PFAD + "spieler/" + esc(m.slug) + '.html">Profil ansehen</a>') : "") +
+      "</dl>" +
+      (g && g.daten ? '<div class="md-gemeldet"><b>Selbst gemeldet am ' + esc(zeitKurz(g.z)) + "</b> – noch in WISO eintragen:<br>" +
+        Object.keys(g.daten).map(function (k) { return esc(k) + ": " + esc(g.daten[k]); }).join("<br>") + "</div>" : "");
+  }
   function mitgliederdatenVerwaltung(teil, M) {
     if (!teil) return;
     if (!M) { teil.innerHTML = '<p class="kt-klein links">Lädt …</p>'; return; }
     if (M.fehlerText) { teil.innerHTML = '<p class="kt-warn">' + esc(M.fehlerText) + "</p>"; return; }
     if (M.leer) { teil.innerHTML = '<p class="kt-klein links">Noch keine Daten. Sie kommen mit dem nächsten update_all (einmal pro Woche aus WISO MeinVerein).</p>'; return; }
     var felder = M.felder.filter(function (f) { return M.zaehl[f]; });
-    var zeilen = M.liste.filter(function (x) { return MD_ALLE || x.fehlt.length; });
+    var such = MD_SUCHE.toLowerCase();
+    var zeilen = M.liste.filter(function (x) { return (MD_ALLE || such || x.fehlt.length) && (!such || x.name.toLowerCase().indexOf(such) >= 0); });
     var unvoll = M.liste.filter(function (x) { return x.fehlt.length; }).length;
+    var gem = M.liste.filter(function (x) { return x.gemeldet.length; }).length;
+    var sp = felder.length + 1;
     teil.innerHTML =
       '<p class="kt-klein links" style="margin-top:0">Stand ' + esc(datumDe(new Date(M.stand).toISOString())) + " · " + M.liste.length + " aktuelle Mitglieder in WISO MeinVerein · " +
-      "<b>" + unvoll + "</b> mit fehlenden Angaben</p>" +
+      "<b>" + unvoll + "</b> mit fehlenden Angaben" + (gem ? " · <b>" + gem + "</b> haben selbst etwas gemeldet (orange)" : "") + "</p>" +
       '<div class="md-zahlen">' + (felder.length ? felder.map(function (f) { return '<span class="md-zahl"><b>' + M.zaehl[f] + "</b> " + esc(f) + "</span>"; }).join("") : '<span class="kt-gut">Nichts fehlt.</span>') + "</div>" +
-      '<label class="kt-check"><input type="checkbox" data-md-alle' + (MD_ALLE ? " checked" : "") + "> <span>Auch vollständige Mitglieder zeigen</span></label>" +
+      '<div class="kt-zeile md-werkzeug"><input class="nl-feld" type="search" data-md-suche placeholder="Name suchen …" value="' + esc(MD_SUCHE) + '">' +
+      '<label class="kt-check" style="margin:0"><input type="checkbox" data-md-alle' + (MD_ALLE ? " checked" : "") + "> <span>Auch vollständige zeigen</span></label></div>" +
       (zeilen.length ? '<div class="kt-karte kt-tabelle-rahmen"><table class="kt-tab md-tab"><thead><tr><th>Name</th>' + felder.map(function (f) { return "<th>" + esc(f) + "</th>"; }).join("") + "</tr></thead><tbody>" +
         zeilen.map(function (x) {
-          return "<tr><td>" + (x.slug ? '<a href="' + PFAD + "spieler/" + esc(x.slug) + '.html">' + esc(x.name) + "</a>" : esc(x.name)) +
-            (x.konto ? ' <span class="kt-tag mitglied" title="hat ein Website-Konto und sieht den Hinweis im Profil">Konto</span>' : "") +
+          var name = M.details ? '<button type="button" class="md-name" data-md="' + esc(x.id) + '" aria-expanded="' + (MD_OFFEN[x.id] ? "true" : "false") + '">' + esc(x.name) + "</button>"
+            : x.slug ? '<a href="' + PFAD + "spieler/" + esc(x.slug) + '.html">' + esc(x.name) + "</a>" : esc(x.name);
+          return "<tr><td>" + name + (x.konto ? ' <span class="kt-tag mitglied" title="hat ein Website-Konto und sieht in „Mein Profil“, was fehlt">Konto</span>' : "") +
             (x.ende ? ' <span class="kt-grau">· Austritt ' + esc(datumDe(x.ende)) + "</span>" : "") + "</td>" +
-            felder.map(function (f) { return x.fehlt.indexOf(f) >= 0 ? '<td class="md-fehlt">fehlt</td>' : '<td class="md-ok">✓</td>'; }).join("") + "</tr>";
-        }).join("") + "</tbody></table></div>" : "") +
-      '<p class="kt-klein links">Quelle: Liste „Aktuelle Mitglieder“ in WISO MeinVerein, Abgleich einmal pro Woche über update_all (Mitgliederverwaltung\\wiso.py). ' +
-      "Hier stehen keine Werte, nur ob etwas fehlt. Wer ein Website-Konto hat, sieht in „Mein Profil“ einen Hinweis, was bei ihm fehlt (E-Mail, Telefon, Bankverbindung, Adresse). " +
-      (M.ohneWebsite ? M.ohneWebsite + " Mitglieder aus WISO stehen nicht in der Website-Mitgliederliste (kein Name in der DSB-Liste oder anders geschrieben) – ohne Link." : "") + "</p>";
+            felder.map(function (f) {
+              return x.fehlt.indexOf(f) < 0 ? '<td class="md-ok">✓</td>' : x.gemeldet.indexOf(f) >= 0 ? '<td class="md-gem" title="selbst gemeldet – noch in WISO eintragen">gemeldet</td>' : '<td class="md-fehlt">fehlt</td>';
+            }).join("") + "</tr>" +
+            (MD_OFFEN[x.id] ? '<tr class="md-auf"><td colspan="' + sp + '">' + mdDetailHtml(MD_DETAIL[x.id]) + "</td></tr>" : "");
+        }).join("") + "</tbody></table></div>" : '<p class="kt-klein links">Keine Treffer.</p>') +
+      '<p class="kt-klein links">Quelle: Liste „Aktuelle Mitglieder“ in WISO MeinVerein, Abgleich einmal pro Woche über update_all. ' +
+      (M.details ? "Klick auf einen Namen zeigt die Kontaktdaten (ohne IBAN). Jeder Abruf wird protokolliert. "
+        : "Kontaktdaten sieht nur, wer das Recht <b>mitgliederdaten</b> hat. ") +
+      "Wer ein Website-Konto hat, sieht in „Mein Profil“, was bei ihm fehlt, und kann es dort eintragen – das kommt als Mail an " + "sgafk1952@gmail.com" + ". " +
+      (M.ohneWebsite ? M.ohneWebsite + " Mitglieder aus WISO stehen nicht in der Website-Mitgliederliste." : "") + "</p>" +
+      (M.protokoll && M.protokoll.length ? '<details class="md-protokoll"><summary class="kt-klein links">Protokoll: wer hat zuletzt Kontaktdaten angesehen</summary><ul class="mt-liste">' +
+        M.protokoll.map(function (p) { return "<li>" + esc(zeitKurz(p.z)) + " · <b>" + esc(p.wer) + "</b> → " + esc(p.wen) + "</li>"; }).join("") + "</ul></details>" : "");
     var c = teil.querySelector("[data-md-alle]");
     c.addEventListener("change", function () { MD_ALLE = c.checked; mitgliederdatenVerwaltung(teil, M); });
+    var su = teil.querySelector("[data-md-suche]");
+    su.addEventListener("input", function () {
+      MD_SUCHE = su.value; mitgliederdatenVerwaltung(teil, M);
+      var neu = teil.querySelector("[data-md-suche]"); neu.focus(); neu.setSelectionRange(neu.value.length, neu.value.length);
+    });
+    [].forEach.call(teil.querySelectorAll("[data-md]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-md");
+        MD_OFFEN[id] = !MD_OFFEN[id];
+        if (MD_OFFEN[id] && !MD_DETAIL[id]) api("m_mitglied_daten", { id: id }).then(function (r) { MD_DETAIL[id] = r; mitgliederdatenVerwaltung(teil, M); });
+        mitgliederdatenVerwaltung(teil, M);
+      });
+    });
   }
 
   // Verwaltung → Reiter "Mails" (nur Inhaber)

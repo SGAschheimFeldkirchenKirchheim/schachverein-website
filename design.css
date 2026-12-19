@@ -1207,3 +1207,16 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
 .md-tab th:not(:first-child), .md-tab td:not(:first-child) { text-align: center; white-space: nowrap; }
 .md-tab td.md-fehlt { color: #c0392b; font-weight: 600; }
 .md-tab td.md-ok { color: #2e7d32; }
+.md-gem { color: #d9822b; font-weight: 600; }
+.md-name { border: 0; background: none; padding: 0; font: inherit; color: var(--link-c); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
+.md-name[aria-expanded="true"] { font-weight: 700; }
+.md-auf > td { background: var(--soft); text-align: left !important; white-space: normal !important; }
+.md-detail { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.2rem; margin: .3rem 0; }
+.md-detail dt { color: var(--muted); }
+.md-detail dd { margin: 0; }
+.md-gemeldet { margin-top: .7rem; padding: .6rem .8rem; border-left: 4px solid #d9822b; background: var(--surface); border-radius: 6px; }
+.md-werkzeug { align-items: center; gap: 1rem; margin-bottom: .6rem; }
+.md-werkzeug input[type=search] { min-width: 14rem; }
+.md-protokoll { margin-top: .6rem; }
+.kt-daten h2 { margin-bottom: .4rem; }
+.kt-daten-form { max-width: 32rem; }
