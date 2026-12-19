@@ -1200,3 +1200,10 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
 .vo-zeile:hover .vo-weg { opacity: 1; }
 .vo-weg:hover { color: #d9534f; background: var(--soft); }
 @media (max-width: 600px) { .vo-info { display: none; } }
+
+/* ---------- Verwaltung: Mitgliederdaten ---------- */
+.md-zahlen { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 .8rem; }
+.md-zahl { background: var(--soft); border-radius: 999px; padding: .25rem .75rem; font-size: .9rem; }
+.md-tab th:not(:first-child), .md-tab td:not(:first-child) { text-align: center; white-space: nowrap; }
+.md-tab td.md-fehlt { color: #c0392b; font-weight: 600; }
+.md-tab td.md-ok { color: #2e7d32; }

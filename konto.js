@@ -382,6 +382,9 @@
       box.innerHTML =
         '<p class="kt-unter">Angemeldet als <b>' + esc(i.benutzer) + '</b> <span class="kt-tag ' + i.stufe + '">' + stufe + "</span> · " +
         'Änderungen siehst du sofort, alle anderen ab morgen früh. <a href="' + PFAD + "spieler/" + esc(i.slug) + '.html">Meine Seite ansehen →</a></p>' +
+        (a.fehltDaten && a.fehltDaten.length ? '<div class="kt-info">In unserer Mitgliederverwaltung fehlt bei dir noch: <b>' +
+          esc(a.fehltDaten.map(function (f) { return { IBAN: "Bankverbindung (für den Beitrag)", Adresse: "Anschrift" }[f] || f; }).join(", ")) +
+          '</b>. Schick es bitte an <a href="mailto:info@sg-afk.de?subject=' + encodeURIComponent("Meine Daten für die Mitgliederverwaltung") + '">info@sg-afk.de</a> oder sag Bescheid am Spielabend – danke!</div>' : "") +
         (i.jugend ? '<div class="kt-info">Jugend-Konto: Du kannst alles lesen. Dein Profil (Foto, Text, Links) erscheint erst ab 18 auf der Website – bis dahin siehst nur du es hier.</div>' : "") +
         '<div class="kt-raster"><form class="kt-haupt" novalidate>' +
         '<div class="kt-karte"><h2>Über mich</h2><div class="kt-feld"><textarea name="text" maxlength="600" rows="6">' + esc(p.text) + "</textarea>" +
@@ -501,7 +504,7 @@
   var RECHT_NAME = { terminfinder: "umfragen", vorstand: "vorstands-ordner" };   // Anzeige-Name eines Rechts (intern bleibt der Schlüssel)
   function seiteVerwaltung(box) {
     if (!token()) return bitteAnmelden(box, "Die Verwaltung ist nur für Admins.");
-    var reiter = (location.hash || "#start").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
+    var reiter = (location.hash || "#start").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, MDATEN = null, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
     function holen() {      // eine Sammelanfrage; älteres Apps Script ohne m_verwaltung: wie früher 5 Anfragen
       return api("m_verwaltung").then(function (v) {
         if (v.ok || v.fehler !== "Unbekannte Anfrage") return v;
@@ -767,12 +770,12 @@
         '<div class="kt-karte kt-mmm">' + mmmHtml() + "</div>" +
         '<p class="kt-meldung" hidden></p>' +
         leiste(r("start", "Übersicht", zuTun) +
-        gruppe("Mitglieder") + r("antraege", "Anträge", offen.length) + r("nutzer", "Nutzer") +
+        gruppe("Mitglieder") + r("antraege", "Anträge", offen.length) + r("nutzer", "Nutzer") + r("daten", "Mitgliederdaten") +
         (weg.length || reiter === "weg" ? r("weg", "Ausgeblendet (" + weg.length + ")") : "") + (inh ? r("raenge", "Ränge") + r("mails", "Mails") : "") +
         gruppe("Inhalte") + r("berichte", "Berichte", bOffen.length) + r("termine", "Termine") + r("turniere", "Turniere", tOffen) +
         r("listen", "Listen") + r("terminfinder", "Umfragen"),
         startTeil + termTeil + turnierTeil + listenTeil + umfTeil +
-        (inh ? teil("mails", "") + teil("raenge", "") : "") +
+        (inh ? teil("mails", "") + teil("raenge", "") : "") + teil("daten", "") +
         teil("antraege", offen.length ? offen.map(function (x) {
           return '<div class="kt-karte kt-antrag"><div><b>' + esc(x.name) + '</b><br><span class="kt-grau">Benutzername ' + esc(x.benutzer) + " · " + zeitText(x.seit) + "</span></div>" +
             '<div class="kt-gut">Name und Geburtsdatum stimmen mit der Mitgliederliste überein</div>' +
@@ -785,7 +788,7 @@
           '<h3 style="margin-top:1.8rem">Online</h3>' + (bOnline.length ? '<div class="kt-karte kt-tabelle-rahmen"><table class="kt-tab">' + bOnline.map(function (e) { return berichtZeile(e, false); }).join("") + "</table></div>"
             : '<p class="kt-klein links">Keine.</p>') +
           '<p class="kt-klein links">Hier stehen alle Berichte von diesem und letztem Jahr. „Zurückziehen“ macht einen Bericht wieder zum Entwurf; endgültig löschen geht bei Entwürfen.</p>') +
-        teil("nutzer", nutzerListe(aktiv) + '<p class="kt-klein links">' + (inh ? "Rechte: <b>geburtstage</b> = alle Geburtstage sehen, <b>berichte</b> = Berichte ohne Freigabe veröffentlichen, <b>turniere</b> = AFK-on-Tour-Anträge annehmen, <b>listen</b> = Listen (Sommerfest …) anlegen, <b>umfragen</b> = Umfragen (Terminfinder) anlegen und festlegen, <b>termine</b> = Termine anlegen, ändern und absagen. Admins haben alle Rechte."
+        teil("nutzer", nutzerListe(aktiv) + '<p class="kt-klein links">' + (inh ? "Rechte: <b>geburtstage</b> = alle Geburtstage sehen, <b>berichte</b> = Berichte ohne Freigabe veröffentlichen, <b>turniere</b> = AFK-on-Tour-Anträge annehmen, <b>listen</b> = Listen (Sommerfest …) anlegen, <b>umfragen</b> = Umfragen (Terminfinder) anlegen und festlegen, <b>termine</b> = Termine anlegen, ändern und absagen. Admins haben alle Rechte – außer <b>vorstands-ordner</b> (Protokolle, Kassenberichte …), das bekommt nur, wer es hier angehakt hat."
           : "Stufen und Rechte kann nur der Inhaber ändern.") + "</p>") +
         teil("weg", nutzerListe(weg) + '<p class="kt-klein links">Ausgetreten = steht nicht mehr in der Mitgliederliste. Diese Konten können sich nicht anmelden; das Profil ist ausgeblendet.</p>'));
       if (box.querySelector('[data-r="listen"].kt-reiter-inhalt')) listenVerwaltung(box, LISTEN, zeichnen, fertig);
@@ -795,6 +798,8 @@
       if (DARF_TERMINE && reiter === "termine" && !TERMINE) { TERMINE = "laedt"; api("m_termine").then(function (x) { TERMINE = x.ok ? x : { fehlerText: x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt die Termine noch nicht – einmal „Alles aktualisieren“ (lädt das Apps Script hoch)." : x.fehler || "Nicht geladen" }; zeichnen(); }); }
       if (DARF_TERMINE) termineVerwaltung(box.querySelector('[data-r="termine"].kt-reiter-inhalt'), TERMINE === "laedt" ? null : TERMINE, function (x) { TERMINE = null; fertig(x); });
       if (inh) raengeVerwaltung(box.querySelector('[data-r="raenge"].kt-reiter-inhalt'), RAENGE === "laedt" ? null : RAENGE, function (x) { RAENGE = null; fertig(x); });
+      if (reiter === "daten" && !MDATEN && !NUR_TURNIERE) { MDATEN = "laedt"; api("m_mitgliederdaten").then(function (x) { MDATEN = x.ok ? x : { fehlerText: x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt die Mitgliederdaten noch nicht – einmal update_all laufen lassen." : x.fehler || "Nicht geladen" }; zeichnen(); }); }
+      mitgliederdatenVerwaltung(box.querySelector('[data-r="daten"].kt-reiter-inhalt'), MDATEN === "laedt" ? null : MDATEN);
       if (inh) mailsVerwaltung(box.querySelector('[data-r="mails"].kt-reiter-inhalt'), MAILS === "laedt" ? null : MAILS, laden, function (r) { MAILS = null; fertig(r); });
       if (alteMeldung) { var m2 = box.querySelector(".kt-meldung"); m2.textContent = alteMeldung[0]; m2.className = alteMeldung[1]; m2.hidden = false; }
       var wahl = box.querySelector(".kt-reiter-wahl"), grp = "";
@@ -817,6 +822,7 @@
           if (reiter === "turniere" && (!TOUR || TURNIERE.kurz)) return zeichnen();
           if (reiter === "berichte" && !BERICHTE.voll) return zeichnen();
           if (reiter === "mails" && !MAILS) return zeichnen();
+          if (reiter === "daten" && !MDATEN) return zeichnen();
           if (reiter === "raenge" && !RAENGE) return zeichnen();
           if (reiter === "termine" && !TERMINE) return zeichnen();
           [].forEach.call(box.querySelectorAll(".kt-reiter button"), function (x) { x.classList.toggle("an", x === b); });
@@ -2202,6 +2208,35 @@
         if (a === "serie_weg") { if (confirm("Alle Termine dieser Serie ab " + t.datum + " löschen?")) senden(b, { aktion: "loeschen", id: t.id, serie: true }); return; }
       });
     });
+  }
+
+  // Verwaltung → Reiter "Mitgliederdaten": was in WISO MeinVerein fehlt (kommt wöchentlich von wiso.py, nur fehlt/vorhanden)
+  var MD_ALLE = false;
+  function mitgliederdatenVerwaltung(teil, M) {
+    if (!teil) return;
+    if (!M) { teil.innerHTML = '<p class="kt-klein links">Lädt …</p>'; return; }
+    if (M.fehlerText) { teil.innerHTML = '<p class="kt-warn">' + esc(M.fehlerText) + "</p>"; return; }
+    if (M.leer) { teil.innerHTML = '<p class="kt-klein links">Noch keine Daten. Sie kommen mit dem nächsten update_all (einmal pro Woche aus WISO MeinVerein).</p>'; return; }
+    var felder = M.felder.filter(function (f) { return M.zaehl[f]; });
+    var zeilen = M.liste.filter(function (x) { return MD_ALLE || x.fehlt.length; });
+    var unvoll = M.liste.filter(function (x) { return x.fehlt.length; }).length;
+    teil.innerHTML =
+      '<p class="kt-klein links" style="margin-top:0">Stand ' + esc(datumDe(new Date(M.stand).toISOString())) + " · " + M.liste.length + " aktuelle Mitglieder in WISO MeinVerein · " +
+      "<b>" + unvoll + "</b> mit fehlenden Angaben</p>" +
+      '<div class="md-zahlen">' + (felder.length ? felder.map(function (f) { return '<span class="md-zahl"><b>' + M.zaehl[f] + "</b> " + esc(f) + "</span>"; }).join("") : '<span class="kt-gut">Nichts fehlt.</span>') + "</div>" +
+      '<label class="kt-check"><input type="checkbox" data-md-alle' + (MD_ALLE ? " checked" : "") + "> <span>Auch vollständige Mitglieder zeigen</span></label>" +
+      (zeilen.length ? '<div class="kt-karte kt-tabelle-rahmen"><table class="kt-tab md-tab"><thead><tr><th>Name</th>' + felder.map(function (f) { return "<th>" + esc(f) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        zeilen.map(function (x) {
+          return "<tr><td>" + (x.slug ? '<a href="' + PFAD + "spieler/" + esc(x.slug) + '.html">' + esc(x.name) + "</a>" : esc(x.name)) +
+            (x.konto ? ' <span class="kt-tag mitglied" title="hat ein Website-Konto und sieht den Hinweis im Profil">Konto</span>' : "") +
+            (x.ende ? ' <span class="kt-grau">· Austritt ' + esc(datumDe(x.ende)) + "</span>" : "") + "</td>" +
+            felder.map(function (f) { return x.fehlt.indexOf(f) >= 0 ? '<td class="md-fehlt">fehlt</td>' : '<td class="md-ok">✓</td>'; }).join("") + "</tr>";
+        }).join("") + "</tbody></table></div>" : "") +
+      '<p class="kt-klein links">Quelle: Liste „Aktuelle Mitglieder“ in WISO MeinVerein, Abgleich einmal pro Woche über update_all (Mitgliederverwaltung\\wiso.py). ' +
+      "Hier stehen keine Werte, nur ob etwas fehlt. Wer ein Website-Konto hat, sieht in „Mein Profil“ einen Hinweis, was bei ihm fehlt (E-Mail, Telefon, Bankverbindung, Adresse). " +
+      (M.ohneWebsite ? M.ohneWebsite + " Mitglieder aus WISO stehen nicht in der Website-Mitgliederliste (kein Name in der DSB-Liste oder anders geschrieben) – ohne Link." : "") + "</p>";
+    var c = teil.querySelector("[data-md-alle]");
+    c.addEventListener("change", function () { MD_ALLE = c.checked; mitgliederdatenVerwaltung(teil, M); });
   }
 
   // Verwaltung → Reiter "Mails" (nur Inhaber)
