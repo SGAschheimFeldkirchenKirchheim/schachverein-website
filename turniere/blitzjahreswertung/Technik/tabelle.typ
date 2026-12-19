@@ -11,7 +11,7 @@
 )
 
 // Name + grauer Zusatz für Nicht-Mitglieder
-#let _name(s) = if s.at("gast", default: false) [#s.name #text(size: 0.75em, fill: farben.grau)[(noch kein Vereinsmitglied)]] else [#s.name]
+#let _name(s) = if s.at("gast", default: false) [#s.name #text(size: 0.75em, fill: farben.grau)[\ (noch kein Vereinsmitglied)]] else [#s.name]
 
 #let _kopfzelle(inhalt, fill: farben.kopf) = table.cell(fill: fill)[#inhalt]
 

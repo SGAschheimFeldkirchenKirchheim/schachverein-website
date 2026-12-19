@@ -14,7 +14,7 @@
   #set page(
     paper: "a4",           
     flipped: true,
-    margin: (x: 1.5cm, top: 2cm, bottom: 2cm),
+    margin: (x: 0.5cm, top: 1cm, bottom: 2cm),
 
     
     footer: [
