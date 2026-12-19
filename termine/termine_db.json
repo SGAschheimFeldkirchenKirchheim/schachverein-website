@@ -42,6 +42,9 @@
   "jahr": 2027,
   "uhrzeit": "",
   "Verein": "Neujahrsblitz",
+  "links": {
+   "Verein": "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/Ausschreibungen/Neujahrsblitz.pdf"
+  },
   "ort": "Gymnasium Kirchheim",
   "id": "tmxtks25te3dm"
  },
