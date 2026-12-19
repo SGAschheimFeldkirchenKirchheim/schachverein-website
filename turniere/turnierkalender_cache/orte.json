@@ -961,10 +961,15 @@
    44.3293115,
    23.7710571
   ],
+  "Calle Emilio Castelar, 23; 03660 Novelda (Alicante), Spanien": [
+   38.3846251,
+   -0.7679176
+  ],
   "Calle La Gasca, 23. Zaragoza, Spanien": [
    41.2851837,
    -1.2751857
   ],
+  "Calle Musico Serrano 6 Alcoy (Alicante), Spanien": null,
   "Calle Téllez 31 Distrito Retiro, Spanien": null,
   "Camberley Chess Club, England": null,
   "Camping Colina - Dumul Sfantul Ioan, Cluj-Napoca, Rumänien": [
@@ -1335,6 +1340,10 @@
    41.313255,
    19.4462348
   ],
+  "Crowne Plaza Hotel, Blanchardstown, Blanchardstown Town Centre, Dublin, D15T1FD, Irland": [
+   53.395784,
+   -6.3902944
+  ],
   "Crveni krst, Backa Topola, ul.Petefi brigade 5, Serbien": null,
   "Cultural Center, Zadruzna 8 Mramorak, Serbien": [
    44.8801371,
@@ -1592,6 +1601,7 @@
    43.3125271,
    -1.8986133
   ],
+  "ESAM, Portugal": null,
   "ESKİŞEHİR PROF.DR.FETHİ HEPER STADYUMU SATRANÇ SALONU, Türkei": null,
   "ESTE ART COFFEE, Türkei": null,
   "ESTEPONA, Spanien": [
@@ -1859,6 +1869,10 @@
    64.0880255,
    -21.9193961
   ],
+  "Garðabær, Island": [
+   64.0880255,
+   -21.9193961
+  ],
   "Gasilski dom, Breg pri Borovnici 18, 1353 Borovnica, Slowenien": [
    45.9191641,
    14.3676878
@@ -2059,6 +2073,10 @@
   "Görlitz, Deutschland": [
    51.1563185,
    14.991018
+  ],
+  "H4 Hotel Arcadia, Lungolago G. Motta, CH-6601 LOCARNO, Schweiz": [
+   46.1664386,
+   8.7926378
   ],
   "HILLTOWN AVM - MALTEPE, Türkei": [
    40.9526607,
@@ -2280,6 +2298,10 @@
    46.945924,
    7.4386475
   ],
+  "Hotel Alexander ****, Slowakei": [
+   49.3285245,
+   21.2736949
+  ],
   "Hotel Bahía Serena, Roquetas de Mar, Almeria, Spanien": [
    36.7227077,
    -2.6273264
@@ -2373,6 +2395,15 @@
    45.157389,
    14.7200531
   ],
+  "Hotel Marriot, Tirana, Albanien": [
+   41.3283781,
+   19.8179825
+  ],
+  "Hotel Marriott Tirana Albania, Albanien": null,
+  "Hotel Marriott Tirana, Albanien": [
+   41.3188295,
+   19.8230916
+  ],
   "Hotel NH Iruña Park, Spanien": null,
   "Hotel Perinthos, Griechenland": [
    40.7072395,
@@ -2407,6 +2438,10 @@
   "Hotel Sunway Playa Golf & Spa, Sitges (Barcelona), Spanien": [
    41.2244891,
    1.7836178
+  ],
+  "Hotel Sveti Stefan, Bijeljina, Bosnien": [
+   44.8067195,
+   19.2639075
   ],
   "Hotel Tolero, Obala kralja Petra Krešimira IV. 1, Ploče, Kroatien": [
    43.0524293,
@@ -2655,6 +2690,10 @@
    21.1350469
   ],
   "KYK ERKEK YURDUSALONU, Türkei": null,
+  "KYK ERKEK ÖĞRENCİ YURDU, Türkei": [
+   41.7191832,
+   27.1921324
+  ],
   "Kaiserslautern, Deutschland": [
    49.4432174,
    7.7689951
@@ -2819,6 +2858,7 @@
    49.3900178,
    14.6875037
   ],
+  "Klubovna ŠK JOLY Lysá nad Labem, Náměstí Bedřicha Hrozného 1737, Tschechien": null,
   "Knihovna Slavoj, Tylova 506, 544 01 Dvůr Králové n. L., Tschechien": null,
   "Kokořín, hostinec U Lucyka, Tschechien": null,
   "Koliba Senica, Hurbanova 494, Senica 905 01, Slowakei": [
@@ -3081,6 +3121,10 @@
   "Leiria, Portugal": [
    39.7437902,
    -8.8071119
+  ],
+  "Leissingen, Schweiz": [
+   46.6557391,
+   7.7685669
   ],
   "Leuven, Belgien": [
    50.879202,
@@ -3363,6 +3407,7 @@
    40.4903415,
    49.7539212
   ],
+  "Matīsa 8, Rīga, Šaha festivāla “Cēsis” vēstniecība radošajā rūpnīcā “Veldze”, Lettland": null,
   "Mayrhofen, St.Veit, Österreich": [
    46.7672814,
    14.3576981
@@ -3511,6 +3556,7 @@
    17.1467019
   ],
   "N. Köpmansgatan 12A, G ävle, Schweden": null,
+  "NAZMİ ARIKAN FEN BİLİMLERİ OKULLARI KAVACIK KAMPÜSÜ - BEYKOZ, Türkei": null,
   "NERJA, Spanien": [
    36.7468565,
    -3.8790164
@@ -3539,6 +3585,7 @@
   "Nave Polivalente DE HUERCAL-OVERA (ALMERÍA), Spanien": null,
   "Naves de Envidarte (Montilla), Spanien": null,
   "Naxçıvan Şəhər Şahmat Mərkəzi, Aserbaidschan": null,
+  "Naxçıvan şəhər Uşaq-Gənclər Şahmat Məktəbi, Aserbaidschan": null,
   "Naxçıvan, Aserbaidschan": [
    39.2078884,
    45.4116946
@@ -4449,6 +4496,7 @@
    42.0681371,
    19.5121437
   ],
+  "SHOPPING CITY SUCEAVA   https://maps.app.goo.gl/b9SyhNWKadENzwYt7, Rumänien": null,
   "SISAK, Kroatien": [
    45.489175,
    16.3746041
@@ -4628,6 +4676,10 @@
   "Scoala G. Tompa Laszlo Odorheiu Secuiesc, Rumänien": null,
   "Scoala Gimnaziala Speciala Constantin Pufan, Rumänien": null,
   "Scoala Speciala Constantin Pufan, Rumänien": null,
+  "Seaside Los Jameos Playa, Spanien": [
+   28.9288282,
+   -13.6279569
+  ],
   "Sede AXL - Rua Eurico da Fonseca Loja 3A 1800-016 Lisboa, Portugal": null,
   "Sede CDA Henar y sus Dragones, C/ Aragón, 65, Pto. del Rosario (Fuerteventura), Spanien": null,
   "Sede IFC Torrense - Av. Movimento das Forças Armadas 11/15, 2840-402 Arrentela, Portugal": [
@@ -4730,6 +4782,7 @@
    56.8780085,
    24.1173996
   ],
+  "Skákskóli Íslands, Island": null,
   "Slobozhanske, Dnipropetrovsk Oblast, Ukraine": [
    48.5307982,
    35.0828484
@@ -4842,6 +4895,10 @@
   "St Matthew's Church Hall, St Matthews Church, Stroud GL5 4JE, England": [
    51.7454766,
    -2.2180847
+  ],
+  "St Peter's School, Cottonmill Lane, St Albans AL1 1HL, England": [
+   51.7461254,
+   -0.334762
   ],
   "Stadtsäle Traiskirchen (Hauptplatz 18, 2514 Traiskirchen), Österreich": [
    48.0136418,
@@ -5143,6 +5200,10 @@
   "Tg Mures, Str Republicii Nr 47, Rumänien": [
    45.6433577,
    25.5926299
+  ],
+  "The Bristol Bridge club, 99 Oldfield Road, Hotwells, Bristol BS8 4QQ, England": [
+   51.4581214,
+   -2.6082975
   ],
   "The Chess Hub Academy, Zypern": null,
   "The Christie Hall, Elton Road, PE8 6JS, England": [
@@ -5936,6 +5997,7 @@
    49.3348529,
    17.9938299
   ],
+  "Šah klub Ruščica, Kroatien": null,
   "Šahovska zveza Slovenije, Bravničarjeva ulica 13, 1000 Ljubljana, Slowenien": [
    46.0616887,
    14.5089463
@@ -6129,6 +6191,10 @@
   ],
   "Јагодина, Дом ученикад средњих школа, Serbien": null,
   "Јагодина, Спортска хала ЈАССА, Serbien": null,
+  "Ћуприја, Serbien": [
+   43.9335612,
+   21.3712355
+  ],
   "Батајнички друм 14-16, Земун (просторије компаније ''Coca Cola HBC''), Serbien": null,
   "Београд, Serbien": [
    44.8153318,
@@ -6245,6 +6311,7 @@
    48.4421119,
    22.7185408
   ],
+  "Ниш Калча, Serbien": null,
   "Ниш, Калча, Serbien": [
    43.3178743,
    21.8940512
@@ -6556,6 +6623,10 @@
   "ზუგდიდის I საჯარო სკოლა, Georgien": null,
   "ზუგდიდის სორტკომპლექსი; ჭ. ბენდელიანის ქ.#35, Georgien": null,
   "ზუგდიდის სპორტკომპლექსი; ჭ. ბენდელიანის ქ.#35, Georgien": null,
+  "თბილისი, Georgien": [
+   41.6934591,
+   44.8014495
+  ],
   "ფოთი, Georgien": [
    42.141614,
    41.6748028
