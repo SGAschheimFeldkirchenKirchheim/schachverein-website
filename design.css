@@ -1179,3 +1179,24 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
   #termine-druck .monat-name { display: inline-block; position: sticky; left: 0; padding: 0 1rem; }
 }
 @media print { #termine-druck .custom-tabelle thead th { position: static; } }
+
+/* ---------- Vorstands-Ordner (vorstand.html) ---------- */
+.vo-pfad { font-size: 1.05rem; margin-bottom: .9rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.vo-pfad a { color: var(--link-c); text-decoration: none; font-weight: 600; }
+.vo-pfad a:last-child { color: inherit; }
+.vo-pfad span { color: var(--muted, #8a93a6); }
+.vo-knoepfe { margin-bottom: .8rem; }
+.vo-knoepfe label.kt-btn { cursor: pointer; }
+.vo-liste { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.vo-zeile { display: flex; align-items: center; gap: .7rem; padding: .5rem .2rem; border-bottom: 1px solid var(--line); }
+.vo-zeile > a { flex: 1; min-width: 0; display: flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; }
+.vo-zeile > a:hover .vo-name { color: var(--link-c); }
+.vo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vo-ordner .vo-name { font-weight: 600; }
+.vo-icon { flex: none; width: 2.6rem; text-align: center; font-size: .7rem; font-weight: 700; letter-spacing: .03em; padding: .25rem 0; border-radius: 6px; background: var(--soft); color: var(--muted, #8a93a6); }
+.vo-ordner .vo-icon { font-size: .9rem; background: none; }
+.vo-info { flex: none; font-size: .85rem; color: var(--muted, #8a93a6); white-space: nowrap; }
+.vo-weg { flex: none; border: 0; background: none; color: var(--muted, #8a93a6); font-size: 1.2rem; line-height: 1; cursor: pointer; padding: .2rem .4rem; border-radius: 6px; opacity: .5; }
+.vo-zeile:hover .vo-weg { opacity: 1; }
+.vo-weg:hover { color: #d9534f; background: var(--soft); }
+@media (max-width: 600px) { .vo-info { display: none; } }
