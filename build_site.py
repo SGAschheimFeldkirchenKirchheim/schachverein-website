@@ -390,6 +390,8 @@ def typst_inline_to_html(txt):
         url = htmllib.escape(roh, quote=True)
         return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
 
+    # Terminkalender: Zeilenumbruch " \ " (nur fürs PDF) -> ", ", "~" (geschütztes Leerzeichen) -> " "
+    txt = re.sub(r'\s*\\\s+', ', ', txt).replace('~', ' ')
     # Terminkalender: #abw[...] = Abweichung (orange), #strong[...] = Spielabend (fett)
     txt = re.sub(r'#abw\[([^\]]*)\]', '\x01\\1\x02', txt)
     txt = re.sub(r'#strike\[([^\]]*)\]', '\x05\\1\x06', txt)          # abgesagt/verschoben (termine_gen.py)
