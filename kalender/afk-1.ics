@@ -26,11 +26,11 @@ URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-15-ganztag-neujahrsblitz-gymnasium-kirchheim-afk-1@sg-afk
+UID:2027-01-15-ganztag-neujahrsblitz-afk-1@sg-afk
 DTSTAMP:20270115T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
-SUMMARY:Neujahrsblitz · Gymnasium Kirchheim
+SUMMARY:Neujahrsblitz
 URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
  ermine.html
 END:VEVENT
