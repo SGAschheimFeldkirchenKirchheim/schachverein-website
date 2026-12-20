@@ -211,7 +211,7 @@
       });
       setTimeout(function () { f.benutzer.focus(); });
     } else if (art === "reg") {
-      box.innerHTML = tabs("reg") + vorteileHtml(false) + '<form class="kt-form" novalidate>' +
+      box.innerHTML = tabs("reg") + vorteileHtml(true) + '<form class="kt-form" novalidate>' +
         '<div class="kt-info">Deine Angaben werden mit der Mitgliederliste abgeglichen. Danach bestätigt ein Admin die Registrierung.</div>' +
         '<div class="kt-zwei">' + feld("vorname", "Vorname", "text", 'autocomplete="given-name" required') +
         feld("nachname", "Nachname", "text", 'autocomplete="family-name" required') + "</div>" +
