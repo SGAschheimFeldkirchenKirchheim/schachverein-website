@@ -254,7 +254,7 @@
         if (!m) return hinweis("geb", "Bitte als TT.MM.JJJJ", false);
         var h = new Date(), a = h.getFullYear() - m[3];
         if (h.getMonth() + 1 < +m[2] || (h.getMonth() + 1 === +m[2] && h.getDate() < +m[1])) a--;
-        hinweis("geb", a < 16 ? "Unter 16: Wir schalten dein Konto frei, sobald deine Eltern zugestimmt haben (kurz Bescheid geben, z. B. beim Training oder an info@sg-afk.de). Dein Profil bleibt bis 18 unsichtbar."
+        hinweis("geb", a < 16 ? "Unter 16: Wir schalten dein Konto frei, sobald deine Eltern zugestimmt haben (kurz Bescheid geben, z. B. beim Training oder an vorstand@sg-afk.de). Dein Profil bleibt bis 18 unsichtbar."
           : a < 18 ? "Unter 18: Jugend-Konto – du kannst alles lesen, dein Profil bleibt bis 18 unsichtbar." : "", null);
       });
       g.pw2.addEventListener("input", function () { hinweis("pw2", g.pw2.value && g.pw2.value !== g.pw.value ? "Passwörter sind verschieden" : "", g.pw2.value && g.pw2.value !== g.pw.value ? false : null); });
@@ -275,7 +275,7 @@
           }
           box.innerHTML = '<div class="kt-fertig"><h2>Fast geschafft</h2><p>Deine Angaben passen zur Mitgliederliste. ' +
             (a.jugend === "u16" ? "Weil du unter 16 bist, brauchen wir noch das Okay deiner Eltern – sag einfach beim Training Bescheid " +
-              "oder lass sie an info@sg-afk.de schreiben. Danach schalten wir dein Konto frei.</p>"
+              "oder lass sie an vorstand@sg-afk.de schreiben. Danach schalten wir dein Konto frei.</p>"
               : "Ein Admin meldet sich kurz bei dir und schaltet dein Konto frei.</p>") +
             '<p class="kt-klein">Danach kannst du dich mit <b>' + esc(b) + '</b> anmelden.</p>' +
             '<button type="button" class="kt-btn leise" data-kt="zu">Schließen</button></div>';
@@ -387,7 +387,7 @@
           (formular.indexOf("Adresse") >= 0 ? feld("d_str", "Straße und Hausnummer", "text", 'autocomplete="street-address"') +
             '<div class="kt-zwei">' + feld("d_plz", "PLZ", "text", 'inputmode="numeric" maxlength="5" autocomplete="postal-code"') + feld("d_ort", "Ort", "text", 'autocomplete="address-level2"') + "</div>" : "") +
           '<button type="submit" class="kt-btn">An den Verein schicken</button></form>' : "") +
-        (offen.indexOf("IBAN") >= 0 ? '<p class="kt-klein links">Bankverbindung: bitte <b>nicht</b> über die Website, sondern mit dem <a href="' + PFAD + 'mitgliederantrag.pdf">Mitgliedsantrag (SEPA-Mandat)</a> oder direkt beim Kassier.</p>' : "") +
+        (offen.indexOf("IBAN") >= 0 ? '<p class="kt-klein links">Bankverbindung: bitte <b>nicht</b> über die Website, sondern mit dem <a href="' + PFAD + 'mitgliederantrag.pdf">Mitgliedsantrag (SEPA-Mandat)</a> oder per Mail an <a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a>.</p>' : "") +
         (gem.length ? '<p class="kt-klein links">Schon gemeldet, wird demnächst eingetragen: ' + esc(gem.map(function (f) { return D_NAME[f] || f; }).join(", ")) + ".</p>" : "") +
         "</div>";
     }

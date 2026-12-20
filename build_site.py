@@ -63,9 +63,12 @@ SPIELORT = "Gymnasium Kirchheim, Heimstettner Str. 20, 85551 Kirchheim"
 SPIELORT_HINWEIS = "Das Gymnasium Kirchheim (GyKi) ist Schachschule und unser Spielort."
 SPIELORT_HINWEIS_KURZ = "Schachschule GyKi"   # kurze Fassung für die Startseiten-Box; "" = ausblenden
 
-# VORÜBERGEHEND: alle Adressen @sg-afk.de (info@, jugend@, spielleiter@ ...) auf allen Seiten durch diese
-# eine Adresse ersetzen (Text und mailto-Link). "" = normale Adressen, dann ist alles wieder wie vorher.
-MAIL_UMLEITUNG = "sgafk1952@gmail.com"
+# Adressen @sg-afk.de auf allen Seiten ersetzen (Text und mailto-Link): Name vor dem @ -> echte Adresse.
+# Nicht aufgeführte Adressen bleiben, wie sie sind. {} = nichts ersetzen.
+MAIL_UMLEITUNG = {
+    "info": "vorstand@sg-afk.de",
+    "jugend": "spielleiter@sg-afk.de",
+}
 
 # Datum in deutscher Zeit (GitHub rechnet in UTC; der nächtliche Lauf kurz nach Mitternacht soll schon den neuen Tag sehen)
 def _heute_deutsch():
@@ -309,7 +312,7 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
     )
 
     if MAIL_UMLEITUNG:
-        full_html = re.sub(r"[\w.+-]+@sg-afk\.de", MAIL_UMLEITUNG, full_html)
+        full_html = re.sub(r"([\w.+-]+)@sg-afk\.de", lambda m: MAIL_UMLEITUNG.get(m.group(1).lower(), m.group(0)), full_html)
     full_html = suche.knopf_einbauen(full_html, nav_path)
     full_html = englisch.einbauen(full_html, os.path.relpath(filename).replace(os.sep, "/"), nav_path)   # Sprachumschalter DE/EN
     full_html = _cache_brecher(full_html)
