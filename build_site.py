@@ -29,6 +29,7 @@ import englisch  # englische Fassung einzelner Seiten (…-en.html, Wörterbuch 
 import suche  # seitenweite Suche: suche.html + suche.json (Einstellungen in suche.py)
 import termine_gen  # termine/termine.typ aus termine_db.json + MMM-Spiele automatisch
 import dwzliste  # DWZ-Liste aller Mitglieder (dwz-liste.html)
+import vorstand  # Vorstand, Ämter, Mannschaftsführer (Kontaktseite, Spielerseiten, Mannschaftsseiten)
 import sperre  # "Nur für Mitglieder" (Vorhang): was gesperrt ist + Vorteile-Liste
 import benachrichtigung  # Mail-Benachrichtigungen: Neuigkeiten erkennen und ans Apps Script melden
 
@@ -1358,7 +1359,8 @@ def neu_hier_html():
         <ul>
           <li><strong>Alle</strong>, egal wie alt – auch ohne Regelkenntnis.</li>
           <li>Schnuppern ist <strong>kostenlos</strong> und unverbindlich.</li>
-          <li><strong>Keine Anmeldung</strong> nötig. Wer mag, <a href="kontakt.html">meldet sich vorher kurz</a>.</li>
+          <li>Anmeldung keine Pflicht – aber <a href="kontakt.html">sag uns kurz Bescheid</a>, dann nehmen wir uns Zeit für dich.</li>
+          <li>Bis zu <strong>dreimal schnuppern</strong>, dann entscheidest du, ob du Mitglied wirst.</li>
         </ul>
       </div>
     </div>
@@ -1432,6 +1434,9 @@ def aemter_html():
         for z in sorted((z for z in zuw if z["rang"] == r["id"] and z.get("bis")), key=lambda z: z["bis"], reverse=True):
             zeit = f'{z["seit"]}–{z["bis"]}' if z.get("seit") else f'bis {z["bis"]}'
             ehem.append(f'<li>{esc(r["name"])}: {wer(z)} <small>({esc(zeit)})</small></li>')
+    if not karten and not ehem:
+        for amt, wer_name, _ in vorstand.AEMTER:      # noch keine Ränge vergeben -> Liste aus vorstand.py
+            karten.append(f'<li><span class="am-rang">{esc(amt)}</span><span class="am-wer">{wer({"name": wer_name})}</span></li>')
     if not karten and not ehem:
         return ""
     mail = konten.VEREINSMAIL
@@ -3919,6 +3924,12 @@ def build_static_pages(skip=()):
         style_re = r'<style[^>]*>.*?</style>'
         styles = "".join(re.findall(style_re, raw, re.DOTALL))
         content = re.sub(style_re, '', raw, flags=re.DOTALL).strip()
+        if "<!-- VORSTAND -->" in content or "<!-- MANNSCHAFTSFUEHRER -->" in content:
+            link = vorstand.spielerseite_wenn_da(spieler.seite, liga.SPIELER_SEITEN)
+            teams = {t: liga.SEITE.format(slug=t.lower().replace(" ", "-")) for t in vorstand.MANNSCHAFTSFUEHRER}
+            content = (content.replace("<!-- VORSTAND -->", vorstand.kontakt_vorstand_html(link))
+                       .replace("<!-- MANNSCHAFTSFUEHRER -->",
+                                vorstand.kontakt_mf_html(link, lambda k: teams[k] if os.path.exists(teams[k]) else None)))
         render_page(title, content, f"{name}.html", extra_styles=styles)
 
 

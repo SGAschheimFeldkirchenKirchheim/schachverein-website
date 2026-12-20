@@ -88,6 +88,9 @@
 
   /* Spam-Falle: für Menschen unsichtbar, Bots füllen das Feld aus */
   .hp { position: absolute; left: -9999px; }
+  .kontakt-mf { list-style: none; padding: 0; margin: .3rem 0 .6rem; }
+  .kontakt-mf li { padding: .25rem 0; border-bottom: 1px solid var(--border, #e5e7eb); }
+  .kontakt-mf li:last-child { border-bottom: 0; }
 </style>
 
 <h1>Kontakt &amp; Ansprechpartner</h1>
@@ -97,20 +100,8 @@
 
   <!-- Ansprechpartner & Spielort -->
   <div class="kontakt-spalte">
-    <section class="kontakt-card" aria-labelledby="h-ansprech">
-      <h2 id="h-ansprech">Ansprechpartner</h2>
-      <p><strong>1. Vorstand / Vereinsanfragen:</strong><br>
-      <a href="mailto:vorstand@sg-afk.de">vorstand@sg-afk.de</a></p>
-
-      <p><strong>Kasse / Mitgliedsbeiträge:</strong><br>
-      <a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a></p>
-
-      <p><strong>Jugendleitung / Jugendtraining:</strong><br>
-      <a href="mailto:jugend@sg-afk.de">jugend@sg-afk.de</a></p>
-
-      <p><strong>Mannschaftsspielbetrieb:</strong><br>
-      <a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
-    </section>
+    <!-- VORSTAND -->
+    <!-- Namen, Ämter und Mannschaftsführer pflegen in vorstand.py -->
 
     <section class="kontakt-card ort" aria-labelledby="h-ort">
       <h2 id="h-ort">Spielort &amp; Zeiten</h2>
@@ -126,6 +117,8 @@
       </div>
       <p style="margin-top:0.8rem;"><a href="ueber-uns.html#neu-hier">Neu hier? So kommst du vorbei →</a></p>
     </section>
+
+    <!-- MANNSCHAFTSFUEHRER -->
   </div>
 
   <!-- Kontaktformular -->

@@ -18,12 +18,15 @@ import sperre
 FRAGEN = [
     ("Vorbeikommen", [
         ("Muss ich mich anmelden?",
-         'Nein. Komm einfach freitags vorbei. Wer mag, meldet sich vorher über das '
-         '<a href="kontakt.html">Kontaktformular</a>.'),
+         "Eine Pflicht ist es nicht – und Anmelden heißt auch nicht Mitglied werden. Eine kurze Nachricht vorher hilft uns aber "
+         "sehr: Dann wissen wir, dass jemand kommt, können uns Zeit für dich nehmen und schauen, auf welchem Stand du bist "
+         "(bei Kindern: in welcher Gruppe sie am besten mitspielen). Ein Satz genügt („Hallo, ich komme am Freitag vorbei“) – "
+         'über das <a href="kontakt.html">Kontaktformular</a> oder an '
+         '<a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a>.'),
         ("Brauche ich Vorkenntnisse?",
          "Nein. Einsteiger sind genauso willkommen wie Turnierspieler. Die Regeln bringen wir dir gern bei."),
         ("Kostet das Schnuppern etwas?",
-         "Nein, Schnuppern ist kostenlos und unverbindlich, so oft du willst."),
+         "Nein. Du kannst bis zu dreimal kostenlos und unverbindlich schnuppern. Danach entscheidest du, ob du Mitglied werden möchtest."),
         ("Was muss ich mitbringen?",
          "Nichts. Bretter, Figuren und Uhren sind vor Ort."),
         ("Wann und wo spielt ihr?",

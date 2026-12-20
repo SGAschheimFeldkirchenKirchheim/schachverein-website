@@ -36,6 +36,8 @@ import unicodedata
 from urllib.parse import quote
 from statistics import NormalDist
 
+import vorstand  # Ämter + Mannschaftsführer (Abzeichen)
+
 # ==========================================
 # EINSTELLUNGEN
 # ==========================================
@@ -636,7 +638,10 @@ RAENGE_VON = None  # wird von build_site.py gesetzt: slug -> [{'name','farbe','s
 
 def raenge_html(name):
     """Abzeichen unter dem Namen: aktuelle Ränge farbig, ehemalige grau."""
-    raenge = RAENGE_VON(slug(name)) if RAENGE_VON else []
+    raenge = list(RAENGE_VON(slug(name)) if RAENGE_VON else [])
+    schon = {r["name"].lower() for r in raenge if r["aktuell"]}
+    raenge = [dict(name=a["name"], farbe=a["farbe"], seit="", bis="", aktuell=True)
+              for a in vorstand.abzeichen(name) if a["name"].lower() not in schon] + raenge
     if not raenge:
         return ""
     teile = []

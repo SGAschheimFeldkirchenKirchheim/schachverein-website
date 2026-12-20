@@ -8,6 +8,7 @@ build_site.py ruft lade_teams(), uebersicht_seite(), team_seite() und ticker_htm
 """
 
 import glob
+import vorstand  # Mannschaftsführer (vorstand.py)
 from urllib.parse import quote
 
 import partien  # Reiter "Partien" (Partie-Viewer)
@@ -1346,6 +1347,16 @@ REITER_FUNKTIONEN = {
 # ==========================================
 # SEITEN
 # ==========================================
+def mf_zeile(d):
+    """'Mannschaftsführer: Name' unter der Überschrift (aus vorstand.py, nur aktuelle Saison)."""
+    wer = "" if d.get("archiv") else vorstand.mannschaftsfuehrer(d["kurz"])
+    if not wer:
+        return ""
+    pfad = spielerseiten.seite(wer)
+    name = f'<a href="{esc(WURZEL + pfad)}">{esc(wer)}</a>' if (pfad in SPIELER_SEITEN) else esc(wer)
+    return f'<p class="team-mf">Mannschaftsführer: {name}</p>'
+
+
 def team_seite(d):
     """Rückgabe: (Titel, Dateiname, content, styles, Beschreibung)"""
     karten_laden(d)
@@ -1366,6 +1377,7 @@ def team_seite(d):
       <h1>{esc(d["kurz"])} <span class="team-klasse">{esc(d.get("klasse", ""))}</span></h1>
       <span class="team-platz">{platz}</span>
     </div>
+    {mf_zeile(d)}
     {archiv_banner(d)}
     {saison_leiste(d.get("saisons"))}
     {geschichte_link(d)}
@@ -1496,6 +1508,7 @@ STYLES = """<style>
       .team-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; }
       .team-kopf h1 { margin: 0; color: var(--navy); display: flex; align-items: center; gap: 0.6rem; }
       .team-platz { font-weight: bold; color: var(--navy); font-size: 1.1rem; }
+      .team-mf { margin: -.3rem 0 .8rem; color: var(--muted); }
 
       /* Reiter in einer Zeile; wenn der Platz nicht reicht, seitlich wischen statt umbrechen */
       .reiter { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; position: relative;

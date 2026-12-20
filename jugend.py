@@ -24,8 +24,8 @@ TRAINING = {
 
 ANSPRECHPARTNER = {
     "name": "Anton Mai",
-    "rolle": "Ansprechpartner Jugend",
-    "mail": "",                 # leer = Kontakt über das Kontaktformular
+    "rolle": "Jugendleiter",
+    "mail": "anton.mai92@yahoo.de",   # leer = Kontakt über das Kontaktformular
 }
 
 # Anzahl Kinder & Jugendliche im Verein. Die Datei schreibt das DWZ-Skript (GetDWZTypst/main.py).
@@ -73,16 +73,16 @@ TEAMS = [
     },
     {
         "name": "U16",
-        "liga": "Münchner U16-Meisterschaft",
-        "ebene": "Schachbezirk München",
+        "liga": "2. Liga",
+        "ebene": "Münchner U16-Mannschaftsmeisterschaft",
         "termin": r"U16",
         "url": "https://www.schachbezirk-muenchen.de/mm-u16-u14.html",
         "aktiv": True,
     },
     {
         "name": "U14",
-        "liga": "Münchner U14-Meisterschaft",
-        "ebene": "Schachbezirk München",
+        "liga": "3. Liga",
+        "ebene": "Münchner U14-Mannschaftsmeisterschaft",
         "termin": r"U14",
         "url": "https://www.schachbezirk-muenchen.de/mm-u16-u14.html",
         "aktiv": True,
@@ -100,8 +100,12 @@ FAQ = [
     ("Braucht mein Kind Vorkenntnisse?",
      "Nein. Die Regeln lernen Einsteiger im Training. Fortgeschrittene trainieren auf ihrem Niveau weiter."),
     ("Muss man sich anmelden?",
-     "Nein, einfach freitags um 18:00 Uhr vorbeikommen. Wer mag, meldet sich vorher kurz über das "
-     '<a href="kontakt.html">Kontaktformular</a>.'),
+     "Eine Pflicht ist es nicht – und Anmelden heißt auch nicht Mitglied werden. Eine kurze Nachricht vorher hilft uns aber sehr: "
+     "Dann wissen wir, dass Ihr Kind kommt, können uns Zeit nehmen und schauen, auf welchem Stand es ist und in welcher Gruppe "
+     "es am besten mitspielt. Ein Satz genügt („Hallo, wir kommen am Freitag vorbei“) – per "
+     '<a href="mailto:anton.mai92@yahoo.de">Mail an unseren Jugendleiter</a> oder über das <a href="kontakt.html">Kontaktformular</a>.'),
+    ("Wie oft kann man schnuppern?",
+     "Bis zu dreimal kostenlos und unverbindlich. Danach entscheiden Sie, ob Ihr Kind Mitglied werden möchte."),
     ("Was kostet es?",
      "Schnuppern ist kostenlos und unverbindlich. Die Mitgliedschaft kostet für Kinder und Schüler {beitrag} im Jahr "
      '(<a href="mitgliederantrag.pdf" download>Mitgliedsantrag als PDF</a>).'),
@@ -262,7 +266,12 @@ def seite(termine, berichte, beitrag="", liga_seiten=None):
     <h1>Jugend</h1>
     <p class="jugend-intro">Schach für Kinder und Jugendliche: Bei uns lernen Einsteiger die Regeln,
       und Fortgeschrittene spielen in unseren Jugendmannschaften um Punkte.{anzahl_satz}
-      Schnuppern ist kostenlos, eine Anmeldung ist nicht nötig.</p>
+      Schnuppern ist kostenlos (bis zu dreimal) – sag uns am besten kurz vorher Bescheid.</p>
+
+    <section>
+      <div class="section-head"><h2>Jugendmannschaften {esc(SAISON)}</h2></div>
+      <div class="grid-3 team-grid">{karten}</div>
+    </section>
 
     <div class="jugend-boxen">
       <div class="card jugend-box jugend-training">
@@ -278,10 +287,6 @@ def seite(termine, berichte, beitrag="", liga_seiten=None):
       {erfolge_html}
     </div>
 
-    <section>
-      <div class="section-head"><h2>Jugendmannschaften {esc(SAISON)}</h2></div>
-      <div class="grid-3 team-grid">{karten}</div>
-    </section>
 
     <section>
       <div class="section-head"><h2>Nächste Jugendtermine</h2></div>
