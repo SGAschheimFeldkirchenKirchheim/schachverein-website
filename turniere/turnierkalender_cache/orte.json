@@ -13,6 +13,10 @@
    47.4913486,
    19.0585017
   ],
+  "1089 Budapest, Bíró Lajos utca 15., Ungarn": [
+   47.4825819,
+   19.0934478
+  ],
   "1117 Budapest, Zólyomi Str 6, Ungarn": [
    47.4584652,
    19.0524285
@@ -831,10 +835,18 @@
    50.9575365,
    -0.1332853
   ],
+  "Burghausen, Deutschland": [
+   48.1588645,
+   12.8329419
+  ],
   "Bursa / Yıldırım Belediyesi Naim Süleymanoğlu Spor Kompleksi, Türkei": null,
   "Businesspark Sursee, Allee 1A, 6210 Sursee, Schweiz": [
    47.1717258,
    8.1069422
+  ],
+  "Bydgoszcz, Polen": [
+   53.1219648,
+   18.0002529
   ],
   "BÜYÜADA ŞEHİR MURAT YÜKSEL İLKOKULU - ADALAR, Türkei": null,
   "Böblingen, Deutschland": [
@@ -1077,6 +1089,10 @@
    -1.5298379
   ],
   "Centar za mlade \"dr. ing. Dino Škrapić, MBA\", Pusta ulica 18 u Rovinju, Kroatien": null,
+  "Centar za stručno usavršavanje u Leskovcu (CSU), Leskovačkog odreda 6, Serbien": [
+   42.9933178,
+   21.945768
+  ],
   "Centre Cívic de Calonge (Carrer de Rafael Adrover nº2), Spanien": null,
   "Centro Carmen Jimenez, La Zubia (Granada, Spain), Spanien": [
    40.4237276,
@@ -1368,6 +1384,10 @@
   "Cəlilabad rayonu H.Əliyev Mərkəzi, Aserbaidschan": null,
   "Cəlilabad şəhər H.Əliyev prospekti H.Əliyev mərkəzi, Aserbaidschan": null,
   "DDM Beroun, Tschechien": null,
+  "DDM Praha 10 - Dům UM, Staroújezdská 2300, Újezd nad Lesy, 190 16 Praha 9, Tschechien": [
+   50.0740172,
+   14.6578921
+  ],
   "DDM Varnsdorf, Otáhalova 1260, Tschechien": [
    50.9100513,
    14.6256388
@@ -1574,6 +1594,7 @@
    39.0793845,
    26.8887293
   ],
+  "Dům Jordán Polička, Tschechien": null,
   "Dům techniky Pardubice, Tschechien": [
    50.0370903,
    15.7768088
@@ -1629,6 +1650,10 @@
   "Eichetstraße 29-31, 5020 Salzburg, Österreich": [
    47.8243682,
    13.0453162
+  ],
+  "Eilat, Israel": [
+   29.5569348,
+   34.9497949
   ],
   "Einstein 16, Ramat Gan, Israel": [
    32.0630996,
@@ -1759,6 +1784,10 @@
   "Faxafen 12, Island": [
    64.1288223,
    -21.8657726
+  ],
+  "Fekete Ló Sakk Klub - 7144 Decs, Béke u. 5., Ungarn": [
+   46.2675907,
+   18.8039001
   ],
   "Ferizaj, Kosovo": [
    42.3682168,
@@ -1963,6 +1992,10 @@
    34.977541,
    33.6917523
   ],
+  "Gonzaga College, S.J., Sandford Rd., Ranelagh, Dublin 6, D06KF95, Irland": [
+   48.7910947,
+   8.4857686
+  ],
   "Gornja Bistra, Kroatien": [
    45.9198183,
    15.8986398
@@ -2053,9 +2086,17 @@
    53.15486,
    18.61252
   ],
+  "Guadalcacín (Jerez), Spanien": [
+   36.7138861,
+   -6.0883489
+  ],
   "Gundinci, Ulica Stjepana Radića 2, Kroatien": [
    44.1164187,
    15.23155
+  ],
+  "GymPar, Párovská 1, 94901 Nitra, Slowakei": [
+   48.3162294,
+   18.0708403
   ],
   "Gymnázium Nad Alejí, Nad Alejí 1952, Praha 6 - Petřiny, Tschechien": null,
   "Gymnázium, Zábřeh, nám. Osvobození 20, 789 01 Zábřeh, Tschechien": [
@@ -2434,6 +2475,10 @@
   "Hotel Sport, Kralupy nad Vltavou, Tschechien": [
    50.2427149,
    14.3085343
+  ],
+  "Hotel Story, Skopje, Nordmazedonien": [
+   41.9962054,
+   21.4318881
   ],
   "Hotel Sunway Playa Golf & Spa, Sitges (Barcelona), Spanien": [
    41.2244891,
@@ -2947,6 +2992,10 @@
    14.4475116
   ],
   "Krmanova 6, 040 01 Košice, Café bar Krmanova, Slowakei": null,
+  "Krusevac, Serbien": [
+   43.58264,
+   21.3264811
+  ],
   "Kufstein, Festungsarena, Österreich": [
    47.5797783,
    12.1678915
@@ -3038,6 +3087,7 @@
    51.1193416,
    3.2303403
   ],
+  "LH Hotel Dvořák, Hradební 3037, 390 01 Tábor; sály A+B+C, Tschechien": null,
   "LINDE OBERSTRASS, Universitätstrasse 91, 8006 Zürich, Schweiz": [
    47.3860559,
    8.5450958
@@ -3413,6 +3463,7 @@
    14.3576981
   ],
   "Megali Leschi - Great Club (Kyprou Street, no 12, next to Town Hall), Griechenland": null,
+  "Mehmet Hüsnü Özyeğin Lisesi, Türkei": null,
   "Mehrzweckhalle Gratwein; Schulgasse 10, 8112 Gratwein-Straßengel, Österreich": [
    47.1227895,
    15.292362
@@ -4240,6 +4291,7 @@
    51.0999765,
    13.6767995
   ],
+  "Rakitje, Školska 4, dvorana OŠ Vladimira Deščaka, Kroatien": null,
   "Ramstein-Miesenbach, Deutschland": [
    49.4518819,
    7.5543118
@@ -4442,6 +4494,10 @@
   "Rīga, Krišjāņa Valdemāra iela 1, Lettland": [
    56.9724033,
    24.1342115
+  ],
+  "Rīga, Lettland": [
+   56.9493977,
+   24.1051846
   ],
   "Rīga, Vaidavas 6, kabinets 011, Lettland": [
    56.9588573,
@@ -4777,6 +4833,7 @@
    39.9843091,
    32.5754764
   ],
+  "Skenderija Gradačac, Bosnien": null,
   "Skjólbrekka Mývatn, Island": null,
   "Skolas 6, Baloži, Lettland": [
    56.8780085,
@@ -4953,6 +5010,10 @@
    53.0162014,
    -2.1812607
   ],
+  "Str. Constructorului, nr. 1, Drobeta Turnu-Severin, cod postal: 220226, Rumänien": [
+   46.2520444,
+   26.7690349
+  ],
   "Strahoninec, Dravska ulica 1, Društveni dom, Kroatien": [
    45.7157146,
    15.9423209
@@ -5031,6 +5092,10 @@
   "Sveta Marija, Trg bana Jelačića 24, Dom kulture, Kroatien": [
    45.9003739,
    16.8440193
+  ],
+  "Svetozara Miletica 28, Novi Sad, Serbien": [
+   45.2575729,
+   19.8443596
   ],
   "Svitavy, Multikulturní centrum Fabrika Svitavy, Tschechien": null,
   "Svitavy, Multikulturní centrum Fabrika, Tschechien": null,
@@ -5344,6 +5409,14 @@
    18.2380031
   ],
   "Trstenik, izlozbeni salon Doma  kulture, Serbien": null,
+  "Trstenik, sah klub, Serbien": [
+   44.2726844,
+   19.897957
+  ],
+  "Trstená, Slowakei": [
+   49.3592089,
+   19.6086088
+  ],
   "Tukums, Kuldīgas iela 74, Lettland": [
    56.9518737,
    23.1194806
@@ -5676,6 +5749,14 @@
    48.3044877,
    10.1601492
   ],
+  "Werther/Westfalen, Deutschland": [
+   52.0727581,
+   8.4136136
+  ],
+  "Werther/westfalen, Deutschland": [
+   52.0727581,
+   8.4136136
+  ],
   "Wesel, Deutschland": [
    51.6576909,
    6.617087
@@ -5764,6 +5845,10 @@
    -0.4141732
   ],
   "ZARAGOZA.  ZARAGOZA CAMPING OCÉANO ATLÁNTICO, Spanien": null,
+  "ZEYTİNBURNU ANADOLU İMAM HATİP LİSESİ - ZEYTİNBURNU, Türkei": [
+   41.004262,
+   28.913572
+  ],
   "ZS MERCURY, Bratislava, Slowakei": [
    48.1435026,
    17.1082867
@@ -5830,6 +5915,10 @@
   "Zastávka, Tschechien": [
    49.1885443,
    16.365508
+  ],
+  "Zell am See, Österreich": [
+   47.3239636,
+   12.7963165
   ],
   "Zenica, Bosnien": [
    44.199828,
@@ -5947,6 +6036,10 @@
   "ÖZEL SİN KOLEJİ SPOR SALONU, Türkei": null,
   "ÚMČ Praha 5, Štefánikova 13, zasedací místnost 6. patro, Tschechien": null,
   "Újfehértó Debreceni út 10., Ungarn": null,
+  "Ústí nad Orlicí, Tschechien": [
+   49.9737603,
+   16.3941695
+  ],
   "Čačak, prostorije kluba Cara Lazara 33, Serbien": null,
   "Čelákovice, Tschechien": [
    50.1607829,
@@ -6181,6 +6274,7 @@
    22.1124941
   ],
   "Σκακιστικός Όμιλος Πολίχνης, Griechenland": null,
+  "Ωνάσειο Γυμνάσιο Αχαρνών, Griechenland": null,
   "Івано-Франківськ, Ukraine": [
    48.9224763,
    24.710334
@@ -6502,10 +6596,15 @@
    49.8260296,
    24.0191285
   ],
+  "с. Ваньовичі, Львівська область, вул. Сонячна, 113, Ukraine": [
+   48.1006572,
+   -77.7844885
+  ],
   "с. Ялинкувате, Ukraine": [
    49.8433407,
    24.065755
   ],
+  "у Sinnerman Jazz Club, Serbien": null,
   "ул. „Хисаря“ 3А, ж.к. „Света Троица“, район Илинден, София, Bulgarien": [
    42.6977028,
    23.3217359
@@ -6530,6 +6629,10 @@
   "Երևան, Գրիգոր Լուսավորիչ 7, Armenien": [
    40.8111082,
    44.4905286
+  ],
+  "Երևան, Ծարավ Աղբյուրի փողոց 55/25, Armenien": [
+   40.2188374,
+   44.5514231
   ],
   "Երևան, Կոմիաս 37, Armenien": null,
   "Երևան, Կոմիտաս 37, Armenien": [
@@ -6622,6 +6725,7 @@
   "გორის მუნიციპალიტეტის სპორტის განვითარების სააგენტო, Georgien": null,
   "ზუგდიდის I საჯარო სკოლა, Georgien": null,
   "ზუგდიდის სორტკომპლექსი; ჭ. ბენდელიანის ქ.#35, Georgien": null,
+  "ზუგდიდის სპორტკომპლექსი, Georgien": null,
   "ზუგდიდის სპორტკომპლექსი; ჭ. ბენდელიანის ქ.#35, Georgien": null,
   "თბილისი, Georgien": [
    41.6934591,
