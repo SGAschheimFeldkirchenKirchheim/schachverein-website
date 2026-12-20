@@ -154,6 +154,9 @@
 
   /* Spam-Falle: für Menschen unsichtbar, Bots füllen das Feld aus */
   .hp { position: absolute; left: -9999px; }
+  .kontakt-mf { list-style: none; padding: 0; margin: .3rem 0 .6rem; }
+  .kontakt-mf li { padding: .25rem 0; border-bottom: 1px solid var(--border, #e5e7eb); }
+  .kontakt-mf li:last-child { border-bottom: 0; }
 </style>
   <link rel="stylesheet" href="design.css?v=98cb9951">
   <meta property="og:title" content="Kontakt &amp; Anfahrt | SG AFK">
@@ -233,20 +236,18 @@
 
   <!-- Ansprechpartner & Spielort -->
   <div class="kontakt-spalte">
-    <section class="kontakt-card" aria-labelledby="h-ansprech">
-      <h2 id="h-ansprech">Ansprechpartner</h2>
-      <p><strong>1. Vorstand / Vereinsanfragen:</strong><br>
-      <a href="mailto:vorstand@sg-afk.de">vorstand@sg-afk.de</a></p>
-
-      <p><strong>Kasse / Mitgliedsbeiträge:</strong><br>
-      <a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a></p>
-
-      <p><strong>Jugendleitung / Jugendtraining:</strong><br>
-      <a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
-
-      <p><strong>Mannschaftsspielbetrieb:</strong><br>
-      <a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
+    <section class="kontakt-card" aria-labelledby="h-vorstand">
+      <h2 id="h-vorstand">Vorstand &amp; Ämter</h2>
+      <p><strong>1. Vorstand:</strong> <a href="spieler/andreas-schwarz.html">Andreas Schwarz</a><br><a href="mailto:vorstand@sg-afk.de">vorstand@sg-afk.de</a></p>
+      <p><strong>2. Vorstand:</strong> <a href="spieler/ronny-damaske.html">Ronny Damaske</a><br><a href="mailto:vorstand@sg-afk.de">vorstand@sg-afk.de</a></p>
+      <p><strong>Spielleiter:</strong> <a href="spieler/pierre-tassell.html">Pierre Tassell</a><br><a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
+      <p><strong>2. Spielleiter:</strong> <a href="spieler/korbinian-ruff.html">Korbinian Ruff</a><br><a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
+      <p><strong>1. Kassenwart:</strong> <a href="spieler/frederik-prause.html">Frederik Prause</a><br><a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a></p>
+      <p><strong>2. Kassenwart:</strong> <a href="spieler/arthur-krumm.html">Arthur Krumm</a><br><a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a></p>
+      <p><strong>Jugendleiter:</strong> <a href="spieler/anton-mai.html">Anton Mai</a><br><a href="mailto:anton.mai92@yahoo.de">anton.mai92@yahoo.de</a></p>
+      <p><strong>Pressewart / Schriftführer:</strong> <a href="spieler/peter-esser.html">Peter Esser</a><br><a href="mailto:peteresser@aol.com">peteresser@aol.com</a></p>
     </section>
+    <!-- Namen, Ämter und Mannschaftsführer pflegen in vorstand.py -->
 
     <section class="kontakt-card ort" aria-labelledby="h-ort">
       <h2 id="h-ort">Spielort &amp; Zeiten</h2>
@@ -261,6 +262,12 @@
         <a href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" target="_blank" rel="noopener" class="btn btn-outline">Auf Google Maps öffnen<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>
       </div>
       <p style="margin-top:0.8rem;"><a href="ueber-uns.html#neu-hier">Neu hier? So kommst du vorbei →</a></p>
+    </section>
+
+    <section class="kontakt-card" aria-labelledby="h-mf">
+      <h2 id="h-mf">Mannschaftsführer</h2>
+      <ul class="kontakt-mf"><li><strong><a href="afk-1.html">AFK 1</a>:</strong> <a href="spieler/pierre-tassell.html">Pierre Tassell</a></li><li><strong><a href="afk-2.html">AFK 2</a>:</strong> <a href="spieler/korbinian-ruff.html">Korbinian Ruff</a></li><li><strong><a href="afk-3.html">AFK 3</a>:</strong> <a href="spieler/korbinian-ruff.html">Korbinian Ruff</a></li><li><strong><a href="afk-4.html">AFK 4</a>:</strong> <a href="spieler/tobias-felser.html">Tobias Felser</a></li><li><strong><a href="afk-5.html">AFK 5</a>:</strong> <a href="spieler/bastian-fischer.html">Bastian Fischer</a></li><li><strong><a href="afk-6.html">AFK 6</a>:</strong> <a href="spieler/andreas-schwarz.html">Andreas Schwarz</a></li></ul>
+      <p>Fragen zu Aufstellung und Spieltagen: <a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
     </section>
   </div>
 
