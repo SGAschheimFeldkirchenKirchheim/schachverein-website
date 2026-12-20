@@ -13,8 +13,7 @@ DTSTAMP:20270106T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Dreikönigsturnier
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-13-20-duke-turnier-jugend@sg-afk
@@ -22,8 +21,7 @@ DTSTAMP:20270113T000000Z
 DTSTART:20270113T190000Z
 DTEND:20270113T220000Z
 SUMMARY:Duke Turnier
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-15-ganztag-neujahrsblitz-jugend@sg-afk
@@ -31,8 +29,7 @@ DTSTAMP:20270115T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Neujahrsblitz
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-23-10-jugend-landesliga-sued-runde-4-5-jugend@sg-afk
@@ -40,8 +37,7 @@ DTSTAMP:20270123T000000Z
 DTSTART:20270123T090000Z
 DTEND:20270123T120000Z
 SUMMARY:Jugend: Landesliga Süd Runde 4+5
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-24-10-jugend-u20-mmm-1-liga-runde-4-5-jugend@sg-afk
@@ -49,8 +45,7 @@ DTSTAMP:20270124T000000Z
 DTSTART:20270124T090000Z
 DTEND:20270124T120000Z
 SUMMARY:Jugend: U20 MMM\, 1.Liga Runde 4+5
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-30-ganztag-jugend-schulschach-mmm-jugend@sg-afk
@@ -58,8 +53,7 @@ DTSTAMP:20270130T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:Jugend: Schulschach MMM
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-20-10-jugend-landesliga-sued-runde-6-7-jugend@sg-afk
@@ -67,8 +61,7 @@ DTSTAMP:20270220T000000Z
 DTSTART:20270220T090000Z
 DTEND:20270220T120000Z
 SUMMARY:Jugend: Landesliga Süd Runde 6+7
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-21-10-jugend-u20-mmm-1-liga-runde-6-7-jugend@sg-afk
@@ -76,8 +69,7 @@ DTSTAMP:20270221T000000Z
 DTSTART:20270221T090000Z
 DTEND:20270221T120000Z
 SUMMARY:Jugend: U20 MMM\, 1.Liga Runde 6+7
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-17-10-jugend-u20-mmm-ab-2-liga-runde-1-3-jugend@sg-afk
@@ -85,8 +77,7 @@ DTSTAMP:20270417T000000Z
 DTSTART:20270417T080000Z
 DTEND:20270417T110000Z
 SUMMARY:Jugend: U20 MMM\, Ab 2.Liga Runde 1-3
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-18-10-jugend-u20-mmm-ab-2-liga-runde-4-5-jugend@sg-afk
@@ -94,8 +85,7 @@ DTSTAMP:20270418T000000Z
 DTSTART:20270418T080000Z
 DTEND:20270418T110000Z
 SUMMARY:Jugend: U20 MMM\, Ab 2.Liga Runde 4+5
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-19-18-mathenacht-jugend@sg-afk
@@ -103,7 +93,6 @@ DTSTAMP:20271119T000000Z
 DTSTART:20271119T170000Z
 DTEND:20271119T200000Z
 SUMMARY:Mathenacht
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 END:VCALENDAR

@@ -13,8 +13,7 @@ DTSTAMP:20270106T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Dreikönigsturnier
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-13-20-duke-turnier-afk-5@sg-afk
@@ -22,8 +21,7 @@ DTSTAMP:20270113T000000Z
 DTSTART:20270113T190000Z
 DTEND:20270113T220000Z
 SUMMARY:Duke Turnier
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-15-ganztag-neujahrsblitz-afk-5@sg-afk
@@ -31,8 +29,7 @@ DTSTAMP:20270115T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Neujahrsblitz
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-29-19-afk-5-hmarkt-schwaben-2-vs-sk-markt-schwaben-2-afk-5@sg-a
@@ -42,10 +39,9 @@ DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
 SUMMARY:AFK 5: HMarkt Schwaben 2 – vs. SK Markt Schwaben 2
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen SK Markt Schwaben 2\nhttps://sgaschheimfeldkirc
- henkirchheim.github.io/schachverein-website/afk-5.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Heimspiel gegen SK Markt Schwaben 2\nhttps://mein-afk.net/afk-5
+ .html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-19-19-afk-5-amuenchener-sc-5-bei-muenchener-sc-1836-5-afk-5@sg-
@@ -59,10 +55,9 @@ LOCATION:Alten- und Service-Zentrum Harlaching\, Rotbuchenstraße 32\, 8154
  ür öffnet sich automatisch. Im Eingangsbereich den Schalter rechts druck
  en und die Tür zum ASZ öffnet sich. Man braucht (und soll) keine Tür mi
  t der Klinke öffnen.
-DESCRIPTION:Auswärts bei Münchener SC 1836 5\nhttps://sgaschheimfeldkirch
- enkirchheim.github.io/schachverein-website/afk-5.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Auswärts bei Münchener SC 1836 5\nhttps://mein-afk.net/afk-5.
+ html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-12-19-afk-5-hmuenchen-suedost-5-vs-sk-muenchen-suedost-5-afk-5@
@@ -72,10 +67,9 @@ DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
 SUMMARY:AFK 5: HMünchen Südost 5 – vs. SK München Südost 5
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen SK München Südost 5\nhttps://sgaschheimfeldki
- rchenkirchheim.github.io/schachverein-website/afk-5.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Heimspiel gegen SK München Südost 5\nhttps://mein-afk.net/afk
+ -5.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-09-19-afk-5-atarrasch-6-bei-sk-tarrasch-1945-muenchen-6-afk-5@s
@@ -85,10 +79,9 @@ DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
 SUMMARY:AFK 5: ATarrasch 6 – bei SK Tarrasch 1945 München 6
 LOCATION:ASZ Untergiesing\, Kolumbusstr. 33\, 81543 München
-DESCRIPTION:Auswärts bei SK Tarrasch 1945 München 6\nhttps://sgaschheimfe
- ldkirchenkirchheim.github.io/schachverein-website/afk-5.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Auswärts bei SK Tarrasch 1945 München 6\nhttps://mein-afk.net
+ /afk-5.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-30-19-afk-5-hgarching-8-vs-sc-garching-1980-8-afk-5@sg-afk
@@ -97,10 +90,9 @@ DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
 SUMMARY:AFK 5: HGarching 8 – vs. SC Garching 1980 8
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen SC Garching 1980 8\nhttps://sgaschheimfeldkirch
- enkirchheim.github.io/schachverein-website/afk-5.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Heimspiel gegen SC Garching 1980 8\nhttps://mein-afk.net/afk-5.
+ html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-19-18-mathenacht-afk-5@sg-afk
@@ -108,7 +100,6 @@ DTSTAMP:20271119T000000Z
 DTSTART:20271119T170000Z
 DTEND:20271119T200000Z
 SUMMARY:Mathenacht
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 END:VCALENDAR

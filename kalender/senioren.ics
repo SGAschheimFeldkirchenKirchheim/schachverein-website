@@ -13,8 +13,7 @@ DTSTAMP:20270106T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Dreikönigsturnier
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-13-20-duke-turnier-senioren@sg-afk
@@ -22,8 +21,7 @@ DTSTAMP:20270113T000000Z
 DTSTART:20270113T190000Z
 DTEND:20270113T220000Z
 SUMMARY:Duke Turnier
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-15-ganztag-neujahrsblitz-senioren@sg-afk
@@ -31,8 +29,7 @@ DTSTAMP:20270115T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Neujahrsblitz
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-22-19-senioren-hhaar-1-vs-sc-haar-1931-1-senioren@sg-afk
@@ -41,10 +38,9 @@ DTSTART:20270122T183000Z
 DTEND:20270122T213000Z
 SUMMARY:Senioren: HHaar 1 – vs. SC Haar 1931 1
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen SC Haar 1931 1\nhttps://sgaschheimfeldkirchenki
- rchheim.github.io/schachverein-website/senioren.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Heimspiel gegen SC Haar 1931 1\nhttps://mein-afk.net/senioren.h
+ tml
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-02-24-19-senioren-amuenchen-suedost-1-bei-sk-muenchen-suedost-1-se
@@ -55,10 +51,9 @@ DTEND:20270224T213000Z
 SUMMARY:Senioren: AMünchen Südost 1 – bei SK München Südost 1
 LOCATION:Ara-Gebäude (Eingang Arastraße) - 1. StockArastraße 285579 Neub
  ibergLageplan siehe www.schachklub.info (Spiellokale)Routenplaner
-DESCRIPTION:Auswärts bei SK München Südost 1\nhttps://sgaschheimfeldkirc
- henkirchheim.github.io/schachverein-website/senioren.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Auswärts bei SK München Südost 1\nhttps://mein-afk.net/senio
+ ren.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-03-19-19-senioren-hsolln-1-vs-tsv-solln-1-senioren@sg-afk
@@ -67,10 +62,8 @@ DTSTART:20270319T183000Z
 DTEND:20270319T213000Z
 SUMMARY:Senioren: HSolln 1 – vs. TSV Solln 1
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen TSV Solln 1\nhttps://sgaschheimfeldkirchenkirch
- heim.github.io/schachverein-website/senioren.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Heimspiel gegen TSV Solln 1\nhttps://mein-afk.net/senioren.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-04-13-19-senioren-aschwabing-2-bei-sg-schwabing-muenchen-nord-2-se
@@ -81,10 +74,9 @@ DTEND:20270413T200000Z
 SUMMARY:Senioren: ASchwabing 2 – bei SG Schwabing München Nord 2
 LOCATION:ASZ Milbertshofen\, Schleißheimerstr. 378\, 80809 München\, barr
  ierefrei
-DESCRIPTION:Auswärts bei SG Schwabing München Nord 2\nhttps://sgaschheimf
- eldkirchenkirchheim.github.io/schachverein-website/senioren.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Auswärts bei SG Schwabing München Nord 2\nhttps://mein-afk.ne
+ t/senioren.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-05-14-19-senioren-hmuenchener-sc-2-vs-muenchener-sc-1836-2-seniore
@@ -94,10 +86,9 @@ DTSTART:20270514T173000Z
 DTEND:20270514T203000Z
 SUMMARY:Senioren: HMünchener SC 2 – vs. Münchener SC 1836 2
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
-DESCRIPTION:Heimspiel gegen Münchener SC 1836 2\nhttps://sgaschheimfeldkir
- chenkirchheim.github.io/schachverein-website/senioren.html
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+DESCRIPTION:Heimspiel gegen Münchener SC 1836 2\nhttps://mein-afk.net/seni
+ oren.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-11-19-18-mathenacht-senioren@sg-afk
@@ -105,7 +96,6 @@ DTSTAMP:20271119T000000Z
 DTSTART:20271119T170000Z
 DTEND:20271119T200000Z
 SUMMARY:Mathenacht
-URL:https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/t
- ermine.html
+URL:https://mein-afk.net/termine.html
 END:VEVENT
 END:VCALENDAR
