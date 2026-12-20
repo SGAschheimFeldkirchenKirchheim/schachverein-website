@@ -18,7 +18,7 @@ import os
 # (Amt, Name, Kontakt-Mail oder "")
 AEMTER = [
     ("1. Vorstand", "Andreas Schwarz", "vorstand@sg-afk.de"),
-    ("2. Vorstand", "Ronny Damaske", "vorstand@sg-afk.de"),
+    ("2. Vorstand", "Ronny Damaske", "ronnson74@yahoo.de"),
     ("Spielleiter", "Pierre Tassell", "spielleiter@sg-afk.de"),
     ("2. Spielleiter", "Korbinian Ruff", "spielleiter@sg-afk.de"),
     ("1. Kassenwart", "Frederik Prause", "kasse@sg-afk.de"),
