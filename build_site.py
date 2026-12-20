@@ -53,7 +53,9 @@ NEXT_EVENTS_COUNT = 12
 HOME_EVENTS_VISIBLE = 8
 
 # Öffentliche Adresse der Seite (für Kalender-Links)
-SITE_URL = "https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/"
+SITE_URL = "https://mein-afk.net/"
+# frühere Adressen der Seite: Links darauf (z. B. in alten Berichten/Terminen) werden wie eigene Links behandelt
+ALTE_SITE_URLS = ["https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/"]
 
 # Kalender-Export
 CAL_TZ = "Europe/Berlin"
@@ -385,6 +387,9 @@ def typst_inline_to_html(txt):
     if link_m:
         label = typst_inline_to_html(link_m.group(2))
         roh = link_m.group(1)
+        for alt in ALTE_SITE_URLS:
+            if roh.startswith(alt):
+                roh = SITE_URL + roh[len(alt):]
         kl = ' class="spiel"' if 'class="ha ' in label else ""   # Mannschaftsspiel (termine_gen.py)
         if kl:
             label = re.sub(r' (\d+)$', r'&nbsp;\1', label)          # "Bayern 10" nicht umbrechen
