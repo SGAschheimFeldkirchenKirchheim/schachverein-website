@@ -6,4 +6,4 @@
   weihnachtsblitz: "https://chess-results.com/tnr1569350.aspx?lan=0&art=1",
 )
 
-#let stand = "19.12.2026"
+#let stand = "20.12.2026"
