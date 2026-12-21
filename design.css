@@ -672,6 +672,40 @@ main.container > p, .jugend-intro, .lead { max-width: var(--text-breite); }
 .kt-recht-wahl input { width: 17px; height: 17px; accent-color: var(--link-c); }
 .kt-nk-akt { display: flex; flex-wrap: wrap; gap: .3rem; }
 .kt-nk-akt .kt-mini { margin: 0; }
+/* Verwaltung → Nutzer: Rechte-Tabelle */
+.nu-suche { display: flex; gap: .6rem; margin-bottom: .9rem; }
+.nu-suche input, .nu-suche select { font: inherit; padding: .55rem .8rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.nu-suche input { flex: 1; min-width: 0; }
+.nu-rahmen { padding: .3rem .8rem; }
+.nu-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.nu-tab thead th { font-weight: 600; color: var(--muted); font-size: .76rem; padding: .5rem .3rem; vertical-align: bottom; }
+.nu-tab th.nu-links { text-align: left; }
+.nu-tab th.nu-dreh { height: 7.5rem; width: 2.2rem; }
+.nu-tab th.nu-dreh span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.nu-tab tbody th { text-align: left; font-weight: normal; white-space: nowrap; padding: .4rem .6rem .4rem .1rem; }
+.nu-tab tbody th a { font-weight: 700; color: var(--head); text-decoration: none; }
+.nu-tab tbody th a:hover { text-decoration: underline; }
+.nu-tab tbody td { text-align: center; padding: .35rem .3rem; }
+.nu-tab tbody tr { border-top: 1px solid var(--line); }
+.nu-tab tbody tr:hover { background: var(--soft); }
+.nu-tab .nu-alle { color: var(--muted); font-size: .82rem; }
+.nu-haken { width: 17px; height: 17px; accent-color: var(--link-c); cursor: pointer; }
+.nu-haken:disabled { cursor: default; }
+.nu-akt { width: 1%; }
+.nu-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nu-mehr { position: relative; }
+.nu-mehr summary { list-style: none; margin: 0; }
+.nu-mehr summary::-webkit-details-marker { display: none; }
+.nu-menue { position: absolute; right: 0; top: calc(100% + .3rem); z-index: 5; display: flex; flex-direction: column; gap: .2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .4rem; box-shadow: 0 8px 24px #0003; min-width: 10rem; }
+.nu-menue .kt-mini { margin: 0; text-align: left; }
+.nu-mehr.hoch .nu-menue { top: auto; bottom: calc(100% + .3rem); }
+@media (max-width: 760px) {
+  .nu-suche { flex-direction: column; }
+  .nu-rahmen { overflow-x: auto; }
+  .nu-tab tbody th { position: sticky; left: 0; background: var(--surface); z-index: 2; white-space: normal; min-width: 9rem; }
+  .nu-zeit { display: block; font-size: .82rem; } .nu-punkt { display: none; }
+  .nu-tab th.nu-dreh { height: 6.5rem; }
+}
 @media (max-width: 600px) { .kt-nk-akt { display: grid; grid-template-columns: 1fr 1fr; } .kt-nk-akt .kt-mini { padding: .5rem; } }
 a.kt-mini, a.kt-btn { text-decoration: none; display: inline-block; }
 

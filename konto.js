@@ -541,7 +541,7 @@
   var RECHT_NAME = { terminfinder: "umfragen", vorstand: "vorstands-ordner" };   // Anzeige-Name eines Rechts (intern bleibt der Schlüssel)
   function seiteVerwaltung(box) {
     if (!token()) return bitteAnmelden(box, "Die Verwaltung ist nur für Admins.");
-    var reiter = (location.hash || "#start").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, MDATEN = null, DARF_DATEN = false, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
+    var reiter = (location.hash || "#start").slice(1), NUTZER = null, BERICHTE = null, TURNIERE = null, NUR_TURNIERE = false, LISTEN = null, UMF = null, MAILS = null, RAENGE = null, TERMINE = null, MDATEN = null, NU_SUCHE = "", NU_FILTER = "alle", DARF_DATEN = false, DARF_TERMINE = false, TOUR = null, TOUR_WAHL = "", TOUR_EDIT = -1;
     function holen() {      // eine Sammelanfrage; älteres Apps Script ohne m_verwaltung: wie früher 5 Anfragen
       return api("m_verwaltung").then(function (v) {
         if (v.ok || v.fehler !== "Unbekannte Anfrage") return v;
@@ -724,17 +724,55 @@
           return '<label class="kt-recht-wahl"><input type="checkbox" data-recht="' + r + '" data-ziel="' + esc(x.benutzer) + '"' + (x.rechte.indexOf(r) >= 0 ? " checked" : "") + "> " + esc(RECHT_NAME[r] || r) + "</label>";
         }).join("");
       }
-      function nutzerListe(liste) {
+      function nutzerListe(liste, mitFilter) {     // Rechte-Tabelle: eine Zeile pro Konto, Häkchen speichern sofort
         if (!liste.length) return '<p class="kt-klein links">Keine.</p>';
-        return '<div class="kt-nutzer">' + liste.map(function (x) {
-          return '<div class="kt-karte kt-nk"><div class="kt-nk-kopf"><div><a href="' + PFAD + "spieler/" + esc(x.slug) + '.html"><b>' + esc(x.name) + "</b></a>" +
+        var R = a.rechte, STUFE = { inhaber: 0, admin: 1, mitglied: 2 };
+        var sortiert = liste.slice().sort(function (x, y) {
+          return (STUFE[x.stufe] - STUFE[y.stufe]) || ((y.rechte.length ? 1 : 0) - (x.rechte.length ? 1 : 0)) || x.name.localeCompare(y.name, "de");
+        });
+        function marken(x) {               // für den Filter: data-f="rechte admin recht-termine jugend alt neu"
+          var f = [];
+          if (x.stufe !== "mitglied") f.push("admin", "rechte"); else if (x.rechte.length) f.push("rechte"); else f.push("ohne");
+          x.rechte.forEach(function (r) { f.push("recht-" + r); });
+          if (x.jugend) f.push("jugend");
+          if (!x.zuletzt || Date.now() - x.zuletzt > 90 * 864e5) f.push("alt");
+          if (x.seit && Date.now() - x.seit < 30 * 864e5) f.push("neu");
+          return f.join(" ");
+        }
+        function zelle(x, r) {
+          var an = x.rechte.indexOf(r) >= 0;
+          return '<td><input type="checkbox" class="nu-haken" aria-label="' + esc((RECHT_NAME[r] || r) + " für " + x.name) + '"' +
+            (inh ? ' data-recht="' + r + '" data-ziel="' + esc(x.benutzer) + '"' : " disabled") + (an ? " checked" : "") + "></td>";
+        }
+        function menue(x, hoch) {
+          var k = aktionen(x);
+          if (!k.length) return "";
+          return '<details class="nu-mehr' + (hoch ? " hoch" : "") + '"><summary class="kt-mini" aria-label="Weitere Aktionen für ' + esc(x.name) + '">⋯</summary>' +
+            '<div class="nu-menue">' + k.map(function (b) { return knopf(b, x); }).join("") + "</div></details>";
+        }
+        var zeilen = sortiert.map(function (x, i) {
+          var name = '<a href="' + PFAD + "spieler/" + esc(x.slug) + '.html"' + (x.seit ? ' title="' + esc(x.benutzer) + " · registriert am " + datumKurz(new Date(x.seit).toISOString()) + '"' : "") + ">" + esc(x.name) + "</a>" +
             (x.ausgetreten ? ' <span class="kt-tag aus">ausgetreten</span>' : x.ausgeblendet ? ' <span class="kt-tag aus">ausgeblendet</span>' : "") +
             (x.jugend ? ' <span class="kt-tag mitglied" title="' + (x.jugend === "u16" ? "unter 16" : "unter 18") + ': Profil öffentlich unsichtbar">Jugend</span>' : "") +
-            '<br><span class="kt-grau">' + esc(x.benutzer) + " · " + zeitText(x.zuletzt) + "</span>" +
-            (x.seit ? '<br><span class="kt-grau">registriert am ' + datumKurz(new Date(x.seit).toISOString()) + "</span>" : "") + "</div>" + tag(x.stufe) + "</div>" +
-            '<div class="kt-nk-rechte"><span class="kt-grau">Rechte:</span> ' + rechte(x) + "</div>" +
-            '<div class="kt-nk-akt">' + aktionen(x).map(function (b) { return knopf(b, x); }).join("") + "</div></div>";
-        }).join("") + "</div>";
+            ' <span class="kt-grau nu-zeit"><span class="nu-punkt">· </span>' + zeitText(x.zuletzt) + "</span>";
+          var rechteZellen = x.stufe === "mitglied" ? R.map(function (r) { return zelle(x, r); }).join("")
+            : '<td colspan="' + R.length + '" class="nu-alle">' + (x.stufe === "inhaber" ? "Inhaber" : "Admin") + " – alle Rechte</td>";
+          return '<tr data-such="' + esc((x.name + " " + x.benutzer).toLowerCase()) + '" data-f="' + marken(x) + '"><th scope="row">' + name + "</th>" +
+            rechteZellen + "<td>" + tag(x.stufe) + '</td><td class="nu-akt">' + menue(x, i >= 3 && i >= sortiert.length - 3) + "</td></tr>";
+        }).join("");
+        var filter = "";
+        if (mitFilter) {
+          var zahl = function (f) { return sortiert.filter(function (x) { return (" " + marken(x) + " ").indexOf(" " + f + " ") >= 0; }).length; };
+          var opt = [["alle", "Alle", sortiert.length], ["rechte", "Mit Rechten", zahl("rechte")], ["admin", "Admins", zahl("admin")], ["ohne", "Ohne Rechte", zahl("ohne")]]
+            .concat(R.map(function (r) { return ["recht-" + r, "Recht: " + (RECHT_NAME[r] || r), zahl("recht-" + r)]; }))
+            .concat([["jugend", "Jugend", zahl("jugend")], ["neu", "Neu (letzte 30 Tage)", zahl("neu")], ["alt", "Länger als 3 Monate nicht da", zahl("alt")]]);
+          filter = '<div class="nu-suche"><input type="search" data-nu="suche" placeholder="Name oder Benutzername suchen …" aria-label="Nutzer suchen" value="' + esc(NU_SUCHE) + '">' +
+            '<select data-nu="filter" aria-label="Nutzer filtern">' + opt.map(function (o) { return '<option value="' + o[0] + '"' + (NU_FILTER === o[0] ? " selected" : "") + ">" + o[1] + " (" + o[2] + ")</option>"; }).join("") + "</select></div>";
+        }
+        return filter + '<div class="kt-karte nu-rahmen"><table class="nu-tab"><thead><tr><th scope="col" class="nu-links">Name</th>' +
+          R.map(function (r) { return '<th scope="col" class="nu-dreh"><span>' + esc(RECHT_NAME[r] || r) + "</span></th>"; }).join("") +
+          '<th scope="col" class="nu-links"><span class="nu-vh">Stufe</span></th><th scope="col"><span class="nu-vh">Aktionen</span></th></tr></thead><tbody>' +
+          zeilen + '</tbody></table><p class="kt-klein links nu-leer" hidden>Niemand gefunden.</p></div>';
       }
       var B = BERICHTE, bOffen = B.offen || [], bOnline = B.online || [];
       function berichtZeile(e, offenListe) {
@@ -825,7 +863,7 @@
           '<h3 style="margin-top:1.8rem">Online</h3>' + (bOnline.length ? '<div class="kt-karte kt-tabelle-rahmen"><table class="kt-tab">' + bOnline.map(function (e) { return berichtZeile(e, false); }).join("") + "</table></div>"
             : '<p class="kt-klein links">Keine.</p>') +
           '<p class="kt-klein links">Hier stehen alle Berichte von diesem und letztem Jahr. „Zurückziehen“ macht einen Bericht wieder zum Entwurf; endgültig löschen geht bei Entwürfen.</p>') +
-        teil("nutzer", nutzerListe(aktiv) + '<p class="kt-klein links">' + (inh ? "Rechte: <b>geburtstage</b> = alle Geburtstage sehen, <b>berichte</b> = Berichte ohne Freigabe veröffentlichen, <b>turniere</b> = AFK-on-Tour-Anträge annehmen, <b>listen</b> = Listen (Sommerfest …) anlegen, <b>umfragen</b> = Umfragen (Terminfinder) anlegen und festlegen, <b>termine</b> = Termine anlegen, ändern und absagen. Admins haben alle Rechte – außer <b>vorstands-ordner</b> (Protokolle, Kassenberichte …), das bekommt nur, wer es hier angehakt hat. Ebenso <b>mitgliederdaten</b> = Kontaktdaten aus WISO (E-Mail, Telefon, Adresse) unter „Mitgliederdaten“ sehen."
+        teil("nutzer", nutzerListe(aktiv, true) + '<p class="kt-klein links">' + (inh ? "Rechte: <b>geburtstage</b> = alle Geburtstage sehen, <b>berichte</b> = Berichte ohne Freigabe veröffentlichen, <b>turniere</b> = AFK-on-Tour-Anträge annehmen, <b>listen</b> = Listen (Sommerfest …) anlegen, <b>umfragen</b> = Umfragen (Terminfinder) anlegen und festlegen, <b>termine</b> = Termine anlegen, ändern und absagen. Admins haben alle Rechte – außer <b>vorstands-ordner</b> (Protokolle, Kassenberichte …), das bekommt nur, wer es hier angehakt hat. Ebenso <b>mitgliederdaten</b> = Kontaktdaten aus WISO (E-Mail, Telefon, Adresse) unter „Mitgliederdaten“ sehen. Häkchen speichern sofort; „⋯“ = Passwort-Code, Ausblenden, Löschen …"
           : "Stufen und Rechte kann nur der Inhaber ändern.") + "</p>") +
         teil("weg", nutzerListe(weg) + '<p class="kt-klein links">Ausgetreten = steht nicht mehr in der Mitgliederliste. Diese Konten können sich nicht anmelden; das Profil ist ausgeblendet.</p>'));
       if (box.querySelector('[data-r="listen"].kt-reiter-inhalt')) listenVerwaltung(box, LISTEN, zeichnen, fertig);
@@ -885,6 +923,21 @@
           var liste = [].map.call(box.querySelectorAll('[data-recht][data-ziel="' + ziel + '"]:checked'), function (x) { return x.getAttribute("data-recht"); });
           api("m_admin", { aktion: "rechte", ziel: ziel, rechte: liste }).then(fertig);
         });
+      });
+      var nuS = box.querySelector('[data-nu="suche"]'), nuF = box.querySelector('[data-nu="filter"]');
+      function nuFiltern() {                 // Suche + Filter in der Nutzer-Tabelle, ohne neu zu zeichnen
+        if (!nuS) return;
+        NU_SUCHE = nuS.value; NU_FILTER = nuF.value;
+        var q = NU_SUCHE.trim().toLowerCase(), tab = nuS.parentNode.nextElementSibling, n = 0;
+        [].forEach.call(tab.querySelectorAll("tbody tr"), function (z) {
+          var ok = (!q || z.getAttribute("data-such").indexOf(q) >= 0) && (NU_FILTER === "alle" || (" " + z.getAttribute("data-f") + " ").indexOf(" " + NU_FILTER + " ") >= 0);
+          z.hidden = !ok; if (ok) n++;
+        });
+        tab.querySelector(".nu-leer").hidden = n > 0;
+      }
+      if (nuS) { nuS.addEventListener("input", nuFiltern); nuF.addEventListener("change", nuFiltern); nuFiltern(); }
+      [].forEach.call(box.querySelectorAll(".nu-mehr"), function (d) {    // nur ein ⋯-Menü gleichzeitig offen
+        d.addEventListener("toggle", function () { if (d.open) [].forEach.call(box.querySelectorAll(".nu-mehr[open]"), function (o) { if (o !== d) o.open = false; }); });
       });
       var tl = box.querySelector('[data-tour="laden"]'); if (tl) tl.addEventListener("click", tourLaden);
       [].forEach.call(box.querySelectorAll("[data-tour-sp]"), function (k) {
