@@ -80,8 +80,8 @@
     padding: 1.2rem;
     border-radius: 6px;
   }
-  /* Spielort-Karte füllt den Rest der Spalte, damit beide Spalten gleich hoch enden */
-  .kontakt-card.ort { border-left-color: #e67e22; flex: 1; }
+  .kontakt-card.ort { border-left-color: #e67e22; }
+  .kontakt-grid { align-items: start; }
   .kontakt-card h2, .kontakt-form-card h2 {
     margin-top: 0;
     font-size: 1.25rem;
@@ -155,9 +155,29 @@
 
   /* Spam-Falle: für Menschen unsichtbar, Bots füllen das Feld aus */
   .hp { position: absolute; left: -9999px; }
-  .kontakt-mf { list-style: none; padding: 0; margin: .3rem 0 .6rem; }
-  .kontakt-mf li { padding: .25rem 0; border-bottom: 1px solid var(--border, #e5e7eb); }
-  .kontakt-mf li:last-child { border-bottom: 0; }
+
+  /* Vorstand & Ämter: Personenkarten (Inhalt aus vorstand.py) */
+  .kv-h2 { font-size: 1.25rem; color: var(--head, var(--navy)); margin: 2rem 0 .8rem; }
+  .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: .8rem; }
+  .pk { display: flex; align-items: center; gap: .8rem; background: var(--surface, #fff); border: 1px solid var(--line, #dfe5ee); border-radius: 12px; padding: .8rem 1rem; }
+  .pk-av { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--soft, #e4edf8); color: var(--link); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; overflow: hidden; }
+  .pk-av img { width: 100%; height: 100%; object-fit: cover; }
+  .pk-t { min-width: 0; }
+  .pk-amt { font-size: .82rem; color: var(--muted, #5b6577); }
+  .pk-n { font-weight: 600; color: var(--head, var(--navy)); }
+  .pk-n a { color: inherit; text-decoration: none; }
+  .pk-n a:hover { text-decoration: underline; }
+  .pk-m { margin-left: auto; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1px solid var(--line, #dfe5ee); display: flex; align-items: center; justify-content: center; color: var(--link); flex: none; }
+  .pk-m:hover, .pk-m:focus-visible { border-color: var(--hell, var(--link)); }
+  .pk-m svg { width: 1.1rem; height: 1.1rem; }
+
+  /* Mannschaftsführer: Marken */
+  .mf-reihe { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mf-chip { display: inline-flex; gap: .45rem; align-items: center; background: var(--surface, #fff); border: 1px solid var(--line, #dfe5ee); border-radius: 999px; padding: .4rem .95rem; }
+  .mf-chip .mf-team { font-weight: 700; color: var(--link); text-decoration: none; }
+  .mf-chip .mf-name, .mf-chip .mf-name a { color: var(--text, inherit); text-decoration: none; }
+  .mf-chip a:hover { text-decoration: underline; }
+  .mf-hinweis { margin: .7rem 0 0; font-size: .9rem; color: var(--muted, #5b6577); }
 </style>
 <link href="design.css?v=98cb9951" rel="stylesheet"/>
 <meta content="Contact &amp; directions | SG AFK" property="og:title"/>
@@ -227,39 +247,23 @@
 </header>
 <main class="container" id="main">
 <h1>Contact &amp; contact persons</h1>
-<p>Do you have questions about our matches or youth training, or would you simply like to give it a try? Write to us or just come along!</p>
-<div class="kontakt-grid">
-<!-- Ansprechpartner & Spielort -->
-<div class="kontakt-spalte">
-<section aria-labelledby="h-vorstand" class="kontakt-card">
-<h2 id="h-vorstand">Board &amp; Offices</h2>
-<p><strong>1. Board of Directors:</strong> <a href="spieler/andreas-schwarz-en.html" translate="no">Andreas Schwarz</a><br/><a href="mailto:vorstand@sg-afk.de">vorstand@sg-afk.de</a></p>
-<p><strong>2. Board of Directors:</strong> <a href="spieler/ronny-damaske-en.html" translate="no">Ronny Damaske</a><br/><a href="mailto:ronnson74@yahoo.de">ronnson74@yahoo.de</a></p>
-<p><strong>Gamemaster</strong> <a href="spieler/pierre-tassell-en.html" translate="no">Pierre Tassell</a><br/><a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
-<p><strong>2. Game Master:</strong> <a href="spieler/korbinian-ruff-en.html" translate="no">Korbinian Ruff</a><br/><a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
-<p><strong>1. Treasurer:</strong> <a href="spieler/frederik-prause-en.html" translate="no">Frederik Prause</a><br/><a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a></p>
-<p><strong>2. Treasurer:</strong> <a href="spieler/arthur-krumm-en.html" translate="no">Arthur Krumm</a><br/><a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a></p>
-<p><strong>Head Yth Dev</strong> <a href="spieler/anton-mai-en.html" translate="no">Anton Mai</a><br/><a href="mailto:anton.mai92@yahoo.de">anton.mai92@yahoo.de</a></p>
-<p><strong>Press Officer/Secretary:</strong> <a href="spieler/peter-esser-en.html" translate="no">Peter Esser</a><br/><a href="mailto:peteresser@aol.com">peteresser@aol.com</a></p>
-</section>
-<!-- Namen, Ämter und Mannschaftsführer pflegen in vorstand.py -->
-<section aria-labelledby="h-ort" class="kontakt-card ort">
-<h2 id="h-ort">Venue &amp; times</h2>
-<p><strong>Gymnasium Kirchheim</strong><br/> Heimstettner Str. 20, 85551 Kirchheim</p>
-<p><strong>Every Friday:</strong></p>
-<ul>
-<li><strong>6:00 – 7:30 pm:</strong> youth training</li>
-<li><strong>from 7:30 pm:</strong> club night for adults, doors open from 6 pm</li>
-</ul>
-<div class="btn-row"><a class="btn btn-outline" href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" rel="noopener" target="_blank">Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a></div>
-<p style="margin-top:0.8rem;"><a href="ueber-uns-en.html#neu-hier">New here? How to visit us →</a></p>
-</section>
-<section aria-labelledby="h-mf" class="kontakt-card">
-<h2 id="h-mf">Team leader</h2>
-<ul class="kontakt-mf"><li><strong><a href="afk-1-en.html">AFK 1</a>:</strong> <a href="spieler/pierre-tassell-en.html" translate="no">Pierre Tassell</a></li><li><strong><a href="afk-2-en.html">AFK 2</a>:</strong> <a href="spieler/korbinian-ruff-en.html" translate="no">Korbinian Ruff</a></li><li><strong><a href="afk-3-en.html">AFK 3</a>:</strong> <a href="spieler/korbinian-ruff-en.html" translate="no">Korbinian Ruff</a></li><li><strong><a href="afk-4-en.html">AFK 4</a>:</strong> <a href="spieler/tobias-felser-en.html" translate="no">Tobias Felser</a></li><li><strong><a href="afk-5-en.html">AFK 5</a>:</strong> <a href="spieler/bastian-fischer-en.html" translate="no">Bastian Fischer</a></li><li><strong><a href="afk-6-en.html">AFK 6</a>:</strong> <a href="spieler/andreas-schwarz-en.html" translate="no">Andreas Schwarz</a></li></ul>
-<p>Questions about the line-up and matchdays: <a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
-</section>
+<p>Do you have any questions about matches, the youth team or taster sessions? Write to the relevant person directly or use the form.</p>
+<h2 class="kv-h2" id="h-vorstand">Board &amp; Offices</h2>
+<div class="pk-grid">
+<div class="pk"><div aria-hidden="true" class="pk-av">AS</div><div class="pk-t"><div class="pk-amt">1. Board of Directors</div><div class="pk-n"><a href="spieler/andreas-schwarz-en.html" translate="no">Andreas Schwarz</a></div></div><a aria-label="Mail an Andreas Schwarz (1. Vorstand)" class="pk-m" href="mailto:vorstand@sg-afk.de" title="vorstand@sg-afk.de"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="14" rx="2" stroke="currentColor" stroke-width="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a></div>
+<div class="pk"><div aria-hidden="true" class="pk-av">RD</div><div class="pk-t"><div class="pk-amt">2. Board of Directors</div><div class="pk-n"><a href="spieler/ronny-damaske-en.html" translate="no">Ronny Damaske</a></div></div><a aria-label="Mail an Ronny Damaske (2. Vorstand)" class="pk-m" href="mailto:ronnson74@yahoo.de" title="ronnson74@yahoo.de"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="14" rx="2" stroke="currentColor" stroke-width="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a></div>
+<div class="pk"><div aria-hidden="true" class="pk-av">PT</div><div class="pk-t"><div class="pk-amt">Gamemaster</div><div class="pk-n"><a href="spieler/pierre-tassell-en.html" translate="no">Pierre Tassell</a></div></div><a aria-label="Mail an Pierre Tassell (Spielleiter)" class="pk-m" href="mailto:spielleiter@sg-afk.de" title="spielleiter@sg-afk.de"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="14" rx="2" stroke="currentColor" stroke-width="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a></div>
+<div class="pk"><div aria-hidden="true" class="pk-av">KR</div><div class="pk-t"><div class="pk-amt">2. Game Master</div><div class="pk-n"><a href="spieler/korbinian-ruff-en.html" translate="no">Korbinian Ruff</a></div></div><a aria-label="Mail an Korbinian Ruff (2. Spielleiter)" class="pk-m" href="mailto:spielleiter@sg-afk.de" title="spielleiter@sg-afk.de"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="14" rx="2" stroke="currentColor" stroke-width="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a></div>
+<div class="pk"><div aria-hidden="true" class="pk-av">FP</div><div class="pk-t"><div class="pk-amt">1. Treasurer</div><div class="pk-n"><a href="spieler/frederik-prause-en.html" translate="no">Frederik Prause</a></div></div><a aria-label="Mail an Frederik Prause (1. Kassenwart)" class="pk-m" href="mailto:kasse@sg-afk.de" title="kasse@sg-afk.de"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="14" rx="2" stroke="currentColor" stroke-width="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a></div>
+<div class="pk"><div aria-hidden="true" class="pk-av">AK</div><div class="pk-t"><div class="pk-amt">2. Treasurer</div><div class="pk-n"><a href="spieler/arthur-krumm-en.html" translate="no">Arthur Krumm</a></div></div><a aria-label="Mail an Arthur Krumm (2. Kassenwart)" class="pk-m" href="mailto:kasse@sg-afk.de" title="kasse@sg-afk.de"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="14" rx="2" stroke="currentColor" stroke-width="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a></div>
+<div class="pk"><div aria-hidden="true" class="pk-av">AM</div><div class="pk-t"><div class="pk-amt">Head Yth Dev</div><div class="pk-n"><a href="spieler/anton-mai-en.html" translate="no">Anton Mai</a></div></div><a aria-label="Mail an Anton Mai (Jugendleiter)" class="pk-m" href="mailto:anton.mai92@yahoo.de" title="anton.mai92@yahoo.de"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="14" rx="2" stroke="currentColor" stroke-width="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a></div>
+<div class="pk"><div aria-hidden="true" class="pk-av">PE</div><div class="pk-t"><div class="pk-amt">Press Officer/Secretary</div><div class="pk-n"><a href="spieler/peter-esser-en.html" translate="no">Peter Esser</a></div></div><a aria-label="Mail an Peter Esser (Pressewart / Schriftführer)" class="pk-m" href="mailto:peteresser@aol.com" title="peteresser@aol.com"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="none" height="14" rx="2" stroke="currentColor" stroke-width="2" width="18" x="3" y="5"></rect><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></a></div>
 </div>
+<h2 class="kv-h2" id="h-mf">Team leader</h2>
+<div class="mf-reihe"><span class="mf-chip"><a class="mf-team" href="afk-1-en.html">AFK 1</a><span class="mf-name"><a href="spieler/pierre-tassell-en.html" translate="no">Pierre Tassell</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-2-en.html">AFK 2</a><span class="mf-name"><a href="spieler/korbinian-ruff-en.html" translate="no">Korbinian Ruff</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-3-en.html">AFK 3</a><span class="mf-name"><a href="spieler/korbinian-ruff-en.html" translate="no">Korbinian Ruff</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-4-en.html">AFK 4</a><span class="mf-name"><a href="spieler/tobias-felser-en.html" translate="no">Tobias Felser</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-5-en.html">AFK 5</a><span class="mf-name"><a href="spieler/bastian-fischer-en.html" translate="no">Bastian Fischer</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-6-en.html">AFK 6</a><span class="mf-name"><a href="spieler/andreas-schwarz-en.html" translate="no">Andreas Schwarz</a></span></span></div>
+<p class="mf-hinweis">Questions about the line-up and matchdays: <a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
+<!-- Namen, Ämter, Mails und Mannschaftsführer pflegen in vorstand.py -->
+<div class="kontakt-grid">
 <!-- Kontaktformular -->
 <section aria-labelledby="h-form" class="kontakt-form-card">
 <h2 id="h-form">Send message</h2>
@@ -292,6 +296,18 @@
 <p aria-live="polite" id="form-status" role="status"></p>
 <p class="form-hint">We usually reply within a few days.</p>
 </form>
+</section>
+<!-- Spielort & Zeiten -->
+<section aria-labelledby="h-ort" class="kontakt-card ort">
+<h2 id="h-ort">Venue &amp; times</h2>
+<p><strong>Gymnasium Kirchheim</strong><br/> Heimstettner Str. 20, 85551 Kirchheim</p>
+<p><strong>Every Friday:</strong></p>
+<ul>
+<li><strong>6:00 – 7:30 pm:</strong> youth training</li>
+<li><strong>from 7:30 pm:</strong> club night for adults, doors open from 6 pm</li>
+</ul>
+<div class="btn-row"><a class="btn btn-outline" href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" rel="noopener" target="_blank">Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+<p style="margin-top:0.8rem;"><a href="ueber-uns-en.html#neu-hier">New here? How to visit us →</a></p>
 </section>
 </div>
 <script>
@@ -352,7 +368,7 @@
 <p><a href="impressum-en.html">Legal notice &amp; privacy</a></p>
 </div>
 </div>
-<p class="footer-unten">© 2026 SG Aschheim / Feldkirchen / Kirchheim e.V. · Last updated: 20.12.2026</p>
+<p class="footer-unten">© 2026 SG Aschheim / Feldkirchen / Kirchheim e.V. · Last updated: 21.12.2026</p>
 </footer>
 <script>
     (function () {

@@ -1,5 +1,11 @@
 {
+ "(Jugendleiter)": "kontakt.html",
+ "(Pressewart / Schriftführer)": "kontakt.html",
  "(Senioren)": "geschichte.html",
+ "(Spielleiter)": "kontakt.html",
+ "(§N. Kassenwart)": "kontakt.html",
+ "(§N. Spielleiter)": "kontakt.html",
+ "(§N. Vorstand)": "kontakt.html",
  "<a href=\"§H\" rel=\"noopener\" target=\"_blank\" title=\"Ergebnisse bei chess-results\">Herbstblitz</a>": "blitzjahreswertung.html",
  "<a href=\"§H\" rel=\"noopener\" target=\"_blank\" title=\"Ergebnisse bei chess-results\">Neujahrsblitz</a>": "blitzjahreswertung.html",
  "<a href=\"§H\" rel=\"noopener\" target=\"_blank\" title=\"Ergebnisse bei chess-results\">Osterblitz</a>": "blitzjahreswertung.html",

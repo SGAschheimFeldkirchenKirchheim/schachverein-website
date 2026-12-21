@@ -79,8 +79,8 @@
     padding: 1.2rem;
     border-radius: 6px;
   }
-  /* Spielort-Karte füllt den Rest der Spalte, damit beide Spalten gleich hoch enden */
-  .kontakt-card.ort { border-left-color: #e67e22; flex: 1; }
+  .kontakt-card.ort { border-left-color: #e67e22; }
+  .kontakt-grid { align-items: start; }
   .kontakt-card h2, .kontakt-form-card h2 {
     margin-top: 0;
     font-size: 1.25rem;
@@ -154,9 +154,29 @@
 
   /* Spam-Falle: für Menschen unsichtbar, Bots füllen das Feld aus */
   .hp { position: absolute; left: -9999px; }
-  .kontakt-mf { list-style: none; padding: 0; margin: .3rem 0 .6rem; }
-  .kontakt-mf li { padding: .25rem 0; border-bottom: 1px solid var(--border, #e5e7eb); }
-  .kontakt-mf li:last-child { border-bottom: 0; }
+
+  /* Vorstand & Ämter: Personenkarten (Inhalt aus vorstand.py) */
+  .kv-h2 { font-size: 1.25rem; color: var(--head, var(--navy)); margin: 2rem 0 .8rem; }
+  .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: .8rem; }
+  .pk { display: flex; align-items: center; gap: .8rem; background: var(--surface, #fff); border: 1px solid var(--line, #dfe5ee); border-radius: 12px; padding: .8rem 1rem; }
+  .pk-av { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--soft, #e4edf8); color: var(--link); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; overflow: hidden; }
+  .pk-av img { width: 100%; height: 100%; object-fit: cover; }
+  .pk-t { min-width: 0; }
+  .pk-amt { font-size: .82rem; color: var(--muted, #5b6577); }
+  .pk-n { font-weight: 600; color: var(--head, var(--navy)); }
+  .pk-n a { color: inherit; text-decoration: none; }
+  .pk-n a:hover { text-decoration: underline; }
+  .pk-m { margin-left: auto; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1px solid var(--line, #dfe5ee); display: flex; align-items: center; justify-content: center; color: var(--link); flex: none; }
+  .pk-m:hover, .pk-m:focus-visible { border-color: var(--hell, var(--link)); }
+  .pk-m svg { width: 1.1rem; height: 1.1rem; }
+
+  /* Mannschaftsführer: Marken */
+  .mf-reihe { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mf-chip { display: inline-flex; gap: .45rem; align-items: center; background: var(--surface, #fff); border: 1px solid var(--line, #dfe5ee); border-radius: 999px; padding: .4rem .95rem; }
+  .mf-chip .mf-team { font-weight: 700; color: var(--link); text-decoration: none; }
+  .mf-chip .mf-name, .mf-chip .mf-name a { color: var(--text, inherit); text-decoration: none; }
+  .mf-chip a:hover { text-decoration: underline; }
+  .mf-hinweis { margin: .7rem 0 0; font-size: .9rem; color: var(--muted, #5b6577); }
 </style>
   <link rel="stylesheet" href="design.css?v=98cb9951">
   <meta property="og:title" content="Kontakt &amp; Anfahrt | SG AFK">
@@ -230,46 +250,25 @@
 
   <main id="main" class="container">
     <h1>Kontakt &amp; Ansprechpartner</h1>
-<p>Du hast Fragen zum Spielbetrieb, zum Jugendtraining oder möchtest einfach mal bei uns reinschnuppern? Schreib uns oder komm direkt vorbei!</p>
+<p>Fragen zum Spielbetrieb, zur Jugend oder zum Schnuppern? Schreib der passenden Person direkt oder nutz das Formular.</p>
+
+<h2 class="kv-h2" id="h-vorstand">Vorstand &amp; Ämter</h2>
+<div class="pk-grid">
+  <div class="pk"><div class="pk-av" aria-hidden="true">AS</div><div class="pk-t"><div class="pk-amt">1. Vorstand</div><div class="pk-n"><a href="spieler/andreas-schwarz.html">Andreas Schwarz</a></div></div><a class="pk-m" href="mailto:vorstand@sg-afk.de" title="vorstand@sg-afk.de" aria-label="Mail an Andreas Schwarz (1. Vorstand)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  <div class="pk"><div class="pk-av" aria-hidden="true">RD</div><div class="pk-t"><div class="pk-amt">2. Vorstand</div><div class="pk-n"><a href="spieler/ronny-damaske.html">Ronny Damaske</a></div></div><a class="pk-m" href="mailto:ronnson74@yahoo.de" title="ronnson74@yahoo.de" aria-label="Mail an Ronny Damaske (2. Vorstand)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  <div class="pk"><div class="pk-av" aria-hidden="true">PT</div><div class="pk-t"><div class="pk-amt">Spielleiter</div><div class="pk-n"><a href="spieler/pierre-tassell.html">Pierre Tassell</a></div></div><a class="pk-m" href="mailto:spielleiter@sg-afk.de" title="spielleiter@sg-afk.de" aria-label="Mail an Pierre Tassell (Spielleiter)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  <div class="pk"><div class="pk-av" aria-hidden="true">KR</div><div class="pk-t"><div class="pk-amt">2. Spielleiter</div><div class="pk-n"><a href="spieler/korbinian-ruff.html">Korbinian Ruff</a></div></div><a class="pk-m" href="mailto:spielleiter@sg-afk.de" title="spielleiter@sg-afk.de" aria-label="Mail an Korbinian Ruff (2. Spielleiter)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  <div class="pk"><div class="pk-av" aria-hidden="true">FP</div><div class="pk-t"><div class="pk-amt">1. Kassenwart</div><div class="pk-n"><a href="spieler/frederik-prause.html">Frederik Prause</a></div></div><a class="pk-m" href="mailto:kasse@sg-afk.de" title="kasse@sg-afk.de" aria-label="Mail an Frederik Prause (1. Kassenwart)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  <div class="pk"><div class="pk-av" aria-hidden="true">AK</div><div class="pk-t"><div class="pk-amt">2. Kassenwart</div><div class="pk-n"><a href="spieler/arthur-krumm.html">Arthur Krumm</a></div></div><a class="pk-m" href="mailto:kasse@sg-afk.de" title="kasse@sg-afk.de" aria-label="Mail an Arthur Krumm (2. Kassenwart)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  <div class="pk"><div class="pk-av" aria-hidden="true">AM</div><div class="pk-t"><div class="pk-amt">Jugendleiter</div><div class="pk-n"><a href="spieler/anton-mai.html">Anton Mai</a></div></div><a class="pk-m" href="mailto:anton.mai92@yahoo.de" title="anton.mai92@yahoo.de" aria-label="Mail an Anton Mai (Jugendleiter)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+  <div class="pk"><div class="pk-av" aria-hidden="true">PE</div><div class="pk-t"><div class="pk-amt">Pressewart / Schriftführer</div><div class="pk-n"><a href="spieler/peter-esser.html">Peter Esser</a></div></div><a class="pk-m" href="mailto:peteresser@aol.com" title="peteresser@aol.com" aria-label="Mail an Peter Esser (Pressewart / Schriftführer)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+</div>
+<h2 class="kv-h2" id="h-mf">Mannschaftsführer</h2>
+<div class="mf-reihe"><span class="mf-chip"><a class="mf-team" href="afk-1.html">AFK 1</a><span class="mf-name"><a href="spieler/pierre-tassell.html">Pierre Tassell</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-2.html">AFK 2</a><span class="mf-name"><a href="spieler/korbinian-ruff.html">Korbinian Ruff</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-3.html">AFK 3</a><span class="mf-name"><a href="spieler/korbinian-ruff.html">Korbinian Ruff</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-4.html">AFK 4</a><span class="mf-name"><a href="spieler/tobias-felser.html">Tobias Felser</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-5.html">AFK 5</a><span class="mf-name"><a href="spieler/bastian-fischer.html">Bastian Fischer</a></span></span><span class="mf-chip"><a class="mf-team" href="afk-6.html">AFK 6</a><span class="mf-name"><a href="spieler/andreas-schwarz.html">Andreas Schwarz</a></span></span></div>
+<p class="mf-hinweis">Fragen zu Aufstellung und Spieltagen: <a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
+<!-- Namen, Ämter, Mails und Mannschaftsführer pflegen in vorstand.py -->
 
 <div class="kontakt-grid">
-
-  <!-- Ansprechpartner & Spielort -->
-  <div class="kontakt-spalte">
-    <section class="kontakt-card" aria-labelledby="h-vorstand">
-      <h2 id="h-vorstand">Vorstand &amp; Ämter</h2>
-      <p><strong>1. Vorstand:</strong> <a href="spieler/andreas-schwarz.html">Andreas Schwarz</a><br><a href="mailto:vorstand@sg-afk.de">vorstand@sg-afk.de</a></p>
-      <p><strong>2. Vorstand:</strong> <a href="spieler/ronny-damaske.html">Ronny Damaske</a><br><a href="mailto:ronnson74@yahoo.de">ronnson74@yahoo.de</a></p>
-      <p><strong>Spielleiter:</strong> <a href="spieler/pierre-tassell.html">Pierre Tassell</a><br><a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
-      <p><strong>2. Spielleiter:</strong> <a href="spieler/korbinian-ruff.html">Korbinian Ruff</a><br><a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
-      <p><strong>1. Kassenwart:</strong> <a href="spieler/frederik-prause.html">Frederik Prause</a><br><a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a></p>
-      <p><strong>2. Kassenwart:</strong> <a href="spieler/arthur-krumm.html">Arthur Krumm</a><br><a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a></p>
-      <p><strong>Jugendleiter:</strong> <a href="spieler/anton-mai.html">Anton Mai</a><br><a href="mailto:anton.mai92@yahoo.de">anton.mai92@yahoo.de</a></p>
-      <p><strong>Pressewart / Schriftführer:</strong> <a href="spieler/peter-esser.html">Peter Esser</a><br><a href="mailto:peteresser@aol.com">peteresser@aol.com</a></p>
-    </section>
-    <!-- Namen, Ämter und Mannschaftsführer pflegen in vorstand.py -->
-
-    <section class="kontakt-card ort" aria-labelledby="h-ort">
-      <h2 id="h-ort">Spielort &amp; Zeiten</h2>
-      <p><strong>Gymnasium Kirchheim</strong><br>
-      Heimstettner Str. 20, 85551 Kirchheim</p>
-      <p><strong>Jeden Freitag:</strong></p>
-      <ul>
-        <li><strong>18:00 – 19:30 Uhr:</strong> Jugendtraining</li>
-        <li><strong>ab 19:30 Uhr:</strong> Spielabend für Erwachsene, Einlass schon ab 18:00 Uhr</li>
-      </ul>
-      <div class="btn-row">
-        <a href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" target="_blank" rel="noopener" class="btn btn-outline">Auf Google Maps öffnen<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>
-      </div>
-      <p style="margin-top:0.8rem;"><a href="ueber-uns.html#neu-hier">Neu hier? So kommst du vorbei →</a></p>
-    </section>
-
-    <section class="kontakt-card" aria-labelledby="h-mf">
-      <h2 id="h-mf">Mannschaftsführer</h2>
-      <ul class="kontakt-mf"><li><strong><a href="afk-1.html">AFK 1</a>:</strong> <a href="spieler/pierre-tassell.html">Pierre Tassell</a></li><li><strong><a href="afk-2.html">AFK 2</a>:</strong> <a href="spieler/korbinian-ruff.html">Korbinian Ruff</a></li><li><strong><a href="afk-3.html">AFK 3</a>:</strong> <a href="spieler/korbinian-ruff.html">Korbinian Ruff</a></li><li><strong><a href="afk-4.html">AFK 4</a>:</strong> <a href="spieler/tobias-felser.html">Tobias Felser</a></li><li><strong><a href="afk-5.html">AFK 5</a>:</strong> <a href="spieler/bastian-fischer.html">Bastian Fischer</a></li><li><strong><a href="afk-6.html">AFK 6</a>:</strong> <a href="spieler/andreas-schwarz.html">Andreas Schwarz</a></li></ul>
-      <p>Fragen zu Aufstellung und Spieltagen: <a href="mailto:spielleiter@sg-afk.de">spielleiter@sg-afk.de</a></p>
-    </section>
-  </div>
 
   <!-- Kontaktformular -->
   <section class="kontakt-form-card" aria-labelledby="h-form">
@@ -309,6 +308,22 @@
       <p id="form-status" role="status" aria-live="polite"></p>
       <p class="form-hint">Wir antworten in der Regel innerhalb weniger Tage.</p>
     </form>
+  </section>
+
+  <!-- Spielort & Zeiten -->
+  <section class="kontakt-card ort" aria-labelledby="h-ort">
+    <h2 id="h-ort">Spielort &amp; Zeiten</h2>
+    <p><strong>Gymnasium Kirchheim</strong><br>
+    Heimstettner Str. 20, 85551 Kirchheim</p>
+    <p><strong>Jeden Freitag:</strong></p>
+    <ul>
+      <li><strong>18:00 – 19:30 Uhr:</strong> Jugendtraining</li>
+      <li><strong>ab 19:30 Uhr:</strong> Spielabend für Erwachsene, Einlass schon ab 18:00 Uhr</li>
+    </ul>
+    <div class="btn-row">
+      <a href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" target="_blank" rel="noopener" class="btn btn-outline">Auf Google Maps öffnen<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>
+    </div>
+    <p style="margin-top:0.8rem;"><a href="ueber-uns.html#neu-hier">Neu hier? So kommst du vorbei →</a></p>
   </section>
 
 </div>
@@ -372,7 +387,7 @@
         <p><a href="impressum.html">Impressum &amp; Datenschutz</a></p>
       </div>
     </div>
-    <p class="footer-unten">&copy; 2026 SG Aschheim / Feldkirchen / Kirchheim e.V. · Zuletzt aktualisiert: 20.12.2026</p>
+    <p class="footer-unten">&copy; 2026 SG Aschheim / Feldkirchen / Kirchheim e.V. · Zuletzt aktualisiert: 21.12.2026</p>
   </footer>
 
   <script>
