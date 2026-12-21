@@ -13,8 +13,8 @@
     padding: 1.2rem;
     border-radius: 6px;
   }
-  /* Spielort-Karte füllt den Rest der Spalte, damit beide Spalten gleich hoch enden */
-  .kontakt-card.ort { border-left-color: #e67e22; flex: 1; }
+  .kontakt-card.ort { border-left-color: #e67e22; }
+  .kontakt-grid { align-items: start; }
   .kontakt-card h2, .kontakt-form-card h2 {
     margin-top: 0;
     font-size: 1.25rem;
@@ -88,38 +88,39 @@
 
   /* Spam-Falle: für Menschen unsichtbar, Bots füllen das Feld aus */
   .hp { position: absolute; left: -9999px; }
-  .kontakt-mf { list-style: none; padding: 0; margin: .3rem 0 .6rem; }
-  .kontakt-mf li { padding: .25rem 0; border-bottom: 1px solid var(--border, #e5e7eb); }
-  .kontakt-mf li:last-child { border-bottom: 0; }
+
+  /* Vorstand & Ämter: Personenkarten (Inhalt aus vorstand.py) */
+  .kv-h2 { font-size: 1.25rem; color: var(--head, var(--navy)); margin: 2rem 0 .8rem; }
+  .pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: .8rem; }
+  .pk { display: flex; align-items: center; gap: .8rem; background: var(--surface, #fff); border: 1px solid var(--line, #dfe5ee); border-radius: 12px; padding: .8rem 1rem; }
+  .pk-av { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--soft, #e4edf8); color: var(--link); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; overflow: hidden; }
+  .pk-av img { width: 100%; height: 100%; object-fit: cover; }
+  .pk-t { min-width: 0; }
+  .pk-amt { font-size: .82rem; color: var(--muted, #5b6577); }
+  .pk-n { font-weight: 600; color: var(--head, var(--navy)); }
+  .pk-n a { color: inherit; text-decoration: none; }
+  .pk-n a:hover { text-decoration: underline; }
+  .pk-m { margin-left: auto; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1px solid var(--line, #dfe5ee); display: flex; align-items: center; justify-content: center; color: var(--link); flex: none; }
+  .pk-m:hover, .pk-m:focus-visible { border-color: var(--hell, var(--link)); }
+  .pk-m svg { width: 1.1rem; height: 1.1rem; }
+
+  /* Mannschaftsführer: Marken */
+  .mf-reihe { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mf-chip { display: inline-flex; gap: .45rem; align-items: center; background: var(--surface, #fff); border: 1px solid var(--line, #dfe5ee); border-radius: 999px; padding: .4rem .95rem; }
+  .mf-chip .mf-team { font-weight: 700; color: var(--link); text-decoration: none; }
+  .mf-chip .mf-name, .mf-chip .mf-name a { color: var(--text, inherit); text-decoration: none; }
+  .mf-chip a:hover { text-decoration: underline; }
+  .mf-hinweis { margin: .7rem 0 0; font-size: .9rem; color: var(--muted, #5b6577); }
 </style>
 
 <h1>Kontakt &amp; Ansprechpartner</h1>
-<p>Du hast Fragen zum Spielbetrieb, zum Jugendtraining oder möchtest einfach mal bei uns reinschnuppern? Schreib uns oder komm direkt vorbei!</p>
+<p>Fragen zum Spielbetrieb, zur Jugend oder zum Schnuppern? Schreib der passenden Person direkt oder nutz das Formular.</p>
+
+<!-- VORSTAND -->
+<!-- MANNSCHAFTSFUEHRER -->
+<!-- Namen, Ämter, Mails und Mannschaftsführer pflegen in vorstand.py -->
 
 <div class="kontakt-grid">
-
-  <!-- Ansprechpartner & Spielort -->
-  <div class="kontakt-spalte">
-    <!-- VORSTAND -->
-    <!-- Namen, Ämter und Mannschaftsführer pflegen in vorstand.py -->
-
-    <section class="kontakt-card ort" aria-labelledby="h-ort">
-      <h2 id="h-ort">Spielort &amp; Zeiten</h2>
-      <p><strong>Gymnasium Kirchheim</strong><br>
-      Heimstettner Str. 20, 85551 Kirchheim</p>
-      <p><strong>Jeden Freitag:</strong></p>
-      <ul>
-        <li><strong>18:00 – 19:30 Uhr:</strong> Jugendtraining</li>
-        <li><strong>ab 19:30 Uhr:</strong> Spielabend für Erwachsene, Einlass schon ab 18:00 Uhr</li>
-      </ul>
-      <div class="btn-row">
-        <a href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" target="_blank" rel="noopener" class="btn btn-outline">Auf Google Maps öffnen<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>
-      </div>
-      <p style="margin-top:0.8rem;"><a href="ueber-uns.html#neu-hier">Neu hier? So kommst du vorbei →</a></p>
-    </section>
-
-    <!-- MANNSCHAFTSFUEHRER -->
-  </div>
 
   <!-- Kontaktformular -->
   <section class="kontakt-form-card" aria-labelledby="h-form">
@@ -161,6 +162,22 @@
     </form>
   </section>
 
+  <!-- Spielort & Zeiten -->
+  <section class="kontakt-card ort" aria-labelledby="h-ort">
+    <h2 id="h-ort">Spielort &amp; Zeiten</h2>
+    <p><strong>Gymnasium Kirchheim</strong><br>
+    Heimstettner Str. 20, 85551 Kirchheim</p>
+    <p><strong>Jeden Freitag:</strong></p>
+    <ul>
+      <li><strong>18:00 – 19:30 Uhr:</strong> Jugendtraining</li>
+      <li><strong>ab 19:30 Uhr:</strong> Spielabend für Erwachsene, Einlass schon ab 18:00 Uhr</li>
+    </ul>
+    <div class="btn-row">
+      <a href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" target="_blank" rel="noopener" class="btn btn-outline">Auf Google Maps öffnen<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>
+    </div>
+    <p style="margin-top:0.8rem;"><a href="ueber-uns.html#neu-hier">Neu hier? So kommst du vorbei →</a></p>
+  </section>
+
 </div>
 
 <script>
@@ -190,7 +207,7 @@
       status.textContent = 'Danke! Deine Nachricht ist angekommen, wir melden uns bei dir.';
     }).catch(function () {
       status.className = 'err';
-      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte direkt an info@sg-afk.de.';
+      status.textContent = 'Das hat leider nicht geklappt. Schreib uns bitte direkt an vorstand@sg-afk.de.';
     }).then(function () {
       btn.disabled = false;
       btn.textContent = label;

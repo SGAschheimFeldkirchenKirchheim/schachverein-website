@@ -75,28 +75,42 @@ def _person(name, link_fn):
     return f'<a href="{esc(pfad)}">{esc(name)}</a>' if pfad else esc(name)
 
 
-def kontakt_vorstand_html(link_fn=None):
-    """Karte 'Vorstand & Ämter' für die Kontaktseite. link_fn(name) -> Pfad der Spielerseite oder None."""
-    zeilen = []
+MAIL_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" '
+             'fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" '
+             'stroke="currentColor" stroke-width="2"/></svg>')
+
+
+def _kuerzel(name):
+    return "".join(w[0] for w in str(name).split()[:2]).upper()
+
+
+def kontakt_vorstand_html(link_fn=None, foto_fn=None):
+    """Personenkarten 'Vorstand & Ämter' für die Kontaktseite.
+    link_fn(name) -> Spielerseite oder None; foto_fn(name) -> Bildpfad oder None (sonst Kürzel)."""
+    karten = []
     for amt, wer, mail in AEMTER:
-        m = f'<br><a href="mailto:{esc(mail)}">{esc(mail)}</a>' if mail else ""
-        zeilen.append(f'<p><strong>{esc(amt)}:</strong> {_person(wer, link_fn)}{m}</p>')
-    return ('<section class="kontakt-card" aria-labelledby="h-vorstand">\n'
-            '      <h2 id="h-vorstand">Vorstand &amp; Ämter</h2>\n      ' + "\n      ".join(zeilen) + "\n    </section>")
+        foto = foto_fn(wer) if foto_fn else None
+        av = f'<img src="{esc(foto)}" alt="">' if foto else esc(_kuerzel(wer))
+        m = (f'<a class="pk-m" href="mailto:{esc(mail)}" title="{esc(mail)}" aria-label="Mail an {esc(wer)} ({esc(amt)})">'
+             f'{MAIL_ICON}</a>') if mail else ""
+        karten.append(f'<div class="pk"><div class="pk-av" aria-hidden="true">{av}</div>'
+                      f'<div class="pk-t"><div class="pk-amt">{esc(amt)}</div><div class="pk-n">{_person(wer, link_fn)}</div></div>{m}</div>')
+    return ('<h2 class="kv-h2" id="h-vorstand">Vorstand &amp; Ämter</h2>\n'
+            '<div class="pk-grid">\n  ' + "\n  ".join(karten) + "\n</div>")
 
 
 def kontakt_mf_html(link_fn=None, seite_fn=None):
-    """Karte 'Mannschaftsführer' für die Kontaktseite. seite_fn(kurz) -> Mannschaftsseite oder None."""
-    zeilen = []
+    """Marken 'Mannschaftsführer' für die Kontaktseite. seite_fn(kurz) -> Mannschaftsseite oder None."""
+    chips = []
     for kurz, wer in MANNSCHAFTSFUEHRER.items():
         team = seite_fn(kurz) if seite_fn else None
-        t = f'<a href="{esc(team)}">{esc(kurz)}</a>' if team else esc(kurz)
-        zeilen.append(f"<li><strong>{t}:</strong> {_person(wer, link_fn)}</li>")
-    mail = (f'<p>Fragen zu Aufstellung und Spieltagen: <a href="mailto:{esc(MF_MAIL)}">{esc(MF_MAIL)}</a></p>'
+        t = (f'<a class="mf-team" href="{esc(team)}">{esc(kurz)}</a>' if team
+             else f'<span class="mf-team">{esc(kurz)}</span>')
+        chips.append(f'<span class="mf-chip">{t}<span class="mf-name">{_person(wer, link_fn)}</span></span>')
+    mail = (f'<p class="mf-hinweis">Fragen zu Aufstellung und Spieltagen: <a href="mailto:{esc(MF_MAIL)}">{esc(MF_MAIL)}</a></p>'
             if MF_MAIL else "")
-    return ('<section class="kontakt-card" aria-labelledby="h-mf">\n'
-            '      <h2 id="h-mf">Mannschaftsführer</h2>\n'
-            f'      <ul class="kontakt-mf">{"".join(zeilen)}</ul>\n      {mail}\n    </section>')
+    return ('<h2 class="kv-h2" id="h-mf">Mannschaftsführer</h2>\n'
+            f'<div class="mf-reihe">{"".join(chips)}</div>\n{mail}')
 
 
 def spielerseite_wenn_da(pfad_fn, bekannte=()):
