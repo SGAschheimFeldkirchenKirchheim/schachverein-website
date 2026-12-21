@@ -454,6 +454,7 @@
    49.8328009
   ],
   "Bakı İstanbul liseyi (Asif Məhərrəmov 4 ), Aserbaidschan": null,
+  "Bakı şəhəri  Nəsimi ray.Mirmahmud Kazımovski küç.21, Aserbaidschan": null,
   "Bakı şəhəri. Lütfizadə küçəsi., SAHAB MTK, Aserbaidschan": [
    40.3932735,
    49.9648746
@@ -882,6 +883,10 @@
   "C/ NERVA 2, BOLLULLOS DEL CONDADO, Spanien": [
    37.3398389,
    -6.5335774
+  ],
+  "C/ Salvador Allende, 3. Sevilla., Spanien": [
+   37.4223383,
+   -5.9843587
   ],
   "C/ Sant Josep de Calasanz, 6; 46680 Algemesí, Spanien": [
    39.1925644,
@@ -2671,6 +2676,10 @@
    44.0231146,
    24.4551494
   ],
+  "Jugendherberge Biberach, Deutschland": [
+   48.0944502,
+   9.8048007
+  ],
   "Jugendschachzentrum, Karmeliterplatz 2, 8010 Graz, Österreich": [
    47.0830506,
    15.4788485
@@ -2866,6 +2875,10 @@
    7.45946
   ],
   "Kiryat Bialic, Israel": null,
+  "Kiryat Bialik, Israel": [
+   32.8366858,
+   35.0893343
+  ],
   "Kiryat Ono, Israel": [
    32.0591691,
    34.8594303
@@ -3044,6 +3057,10 @@
   "Kultúrny dom, Čiližská Radvaň 51, Slowakei": [
    47.832141,
    17.6941982
+  ],
+  "Kurikka, Finnland": [
+   62.6171778,
+   22.3992088
   ],
   "Kutaisi, Restaurant „Kalakuri“, Nikea st. 4, second lane., Georgien": [
    41.6764975,
@@ -3436,6 +3453,10 @@
    50.3038179,
    12.3435494
   ],
+  "Marratxí, Spanien": [
+   39.6268438,
+   2.7359332
+  ],
   "Marugán, Spanien": [
    40.8960384,
    -4.3843027
@@ -3492,6 +3513,7 @@
    38.6747164,
    39.2227135
   ],
+  "Mersin Satranç Merkezi Yenişehir//MERSİN, Türkei": null,
   "Messina, Italien": [
    38.1937571,
    15.5542082
@@ -4474,6 +4496,10 @@
    19.8187834
   ],
   "Russian Cultural Center Nicosia, Zypern": null,
+  "Ružomberok, Slowakei": [
+   49.0815718,
+   19.3034168
+  ],
   "Rychnov nad Kněžnou, Tschechien": [
    50.1632537,
    16.2748393
@@ -4786,6 +4812,10 @@
    37.3886303,
    -5.9953403
   ],
+  "Shanklin, England": [
+   50.6288132,
+   -1.1779031
+  ],
   "Sharphill Community Hall, Cornelia Grove, Edwalton, Nottingham, NG12 4HB, England": [
    52.91235,
    -1.12959
@@ -4852,6 +4882,7 @@
    51.3349191,
    0.432657
   ],
+  "Snooker og Poolstofan Lágmúla, Island": null,
   "Soc. Rec. OUTEIRENSE-Est. Principal do Outeiro 847, 2785-520 S. Domingos de Rana, Portugal": [
    38.7242539,
    -9.3531341
@@ -5099,6 +5130,10 @@
   ],
   "Svitavy, Multikulturní centrum Fabrika Svitavy, Tschechien": null,
   "Svitavy, Multikulturní centrum Fabrika, Tschechien": null,
+  "Světlá nad Sázavou, Tschechien": [
+   49.6680082,
+   15.403934
+  ],
   "Swansea, Wales": [
    51.6195955,
    -3.9459248
@@ -5938,6 +5973,10 @@
    43.296653,
    -2.2571182
   ],
+  "Zurich, Schweiz": [
+   47.3744489,
+   8.5410422
+  ],
   "Základná škola Zákopčie, U Fľašíka 957, 023 11 Zákopčie, okr. Čadca, Slowakei": null,
   "Základní škola, Metelkovo nám. 968, Teplice, Tschechien": [
    50.6406644,
@@ -6019,6 +6058,7 @@
    50.208842,
    9.6143082
   ],
+  "various, Tschechien": null,
   "«Melina Merkouri» Hall, Ano Liosia Town Hall, Municipality of Fyli, Athens, Griechenland": [
    37.9755648,
    23.7348324
@@ -6518,6 +6558,10 @@
   "гр. София, Bulgarien": [
    42.6944255,
    23.3327751
+  ],
+  "гр. София, Бул, \"Витоша\" 89 Б, Bulgarien": [
+   42.6823388,
+   23.3146224
   ],
   "гр. София, кв. Хиподрума, бул. Цар Борис III 17, Читалище \"Средец 1926\", Bulgarien": [
    42.6858259,
