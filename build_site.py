@@ -2093,13 +2093,14 @@ def _blitz_pdf_teile(main_typ):
         return []
 
 
-# PDF-Auswahl: der Browser schneidet die gewählten Seiten aus dem fertigen PDF (pdf-lib, nur bei Bedarf geladen)
-BLITZ_PDF_LIB = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+# PDF-Auswahl: der Browser schneidet die gewählten Seiten aus dem fertigen PDF (pdf-lib, liegt im Website-Ordner).
+# Beim Aufklappen von "PDF erstellen" werden Bibliothek und PDF schon im Hintergrund geladen -> Klick ist sofort fertig.
+BLITZ_PDF_LIB = "pdf-lib.min.js"
 
 
 def _blitz_pdf_auswahl(pdf, teile, jahr):
     """Knopf 'PDF erstellen' mit Auswahl: Alles / Gesamt / einzelne Turniere."""
-    bereiche = [{"name": "Gesamt", "von": 1, "bis": teile[0][1] - 1}]
+    bereiche = [{"name": "Aktuelle Tabelle", "von": 1, "bis": teile[0][1] - 1}]
     for i, (name, seite) in enumerate(teile):
         bereiche.append({"name": name, "von": seite, "bis": teile[i + 1][1] - 1 if i + 1 < len(teile) else None})
     haken = "".join(f'<label><input type="checkbox" name="teil" value="{i}" disabled> {htmllib.escape(b["name"])}</label>'
@@ -2119,12 +2120,19 @@ def _blitz_pdf_auswahl(pdf, teile, jahr):
       var alles = f.elements.alles, teile = [].slice.call(f.querySelectorAll('[name="teil"]'));
       var bereiche = JSON.parse(box.getAttribute("data-bereiche")), pdf = box.getAttribute("data-pdf");
       alles.addEventListener("change", function () {{ teile.forEach(function (c) {{ c.disabled = alles.checked; }}); info.textContent = ""; }});
-      function lib() {{
-        return window.PDFLib ? Promise.resolve(window.PDFLib) : new Promise(function (ok, nein) {{
+      var vorrat = null;   // [PDFLib, geladenes PDF] – einmal laden, dann wiederverwenden
+      function laden() {{
+        if (vorrat) return vorrat;
+        var lib = window.PDFLib ? Promise.resolve(window.PDFLib) : new Promise(function (ok, nein) {{
           var s = document.createElement("script"); s.src = "{BLITZ_PDF_LIB}";
           s.onload = function () {{ ok(window.PDFLib); }}; s.onerror = nein; document.head.appendChild(s);
         }});
+        vorrat = Promise.all([lib, fetch(pdf).then(function (r) {{ return r.arrayBuffer(); }})])
+          .then(function (x) {{ return x[0].PDFDocument.load(x[1]).then(function (q) {{ return [x[0], q]; }}); }});
+        vorrat.catch(function () {{ vorrat = null; }});
+        return vorrat;
       }}
+      box.addEventListener("toggle", function () {{ if (box.open) laden(); }});
       f.addEventListener("submit", function (e) {{
         e.preventDefault();
         if (alles.checked) {{ window.open(pdf, "_blank"); return; }}
@@ -2132,19 +2140,19 @@ def _blitz_pdf_auswahl(pdf, teile, jahr):
         if (!wahl.length) {{ info.textContent = "Bitte mindestens eine Tabelle anhaken."; return; }}
         var fenster = window.open("", "_blank");   // sofort öffnen, sonst blockiert der Browser das Fenster
         info.textContent = "PDF wird erstellt …";
-        Promise.all([lib(), fetch(pdf).then(function (r) {{ return r.arrayBuffer(); }})]).then(function (x) {{
-          var P = x[0];
-          return P.PDFDocument.load(x[1]).then(function (quelle) {{
+        laden().then(function (x) {{
+          var P = x[0], quelle = x[1];
+          return (function () {{
             return P.PDFDocument.create().then(function (neu) {{
               var seiten = [];
               wahl.forEach(function (b) {{ for (var i = b.von; i <= (b.bis || quelle.getPageCount()); i++) seiten.push(i - 1); }});
               return neu.copyPages(quelle, seiten).then(function (k) {{
                 k.forEach(function (s) {{ neu.addPage(s); }});
                 neu.setTitle("Blitzjahreswertung {jahr or ''} – " + wahl.map(function (b) {{ return b.name; }}).join(", "));
-                return neu.save();
+                return neu.save({{ useObjectStreams: false }});
               }});
             }});
-          }});
+          }})();
         }}).then(function (bytes) {{
           var url = URL.createObjectURL(new Blob([bytes], {{ type: "application/pdf" }}));
           if (fenster) fenster.location.href = url; else location.href = url;
