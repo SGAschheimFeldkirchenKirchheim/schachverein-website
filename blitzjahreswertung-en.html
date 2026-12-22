@@ -203,11 +203,11 @@
 <main class="container" id="main">
 <a href="turniere-en.html" style="text-decoration:none;">← Back to tournaments</a>
 <h1 style="margin-top:1rem;">Blitz annual ranking 2026</h1>
-<details class="bw-pdf" data-bereiche='[{"name": "Gesamt", "von": 1, "bis": 3}, {"name": "Neujahrsblitz", "von": 4, "bis": 4}, {"name": "Osterblitz", "von": 5, "bis": 5}, {"name": "Sommerblitz", "von": 6, "bis": 6}, {"name": "Herbstblitz", "von": 7, "bis": 7}, {"name": "Weihnachtsblitz", "von": 8, "bis": null}]' data-pdf="blitzjahreswertung.pdf">
+<details class="bw-pdf" data-bereiche='[{"name": "Aktuelle Tabelle", "von": 1, "bis": 3}, {"name": "Neujahrsblitz", "von": 4, "bis": 4}, {"name": "Osterblitz", "von": 5, "bis": 5}, {"name": "Sommerblitz", "von": 6, "bis": 6}, {"name": "Herbstblitz", "von": 7, "bis": 7}, {"name": "Weihnachtsblitz", "von": 8, "bis": null}]' data-pdf="blitzjahreswertung.pdf">
 <summary>Generate Pdf</summary>
 <form>
 <label class="bw-pdf-alles"><input checked="" name="alles" type="checkbox"/> All</label>
-<label><input disabled="" name="teil" type="checkbox" value="0"/> Total</label><label><input disabled="" name="teil" type="checkbox" value="1"/> Neujahrsblitz</label><label><input disabled="" name="teil" type="checkbox" value="2"/> Osterblitz</label><label><input disabled="" name="teil" type="checkbox" value="3"/> Sommerblitz</label><label><input disabled="" name="teil" type="checkbox" value="4"/> Herbstblitz</label><label><input disabled="" name="teil" type="checkbox" value="5"/> Weihnachtsblitz</label>
+<label><input disabled="" name="teil" type="checkbox" value="0"/> Current table</label><label><input disabled="" name="teil" type="checkbox" value="1"/> Neujahrsblitz</label><label><input disabled="" name="teil" type="checkbox" value="2"/> Osterblitz</label><label><input disabled="" name="teil" type="checkbox" value="3"/> Sommerblitz</label><label><input disabled="" name="teil" type="checkbox" value="4"/> Herbstblitz</label><label><input disabled="" name="teil" type="checkbox" value="5"/> Weihnachtsblitz</label>
 <div class="bw-pdf-akt"><button class="btn" type="submit">Open PDF</button><span aria-live="polite" class="bw-pdf-info"></span></div>
 </form>
 </details>
@@ -217,12 +217,19 @@
       var alles = f.elements.alles, teile = [].slice.call(f.querySelectorAll('[name="teil"]'));
       var bereiche = JSON.parse(box.getAttribute("data-bereiche")), pdf = box.getAttribute("data-pdf");
       alles.addEventListener("change", function () { teile.forEach(function (c) { c.disabled = alles.checked; }); info.textContent = ""; });
-      function lib() {
-        return window.PDFLib ? Promise.resolve(window.PDFLib) : new Promise(function (ok, nein) {
-          var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+      var vorrat = null;   // [PDFLib, geladenes PDF] – einmal laden, dann wiederverwenden
+      function laden() {
+        if (vorrat) return vorrat;
+        var lib = window.PDFLib ? Promise.resolve(window.PDFLib) : new Promise(function (ok, nein) {
+          var s = document.createElement("script"); s.src = "pdf-lib.min.js";
           s.onload = function () { ok(window.PDFLib); }; s.onerror = nein; document.head.appendChild(s);
         });
+        vorrat = Promise.all([lib, fetch(pdf).then(function (r) { return r.arrayBuffer(); })])
+          .then(function (x) { return x[0].PDFDocument.load(x[1]).then(function (q) { return [x[0], q]; }); });
+        vorrat.catch(function () { vorrat = null; });
+        return vorrat;
       }
+      box.addEventListener("toggle", function () { if (box.open) laden(); });
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         if (alles.checked) { window.open(pdf, "_blank"); return; }
@@ -230,19 +237,19 @@
         if (!wahl.length) { info.textContent = "Bitte mindestens eine Tabelle anhaken."; return; }
         var fenster = window.open("", "_blank");   // sofort öffnen, sonst blockiert der Browser das Fenster
         info.textContent = "PDF wird erstellt …";
-        Promise.all([lib(), fetch(pdf).then(function (r) { return r.arrayBuffer(); })]).then(function (x) {
-          var P = x[0];
-          return P.PDFDocument.load(x[1]).then(function (quelle) {
+        laden().then(function (x) {
+          var P = x[0], quelle = x[1];
+          return (function () {
             return P.PDFDocument.create().then(function (neu) {
               var seiten = [];
               wahl.forEach(function (b) { for (var i = b.von; i <= (b.bis || quelle.getPageCount()); i++) seiten.push(i - 1); });
               return neu.copyPages(quelle, seiten).then(function (k) {
                 k.forEach(function (s) { neu.addPage(s); });
                 neu.setTitle("Blitzjahreswertung 2026 – " + wahl.map(function (b) { return b.name; }).join(", "));
-                return neu.save();
+                return neu.save({ useObjectStreams: false });
               });
             });
-          });
+          })();
         }).then(function (bytes) {
           var url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
           if (fenster) fenster.location.href = url; else location.href = url;
