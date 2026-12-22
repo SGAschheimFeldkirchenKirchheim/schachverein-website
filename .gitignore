@@ -6,3 +6,4 @@ konto_schluessel.txt
 # Ausgefuellte Mitgliedsantraege (persoenliche Daten, IBAN) - nie hochladen
 Mitgliedsantrag/ausgefuellt/
 Mitgliedsantrag/*.pdf
+Mitgliedsantrag/antrag_*

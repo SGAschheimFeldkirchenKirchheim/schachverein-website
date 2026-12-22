@@ -6,8 +6,8 @@
 //   ausgefuellt: true   ODER Daten eingetragen  ->  wird NICHT hochgeladen
 //                                               (update_all warnt, alles andere geht trotzdem hoch)
 //
-// Anträge für echte Personen: Kopie in den Ordner "ausgefuellt/" legen
-// (z. B. ausgefuellt/Nachname.typ) – dieser Ordner wird nie hochgeladen.
+// Anträge für echte Personen: antrag_VORLAGE.typ kopieren als antrag_<Name>.typ,
+// ausfüllen, "typst compile antrag_<Name>.typ" – alles mit "antrag_" wird nie hochgeladen.
 // ============================================================================
 
 #import "template.typ": *
