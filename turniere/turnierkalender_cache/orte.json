@@ -55,6 +55,10 @@
    47.768971,
    18.7710919
   ],
+  "2600 Vác, Dr. Csányi krt. 63. Madách I. Művelődési Központ, Ungarn": [
+   47.7958804,
+   19.1380012
+  ],
   "2nd Primary School of Psachna, Evia, Griechenland": [
    38.4941724,
    23.9110844
@@ -74,6 +78,10 @@
   "33a Zemgales street, Olaine, Lettland": [
    56.7905906,
    23.9331981
+  ],
+  "37 Komitas St, Yerevan, Armenien": [
+   40.1777112,
+   44.5126233
   ],
   "3rd Dimotiko Sxoleio (Kyprou 119), Griechenland": null,
   "3ο Γυμνάσιο Αιγάλεω (Αίθουσα 1-Καλλιτεχνικών), Griechenland": null,
@@ -99,6 +107,10 @@
   "6800 Hódmezővásárhely, Dr. Rapcsák András utca 1, Ungarn": [
    46.4147457,
    20.3745636
+  ],
+  "68603 Stare Mesto, Tschechien": [
+   49.0768393,
+   17.4398923
   ],
   "6ο Δημοτικό Σχολείο Δάφνης, οδ. Γυμναστηρίου αρ.64, ΤΚ 172 37, Griechenland": null,
   "74 Kuldigas street Tukums, Lettland": null,
@@ -229,6 +241,10 @@
   "Alfaro, Spanien": [
    42.1785741,
    -1.7492454
+  ],
+  "Alibunar, Serbien": [
+   45.0800389,
+   20.966524
   ],
   "Alkminis 57, Kato Petralona, Griechenland": [
    37.9720435,
@@ -491,6 +507,10 @@
    40.6409762,
    -8.6553358
   ],
+  "Barcelona (Bcn), Spanien": [
+   41.3825802,
+   2.177073
+  ],
   "Barcelona, Spanien": [
    41.3825802,
    2.177073
@@ -685,6 +705,10 @@
   "Bowling centrum Brno s.r.o., Líšeňská 4515/80, 615 00 Brno-Židenice, Tschechien": [
    49.1988301,
    16.6414607
+  ],
+  "Bozen, Italien": [
+   46.6559296,
+   11.2301833
   ],
   "Bpest, XI. kerület, Törökugrató u. 9. - Gazdagréti Közösségi Ház, Ungarn": null,
   "Braila Mall, Rumänien": [
@@ -951,6 +975,10 @@
   "CVČ, EP Popradská ulica č. 86, Košice, Slowakei": [
    48.7172272,
    21.2496774
+  ],
+  "Cadiz, Spanien": [
+   36.5297438,
+   -6.2928976
   ],
   "Cafe - Copa - Bar Equilibrio. Brenes (Sevilla), Spanien": null,
   "Cafe-Restaurant Sabine, Dorfgasse 11, 2822 Bad Erlach, Österreich": [
@@ -1540,6 +1568,7 @@
    23.9772282
   ],
   "Dubrovnik, Liechtensteinov put 12 (Dvorana za borilačke športove-1.kat), Kroatien": null,
+  "Dubrovnik, Liechtensteinov put 12, Kroatien": null,
   "Dubrovnik, Valamar Lacroma Dubrovnik Hotel, Iva Dulčića 34, Kroatien": [
    42.9792351,
    17.1909547
@@ -1608,6 +1637,7 @@
    48.9730176,
    14.5043262
   ],
+  "EB 2, 3 André Soares, Portugal": null,
   "EB 2, 3 Dr. Acácio de Azevedo, Oliveira do Bairro, Portugal": [
    40.5138208,
    -8.4928163
@@ -1668,6 +1698,7 @@
    62.2996078,
    -7.0910428
   ],
+  "El Altillo International School, Spanien": null,
   "En ligne - Lichess, Schweiz": null,
   "English School Nicosia, Zypern": [
    35.1505785,
@@ -2441,6 +2472,7 @@
    45.157389,
    14.7200531
   ],
+  "Hotel Marina, Selce, Ul. Emila Antića 73, Kroatien": null,
   "Hotel Marriot, Tirana, Albanien": [
    41.3283781,
    19.8179825
@@ -2461,6 +2493,7 @@
   ],
   "Hotel RIN Airport Otopeni, Rumänien": null,
   "Hotel Relax - U Drsů, Tschechien": null,
+  "Hotel Relax U Drsů Tábor, Tschechien": null,
   "Hotel Restaurant Rheinfels, Rhigass 8, CH-8260 Stein am Rhein, Schweiz": [
    47.6597858,
    8.8580707
@@ -3193,6 +3226,10 @@
    46.6557391,
    7.7685669
   ],
+  "Les Angles, Frankreich": [
+   43.0835762,
+   0.0062129
+  ],
   "Leuven, Belgien": [
    50.879202,
    4.7011675
@@ -3303,6 +3340,10 @@
   "Lucija, Slowenien": [
    45.50708,
    13.6046378
+  ],
+  "Ludoteca da Estufa - Braga, Portugal": [
+   41.5405921,
+   -8.4195066
   ],
   "Luxembourg, Luxemburg": [
    49.6112768,
@@ -3483,6 +3524,7 @@
    46.7672814,
    14.3576981
   ],
+  "Mediterranean Village Hotel & SPA***** Παραλία Κατερίνης, Griechenland": null,
   "Megali Leschi - Great Club (Kyprou Street, no 12, next to Town Hall), Griechenland": null,
   "Mehmet Hüsnü Özyeğin Lisesi, Türkei": null,
   "Mehrzweckhalle Gratwein; Schulgasse 10, 8112 Gratwein-Straßengel, Österreich": [
@@ -3623,6 +3665,7 @@
    24.0366805
   ],
   "Mārupes novada pašvaldības Babītes sporta komplekss, Lettland": null,
+  "Městské kulturní centrum Hroznětín, Tschechien": null,
   "Məmmədyarovlar Şahmat Mərkəzi, Aserbaidschan": null,
   "N. Köpmansgatan 12 A, GÄVLE, Schweden": [
    60.6750132,
@@ -4055,6 +4098,10 @@
    32.0877639,
    34.8859985
   ],
+  "Petershagen, Deutschland": [
+   52.3756616,
+   8.9668368
+  ],
   "Petrčane, hotel \"Pinija\", Kroatien": [
    44.1799178,
    15.1589061
@@ -4235,6 +4282,10 @@
    50.0874654,
    14.4212535
   ],
+  "Praha 1, Tschechien": [
+   50.0855166,
+   14.4106698
+  ],
   "Praha 5, Štefánikova 13 (Úřad Městské části Praha 5), Tschechien": null,
   "Praha 6-Nebušice, Tschechien": [
    50.1109741,
@@ -4281,9 +4332,14 @@
    56.9493977,
    24.1051846
   ],
+  "Prostorije Akademije šaha Banja Luka- Krfska 56, Bosnien": null,
   "Prostorije SK SahArt, Subotica, ul.Bose Milicevica 1 (kod stanice0, Serbien": null,
   "Prostorije kluba, Osijek Gundulićeva 5 / 3. kat, Kroatien": null,
   "Prostorije ŠK Brda i ŠK Mornar Šimićeva 52 SPLIT, Kroatien": null,
+  "Prostorije ŠK Križevci, Križevci, Potočka 26, Sportska dvorana, Kroatien": [
+   45.3320498,
+   14.4475116
+  ],
   "Prostorije šahovskog kluba \"GAMBIT\" Banjaluka - ul. Slobodana Kusturića 18, Bosnien": null,
   "Public Library Neas Magnisias, P.O. 57008, Ionia - Thessaloniki, Griechenland": null,
   "Pula, Hotel Park Plaza Histria (Congress hall), Kroatien": null,
@@ -4714,6 +4770,10 @@
    61.3402939,
    22.9097256
   ],
+  "Satu Mare, Casa Verde, Rumänien": [
+   46.5531565,
+   24.5954797
+  ],
   "Satu Mare, Colegiul National Ioan Slavici, Rumänien": [
    47.7969549,
    22.8751279
@@ -4892,6 +4952,10 @@
    -1.7888095
   ],
   "Sofia Metropoliten Hotel, Bulgarien": null,
+  "Sokolovna (tělocvička), Ratiboř 21, 756 21 Ratiboř, Zlínský kraj, Tschechien": [
+   49.19692,
+   17.6460916
+  ],
   "Sokolovna Kolín, Tschechien": [
    49.9787116,
    15.2093197
@@ -4954,6 +5018,10 @@
   "Sportovní hala, Boršická 1313, 687 25 Hluk, Tschechien": [
    48.9851193,
    17.5266975
+  ],
+  "Srbija, Serbien": [
+   45.1197745,
+   21.2997855
   ],
   "Srednja gradbena šola Maribor, Slowenien": [
    46.5596464,
@@ -5387,6 +5455,10 @@
    53.6304232,
    14.0113284
   ],
+  "Torino, Italien": [
+   45.0677551,
+   7.6824892
+  ],
   "Torres Novas, Portugal": [
    39.47962,
    -8.53955
@@ -5464,6 +5536,7 @@
    51.1371483,
    0.2673446
   ],
+  "Tunceli Gençlik Merkezi Kitap Kafe Salonu, Türkei": null,
   "Turgutreis Uğur Okulları Kampüsü - Akçaalan, Türkei": null,
   "Turner Hall, Church Lane, Newmarket, CB8 0HP, England": [
    52.2446844,
@@ -6035,6 +6108,10 @@
   ],
   "kuhinja oš Dragutina Lermana Požeška45 Brestovac, Kroatien": null,
   "mun. Chisinau, str. V.Lupu 14, SSS N7, Moldau": null,
+  "mun.Chisinau, str.Sciusev 111, Moldau": [
+   47.0257437,
+   28.8188044
+  ],
   "online, Rumänien": [
    47.1320394,
    27.596903
@@ -6054,6 +6131,10 @@
   ],
   "sportski aerodrom Malo Konjari, Nordmazedonien": null,
   "str. Regele Ferdinand, nr. 37, Cluj-Napoca (Palatul Szeki), Rumänien": null,
+  "ul. Susedgradska 26 b, Vidikovac, Serbien": [
+   44.7410032,
+   20.423297
+  ],
   "var, Deutschland": [
    50.208842,
    9.6143082
@@ -6067,6 +6148,7 @@
   "ÇATALCA GENÇLİK MERKEZİ, Türkei": null,
   "ÇAVDIR KAPALI SPOR SALONU, Türkei": null,
   "ÇORUM KAPALI SPOR SALONU, Türkei": null,
+  "ÇORUM SPOR SALONU, Türkei": null,
   "ÖDEMİŞ GENÇLİK MERKEZİ, Türkei": null,
   "ÖRNEK MİLLET BAHÇESİ, Türkei": null,
   "ÖZEL BANDIRMA KOLEJİ KAMPÜSÜ, Türkei": null,
@@ -6089,6 +6171,7 @@
    48.1293276,
    17.1095094
   ],
+  "Červený Kostelec - Grafoklub, Tschechien": null,
   "Česká Lípa, Tschechien": [
    50.6865452,
    14.5372974
@@ -6107,6 +6190,10 @@
   "İzmir küç 5, Aserbaidschan": [
    41.1969731,
    49.0008177
+  ],
+  "Świnoujście, Polen": [
+   53.8270329,
+   14.3356892
   ],
   "ŞAİR NEDİM ORTAOKULU - BEŞİKTAŞ, Türkei": [
    41.0631638,
@@ -6550,6 +6637,10 @@
    50.5832762,
    34.4926022
   ],
+  "вул.Дайбозька 4, Ukraine": [
+   48.6267083,
+   22.2973188
+  ],
   "вул.Роксоляни, 35, Ukraine": [
    49.8295176,
    23.8723624
@@ -6710,6 +6801,7 @@
    45.390763
   ],
   "Մերձավան երիտասարդության 35, Armenien": null,
+  "Նոր Նորքի 6-րդ զանգված, Լյուքսեմբուրգի 2-րդ նրբ․ 6/9, Armenien": null,
   "Նոր Նորքի 6-րդ զանգ․, Լյուքսեմբուրգի 2-րդ նրբ․6/9, Armenien": null,
   "Նորք-Մարաշ Սարգիս Բաղդասարյան 128, Armenien": null,
   "Սարգիս Բաղդասարյան 128, Armenien": [
