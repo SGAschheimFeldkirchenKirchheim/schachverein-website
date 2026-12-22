@@ -1,19 +1,17 @@
-#import "package.typ": *
+// Aufnahmeantrag SG AFK – alle Felder in einem gemeinsamen Raster, damit Beschriftungen und Linien untereinander stehen.
 
 #let checkbox(label, checked: false) = {
-  let mark = if checked { "X" } else { "" }
-  grid(
-    columns: (10pt, 6pt, auto),
-    box(
-      stroke: 0.5pt + black,
-      width: 10pt,
-      height: 10pt,
-      align(center + horizon, text(size: 8pt, weight: "bold", mark))
-    ),
-    [],
-    text(size: 10pt, label)
-  )
+  box(baseline: 15%, width: 10pt, height: 10pt, stroke: 0.5pt + black,
+    align(center + horizon, text(size: 8pt, weight: "bold", if checked { "X" } else { "" })))
+  h(6pt)
+  text(size: 11pt, label)
 }
+
+// Linie mit (optionalem) Eintrag, Text schwebt knapp über der Linie
+#let linie(wert) = box(width: 100%, height: 15pt, stroke: (bottom: 0.5pt + black), inset: (bottom: 3pt),
+  align(center + bottom, wert))
+// Beschriftung mit gleicher Höhe wie die Linie -> Text steht auf einer Höhe mit dem Eintrag
+#let beschriftung(l) = box(height: 15pt, inset: (bottom: 3pt), align(left + bottom, l))
 
 #let aufnahmeantrag(
   vorname: "",
@@ -26,6 +24,7 @@
   staatsangehoerigkeit: "",
   email: "",
   telefon: "",
+  kontoinhaber: "",
   iban: "",
   bic: "",
   datum: "",
@@ -34,127 +33,65 @@
   foerderbetrag: "",   // z. B. "10 €"
   ausgefuellt: false,
 ) = {
-
+  set par(justify: false)
   let val(v) = if ausgefuellt { v } else { "" }
   let checked(v) = ausgefuellt and v
+
+  // Raster: Beschriftung links | Linie | Abstand | Beschriftung rechts | Linie
+  let spalten = (3.1cm, 1fr, 0.7cm, 2.7cm, 1fr)
+  let feld(l, w) = (beschriftung(l), linie(val(w)))
+  let breit(l, w) = (beschriftung(l), grid.cell(colspan: 4, linie(val(w))))
+  let raster(..zeilen) = grid(columns: spalten, row-gutter: 11pt, align: (x, y) => left + bottom, ..zeilen)
 
   grid(
     columns: (1fr, auto),
     gutter: 20pt,
-    [
-      #text(size: 13pt, weight: "bold")[Schachgemeinschaft\
-      Aschheim / Feldkirchen / Kirchheim e.V.]
-    ],
-    [
-      #place(
-        top + right,
-        dx: 1.5cm,
-        dy: -2cm,
-        image("logo.png", width: 4cm)
-      )
-    ]
+    text(size: 13pt, weight: "bold")[Schachgemeinschaft\ Aschheim / Feldkirchen / Kirchheim e.V.],
+    place(top + right, dx: 1.5cm, dy: -2cm, image("logo.png", width: 4cm)),
   )
   v(20pt)
   heading(level: 1)[Aufnahmeantrag]
   v(10pt)
   [Ich beantrage die Mitgliedschaft in der\
   *Schachgemeinschaft Aschheim / Feldkirchen / Kirchheim e.V.* und erkenne die Satzung an.]
-  v(20pt)
+  v(16pt)
 
-  // Art der Mitgliedschaft
-  grid(
-    columns: (auto, auto),
-    column-gutter: 30pt,
-    checkbox("Aktives Mitglied", checked: checked(mitgliedschaft == "aktiv")),
-    checkbox("Passives Mitglied", checked: checked(mitgliedschaft == "passiv"))
+  // Art der Mitgliedschaft – Kästchen in denselben Spalten wie die Felder darunter
+  raster(
+    grid.cell(colspan: 2, beschriftung(checkbox("Aktives Mitglied", checked: checked(mitgliedschaft == "aktiv")))), [],
+    grid.cell(colspan: 2, beschriftung(checkbox("Passives Mitglied", checked: checked(mitgliedschaft == "passiv")))),
+    grid.cell(colspan: 2, beschriftung(checkbox("Fördermitglied (zusätzlich, monatlich)", checked: checked(foerdermitglied)))), [],
+    beschriftung[Förderbetrag:], linie(if foerdermitglied { val(foerderbetrag) } else { "" }),
   )
-  v(8pt)
-  
-  // Fördermitgliedschaft mit Betragsfeld
-  // Fördermitgliedschaft mit Betragsfeld
-  grid(
-    columns: (auto, 10pt, 1fr),
-    checkbox("Fördermitgliedschaft (zusätzlich zur regulären Mitgliedschaft)", checked: checked(foerdermitglied)),
-    [],
-    if foerdermitglied {
-      field("Monatlicher Betrag:", val(foerderbetrag))
-    }
-  )
-  v(20pt)
+  v(18pt)
 
   // Persönliche Daten
-  grid(
-    columns: (1fr, 1fr),
-    column-gutter: 20pt,
-    row-gutter: 18pt,
-    field("Name:", val(nachname)),
-    field("Vorname:", val(vorname))
+  raster(
+    ..feld("Name:", nachname), [], ..feld("Vorname:", vorname),
+    ..feld("PLZ:", plz), [], ..feld("Ort:", ort),
+    ..breit("Straße, Hausnr.:", strasse),
+    ..feld("Geburtstag:", geburtsdatum), [], ..feld("Geburtsort:", geburtsort),
+    ..feld("Staatsangeh.:", staatsangehoerigkeit), [], ..feld("Telefon:", telefon),
+    ..breit("E-Mail:", email),
   )
-  v(2pt)
-  grid(
-    columns: (130pt, 1fr),
-    column-gutter: 20pt,
-    row-gutter: 18pt,
-    field("PLZ:", val(plz)),
-    field("Ort:", val(ort))
-  )
-  v(2pt)
-  grid(
-    columns: (1fr),
-    row-gutter: 18pt,
-    field("Straße, Hausnr.:", val(strasse))
-  )
-  v(2pt)
-  grid(
-    columns: (1fr, 1fr),
-    column-gutter: 20pt,
-    row-gutter: 18pt,
-    field("Geburtstag:", val(geburtsdatum)),
-    field("Geburtsort:", val(geburtsort))
-  )
-  v(2pt)
-  grid(
-    columns: (1fr),
-    row-gutter: 18pt,
-    field("Staatsangehörigkeit:", val(staatsangehoerigkeit))
-  )
-  v(2pt)
-  grid(
-    columns: (1fr, 1fr),
-    column-gutter: 2pt,
-    row-gutter: 18pt,
-    field("E-Mail:", val(email)),
-    field("Telefonnummer:", val(telefon))
-  )
-  v(25pt)
-  [*Bankverbindung: *]
-  [Die Einzugsermächtigung durch Lastschrift für die Mitgliedsbeiträge wird für folgendes Konto widerruflich erteilt:]
-  v(15pt)
-  grid(
-    columns: (1fr, 150pt),
-    column-gutter: 20pt,
-    row-gutter: 18pt,
-    field("IBAN:", val(iban)),
-    field("BIC:", val(bic))
-  )
-  v(40pt)
-  v(40pt)
-  let datum-val = if ausgefuellt { datum } else { "" }
+  v(20pt)
 
+  [*Bankverbindung:* Die Einzugsermächtigung durch Lastschrift für die Mitgliedsbeiträge wird für folgendes Konto widerruflich erteilt:]
+  v(12pt)
+  raster(
+    ..breit("Kontoinhaber:", kontoinhaber),
+    ..breit("IBAN:", iban),
+    ..feld("BIC:", bic), [], [], [],
+  )
+  v(50pt)
+
+  // Datum und Unterschrift – gleiche Spaltenaufteilung wie oben
   grid(
-    columns: (1fr, 2fr),
-    column-gutter: 30pt,
+    columns: spalten,
     row-gutter: 5pt,
-
-    line(length: 100%, stroke: 0.5pt + black),
-    line(length: 100%, stroke: 0.5pt + black),
-
-    [
-      #place(top + center, dy: -14pt)[#text(size: 10pt)[#datum-val]]
-      #text(size: 9pt)[Datum]
-    ],
-    text(size: 9pt)[Unterschrift \
-    Bei Minderjährigen die Unterschrift eines Erziehungsberechtigten \
-    Kontoinhaber in Druckbuchstaben angeben]
+    grid.cell(colspan: 2, linie(val(datum))), [], grid.cell(colspan: 2, linie("")),
+    grid.cell(colspan: 2, text(size: 9pt)[Ort, Datum]), [],
+    grid.cell(colspan: 2, text(size: 9pt)[Unterschrift – bei Minderjährigen eines Erziehungsberechtigten,\
+    bei abweichendem Konto auch des Kontoinhabers]),
   )
 }

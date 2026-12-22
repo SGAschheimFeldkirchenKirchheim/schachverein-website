@@ -2885,6 +2885,33 @@ def build_dokumente():
             print(f"Hinweis: {quelle} konnte nicht übersetzt werden ({e}); das alte PDF bleibt.")
 
 
+MITGLIEDSANTRAG_ORDNER = "Mitgliedsantrag"
+MITGLIEDSANTRAG_PDF = "mitgliederantrag.pdf"     # verlinkt im Fußbereich jeder Seite
+
+
+def build_mitgliedsantrag():
+    """Mitgliedsantrag/main.typ -> mitgliederantrag.pdf, sobald sich eine Datei im Ordner geändert hat.
+    Sicherung: nur das LEERE Formular wird veröffentlicht (ausgefuellt: true -> Abbruch)."""
+    quelle = os.path.join(MITGLIEDSANTRAG_ORDNER, "main.typ")
+    if not os.path.exists(quelle):
+        return
+    with open(quelle, encoding="utf-8") as f:
+        if re.search(r"ausgefuellt\s*:\s*true", f.read()):
+            print("ACHTUNG: Mitgliedsantrag/main.typ ist ausgefüllt – wird NICHT veröffentlicht. "
+                  "Ausgefüllte Anträge gehören nach Mitgliedsantrag/ausgefuellt/.")
+            return
+    dateien = [os.path.join(MITGLIEDSANTRAG_ORDNER, n) for n in os.listdir(MITGLIEDSANTRAG_ORDNER)
+               if os.path.isfile(os.path.join(MITGLIEDSANTRAG_ORDNER, n))]
+    zeit = max(os.path.getmtime(p) for p in dateien)
+    if os.path.exists(MITGLIEDSANTRAG_PDF) and os.path.getmtime(MITGLIEDSANTRAG_PDF) >= zeit:
+        return   # PDF ist aktuell
+    try:
+        subprocess.run(["typst", "compile", quelle, MITGLIEDSANTRAG_PDF], check=True)
+        print("Mitgliedsantrag-PDF neu erstellt.")
+    except (OSError, subprocess.CalledProcessError) as e:
+        print(f"Hinweis: {quelle} konnte nicht übersetzt werden ({e}); das alte PDF bleibt.")
+
+
 def typst_absatz_html(text):
     """Einfacher Typst-Text (Zeilenumbrüche mit Backslash, maskierte Zeichen) -> HTML."""
     text = re.sub(r'\s*\\\s*\n\s*', '\n', text.strip())
@@ -4365,6 +4392,7 @@ if __name__ == "__main__":
     if senioren.LIGA_TEAM_KURZ not in {d["kurz"] for d in teams}:   # Senioren ohne Tabellenrechner-Daten: eigene Seite
         SUBNAV["mannschaften.html"].append(("senioren.html", "Senioren"))
     build_dokumente()
+    build_mitgliedsantrag()
     termine_gen.erzeugen(teams, liga, _heute_deutsch())   # termine.typ aus termine_db.json + Mannschaftsspiele vom Bezirk
     upcoming = build_termine()
     _uhr("Termine")
