@@ -5,3 +5,4 @@ turniere/blitzjahreswertung/archiv/*/output*.svg
 konto_schluessel.txt
 # Ausgefuellte Mitgliedsantraege (persoenliche Daten, IBAN) - nie hochladen
 Mitgliedsantrag/ausgefuellt/
+Mitgliedsantrag/*.pdf
