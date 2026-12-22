@@ -2890,7 +2890,7 @@ MITGLIEDSANTRAG_PDF = "mitgliederantrag.pdf"     # verlinkt im Fußbereich jeder
 
 
 def build_mitgliedsantrag():
-    """Mitgliedsantrag/main.typ -> mitgliederantrag.pdf, sobald sich eine Datei im Ordner geändert hat.
+    """Mitgliedsantrag/main.typ -> mitgliederantrag.pdf (bei jedem Build).
     Sicherung: nur das LEERE Formular wird veröffentlicht (ausgefuellt: true -> Abbruch)."""
     quelle = os.path.join(MITGLIEDSANTRAG_ORDNER, "main.typ")
     if not os.path.exists(quelle):
@@ -2898,16 +2898,13 @@ def build_mitgliedsantrag():
     with open(quelle, encoding="utf-8") as f:
         if re.search(r"ausgefuellt\s*:\s*true", f.read()):
             print("ACHTUNG: Mitgliedsantrag/main.typ ist ausgefüllt – wird NICHT veröffentlicht. "
-                  "Ausgefüllte Anträge gehören nach Mitgliedsantrag/ausgefuellt/.")
+                  "Ausgefüllte Anträge als Mitgliedsantrag/antrag_<Name>.typ anlegen.")
             return
-    dateien = [os.path.join(MITGLIEDSANTRAG_ORDNER, n) for n in os.listdir(MITGLIEDSANTRAG_ORDNER)
-               if os.path.isfile(os.path.join(MITGLIEDSANTRAG_ORDNER, n))]
-    zeit = max(os.path.getmtime(p) for p in dateien)
-    if os.path.exists(MITGLIEDSANTRAG_PDF) and os.path.getmtime(MITGLIEDSANTRAG_PDF) >= zeit:
-        return   # PDF ist aktuell
+    # Immer neu übersetzen (dauert < 1 s): beim Bauen auf GitHub haben alle Dateien dasselbe Datum,
+    # ein Vergleich nach Änderungszeit würde dort nie anschlagen.
     try:
         subprocess.run(["typst", "compile", quelle, MITGLIEDSANTRAG_PDF], check=True)
-        print("Mitgliedsantrag-PDF neu erstellt.")
+        print("Mitgliedsantrag-PDF erstellt.")
     except (OSError, subprocess.CalledProcessError) as e:
         print(f"Hinweis: {quelle} konnte nicht übersetzt werden ({e}); das alte PDF bleibt.")
 

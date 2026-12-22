@@ -14,5 +14,6 @@
 #import "aufnahmeantrag.typ": aufnahmeantrag
 
 #show: template
+#set document(date: none)   // ohne Datum -> PDF bleibt gleich, solange sich nichts ändert
 
 #aufnahmeantrag(ausgefuellt: false)
