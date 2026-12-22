@@ -1965,6 +1965,18 @@ BLITZ_HTML_CSS = """
       .bw-tab tfoot td { border-top: 2px solid var(--accent, #1c2d52); border-bottom: 0; font-weight: 700; color: color-mix(in srgb, var(--text, #000) 75%, transparent); background: var(--soft, #f5f7fa); }
       .bw-tab tfoot .bw-name { font-weight: 700; }
       .bw-einzel { max-width: 32rem; }
+      .bw-pdf { margin: .8rem 0; }
+      .bw-pdf summary { display: inline-block; cursor: pointer; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--border, #d6dbe4); background: var(--soft, #e8ecf3); color: var(--text, inherit); font-weight: 700; list-style: none; }
+      .bw-pdf summary::-webkit-details-marker { display: none; }
+      .bw-pdf summary::after { content: " ▾"; }
+      .bw-pdf[open] summary::after { content: " ▴"; }
+      .bw-pdf form { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; padding: .9rem 1rem; border: 1px solid var(--border, #d6dbe4); border-radius: 10px; background: var(--surface, #fff); max-width: 46rem; }
+      .bw-pdf form label { display: inline-flex; gap: .4rem; align-items: center; padding: .3rem .7rem; border-radius: 8px; border: 1px solid var(--border, #d6dbe4); cursor: pointer; }
+      .bw-pdf form label:has(input:disabled) { opacity: .45; cursor: default; }
+      .bw-pdf form label:has(input:checked) { border-color: var(--accent, #1c2d52); }
+      .bw-pdf .bw-pdf-alles { font-weight: 700; }
+      .bw-pdf .bw-pdf-akt { flex-basis: 100%; display: flex; gap: .8rem; align-items: center; margin-top: .3rem; }
+      .bw-pdf .bw-pdf-info { font-size: .9rem; }
       .bw-scroll:has(.bw-einzel) { max-width: 32rem; margin: 0 auto; }
       .bw-legende { font-size: 0.85rem; text-align: left; margin-top: 0.7rem; color: color-mix(in srgb, var(--text, #000) 80%, transparent); line-height: 1.6; }
       .bw-legende .bw-punkte { min-width: 0; padding: 0 0.35rem; }
@@ -1976,6 +1988,81 @@ BLITZ_HTML_CSS = """
         .bw-tab tbody tr:nth-child(even) > td.bw-name, .bw-tab tfoot td.bw-name { background: var(--soft, #f5f7fa); }
       }
 """
+
+
+def _blitz_pdf_teile(main_typ):
+    """[(Turniername, Startseite)] aus den Marken <bjw-teil> in Technik/tabelle.typ; [] wenn es keine gibt."""
+    try:
+        r = subprocess.run(["typst", "query", main_typ, "<bjw-teil>", "--field", "value"],
+                           capture_output=True, text=True, encoding="utf-8")
+        return [(t["teil"], int(t["seite"])) for t in json.loads(r.stdout)] if r.returncode == 0 else []
+    except Exception:
+        return []
+
+
+# PDF-Auswahl: der Browser schneidet die gewählten Seiten aus dem fertigen PDF (pdf-lib, nur bei Bedarf geladen)
+BLITZ_PDF_LIB = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+
+
+def _blitz_pdf_auswahl(pdf, teile, jahr):
+    """Knopf 'PDF erstellen' mit Auswahl: Alles / Gesamt / einzelne Turniere."""
+    bereiche = [{"name": "Gesamt", "von": 1, "bis": teile[0][1] - 1}]
+    for i, (name, seite) in enumerate(teile):
+        bereiche.append({"name": name, "von": seite, "bis": teile[i + 1][1] - 1 if i + 1 < len(teile) else None})
+    haken = "".join(f'<label><input type="checkbox" name="teil" value="{i}" disabled> {htmllib.escape(b["name"])}</label>'
+                    for i, b in enumerate(bereiche))
+    daten = htmllib.escape(json.dumps(bereiche, ensure_ascii=False))
+    return f"""<details class="bw-pdf" data-pdf="{pdf}" data-bereiche="{daten}">
+      <summary>PDF erstellen</summary>
+      <form>
+        <label class="bw-pdf-alles"><input type="checkbox" name="alles" checked> Alles</label>
+        {haken}
+        <div class="bw-pdf-akt"><button type="submit" class="btn">PDF öffnen</button><span class="bw-pdf-info" aria-live="polite"></span></div>
+      </form>
+    </details>
+    <script>
+    (function () {{
+      var box = document.querySelector(".bw-pdf"), f = box.querySelector("form"), info = box.querySelector(".bw-pdf-info");
+      var alles = f.elements.alles, teile = [].slice.call(f.querySelectorAll('[name="teil"]'));
+      var bereiche = JSON.parse(box.getAttribute("data-bereiche")), pdf = box.getAttribute("data-pdf");
+      alles.addEventListener("change", function () {{ teile.forEach(function (c) {{ c.disabled = alles.checked; }}); info.textContent = ""; }});
+      function lib() {{
+        return window.PDFLib ? Promise.resolve(window.PDFLib) : new Promise(function (ok, nein) {{
+          var s = document.createElement("script"); s.src = "{BLITZ_PDF_LIB}";
+          s.onload = function () {{ ok(window.PDFLib); }}; s.onerror = nein; document.head.appendChild(s);
+        }});
+      }}
+      f.addEventListener("submit", function (e) {{
+        e.preventDefault();
+        if (alles.checked) {{ window.open(pdf, "_blank"); return; }}
+        var wahl = teile.filter(function (c) {{ return c.checked; }}).map(function (c) {{ return bereiche[+c.value]; }});
+        if (!wahl.length) {{ info.textContent = "Bitte mindestens eine Tabelle anhaken."; return; }}
+        var fenster = window.open("", "_blank");   // sofort öffnen, sonst blockiert der Browser das Fenster
+        info.textContent = "PDF wird erstellt …";
+        Promise.all([lib(), fetch(pdf).then(function (r) {{ return r.arrayBuffer(); }})]).then(function (x) {{
+          var P = x[0];
+          return P.PDFDocument.load(x[1]).then(function (quelle) {{
+            return P.PDFDocument.create().then(function (neu) {{
+              var seiten = [];
+              wahl.forEach(function (b) {{ for (var i = b.von; i <= (b.bis || quelle.getPageCount()); i++) seiten.push(i - 1); }});
+              return neu.copyPages(quelle, seiten).then(function (k) {{
+                k.forEach(function (s) {{ neu.addPage(s); }});
+                neu.setTitle("Blitzjahreswertung {jahr or ''} – " + wahl.map(function (b) {{ return b.name; }}).join(", "));
+                return neu.save();
+              }});
+            }});
+          }});
+        }}).then(function (bytes) {{
+          var url = URL.createObjectURL(new Blob([bytes], {{ type: "application/pdf" }}));
+          if (fenster) fenster.location.href = url; else location.href = url;
+          info.textContent = "";
+        }}).catch(function () {{
+          if (fenster) fenster.close();
+          info.innerHTML = 'Das hat nicht geklappt – <a href="' + pdf + '" download>komplettes PDF herunterladen</a>.';
+        }});
+      }});
+    }})();
+    </script>"""
 
 
 def _blitz_seite(folder_path, html_datei, blitz_pdf, jahr, leiste, archiviert=False):
@@ -2011,6 +2098,7 @@ def _blitz_seite(folder_path, html_datei, blitz_pdf, jahr, leiste, archiviert=Fa
         except Exception as e:
             print(f"Typst Compiling Hinweis: {e}")
         shutil.rmtree(tmp_dir, ignore_errors=True)
+    pdf_teile = _blitz_pdf_teile(main_typ) if code else []
 
     # 2. SVG-Seiten einlesen (IDs eindeutig machen, sonst stören sich die Seiten gegenseitig)
     svg_files = sorted(glob.glob(os.path.join(folder_path, "output*.svg")), key=_page_no)
@@ -2056,8 +2144,12 @@ def _blitz_seite(folder_path, html_datei, blitz_pdf, jahr, leiste, archiviert=Fa
       [data-theme="dark"] """ + active.replace(",", ', [data-theme="dark"] ') + """ { background: var(--hell); border-color: var(--hell); color: #0e1524; }
       """ + show + """ { display: block; }""")
 
-    pdf_link = (f'<p><a href="{blitz_pdf}" download>Wertung {jahr or ""} als PDF herunterladen</a></p>'
-                if os.path.exists(blitz_pdf) else "")
+    if not os.path.exists(blitz_pdf):
+        pdf_link = ""
+    elif pdf_teile:
+        pdf_link = _blitz_pdf_auswahl(blitz_pdf, pdf_teile, jahr)
+    else:   # altes Archiv ohne Seiten-Marken: nur das komplette PDF
+        pdf_link = f'<p><a href="{blitz_pdf}" download>Wertung {jahr or ""} als PDF herunterladen</a></p>'
     jahre = ""
     if len(leiste) > 1:
         aktiv = ' aria-current="page"'

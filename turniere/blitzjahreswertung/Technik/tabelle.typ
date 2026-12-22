@@ -144,6 +144,8 @@
 // Einzelturnier
 // ==========================================
 #let einzelturnier-tabelle(turnier, mitglieder-db, titel-zusatz: "Endstand") = {
+  // Startseite merken: build_site.py baut daraus die PDF-Auswahl auf der Website
+  context [#metadata((teil: turnier.name, seite: here().page())) <bjw-teil>]
   heading(level: 1, _turnier-titel(turnier))
 
   let zellen = ()

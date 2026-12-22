@@ -16,7 +16,7 @@
 // sobald jemand Mitglied wird, verschwindet der Zusatz von selbst
 #let ist-gast(id, mitglieder-db) = id not in mitglieder-db
 
-// Rangliste eines Turniers, sortiert nach chess-results-Platz.
+// Rangliste eines Turniers, sortiert nach chess-results-Platz; 0 Punkte = geteilter letzter Platz.
 // Ohne explizites "platz" gilt die Reihenfolge in der Datei.
 #let turnier-rangliste(daten, mitglieder-db) = {
   let liste = ()
@@ -24,7 +24,11 @@
     let platz = if type(e) == dictionary and "platz" in e { e.platz } else { i + 1 }
     liste.push((id: id, name: spieler-name(id, mitglieder-db, e: e), gast: ist-gast(id, mitglieder-db), punkte: eintrag-punkte(e), platz: platz))
   }
-  liste.sorted(key: x => x.platz)
+  liste = liste.sorted(key: x => x.platz)
+  // Alle ohne Punkte teilen sich den Platz direkt hinter dem letzten Punkteplatz
+  // (chess-results unterscheidet sie per Feinwertung – für die Jahreswertung sind sie gleich).
+  let mit-punkten = liste.filter(x => x.punkte > 0).len()
+  liste.map(x => if x.punkte == 0 and x.platz > mit-punkten { x + (platz: mit-punkten + 1) } else { x })
 }
 
 // Jahreswertung: beste `beste` Ergebnisse zählen, punktgleich = gleicher Platz.
