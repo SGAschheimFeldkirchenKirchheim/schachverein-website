@@ -2903,10 +2903,15 @@ def build_mitgliedsantrag():
     # Immer neu übersetzen (dauert < 1 s): beim Bauen auf GitHub haben alle Dateien dasselbe Datum,
     # ein Vergleich nach Änderungszeit würde dort nie anschlagen.
     try:
-        subprocess.run(["typst", "compile", quelle, MITGLIEDSANTRAG_PDF], check=True)
+        r = subprocess.run(["typst", "compile", quelle, MITGLIEDSANTRAG_PDF], capture_output=True, text=True)
+    except OSError as e:
+        print(f"Hinweis: Typst fehlt ({e}); das alte Mitgliedsantrag-PDF bleibt.")
+        return
+    if r.returncode == 0:
         print("Mitgliedsantrag-PDF erstellt.")
-    except (OSError, subprocess.CalledProcessError) as e:
-        print(f"Hinweis: {quelle} konnte nicht übersetzt werden ({e}); das alte PDF bleibt.")
+    else:   # als gelbe Warnung im GitHub-Lauf sichtbar (Annotations), nicht nur im langen Log
+        fehler = " | ".join(z.strip() for z in (r.stderr or r.stdout).splitlines() if z.strip())[:600]
+        print(f"::warning::Mitgliedsantrag nicht übersetzt (altes PDF bleibt): {fehler}")
 
 
 def typst_absatz_html(text):
