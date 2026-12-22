@@ -372,14 +372,15 @@
     })(el, false, false);
     return out;
   }
-  function pdfBauen(rows, wahl, titel) {
+  function pdfBauen(rows, wahl, titel, untertitel) {
     return libLaden().then(function (P) {
       return P.PDFDocument.create().then(function (doc) {
         return Promise.all([doc.embedFont(P.StandardFonts.Helvetica), doc.embedFont(P.StandardFonts.HelveticaBold)]).then(function (f) {
           var R = f[0], B = f[1];
           function fb(h) { return P.rgb(parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255); }
           var C = { navy: fb("1c2d52"), weiss: fb("ffffff"), text: fb("1f2937"), grau: fb("6b7280"), linie: fb("c8d0dc"), ferien: fb("f6e6c4"),
-            ferienRand: fb("e0a030"), verein: fb("f7f0dc"), team: fb("eef2f8"), orange: fb("d97706"), heim: fb("2f855a"), aus: fb("64748b") };
+            ferienRand: fb("e0a030"), verein: fb("f7f0dc"), team: fb("eef2f8"), orange: fb("d97706"), heim: fb("2f855a"), aus: fb("64748b"),
+            monat: fb("dde6f3"), zebra: fb("f5f6f8"), fein: fb("e1e6ee") };
           var W = 841.89, H = 595.28, M = 28, cols = [0].concat(wahl), dW = 118;
           var bw = (W - 2 * M - dW) / wahl.length, breite = cols.map(function (c, i) { return i ? bw : dW; }), xs = [];
           breite.reduce(function (x, w) { xs.push(x); return x + w; }, M);
@@ -401,9 +402,9 @@
           function mitte(page, t, font, size, x, w, y, farbe) {
             page.drawText(t, { x: x + (w - font.widthOfTextAtSize(t, size)) / 2, y: y, size: size, font: font, color: farbe });
           }
-          function stueckeZeichnen(page, st, x, w, y, size) {   // Datum: fett/orange gemischt, zentriert
-            st = st.map(function (s) { return { t: sicher(s.t), f: s.fett || s.orange ? B : R, c: s.orange ? C.orange : C.text }; });
-            var ges = st.reduce(function (n, s) { return n + s.f.widthOfTextAtSize(s.t, size); }, 0), xx = x + (w - ges) / 2;
+          function stueckeZeichnen(page, st, x, w, y, size, links, fett) {   // Datum: fett/orange gemischt
+            st = st.map(function (s) { return { t: sicher(s.t), f: fett || s.fett || s.orange ? B : R, c: s.orange ? C.orange : C.text }; });
+            var ges = st.reduce(function (n, s) { return n + s.f.widthOfTextAtSize(s.t, size); }, 0), xx = links ? x + 6 : x + (w - ges) / 2;
             st.forEach(function (s) { page.drawText(s.t, { x: xx, y: y, size: size, font: s.f, color: s.c }); xx += s.f.widthOfTextAtSize(s.t, size); });
           }
           var page, y, seiten = [];
@@ -417,23 +418,26 @@
           }
           function neueSeite() {
             page = doc.addPage([W, H]); seiten.push(page); y = H - M;
-            page.drawText(sicher(titel), { x: M, y: y - 12, size: 12, font: B, color: C.navy }); y -= 24; kopfzeile();
+            page.drawText(sicher(titel), { x: M, y: y - 13, size: 14, font: B, color: C.navy });
+            page.drawText(sicher(untertitel), { x: M, y: y - 26, size: 9, font: R, color: C.grau }); y -= 36; kopfzeile();
           }
           function platz(h) { if (y - h < M + 14) neueSeite(); }
           neueSeite();
+          var nr = 0;   // für die Zebrastreifen
           rows.forEach(function (z) {
             var ganz = W - 2 * M;
             if (z.classList.contains("monat-row")) {
               platz(16 + 14);
-              page.drawRectangle({ x: M, y: y - 16, width: ganz, height: 16, color: C.navy });
-              page.drawText(sicher(z.textContent.trim()), { x: M + 6, y: y - 12, size: 10, font: B, color: C.weiss }); y -= 16; return;
+              page.drawRectangle({ x: M, y: y - 16, width: ganz, height: 16, color: C.monat });
+              page.drawRectangle({ x: M, y: y - 16, width: 3, height: 16, color: C.navy });
+              page.drawText(sicher(z.textContent.trim()), { x: M + 8, y: y - 11.5, size: 10, font: B, color: C.navy }); y -= 16; nr = 0; return;
             }
             var zellen = zelleSpalte(z);
             if (z.classList.contains("pause-zeile")) {
               platz(18);
               page.drawRectangle({ x: M, y: y - 18, width: ganz, height: 18, color: C.ferien });
               page.drawRectangle({ x: M, y: y - 18, width: 3, height: 18, color: C.ferienRand });
-              stueckeZeichnen(page, segmente(zellen[0][0]), xs[0], dW, y - 12.5, 9);
+              stueckeZeichnen(page, segmente(zellen[0][0]), xs[0], dW, y - 12.5, 9, true, true);
               stueckeZeichnen(page, segmente(zellen[zellen.length - 1][0]), M + dW, ganz - dW, y - 12.5, 9);
               y -= 18; return;
             }
@@ -446,11 +450,12 @@
             });
             var n = Math.max.apply(null, inhalt.map(function (k) { return k.z.length; }).concat([1])), h = n * 10 + 5;
             platz(h);
+            var grund = nr++ % 2 ? C.zebra : C.weiss;
             inhalt.forEach(function (k, i) {
               var leer = !k.z.length, verein = kopf[cols[i]].textContent.trim() === "Verein";
-              page.drawRectangle({ x: xs[i], y: y - h, width: breite[i], height: h, borderColor: C.linie, borderWidth: 0.5,
-                color: i === 0 || leer ? C.weiss : verein ? C.verein : C.team });
-              if (i === 0) { stueckeZeichnen(page, segmente(k.el), xs[0], dW, y - h / 2 - 2.8, 8); return; }
+              page.drawRectangle({ x: xs[i], y: y - h, width: breite[i], height: h, borderColor: C.fein, borderWidth: 0.4,
+                color: i === 0 || leer ? grund : verein ? C.verein : C.team });
+              if (i === 0) { stueckeZeichnen(page, segmente(k.el), xs[0], dW, y - h / 2 - 2.8, 8, true); return; }
               k.z.forEach(function (zeile, j) {
                 var yy = y - (h - n * 10) / 2 - 10 * (j + 1) + 2.5 + (n - k.z.length) * 5;
                 var tw = R.widthOfTextAtSize(zeile, 8), mw = k.ha && j === 0 ? 10 : 0, x0 = xs[i] + (breite[i] - tw - mw) / 2;
@@ -468,7 +473,7 @@
             p.drawText("Seite " + (i + 1) + "/" + seiten.length, { x: W - M - R.widthOfTextAtSize("Seite 10/10", 7), y: 14, size: 7, font: R, color: C.grau });
             p.drawText(sicher("mein-afk.net/termine.html · erstellt am " + heute), { x: M, y: 14, size: 7, font: R, color: C.grau });
           });
-          doc.setTitle(sicher(titel));
+          doc.setTitle(sicher(titel + " – " + untertitel));
           return doc.save();
         });
       });
@@ -499,9 +504,9 @@
       });
       var fenster = window.open("", "_blank");   // sofort öffnen, sonst blockiert der Browser das Fenster
       info.textContent = "PDF wird erstellt …";
-      var titel = "SG Aschheim / Feldkirchen / Kirchheim – Termine " + zeitText + " · " +
-        wahl.map(function (s) { return kopf[s].textContent.trim(); }).join(", ");
-      pdfBauen(rows, wahl, titel).then(function (bytes) {
+      var titel = "Termine SG Aschheim / Feldkirchen / Kirchheim";
+      var untertitel = zeitText + " · " + wahl.map(function (s) { return kopf[s].textContent.trim(); }).join(", ");
+      pdfBauen(rows, wahl, titel, untertitel).then(function (bytes) {
         var url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
         if (fenster) fenster.location.href = url; else location.href = url;
         info.textContent = "";
