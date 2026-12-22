@@ -1582,6 +1582,7 @@
  "Zeige": "Show by",
  "Zeigt nur Gruppen, deren Elo-Schnitt zu dir passt": "Only shows groups whose average Elo rating matches yours",
  "Zeitraum": "Time period",
+ "Zeitraum: <b id=\"tf-zeit-text\"></b> <span>(oben bei Von/Bis einstellen)</span>": "Period: <b id=\"tf-zeit-text\"></b> <span>(set above under From/To)</span>",
  "Zu den Turnieren →": "To the tournaments →",
  "Zuletzt: bei §P <span class=\"erg erg-n\" title=\"Niederlage\">§N : §N</span>": "Last: at §P <span class=\"erg erg-n\" title=\"Loss\">§N : §N</span>",
  "Zuletzt: bei §P <span class=\"erg erg-s\" title=\"Sieg\">§N : §N</span>": "Last: at §P <span class=\"erg erg-s\" title=\"Win\">§N : §N</span>",

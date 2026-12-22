@@ -125,6 +125,7 @@
       .tf-pdf .tf-w:has(input:disabled) { opacity: 0.45; cursor: default; }
       .tf-pdf .tf-w:has(input:checked) { border-color: var(--hell, var(--accent, #1c2d52)); }
       .tf-pdf .tf-fett { font-weight: 700; }
+      .tf-pdf .tf-zeit { margin: 0; font-size: 0.92rem; } .tf-pdf .tf-zeit span { color: var(--muted, #777); font-size: 0.85rem; }
       .tf-pdf #tf-spalten { display: contents; }
       .tf-pdf-akt { display: flex; gap: 0.8rem; align-items: center; }
       .tf-pdf-akt button { font-weight: 700; }
@@ -231,10 +232,7 @@
 <details class="tf-pdf" id="tf-pdf">
 <summary>Generate Pdf</summary>
 <form id="tf-pdf-form">
-<fieldset><legend>Time period</legend>
-<label class="tf-w"><input checked="" name="zeit" type="radio" value="auswahl"/> <span id="tf-zeit-text">As set above</span></label>
-<label class="tf-w"><input name="zeit" type="radio" value="saison"/> Whole season</label>
-</fieldset>
+<p class="tf-zeit">Period: <b id="tf-zeit-text"></b> <span>(set above under From/To)</span></p>
 <fieldset><legend>Columns :</legend>
 <label class="tf-w tf-fett"><input checked="" id="tf-sp-alle" type="checkbox"/> All</label>
 <span id="tf-spalten"></span>
@@ -352,18 +350,171 @@
   function zelleSpalte(z) {   // Spaltennummer je Zelle (colspan beachten)
     var n = 0; return [].map.call(z.children, function (c) { var s = n; n += c.colSpan || 1; return [c, s, n - 1]; });
   }
-  var drucken = null;   // Aufräumen nach dem Drucken
+  // ---- Direkt-PDF mit ausgewählten Spalten: pdf-lib zeichnet die Tabelle im Browser (kein Druckfenster) ----
+  var libP = null;
+  function libLaden() {
+    if (window.PDFLib) return Promise.resolve(window.PDFLib);
+    if (!libP) libP = new Promise(function (ok, nein) {
+      var s = document.createElement("script"); s.src = "pdf-lib.min.js";
+      s.onload = function () { ok(window.PDFLib); }; s.onerror = function () { libP = null; nein(); }; document.head.appendChild(s);
+    });
+    return libP;
+  }
+  document.getElementById("tf-pdf").addEventListener("toggle", function () { if (this.open) libLaden().catch(function () {}); });
+  function segmente(el) {   // Text einer Zelle als Stücke [{t, fett, orange}], ohne H/A-Marke
+    var out = [];
+    (function geh(n, fett, orange) {
+      [].forEach.call(n.childNodes, function (c) {
+        if (c.nodeType === 3) out.push({ t: c.textContent, fett: fett, orange: orange });
+        else if (c.nodeType === 1 && !c.classList.contains("ha"))
+          geh(c, fett || /^(B|STRONG)$/.test(c.tagName), orange || c.classList.contains("abw"));
+      });
+    })(el, false, false);
+    return out;
+  }
+  function pdfBauen(rows, wahl, titel) {
+    return libLaden().then(function (P) {
+      return P.PDFDocument.create().then(function (doc) {
+        return Promise.all([doc.embedFont(P.StandardFonts.Helvetica), doc.embedFont(P.StandardFonts.HelveticaBold)]).then(function (f) {
+          var R = f[0], B = f[1];
+          function fb(h) { return P.rgb(parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255); }
+          var C = { navy: fb("1c2d52"), weiss: fb("ffffff"), text: fb("1f2937"), grau: fb("6b7280"), linie: fb("c8d0dc"), ferien: fb("f6e6c4"),
+            ferienRand: fb("e0a030"), verein: fb("f7f0dc"), team: fb("eef2f8"), orange: fb("d97706"), heim: fb("2f855a"), aus: fb("64748b") };
+          var W = 841.89, H = 595.28, M = 28, cols = [0].concat(wahl), dW = 118;
+          var bw = (W - 2 * M - dW) / wahl.length, breite = cols.map(function (c, i) { return i ? bw : dW; }), xs = [];
+          breite.reduce(function (x, w) { xs.push(x); return x + w; }, M);
+          var ok = {};
+          function sicher(t) {   // nur Zeichen, die die Standardschrift kann
+            t = t.replace(/\s+/g, " "); var o = "";
+            for (var i = 0; i < t.length; i++) {
+              var ch = t[i];
+              if (!(ch in ok)) { try { R.widthOfTextAtSize(ch, 8); ok[ch] = ch; } catch (e) { ok[ch] = ch === "→" ? "->" : ch === " " ? " " : "?"; } }
+              o += ok[ch];
+            }
+            return o;
+          }
+          function umbruch(t, font, size, max) {
+            var z = [], l = "";
+            t.split(" ").forEach(function (w) { var v = l ? l + " " + w : w; if (!l || font.widthOfTextAtSize(v, size) <= max) l = v; else { z.push(l); l = w; } });
+            if (l) z.push(l); return z;
+          }
+          function mitte(page, t, font, size, x, w, y, farbe) {
+            page.drawText(t, { x: x + (w - font.widthOfTextAtSize(t, size)) / 2, y: y, size: size, font: font, color: farbe });
+          }
+          function stueckeZeichnen(page, st, x, w, y, size) {   // Datum: fett/orange gemischt, zentriert
+            st = st.map(function (s) { return { t: sicher(s.t), f: s.fett || s.orange ? B : R, c: s.orange ? C.orange : C.text }; });
+            var ges = st.reduce(function (n, s) { return n + s.f.widthOfTextAtSize(s.t, size); }, 0), xx = x + (w - ges) / 2;
+            st.forEach(function (s) { page.drawText(s.t, { x: xx, y: y, size: size, font: s.f, color: s.c }); xx += s.f.widthOfTextAtSize(s.t, size); });
+          }
+          var page, y, seiten = [];
+          function kopfzeile() {
+            var h = 16;
+            cols.forEach(function (c, i) {
+              page.drawRectangle({ x: xs[i], y: y - h, width: breite[i], height: h, color: C.navy, borderColor: C.weiss, borderWidth: 0.5 });
+              mitte(page, sicher(kopf[c].textContent.trim()), B, 8, xs[i], breite[i], y - 11, C.weiss);
+            });
+            y -= h;
+          }
+          function neueSeite() {
+            page = doc.addPage([W, H]); seiten.push(page); y = H - M;
+            page.drawText(sicher(titel), { x: M, y: y - 12, size: 12, font: B, color: C.navy }); y -= 24; kopfzeile();
+          }
+          function platz(h) { if (y - h < M + 14) neueSeite(); }
+          neueSeite();
+          rows.forEach(function (z) {
+            var ganz = W - 2 * M;
+            if (z.classList.contains("monat-row")) {
+              platz(16 + 14);
+              page.drawRectangle({ x: M, y: y - 16, width: ganz, height: 16, color: C.navy });
+              page.drawText(sicher(z.textContent.trim()), { x: M + 6, y: y - 12, size: 10, font: B, color: C.weiss }); y -= 16; return;
+            }
+            var zellen = zelleSpalte(z);
+            if (z.classList.contains("pause-zeile")) {
+              platz(18);
+              page.drawRectangle({ x: M, y: y - 18, width: ganz, height: 18, color: C.ferien });
+              page.drawRectangle({ x: M, y: y - 18, width: 3, height: 18, color: C.ferienRand });
+              stueckeZeichnen(page, segmente(zellen[0][0]), xs[0], dW, y - 12.5, 9);
+              stueckeZeichnen(page, segmente(zellen[zellen.length - 1][0]), M + dW, ganz - dW, y - 12.5, 9);
+              y -= 18; return;
+            }
+            var inhalt = cols.map(function (c) {
+              var x = zellen.filter(function (k) { return k[1] === c; })[0], el = x && x[0];
+              if (!el) return { el: null, z: [] };
+              var ha = el.querySelector(".ha"), t = sicher(segmente(el).map(function (s) { return s.t; }).join("").trim());
+              return { el: el, ha: ha ? { t: ha.textContent.trim(), h: ha.classList.contains("ha-h") } : null,
+                       z: t ? umbruch(t, R, 8, breite[cols.indexOf(c)] - (ha ? 20 : 8)) : [] };
+            });
+            var n = Math.max.apply(null, inhalt.map(function (k) { return k.z.length; }).concat([1])), h = n * 10 + 5;
+            platz(h);
+            inhalt.forEach(function (k, i) {
+              var leer = !k.z.length, verein = kopf[cols[i]].textContent.trim() === "Verein";
+              page.drawRectangle({ x: xs[i], y: y - h, width: breite[i], height: h, borderColor: C.linie, borderWidth: 0.5,
+                color: i === 0 || leer ? C.weiss : verein ? C.verein : C.team });
+              if (i === 0) { stueckeZeichnen(page, segmente(k.el), xs[0], dW, y - h / 2 - 2.8, 8); return; }
+              k.z.forEach(function (zeile, j) {
+                var yy = y - (h - n * 10) / 2 - 10 * (j + 1) + 2.5 + (n - k.z.length) * 5;
+                var tw = R.widthOfTextAtSize(zeile, 8), mw = k.ha && j === 0 ? 10 : 0, x0 = xs[i] + (breite[i] - tw - mw) / 2;
+                if (mw) {
+                  page.drawRectangle({ x: x0 - 1, y: yy - 1.5, width: 8, height: 8, color: k.ha.h ? fb("dcf3e4") : fb("e2e8f0") });
+                  page.drawText(k.ha.t, { x: x0 + 1.2, y: yy, size: 6, font: B, color: k.ha.h ? C.heim : C.aus });
+                }
+                page.drawText(zeile, { x: x0 + mw, y: yy, size: 8, font: R, color: C.text });
+              });
+            });
+            y -= h;
+          });
+          var heute = new Date().toLocaleDateString("de-DE");
+          seiten.forEach(function (p, i) {
+            p.drawText("Seite " + (i + 1) + "/" + seiten.length, { x: W - M - R.widthOfTextAtSize("Seite 10/10", 7), y: 14, size: 7, font: R, color: C.grau });
+            p.drawText(sicher("mein-afk.net/termine.html · erstellt am " + heute), { x: M, y: 14, size: 7, font: R, color: C.grau });
+          });
+          doc.setTitle(sicher(titel));
+          return doc.save();
+        });
+      });
+    });
+  }
+  var drucken = null;   // Aufräumen nach dem Drucken (nur Notlösung, falls pdf-lib nicht lädt)
   window.addEventListener("afterprint", function () { if (drucken) { drucken(); drucken = null; } });
   document.getElementById("tf-pdf-form").addEventListener("submit", function (ev) {
     ev.preventDefault(); info.textContent = "";
-    var saison = this.elements.zeit.value === "saison";
-    var a = saison ? monate[0] : von.value, b = saison ? monate[monate.length - 1] : bis.value;
+    var a = von.value, b = bis.value;
     var wahl = spAlle.checked ? null : spHaken.filter(function (c) { return c.checked; }).map(function (c) { return +c.value; });
     if (wahl && !wahl.length) { info.textContent = "Bitte mindestens eine Spalte anhaken."; return; }
+    var zeitText = a === b ? name(a) : name(a) + " – " + name(b);
     if (!wahl) {
-      var pdf = saison && GESAMT ? GESAMT : PDFS[a + "|" + b];
+      var pdf = a === monate[0] && b === monate[monate.length - 1] && GESAMT ? GESAMT : PDFS[a + "|" + b];
       if (pdf) { window.open(pdf, "_blank"); return; }
+    } else {
+      var zeigen0 = function (s) { return s === 0 || wahl.indexOf(s) >= 0; };
+      var rows = zeilen.filter(function (z) {
+        var m = z.getAttribute("data-monat");
+        if (m < a || m > b) return false;
+        if (z.classList.contains("monat-row") || z.classList.contains("pause-zeile")) return true;
+        return zelleSpalte(z).some(function (x) { return x[1] > 0 && zeigen0(x[1]) && x[0].textContent.trim(); });
+      });
+      rows = rows.filter(function (z, i) {   // Monate ohne Termine weglassen
+        if (!z.classList.contains("monat-row")) return true;
+        var n = rows[i + 1]; return n && !n.classList.contains("monat-row");
+      });
+      var fenster = window.open("", "_blank");   // sofort öffnen, sonst blockiert der Browser das Fenster
+      info.textContent = "PDF wird erstellt …";
+      var titel = "SG Aschheim / Feldkirchen / Kirchheim – Termine " + zeitText + " · " +
+        wahl.map(function (s) { return kopf[s].textContent.trim(); }).join(", ");
+      pdfBauen(rows, wahl, titel).then(function (bytes) {
+        var url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+        if (fenster) fenster.location.href = url; else location.href = url;
+        info.textContent = "";
+      }).catch(function () {
+        if (fenster) fenster.close();
+        info.textContent = "PDF ging nicht – Druckansicht stattdessen.";
+        druckansicht(a, b, wahl);
+      });
+      return;
     }
+    druckansicht(a, b, wahl);
+  });
+  function druckansicht(a, b, wahl) {
     // Druckansicht: Zeitraum a..b, nur gewählte Spalten, nur Zeilen mit Einträgen in diesen Spalten
     var zeigen = function (s) { return !wahl || s === 0 || wahl.indexOf(s) >= 0; };
     var geaendert = [];
@@ -401,9 +552,8 @@
       });
       titel.textContent = alt; anwenden();
     };
-    info.textContent = "Im Druckfenster „Als PDF speichern“ wählen.";
     setTimeout(function () { window.print(); }, 50);
-  });
+  }
   anwenden();
 })();
 </script>
