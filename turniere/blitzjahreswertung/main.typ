@@ -20,7 +20,7 @@
   (name: "Osterblitz",      daten: osterblitz,      url: turnier-links.osterblitz),
   (name: "Sommerblitz",     daten: sommerblitz,     url: turnier-links.sommerblitz),
   (name: "Herbstblitz",     daten: herbstblitz,     url: turnier-links.herbstblitz),
-  (name: "Weihnachtsblitz", daten: weihnachtsblitz, url: turnier-links.weihnachtsblitz),
+  (name: "Weihnachtsblitz", daten: weihnachtsblitz, url: turnier-links.weihnachtsblitz, gespielt: false),
 )
 
 #set page(width: 297mm, height: auto, flipped: false) if web
