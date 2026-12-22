@@ -381,8 +381,9 @@
           var C = { navy: fb("1c2d52"), weiss: fb("ffffff"), text: fb("1f2937"), grau: fb("6b7280"), linie: fb("c8d0dc"), ferien: fb("f6e6c4"),
             ferienRand: fb("e0a030"), verein: fb("f7f0dc"), team: fb("eef2f8"), orange: fb("d97706"), heim: fb("2f855a"), aus: fb("64748b"),
             monat: fb("dde6f3"), zebra: fb("f5f6f8"), fein: fb("e1e6ee") };
-          var W = 841.89, H = 595.28, M = 28, cols = [0].concat(wahl), dW = 118;
-          var bw = (W - 2 * M - dW) / wahl.length, breite = cols.map(function (c, i) { return i ? bw : dW; }), xs = [];
+          // bis 3 Spalten: A4 hoch und Spalten nicht breiter als nötig, sonst A4 quer
+          var hoch = wahl.length <= 3, W = hoch ? 595.28 : 841.89, H = hoch ? 841.89 : 595.28, M = 28, cols = [0].concat(wahl), dW = 118;
+          var bw = Math.min((W - 2 * M - dW) / wahl.length, 200), breite = cols.map(function (c, i) { return i ? bw : dW; }), xs = [];
           breite.reduce(function (x, w) { xs.push(x); return x + w; }, M);
           var ok = {};
           function sicher(t) {   // nur Zeichen, die die Standardschrift kann
@@ -425,7 +426,7 @@
           neueSeite();
           var nr = 0;   // für die Zebrastreifen
           rows.forEach(function (z) {
-            var ganz = W - 2 * M;
+            var ganz = dW + bw * wahl.length;
             if (z.classList.contains("monat-row")) {
               platz(16 + 14);
               page.drawRectangle({ x: M, y: y - 16, width: ganz, height: 16, color: C.monat });
