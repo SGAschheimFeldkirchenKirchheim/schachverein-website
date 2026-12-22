@@ -2896,8 +2896,9 @@ def build_mitgliedsantrag():
     if not os.path.exists(quelle):
         return
     with open(quelle, encoding="utf-8") as f:
-        if re.search(r"ausgefuellt\s*:\s*true", f.read()):
-            print("ACHTUNG: Mitgliedsantrag/main.typ ist ausgefüllt – wird NICHT veröffentlicht. "
+        code = re.sub(r"//[^\n]*", "", f.read())   # Kommentare ignorieren (dort steht "ausgefuellt: true" als Erklärung)
+        if re.search(r"ausgefuellt\s*:\s*true", code):
+            print("::warning::ACHTUNG: Mitgliedsantrag/main.typ ist ausgefüllt – wird NICHT veröffentlicht. "
                   "Ausgefüllte Anträge als Mitgliedsantrag/antrag_<Name>.typ anlegen.")
             return
     # Immer neu übersetzen (dauert < 1 s): beim Bauen auf GitHub haben alle Dateien dasselbe Datum,
