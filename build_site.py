@@ -1776,9 +1776,18 @@ def _blitz_jahr(code):
     return int(m.group(1)) if m else None
 
 
+BLITZ_LINKS = True             # Namen in der Blitzjahreswertung auf die Spielerseite verlinken
+_BW_AKTUELL = [True]           # True, solange die Seite des laufenden Jahres gebaut wird (setzt _blitz_seite)
+
+
 def _bw_name(s):
-    """Name; Nicht-Mitglieder (Gäste) mit grauem Zusatz – verschwindet, sobald sie in der DSB-Liste stehen."""
+    """Name (mit Link auf die Spielerseite, falls es eine gibt); Nicht-Mitglieder (Gäste) mit grauem
+    Zusatz – verschwindet, sobald sie in der DSB-Liste stehen."""
     n = htmllib.escape(s["name"])
+    pfad = spieler.seite(s["name"])
+    # Spielerseite gibt es schon (letzter Build) – oder sie entsteht gleich: aktuelles Jahr + Vereinsmitglied
+    if BLITZ_LINKS and (os.path.exists(pfad) or (_BW_AKTUELL[0] and not s.get("gast"))):
+        n = f'<a class="bw-link" href="{pfad}">{n}</a>'
     return n + (' <small class="bw-gast">(noch kein Vereinsmitglied)</small>' if s.get("gast") else "")
 
 
@@ -1888,8 +1897,19 @@ def _bw_gesamt_html(d):
             zellen.append(f'<td class="bw-max{" bw-chance" if s["titelchance"] else ""}">{s["maximal"]}</td>')
         zeilen.append("<tr>" + "".join(zellen) + "</tr>")
 
+    # Fußzeile: Teilnehmer je Turnier und insgesamt (verschiedene Spieler)
+    fuss = ['<td></td>', '<td class="bw-name">Teilnehmer</td>']
+    for i, t in enumerate(turniere):
+        n = sum(1 for s in w["spieler"] if s["einzel"][i] is not None)
+        fuss.append(f'<td>{n}</td>' if t["gespielt"] else '<td class="bw-offen"></td>')
+    fuss.append('<td></td>')
+    fuss.append(f'<td class="bw-summe" title="verschiedene Spieler im Jahr">{len(w["spieler"])}</td>')
+    if mit_max:
+        fuss.append('<td></td>')
+    fuss_html = f'<tfoot><tr class="bw-fuss">{"".join(fuss)}</tr></tfoot>'
+
     stand = f'Stand: {htmllib.escape(str(d["stand"]))} · ' if d.get("stand") else ""
-    legende = (f'{stand}nach {w["gespielt"]} von {w["gesamt"]} Turnieren. '
+    legende = (f'{stand}nach {w["gespielt"]} von {w["gesamt"]} Turnieren, {len(w["spieler"])} Teilnehmer insgesamt. '
                f'Es zählen die besten {d["beste"]} Ergebnisse (<span class="bw-punkte">grün</span>), '
                f'gestrichene sind <s>durchgestrichen</s>, – = nicht teilgenommen.')
     if mit_max:
@@ -1898,7 +1918,7 @@ def _bw_gesamt_html(d):
         if kandidaten:
             legende += ("<br><strong>Titel noch möglich:</strong> "
                         + ", ".join(f'{htmllib.escape(s["name"])} (max. {s["maximal"]})' for s in kandidaten))
-    return (f'<div class="bw-scroll"><table class="bw-tab"><thead>{kopf}</thead><tbody>{"".join(zeilen)}</tbody></table></div>'
+    return (f'<div class="bw-scroll"><table class="bw-tab"><thead>{kopf}</thead><tbody>{"".join(zeilen)}</tbody>{fuss_html}</table></div>'
             f'<p class="bw-legende">{legende}</p>')
 
 
@@ -1906,8 +1926,9 @@ def _bw_turnier_html(t):
     zeilen = "".join(f'<tr>{_bw_platz(s["platz"])}<td class="bw-name">{_bw_name(s)}</td>'
                      f'<td>{"<span class=bw-punkte>" + str(s["punkte"]) + "</span>" if s["punkte"] else s["punkte"]}</td></tr>'
                      for s in t["rangliste"])
-    link = (f'<p class="bw-legende"><a href="{htmllib.escape(t["url"])}" target="_blank" rel="noopener">'
-            f'Vollständige Ergebnisse bei chess-results ↗</a></p>' if t.get("url") else "")
+    link = (f' · <a href="{htmllib.escape(t["url"])}" target="_blank" rel="noopener">'
+            f'Vollständige Ergebnisse bei chess-results ↗</a>' if t.get("url") else "")
+    link = f'<p class="bw-legende">{len(t["rangliste"])} Teilnehmer{link}</p>'
     return (f'<div class="bw-scroll"><table class="bw-tab bw-einzel"><thead><tr><th>Pl.</th><th class="bw-name">Spieler</th>'
             f'<th>Punkte</th></tr></thead><tbody>{zeilen}</tbody></table></div>{link}')
 
@@ -1939,6 +1960,10 @@ BLITZ_HTML_CSS = """
       .bw-tab .bw-max.bw-chance { color: inherit; font-weight: 700; }
       .bw-tab td.bw-p1, .bw-tab td.bw-p2, .bw-tab td.bw-p3 { font-weight: 800; box-shadow: inset 4px 0 0 var(--medaille); }
       .bw-tab td.bw-p1 { --medaille: #d4a017; } .bw-tab td.bw-p2 { --medaille: #a8b0bd; } .bw-tab td.bw-p3 { --medaille: #b87333; }
+      .bw-tab .bw-link { color: inherit; text-decoration: none; }
+      .bw-tab .bw-link:hover, .bw-tab .bw-link:focus-visible { text-decoration: underline; }
+      .bw-tab tfoot td { border-top: 2px solid var(--accent, #1c2d52); border-bottom: 0; font-weight: 700; color: color-mix(in srgb, var(--text, #000) 75%, transparent); background: var(--soft, #f5f7fa); }
+      .bw-tab tfoot .bw-name { font-weight: 700; }
       .bw-einzel { max-width: 32rem; }
       .bw-scroll:has(.bw-einzel) { max-width: 32rem; margin: 0 auto; }
       .bw-legende { font-size: 0.85rem; text-align: left; margin-top: 0.7rem; color: color-mix(in srgb, var(--text, #000) 80%, transparent); line-height: 1.6; }
@@ -1948,7 +1973,7 @@ BLITZ_HTML_CSS = """
         /* Handy: Namensspalte bleibt beim seitlichen Wischen stehen */
         .bw-tab .bw-name { position: sticky; left: 0; z-index: 1; background: var(--surface, #fff); box-shadow: 1px 0 0 var(--border, #e3e7ee); }
         .bw-tab thead th.bw-name { background: var(--accent, #1c2d52); }
-        .bw-tab tbody tr:nth-child(even) > td.bw-name { background: var(--soft, #f5f7fa); }
+        .bw-tab tbody tr:nth-child(even) > td.bw-name, .bw-tab tfoot td.bw-name { background: var(--soft, #f5f7fa); }
       }
 """
 
@@ -1964,6 +1989,7 @@ def _blitz_seite(folder_path, html_datei, blitz_pdf, jahr, leiste, archiviert=Fa
 
     # 0. Wertung als Daten aus Typst holen -> HTML-Tabelle (sonst None -> SVG-Bilder wie früher)
     daten = _blitz_daten(folder_path, code)
+    _BW_AKTUELL[0] = not archiviert
     BLITZ_STAND[jahr] = (daten, archiviert)   # für die Hall of Fame (Blitzmeister)
 
     # 1. SVG (Webansicht, nur noch als Ersatz) und PDF (A4) kompilieren.

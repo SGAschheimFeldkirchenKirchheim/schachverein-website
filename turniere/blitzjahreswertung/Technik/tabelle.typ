@@ -97,6 +97,19 @@
     }
   }
 
+  // Letzte Zeile: Teilnehmer je Turnier und insgesamt (verschiedene Spieler)
+  let fuss = (_kopfzelle[], _kopfzelle[*Teilnehmer*])
+  for (i, t) in turniere-liste.enumerate() {
+    if ist-gespielt(t) {
+      fuss.push(_kopfzelle[*#w.spieler.filter(s => s.einzel.at(i) != none).len()*])
+    } else {
+      fuss.push(_kopfzelle(fill: farben.offen)[])
+    }
+  }
+  fuss.push(_kopfzelle[])
+  fuss.push(_kopfzelle(fill: farben.gesamt)[*#w.spieler.len()*])
+  if mit-max { fuss.push(_kopfzelle[]) }
+
   table(
     columns: spalten,
     inset: (x: 8pt, y: zeilenabstand),
@@ -104,13 +117,14 @@
     stroke: 1pt + farben.blau,
     table.header(repeat: false, _titelzeile(titel, spalten.len()), ..headers),
     ..zellen,
+    ..fuss,
   )
 
   // Legende
   set text(size: 9pt)
   let stand-text = if stand != none [Stand: #stand · ] else []
   [
-    #stand-text nach #w.gespielt von #w.gesamt Turnieren. \
+    #stand-text nach #w.gespielt von #w.gesamt Turnieren, #w.spieler.len() Teilnehmer insgesamt. \
     Gewertet werden die besten #beste Ergebnisse (#box(fill: farben.gewertet, inset: (x: 3pt), outset: (y: 2pt), text(fill: white, strong[grün]))),
     gestrichene Ergebnisse sind #text(fill: farben.grau, strike[durchgestrichen]).
     0 = teilgenommen ohne Punkte, – = nicht teilgenommen.
@@ -133,7 +147,8 @@
   heading(level: 1, _turnier-titel(turnier))
 
   let zellen = ()
-  for s in turnier-rangliste(turnier.daten, mitglieder-db) {
+  let rangliste = turnier-rangliste(turnier.daten, mitglieder-db)
+  for s in rangliste {
     zellen.push(str(s.platz))
     zellen.push(_name(s))
     zellen.push(_punkt-zelle(s.punkte, true))
@@ -151,5 +166,6 @@
     ),
     ..zellen,
   )
+  align(center, text(size: 10pt)[#rangliste.len() Teilnehmer])
   pagebreak(weak: true)
 }
