@@ -1046,7 +1046,20 @@ TERMINE_FILTER_HTML = """
       <label>Von <select id="tf-von"></select></label>
       <label>Bis <select id="tf-bis"></select></label>
       <button type="button" id="tf-alle">Alle</button>
-      <a id="tf-druck" class="tf-haupt tf-knopf" href="#" download>Auswahl als PDF</a>
+      <details class="tf-pdf" id="tf-pdf">
+        <summary>PDF erstellen</summary>
+        <form id="tf-pdf-form">
+          <fieldset><legend>Zeitraum</legend>
+            <label class="tf-w"><input type="radio" name="zeit" value="auswahl" checked> <span id="tf-zeit-text">wie oben eingestellt</span></label>
+            <label class="tf-w"><input type="radio" name="zeit" value="saison"> Ganze Saison</label>
+          </fieldset>
+          <fieldset><legend>Spalten</legend>
+            <label class="tf-w tf-fett"><input type="checkbox" id="tf-sp-alle" checked> Alle</label>
+            <span id="tf-spalten"></span>
+          </fieldset>
+          <div class="tf-pdf-akt"><button type="submit" class="tf-haupt">PDF öffnen</button><span id="tf-pdf-info" aria-live="polite"></span></div>
+        </form>
+      </details>
     </div>"""
 
 TERMINE_FILTER_CSS = """<style>
@@ -1058,6 +1071,23 @@ TERMINE_FILTER_CSS = """<style>
       .termine-filter .tf-knopf { font: inherit; font-size: 0.92rem; padding: 0.4rem 0.6rem; border-radius: 6px; text-decoration: none;
         border: 1px solid var(--line, #ccc); background: var(--surface, #fff); color: var(--text, #222); }
       .termine-filter .tf-knopf.aus { opacity: 0.45; pointer-events: none; }
+      .tf-pdf { flex-basis: 100%; }
+      .tf-pdf summary { display: inline-block; cursor: pointer; padding: 0.4rem 0.9rem; border-radius: 6px; font-weight: 700; font-size: 0.92rem;
+        border: 1px solid var(--line, #ccc); background: var(--surface, #fff); color: var(--text, #222); list-style: none; }
+      .tf-pdf summary::-webkit-details-marker { display: none; }
+      .tf-pdf summary::after { content: " ▾"; } .tf-pdf[open] summary::after { content: " ▴"; }
+      .tf-pdf form { margin-top: 0.6rem; padding: 0.9rem 1rem; border: 1px solid var(--line, #ccc); border-radius: 10px; background: var(--surface, #fff); max-width: 52rem; display: grid; gap: 0.7rem; }
+      .tf-pdf fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 0.5rem; align-items: center; }
+      .tf-pdf legend { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted, #777); margin-bottom: 0.3rem; padding: 0; }
+      .tf-pdf .tf-w { display: inline-flex !important; grid: none; flex-direction: row; gap: 0.4rem; align-items: center; font-weight: 500; font-size: 0.92rem;
+        padding: 0.3rem 0.7rem; border-radius: 8px; border: 1px solid var(--line, #ccc); cursor: pointer; }
+      .tf-pdf .tf-w:has(input:disabled) { opacity: 0.45; cursor: default; }
+      .tf-pdf .tf-w:has(input:checked) { border-color: var(--hell, var(--accent, #1c2d52)); }
+      .tf-pdf .tf-fett { font-weight: 700; }
+      .tf-pdf #tf-spalten { display: contents; }
+      .tf-pdf-akt { display: flex; gap: 0.8rem; align-items: center; }
+      .tf-pdf-akt button { font-weight: 700; }
+      #tf-pdf-info { font-size: 0.88rem; color: var(--muted, #777); }
       .termine-filter .tf-haupt { font-weight: 700; }
       .termine-filter button[disabled] { opacity: 0.45; cursor: not-allowed; }
       .custom-tabelle tr.tf-aus { display: none; }
@@ -1076,6 +1106,7 @@ TERMINE_FILTER_CSS = """<style>
         .custom-tabelle th, .custom-tabelle td { padding: 3px 4px !important; }
         .custom-tabelle tr { break-inside: avoid; }
         .custom-tabelle .past td { opacity: 1; }
+        .custom-tabelle .tf-sp-aus, .custom-tabelle tr.tf-druck-aus { display: none !important; }
         * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       }
     </style>"""
@@ -1117,11 +1148,7 @@ TERMINE_FILTER_JS = """<script>
     });
     tab.style.display = sichtbar ? "" : "none";
     document.getElementById("termine-leer").hidden = !!sichtbar;
-    // Fertige PDF für genau diesen Zeitraum (beim Build mit Typst erzeugt); ohne PDF: Drucken als Notlösung
-    var pdf = PDFS[a + "|" + b], knopf = document.getElementById("tf-druck");
-    knopf.classList.toggle("aus", !sichtbar);
-    if (pdf) { knopf.href = pdf; knopf.setAttribute("download", "Termine_" + a + "_bis_" + b + ".pdf"); knopf.dataset.drucken = ""; }
-    else { knopf.href = "#"; knopf.removeAttribute("download"); knopf.dataset.drucken = "1"; }
+    document.getElementById("tf-zeit-text").textContent = a === b ? name(a) : name(a) + " – " + name(b);
     document.getElementById("druck-zeitraum").textContent = a === b ? name(a) : name(a) + " – " + name(b);
     if (geaendert === true) try { localStorage.setItem(SPEICHER, JSON.stringify({von: a, bis: b, ende: b === monate[monate.length - 1]})); } catch (e) {}
   }
@@ -1131,8 +1158,73 @@ TERMINE_FILTER_JS = """<script>
   var thema = null;
   window.addEventListener("beforeprint", function () { thema = document.documentElement.getAttribute("data-theme"); document.documentElement.setAttribute("data-theme", "light"); });
   window.addEventListener("afterprint", function () { if (thema) document.documentElement.setAttribute("data-theme", thema); });
-  document.getElementById("tf-druck").addEventListener("click", function (ev) {
-    if (this.dataset.drucken) { ev.preventDefault(); window.print(); }
+  // ---- PDF erstellen: Zeitraum (Auswahl oben / ganze Saison) + Spalten ----
+  // Alle Spalten: fertige Typst-PDF (beim Build erzeugt). Einzelne Spalten: Druckansicht nur mit diesen Spalten.
+  var kopf = [].slice.call(tab.querySelectorAll("thead th")), spBox = document.getElementById("tf-spalten");
+  var spAlle = document.getElementById("tf-sp-alle"), info = document.getElementById("tf-pdf-info");
+  var GESAMT = (document.getElementById("termine-gesamt-pdf") || {}).textContent || "";
+  kopf.forEach(function (th, i) {
+    if (i === 0) return;   // Datum immer
+    var l = document.createElement("label"); l.className = "tf-w";
+    l.innerHTML = '<input type="checkbox" name="sp" value="' + i + '" disabled> ';
+    l.appendChild(document.createTextNode(th.textContent.trim())); spBox.appendChild(l);
+  });
+  var spHaken = [].slice.call(spBox.querySelectorAll("input"));
+  spAlle.addEventListener("change", function () { spHaken.forEach(function (c) { c.disabled = spAlle.checked; }); info.textContent = ""; });
+  function zelleSpalte(z) {   // Spaltennummer je Zelle (colspan beachten)
+    var n = 0; return [].map.call(z.children, function (c) { var s = n; n += c.colSpan || 1; return [c, s, n - 1]; });
+  }
+  var drucken = null;   // Aufräumen nach dem Drucken
+  window.addEventListener("afterprint", function () { if (drucken) { drucken(); drucken = null; } });
+  document.getElementById("tf-pdf-form").addEventListener("submit", function (ev) {
+    ev.preventDefault(); info.textContent = "";
+    var saison = this.elements.zeit.value === "saison";
+    var a = saison ? monate[0] : von.value, b = saison ? monate[monate.length - 1] : bis.value;
+    var wahl = spAlle.checked ? null : spHaken.filter(function (c) { return c.checked; }).map(function (c) { return +c.value; });
+    if (wahl && !wahl.length) { info.textContent = "Bitte mindestens eine Spalte anhaken."; return; }
+    if (!wahl) {
+      var pdf = saison && GESAMT ? GESAMT : PDFS[a + "|" + b];
+      if (pdf) { window.open(pdf, "_blank"); return; }
+    }
+    // Druckansicht: Zeitraum a..b, nur gewählte Spalten, nur Zeilen mit Einträgen in diesen Spalten
+    var zeigen = function (s) { return !wahl || s === 0 || wahl.indexOf(s) >= 0; };
+    var geaendert = [];
+    kopf.forEach(function (th, i) { if (!zeigen(i)) { th.classList.add("tf-sp-aus"); geaendert.push(th); } });
+    zeilen.forEach(function (z) {
+      var m = z.getAttribute("data-monat"), raus = m < a || m > b;
+      if (!raus && wahl && !z.classList.contains("monat-row") && !z.classList.contains("pause-zeile")) {
+        raus = !zelleSpalte(z).some(function (x) { return x[1] > 0 && zeigen(x[1]) && x[0].textContent.trim(); });
+      }
+      if (!z.classList.contains("monat-row") && !z.classList.contains("pause-zeile")) {
+        zelleSpalte(z).forEach(function (x) { if (!zeigen(x[1])) { x[0].classList.add("tf-sp-aus"); geaendert.push(x[0]); } });
+      } else if (wahl) {   // Monats-/Pausenzeile: colspan an die Spaltenzahl anpassen
+        var letzte = z.lastElementChild; letzte.dataset.cs = letzte.colSpan; letzte.colSpan = Math.max(1, wahl.length + (z.children.length > 1 ? 0 : 1));
+      }
+      z.classList.toggle("tf-druck-aus", raus);
+    });
+    // Monate ohne sichtbare Termine weglassen
+    zeilen.forEach(function (z, i) {
+      if (!z.classList.contains("monat-row") || z.classList.contains("tf-druck-aus")) return;
+      for (var k = i + 1; k < zeilen.length && !zeilen[k].classList.contains("monat-row"); k++)
+        if (!zeilen[k].classList.contains("tf-druck-aus")) return;
+      z.classList.add("tf-druck-aus");
+    });
+    var titel = document.getElementById("druck-zeitraum"), alt = titel.textContent;
+    titel.textContent = (a === b ? name(a) : name(a) + " – " + name(b)) +
+      (wahl ? " · " + wahl.map(function (s) { return kopf[s].textContent.trim(); }).join(", ") : "");
+    var anzeige = [].slice.call(zeilen.filter(function (z) { return z.classList.contains("tf-aus"); }));
+    anzeige.forEach(function (z) { z.classList.remove("tf-aus"); });
+    tab.style.display = "";
+    drucken = function () {
+      geaendert.forEach(function (c) { c.classList.remove("tf-sp-aus"); });
+      zeilen.forEach(function (z) {
+        z.classList.remove("tf-druck-aus");
+        var l = z.lastElementChild; if (l && l.dataset.cs) { l.colSpan = +l.dataset.cs; delete l.dataset.cs; }
+      });
+      titel.textContent = alt; anwenden();
+    };
+    info.textContent = "Im Druckfenster „Als PDF speichern“ wählen.";
+    setTimeout(function () { window.print(); }, 50);
   });
   anwenden();
 })();
@@ -1181,14 +1273,15 @@ def build_termine():
     else:
         table_html = "<p>Keine Termine vorhanden.</p>"
 
-    pdf_link = (f'<p><a href="{TERMINE_PDF}" download>Termine als PDF herunterladen</a></p>'
-                if os.path.exists(TERMINE_PDF) else "")
+    pdf_link = ""   # PDF jetzt über "PDF erstellen" im Filter (ganze Saison = termine.pdf)
 
     filter_html = TERMINE_FILTER_HTML if (parsed and parsed['rows'] and not USE_SVG_FOR_TERMINE) else ""
     if filter_html:
         auswahl = termine_auswahl_pdfs(parsed['rows'])
         filter_html += ('<script type="application/json" id="termine-pdfs">'
                         + json.dumps(auswahl).replace("</", "<\\/") + '</script>')
+        if os.path.exists(TERMINE_PDF):
+            filter_html += f'<script type="text/plain" id="termine-gesamt-pdf">{TERMINE_PDF}</script>'
     inhalt = f"""
     {pdf_link}
     {calendar_html}
