@@ -51,6 +51,7 @@
    40.6620693,
    22.9532205
   ],
+  "250 nömrəli məktəbin yanı, Aserbaidschan": null,
   "2500 Esztergom, Kossuth Lajos utca 27-31., Ungarn": [
    47.768971,
    18.7710919
@@ -358,6 +359,10 @@
   "Aylsham Social Club, Hungate Road, Aylsham, England": [
    52.7950031,
    1.2511895
+  ],
+  "Azadlıq prospekti, Nəsibbəy Yusifbəyli 93, Melissa Azadlıq, Aserbaidschan": [
+   40.3979358,
+   49.8377319
   ],
   "AŞF-nin mənzil qərargahı (Bakı, K.Səfərəliyeva küç. 16E, \"Time\" Biznes Mərkəzi), Aserbaidschan": null,
   "BACAU, Rumänien": [
@@ -848,6 +853,10 @@
    45.4083871,
    13.6587529
   ],
+  "Bulduru prospekts 64/68, Semarah Hotel Lielupe (Bulduri hall), Jurmala, Lettland": [
+   56.9727164,
+   23.7886979
+  ],
   "Burg, Deutschland": [
    49.9600346,
    6.3512069
@@ -1127,6 +1136,8 @@
    21.945768
   ],
   "Centre Cívic de Calonge (Carrer de Rafael Adrover nº2), Spanien": null,
+  "Centre d’Art Taller Ivars Benissa., Spanien": null,
+  "Centre d’Art Taller Ivars de Benissa. (hora de Comienzo las 9:30), Spanien": null,
   "Centro Carmen Jimenez, La Zubia (Granada, Spain), Spanien": [
    40.4237276,
    -3.6899043
@@ -1699,6 +1710,10 @@
    -7.0910428
   ],
   "El Altillo International School, Spanien": null,
+  "En el Pabellón de la Solana – C. San Felipe, 46850 L’Olleria, Valencia, Spanien": [
+   39.4697065,
+   -0.3763353
+  ],
   "En ligne - Lichess, Schweiz": null,
   "English School Nicosia, Zypern": [
    35.1505785,
@@ -1743,6 +1758,10 @@
   ],
   "Estádio Municipal de Abrantes- Cidade Desportiva., Portugal": null,
   "Esztergom, Őrtorony u. 49, 2500, Ungarn": [
+   47.768971,
+   18.7710919
+  ],
+  "Esztergomi Inkubátorház, 2500 Esztergom, Mátyás király u.33., Ungarn": [
    47.768971,
    18.7710919
   ],
@@ -1918,6 +1937,7 @@
   "GSB Nilüfer Gençlik Merkezi, Türkei": null,
   "GSİM SATRANÇ MERKEZİ, Türkei": null,
   "GX Alekhine, Portugal": null,
+  "Gagauz Eri, or. Comrat, Moldau": null,
   "Galaxias Chess Club, Vas. Olgas 285, P.O. 54655, Thessaloniki, Griechenland": [
    40.6403167,
    22.9352716
@@ -2053,6 +2073,10 @@
    12.2517155
   ],
   "Grafeia SO Dramas, Griechenland": null,
+  "Gran Canaria - Islas Canarias - España, Spanien": [
+   28.3717505,
+   -16.7106013
+  ],
   "Gran Hotel Bali (Benidorm), Salón Terraza de Cristal, floor/planta +1, Spanien": null,
   "Granada, Spanien": [
    37.1734995,
@@ -2324,6 +2348,10 @@
    49.8506837,
    9.2770226
   ],
+  "Hof, Deutschland": [
+   50.3187507,
+   11.9162992
+  ],
   "Holiday Inn Thessaloniki, 8 Monastiriou St., Griechenland": null,
   "Holtel Sercotel (Valladolid) (Calle Puerto Rico s/n, Valladolid), Spanien": [
    41.6200024,
@@ -2498,6 +2526,10 @@
    47.6597858,
    8.8580707
   ],
+  "Hotel Roma - Av. de Roma 33, 1749-074 Lisboa, Portugal": [
+   38.7456526,
+   -9.1404591
+  ],
   "Hotel Schloss Ragaz, Schlossstrasse 1, 7310 Bad Ragaz, 081 303 77 77, Schweiz": [
    47.0052352,
    9.5021527
@@ -2610,6 +2642,10 @@
   "Ille-sur-Têt, Frankreich": [
    42.6709665,
    2.6224853
+  ],
+  "Illertissen, Deutschland": [
+   48.222924,
+   10.1053373
   ],
   "Imola - Bologna, Italien": [
    44.3535145,
@@ -3146,6 +3182,10 @@
    39.3260685,
    -4.8379791
   ],
+  "La Manga, Spanien": [
+   38.0054054,
+   -2.6039991
+  ],
   "La Spezia, Italien": [
    44.238366,
    9.6912326
@@ -3181,6 +3221,10 @@
   "Landgasthof Wratschko, Marktplatz 9, 8462 Gamlitz, Österreich": [
    46.7100471,
    15.5266059
+  ],
+  "Langenwang, Deutschland": [
+   47.4387942,
+   10.2745316
   ],
   "Lanškroun, Dělnický dům, Tschechien": [
    49.195513,
@@ -3994,6 +4038,10 @@
    23.7348324
   ],
   "Panellinion Cafe, Mitilini/Lesvos, Griechenland": null,
+  "Panevezys chess club, Savanorių a.12, Litauen": [
+   55.7266872,
+   24.3645073
+  ],
   "Panorama Hotel, Sodų g. 14, Vilnius, Litauen": [
    54.6870458,
    25.2829111
@@ -4598,6 +4646,7 @@
    56.9493977,
    24.1051846
   ],
+  "Rīgas Valsts 2. ģimnāzija, Kr. Valdemāra iela 1, Lettland": null,
   "Rīgas Valsts Klasiskā ģimnāzija Purvciema iela 38, Rīga, Lettland": [
    56.9531666,
    24.1809861
@@ -4626,6 +4675,7 @@
   "SARIYER BELEDİYESİ ANA BİNASI, Türkei": null,
   "SARNIÇ NAİM SÜLEYMANOĞLU KÜLTÜR MERKEZİ, Türkei": null,
   "SCC, Malta": null,
+  "SEDE DO XADREZÓMICO, Portugal": null,
   "SEnj, Kroatien": [
    45.3503765,
    13.9098445
@@ -5176,6 +5226,7 @@
    45.466898,
    13.6832205
   ],
+  "Sv. Peter - Kmetija Ekoforte, Slowenien": null,
   "Sv. Peter nad Dragonjo, Slowenien": [
    45.4710521,
    13.6837031
@@ -5231,6 +5282,7 @@
    46.2546312,
    20.1486016
   ],
+  "Szent Gellért Fórum Szeged Dorozsmai út 2-4. bejárat a Kereskedő köz felől is, Ungarn": null,
   "Szepes Gyula Művelődési Központ, 2030 Érd, Alsó u. 9., Ungarn": [
    46.028738,
    18.2143855
@@ -5501,6 +5553,10 @@
    9.5274876
   ],
   "Trieste - I.T.I.S. hall via Pascoli 31, Italien": null,
+  "Trieste, Italien": [
+   45.6496485,
+   13.7772781
+  ],
   "Trikala, Griechenland": [
    39.5560869,
    21.7678844
@@ -5523,6 +5579,10 @@
   "Trstená, Slowakei": [
    49.3592089,
    19.6086088
+  ],
+  "Tsamadou 94, Patra, Griechenland": [
+   38.2437515,
+   21.7308176
   ],
   "Tukums, Kuldīgas iela 74, Lettland": [
    56.9518737,
@@ -5668,6 +5728,7 @@
    46.2092637,
    16.4211576
   ],
+  "Various, Finnland": null,
   "Vasario 16-osios g. 8, Garliava, Kauno rajonas, Litauen": [
    54.8343373,
    23.8797183
@@ -5839,6 +5900,10 @@
   "WIDEN Arena, Alksnynų g. 4, Jadvygiškės, Riešės sen., Vilniaus raj., Litauen": [
    54.706758,
    25.3093056
+  ],
+  "WOW Hotel Convention Centre, Istanbul, Türkei": [
+   41.006381,
+   28.9758715
   ],
   "Waldhotel**** Buolstrasse 3, CH-7270 Davos Platz, Schweiz": [
    46.7933845,
@@ -6078,6 +6143,7 @@
    14.4728527
   ],
   "alle Wien (Schachhaus), Österreich": null,
+  "als baixos del Castell  a la Plaça del Castell de Bellpuig (Lleida), Spanien": null,
   "budova SPŠei, Kratochvílova 7, Tschechien": [
    49.8391509,
    18.2937288
@@ -6291,6 +6357,7 @@
    35.5208121,
    24.0400259
   ],
+  "ΕΔΡΑ ΑΣ ΑΣΠΡΟΥ ΠΥΡΓΟΥ ΑΣΠΡΟΠΥΡΓΟΥ, Griechenland": null,
   "ΕΝΤΕΥΚΤΗΡΙΟ ΑΣΟΑ(ΙΩΑΝΝΗ ΒΑΣΙΛΕΙΑΔΗ 38 ΑΙΓΙΟ), Griechenland": null,
   "ΕΣ Θεσσαλονίκης | Παπαντωνίου 14, Κηφισιά, Καλαμαριά, Griechenland": [
    40.584719,
@@ -6471,6 +6538,10 @@
    27.467432
   ],
   "Зала „COOP“ ул. „Никола Мушанов“ №116, Bulgarien": null,
+  "Земунска гимназија, Градски парк 1, Земун, Београд, Serbien": [
+   44.8414511,
+   20.4110015
+  ],
   "Київ, Ukraine": [
    50.4500336,
    30.5241361
