@@ -153,6 +153,7 @@
    45.7967511,
    20.1330959
   ],
+  "ADANA BÜYÜKŞEHİR BELEDİYESİ SPOR PARK EĞİTİM SALONU, Türkei": null,
   "AFI Ploiesti, Strada Calomfirescu, Nr. 2, zona Cinema City, Rumänien": null,
   "AFYONKARAHİSAR SPOR KOMPLEKSİ ÇİĞİLTEPE SALONU, Türkei": null,
   "AGRIGENTO, Italien": [
@@ -227,6 +228,10 @@
    54.6764008,
    25.2766924
   ],
+  "Ajuntament de Gata de Gorgos ( Sala CSI ) Gata de Gorgos  (03740), Alicante, Spanien": [
+   38.3436365,
+   -0.4881708
+  ],
   "Akureyri, Island": [
    65.6839036,
    -18.1121756
@@ -255,6 +260,7 @@
    51.5615174,
    -0.1992641
   ],
+  "Almond Park Yaşayış, Aserbaidschan": null,
   "Alytaus raj., Luksnėnų km., Sodų g. 26, Litauen": [
    54.8737282,
    23.9351331
@@ -343,6 +349,10 @@
    38.6822826,
    -9.3203704
   ],
+  "Av. del Trenc d'Alba, 2, 03730 Xàbia, Alacant, Spanien": [
+   38.7827235,
+   0.1759293
+  ],
   "Av. marques de pombal, 42 2700-571 Amadora, Portugal": [
    38.7634802,
    -9.2341181
@@ -384,6 +394,7 @@
    51.2643488,
    -1.0970253
   ],
+  "BEYDAĞ KÜLTÜR MERKEZİ, Türkei": null,
   "BEYOĞLU BELEDİYESİ BEYOĞLU BİLİM MERKEZİ, Türkei": null,
   "BIBLIOTECA FELIPE GONZALEZ MARQUEZ C/ TORNEO S/N, Spanien": null,
   "BINZ Ifa Hotel, Deutschland": null,
@@ -507,6 +518,10 @@
   "Bar Residencial Aljarasol. Bda residencial Aljarasol, 41927 Mairena del Aljarafe, Spanien": [
    37.3394051,
    -6.0626308
+  ],
+  "Bar Trinquet, Carrer del Catamarà, 03700 Dénia, Alicante, Spanien": [
+   38.8373383,
+   0.106669
   ],
   "Bar do Clube dos Galitos, Portugal": [
    40.6409762,
@@ -857,6 +872,10 @@
    56.9727164,
    23.7886979
   ],
+  "Bulduru prospekts 64/68, Semarah Hotel Lielupe (Dubulti hall), Jurmala, Lettland": [
+   56.9727164,
+   23.7886979
+  ],
   "Burg, Deutschland": [
    49.9600346,
    6.3512069
@@ -1148,6 +1167,10 @@
   ],
   "Centro Cultural Multiusos de Aín (Castellón), Spanien": null,
   "Centro Cívico Palmera-Montero Gunea, Leandro Aguirretxe, 1  https://www.google.c, Spanien": null,
+  "Centro Excelencia Empresarial Casanova Partida Casanova, 03710, Calpe (Alacant), Spanien": [
+   38.6443252,
+   0.046012
+  ],
   "Centro Sociocultural Fuente del Lomo, La Matanza de Acentejo, Spanien": [
    28.4375209,
    -16.4392783
@@ -1901,6 +1924,10 @@
    43.1781602,
    -2.3114989
   ],
+  "Frydek-Mistek, Tschechien": [
+   49.685635,
+   18.3483416
+  ],
   "Frýdek-Místek, Středisko volného času, Tschechien": [
    49.8412388,
    18.2850636
@@ -2231,6 +2258,10 @@
    53.3851981,
    -1.4721779
   ],
+  "Hanau, Deutschland": [
+   50.132881,
+   8.9169797
+  ],
   "Handelsakademie Lienz, Weidengasse 1, 9900 Lienz, Österreich": [
    46.8281235,
    12.750561
@@ -2514,6 +2545,10 @@
   "Hotel Perinthos, Griechenland": [
    40.7072395,
    22.7975302
+  ],
+  "Hotel Pljevlja, Pljevlja, Montenegro": [
+   43.3559619,
+   19.3577245
   ],
   "Hotel Pombalense, Rua Alexandre Herculano Nº 26 - Pombal, Portugal": [
    39.9162838,
@@ -3429,6 +3464,7 @@
    38.6650767,
    29.4058899
   ],
+  "MERSİN SATRANÇ MERKEZİ, Türkei": null,
   "MGM Bastion Timisoara, Rumänien": [
    45.7565436,
    21.2326735
@@ -3513,6 +3549,10 @@
   "Maraco Perú. Avenida de Andalucía, 11. Sevilla., Spanien": [
    37.3952072,
    -5.9905699
+  ],
+  "Marburg, Deutschland": [
+   50.8090106,
+   8.7704695
   ],
   "Maria de la Salut (Mallorca), Spanien": [
    39.6661106,
@@ -3767,12 +3807,17 @@
    51.0571896,
    -1.3086038
   ],
+  "Niederwerrn, Deutschland": [
+   50.0686438,
+   10.1677867
+  ],
   "Nikole Pasica 26, Novi Sad, Serbien": [
    45.2585854,
    19.8461665
   ],
   "Nikšić, sportski centar \"Trim\", Montenegro": null,
   "Nilüfer GSB Gençlik Merkezi, Türkei": null,
+  "Nilüfer Gençlik Merkezi, Türkei": null,
   "Nine Mile Ride School, 430 Finchampstead Road, Finchampstead RG40 3RB, England": [
    51.3755379,
    -0.8548252
@@ -4017,6 +4062,10 @@
    46.769379,
    23.5899542
   ],
+  "Palau d'esports Miguel Buigues Andres, 03730 Xàbia, Alicante, Spanien": [
+   38.7827235,
+   0.1759293
+  ],
   "Palau d'esports Miguel Buigues André, 14, 03730 Xàbia, Alicante, Spanien": [
    38.7825511,
    0.1761022
@@ -4166,6 +4215,10 @@
    37.3397709,
    -5.8408396
   ],
+  "Pfarrheim der Stadtpfarre Urfahr Schulstraße 2, 4040 Linz, Österreich": [
+   48.3442023,
+   14.2814195
+  ],
   "Pforzheim, Deutschland": [
    48.890934,
    8.7025509
@@ -4276,6 +4329,10 @@
    -0.5198848
   ],
   "Polideportivo la Petxina, Spanien": null,
+  "Poliesportiu Municipal de Teulada, 03725 Teulada, Alicante, Spanien": [
+   38.728506,
+   0.1057511
+  ],
   "Polígono Industrial La Viña, c/ Carpinteros 21, La Algaba (Sevilla), Spanien": [
    37.4619114,
    -6.0137162
@@ -4719,6 +4776,7 @@
    52.1404047,
    11.6187224
   ],
+  "Sala ACS Fianchetto Constanta, Rumänien": null,
   "Sala El Cachorro. C/ Procurador, 19. Sevilla., Spanien": [
    37.415528,
    -5.9674627
@@ -4785,6 +4843,10 @@
   "Salón Municipal de Capileira, Spanien": null,
   "Salón Municipal. Calle Cristo 16.  Tiñosillos (Ávila), Spanien": null,
   "Samsun Satranç Salonu, Türkei": null,
+  "San Cristobal De La Laguna, Spanien": [
+   28.4857715,
+   -16.3159422
+  ],
   "San Juan Arria Plaza, S/N, 20304 Irun, Spanien": [
    43.3368061,
    -1.7841604
@@ -5305,6 +5367,7 @@
    54.4635771,
    17.020948
   ],
+  "TARSUS BELEDİYE TESİSLERİ, Türkei": null,
   "TBA, Portugal": [
    -25.4157676,
    -49.2325264
@@ -5357,6 +5420,10 @@
    39.7249462,
    36.9817878
   ],
+  "Tammer-Shakin kerhotila, Sarvijaakonkatu 24 L2, Tampere, Finnland": [
+   61.4977988,
+   23.7616335
+  ],
   "Tampereen kansainvälinen koulu, Satakunnankatu 60, Tampere, Finnland": [
    61.4997011,
    23.7389066
@@ -5390,6 +5457,10 @@
   "Tehnička škola sa domom učenika, Apatin, Prigrevačka 72, Serbien": [
    45.6677323,
    18.9996207
+  ],
+  "Teius, Rumänien": [
+   46.2060361,
+   23.6754296
   ],
   "Tel Aviv, Israel": [
    32.0852997,
@@ -5455,6 +5526,10 @@
   "The Storey, Meeting House Lane, LA1 1TH, England": [
    54.0487797,
    -2.8042563
+  ],
+  "The Wrekin Housing Group, Telford, Shropshire, TF3 4AW, England": [
+   52.6803632,
+   -2.4600057
   ],
   "Theater Foyer Basel, Schweiz": null,
   "Thessaloniki City Hall, Griechenland": [
@@ -5860,10 +5935,18 @@
    42.8505845,
    -2.66145
   ],
+  "Vlajkovac, Serbien": [
+   45.0715512,
+   21.1998313
+  ],
   "Vodice, Hotel „Imperial Park“, Kroatien": null,
   "Vodárenská Věž Letná, Na Výšinách 1000/1 Praha 7, Tschechien": [
    50.1002742,
    14.419699
+  ],
+  "Voje Dulića 19, Pozarevac, Serbien": [
+   44.6214402,
+   21.1863731
   ],
   "Volkshochschule Amstetten, Anzengruberstraße 3, Österreich": [
    48.2089603,
@@ -5918,6 +6001,10 @@
    21.0711489
   ],
   "Warwick University, Westwood Teaching Centre, England": null,
+  "Weimar, Deutschland": [
+   50.9793301,
+   11.3297921
+  ],
   "Weissenhorn, Deutschland": [
    48.3044877,
    10.1601492
@@ -5997,6 +6084,7 @@
   "YENİ MAHALLE KAPALI SPOR SALONU, Türkei": null,
   "YETEV OKULLARI ÇEKMEKÖY KAMPÜSÜ, Türkei": null,
   "Yenikent Kapalı Spor Salonu Adapazarı Sakarya, Türkei": null,
+  "Yenikent Kapalı Spor Salonu Camili /Adapazarı, Türkei": null,
   "Yenikent Kapalı Spor Salonu, Türkei": null,
   "Yenişehir Sayapark Teras Yenişehir/MERSİN, Türkei": null,
   "Yerevan, Holiday Inn Express, Armenien": [
@@ -6153,6 +6241,10 @@
    45.2520398,
    19.8482014
   ],
+  "herzliya, Israel": [
+   32.1676842,
+   34.8308279
+  ],
   "hotel \"Putnik\", Ilije Ognjanovica 24, Novi Sad, Serbien": [
    45.2551338,
    19.8451756
@@ -6275,6 +6367,7 @@
    43.5067262,
    16.4597684
   ],
+  "ŠRC Mutogras Cesta Mutogras 18 A Podstrana, Kroatien": null,
   "Šachová klubovna, Zámecká 1, Údlice, Tschechien": [
    50.4405986,
    13.4573781
@@ -6521,6 +6614,10 @@
    48.9782308,
    23.9789588
   ],
+  "Долина, вул Міцкевича, 7, Ukraine": [
+   46.4738494,
+   30.7408545
+  ],
   "Етрополе, хотел Етрополия, Bulgarien": [
    42.8331149,
    23.995994
@@ -6759,6 +6856,10 @@
   ],
   "м. Луцьк вул. Львівська, 75 на базі ЛНТУ, Ukraine": null,
   "м. Львів, вул. Фредра 1, Ukraine": null,
+  "м. Львів, вул. Щирецька, 36, Ukraine": [
+   50.7274677,
+   29.2429661
+  ],
   "м. Самбір, Самбірська гімназія №1, Ukraine": [
    49.5158145,
    23.2037559
