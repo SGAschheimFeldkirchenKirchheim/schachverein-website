@@ -1293,7 +1293,7 @@
   function spielerseite(a) {
     var oben = document.querySelector("[data-profil-slug]");
     if (!oben || !a) return;
-    var slug = oben.getAttribute("data-profil-slug"), benutzer = oben.getAttribute("data-benutzer") || "";
+    var slug = oben.getAttribute("data-profil-slug"), hatKonto = oben.hasAttribute("data-konto");
     var gbZeile = document.querySelector("[data-gb-zeile]");
     function gbSetzen(label, wert, zusatz) {
       if (!gbZeile) return;
@@ -1329,13 +1329,13 @@
     }
     if (a.ich.darf.verwaltung && a.ich.slug !== slug) {
       var leiste = el('<div class="kt-leiste kt-admin"><span>Admin-Ansicht</span><span>' +
-        (benutzer ? '<button type="button" data-akt="ausblenden">Profil ausblenden</button>' : "") +
+        (hatKonto ? '<button type="button" data-akt="ausblenden">Profil ausblenden</button>' : "") +
         '<a href="' + PFAD + 'verwaltung.html#nutzer">Konten verwalten</a></span></div>');
       oben.parentNode.insertBefore(leiste, oben.parentNode.firstChild);
       var aus = leiste.querySelector("[data-akt]");
       if (aus) aus.addEventListener("click", function () {
         if (!confirm("Profil ab dem nächsten Build ausblenden?")) return;
-        api("m_admin", { aktion: "ausblenden", ziel: benutzer }).then(function (r) { alert(r.ok ? r.meldung : r.fehler); });
+        api("m_admin", { aktion: "ausblenden", zielSlug: slug }).then(function (r) { alert(r.ok ? r.meldung : r.fehler); });
       });
     }
   }
@@ -2323,6 +2323,18 @@
   }
   function mitgliederdatenVerwaltung(teil, M) {
     if (!teil) return;
+    if (!M || M.fehlerText || !M.details) return mdUebersicht(teil, M);
+    teil.innerHTML = '<div class="ml-umschalter" role="tablist">' +
+      '<button type="button" data-ml-ans="uebersicht"' + (ML_ANSICHT === "uebersicht" ? ' class="an"' : "") + ">Übersicht (was fehlt)</button>" +
+      '<button type="button" data-ml-ans="liste"' + (ML_ANSICHT === "liste" ? ' class="an"' : "") + ">Liste &amp; PDF</button></div><div data-ml-inhalt></div>";
+    [].forEach.call(teil.querySelectorAll("[data-ml-ans]"), function (b) {
+      b.addEventListener("click", function () { ML_ANSICHT = b.getAttribute("data-ml-ans"); mitgliederdatenVerwaltung(teil, M); });
+    });
+    var inhalt = teil.querySelector("[data-ml-inhalt]");
+    if (ML_ANSICHT === "liste") mlAnzeigen(inhalt); else mdUebersicht(inhalt, M);
+  }
+  function mdUebersicht(teil, M) {
+    if (!teil) return;
     if (!M) { teil.innerHTML = '<p class="kt-klein links">Lädt …</p>'; return; }
     if (M.fehlerText) { teil.innerHTML = '<p class="kt-warn">' + esc(M.fehlerText) + "</p>"; return; }
     if (M.leer) { teil.innerHTML = '<p class="kt-klein links">Noch keine Daten. Sie kommen mit dem nächsten update_all (einmal pro Woche aus WISO MeinVerein).</p>'; return; }
@@ -2357,20 +2369,289 @@
       (M.protokoll && M.protokoll.length ? '<details class="md-protokoll"><summary class="kt-klein links">Protokoll: wer hat zuletzt Kontaktdaten angesehen</summary><ul class="mt-liste">' +
         M.protokoll.map(function (p) { return "<li>" + esc(zeitKurz(p.z)) + " · <b>" + esc(p.wer) + "</b> → " + esc(p.wen) + "</li>"; }).join("") + "</ul></details>" : "");
     var c = teil.querySelector("[data-md-alle]");
-    c.addEventListener("change", function () { MD_ALLE = c.checked; mitgliederdatenVerwaltung(teil, M); });
+    c.addEventListener("change", function () { MD_ALLE = c.checked; mdUebersicht(teil, M); });
     var su = teil.querySelector("[data-md-suche]");
     su.addEventListener("input", function () {
-      MD_SUCHE = su.value; mitgliederdatenVerwaltung(teil, M);
+      MD_SUCHE = su.value; mdUebersicht(teil, M);
       var neu = teil.querySelector("[data-md-suche]"); neu.focus(); neu.setSelectionRange(neu.value.length, neu.value.length);
     });
     [].forEach.call(teil.querySelectorAll("[data-md]"), function (b) {
       b.addEventListener("click", function () {
         var id = b.getAttribute("data-md");
         MD_OFFEN[id] = !MD_OFFEN[id];
-        if (MD_OFFEN[id] && !MD_DETAIL[id]) api("m_mitglied_daten", { id: id }).then(function (r) { MD_DETAIL[id] = r; mitgliederdatenVerwaltung(teil, M); });
-        mitgliederdatenVerwaltung(teil, M);
+        if (MD_OFFEN[id] && !MD_DETAIL[id]) api("m_mitglied_daten", { id: id }).then(function (r) { MD_DETAIL[id] = r; mdUebersicht(teil, M); });
+        mdUebersicht(teil, M);
       });
     });
+  }
+
+  // Verwaltung → Mitgliederdaten → "Liste & PDF": alle Mitglieder (ohne Bankdaten) mit Spaltenwahl, Filtern und
+  // PDF (A3 quer, pdf-lib im Browser). Nur mit Recht "mitgliederdaten"; das Laden der Liste wird protokolliert.
+  var ML_ANSICHT = "uebersicht", ML_DATEN = null, ML_WAHL = null, ML_OPT = { aktiv: true, nurbuhl: false, nurdsb: false, unvoll: false, jugend: false, abw: false, sort: "name" };
+  function mlLeer(s) { return !String(s == null ? "" : s).trim(); }
+  function mlDatum(s) { return s ? String(s).slice(0, 10).split("-").reverse().join(".") : ""; }
+  function mlAlter(geb, bis) {
+    if (!geb) return null;
+    var g = new Date(geb + "T12:00:00"), b = bis || new Date();
+    var a = b.getFullYear() - g.getFullYear();
+    if (b.getMonth() < g.getMonth() || (b.getMonth() === g.getMonth() && b.getDate() < g.getDate())) a--;
+    return a;
+  }
+  function mlStand(s) { var d = new Date(typeof s === "number" ? s : String(s)); return isNaN(d) ? "" : ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear(); }
+  function mlTel(m) { return (m.tel || []).join(" / "); }
+  function mlMandatNoetig(m) { return m.status !== "nurdsb" && !/^über /.test(m.zahlart || ""); }
+  function mlFehlend(m) {
+    if (m.status === "nurdsb") return [];
+    var f = [];
+    if (mlLeer(m.geb)) f.push("Geburtstag");
+    if (mlLeer(m.str) || mlLeer(m.plz) || mlLeer(m.ort)) f.push("Adresse");
+    if (!(m.tel || []).length) f.push("Telefon");
+    if (mlLeer(m.mail)) f.push("E-Mail");
+    if (mlMandatNoetig(m) && !m.mandat) f.push("SEPA-Mandat");
+    if (!m.antrag) f.push("Antrag");
+    return f;
+  }
+  function mlPruefe(m) {
+    if (m.status === "nurdsb") return [];
+    var p = [];
+    if (!mlLeer(m.plz) && !/^\d{5}$/.test(String(m.plz).trim())) p.push("PLZ " + m.plz);
+    if (!mlLeer(m.mail) && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(String(m.mail).trim())) p.push("E-Mail ungültig");
+    (m.tel || []).forEach(function (t) { if (String(t).replace(/\D/g, "").length < 6 && p.indexOf("Telefon zu kurz") < 0) p.push("Telefon zu kurz"); });
+    var a = mlAlter(m.geb);
+    if (a !== null && (a < 4 || a > 100)) p.push("Geburtstag unplausibel");
+    if (m.geschlecht === "keine Angabe") p.push("Geschlecht fehlt");
+    if ((m.anrede === "Herr" && m.geschlecht === "weiblich") || (m.anrede === "Frau" && m.geschlecht === "männlich")) p.push("Anrede passt nicht zum Geschlecht");
+    return p;
+  }
+  function mlAbw(m) {
+    if (m.status === "nurdsb") return "nicht in Buhl";
+    if (!m.dsbnr) return "nicht beim DSB";
+    if (String(m.nr) !== String(m.dsbnr)) return "Nr. " + (m.nr || "–") + " / DSB " + m.dsbnr;
+    return "";
+  }
+  function mlJung(m) { var a = mlAlter(m.geb); return a !== null && a < 18; }
+  var ML_SPALTEN = [
+    { g: "Person", k: "nr", t: "Nr.", s: 1, w: function (m) { return m.nr || ""; }, p: 1 },
+    { g: "Person", k: "anrede", t: "Anrede", s: 1, w: function (m) { return m.anrede; } },
+    { g: "Person", k: "titel", t: "Titel", s: 1, w: function (m) { return m.titel; } },
+    { g: "Person", k: "vorname", t: "Vorname", s: 1, w: function (m) { return m.vorname; }, p: 1 },
+    { g: "Person", k: "nachname", t: "Nachname", s: 1, w: function (m) { return m.nachname; }, p: 1 },
+    { g: "Person", k: "geschlecht", t: "Geschlecht", w: function (m) { return m.geschlecht === "keine Angabe" ? "" : m.geschlecht; }, p: 1 },
+    { g: "Person", k: "geb", t: "Geburtstag", w: function (m) { return mlDatum(m.geb); }, p: 1 },
+    { g: "Person", k: "alter", t: "Alter", w: function (m) { var a = mlAlter(m.geb); return a === null ? "" : String(a); } },
+    { g: "Adresse", k: "str", t: "Straße", s: 1, w: function (m) { return m.str; }, p: 1 },
+    { g: "Adresse", k: "plz", t: "PLZ", s: 1, w: function (m) { return m.plz; }, p: 1 },
+    { g: "Adresse", k: "ort", t: "Ort", s: 1, w: function (m) { return m.ort; }, p: 1 },
+    { g: "Adresse", k: "land", t: "Land", w: function (m) { return m.land; } },
+    { g: "Kontakt", k: "tel", t: "Telefon", s: 1, w: mlTel, p: 1 },
+    { g: "Kontakt", k: "mail", t: "E-Mail", s: 1, w: function (m) { return m.mail; }, p: 1 },
+    { g: "Kontakt", k: "mail2", t: "E-Mail 2", w: function (m) { return m.mail2; } },
+    { g: "Mitgliedschaft", k: "eintritt", t: "Eintritt", w: function (m) { return mlDatum(m.eintritt); }, p: 1 },
+    { g: "Mitgliedschaft", k: "jahre", t: "Mitgliedsjahre", w: function (m) { return m.eintritt ? String(mlAlter(m.eintritt)) : ""; } },
+    { g: "Mitgliedschaft", k: "beitrag", t: "Beitragsart", w: function (m) { return m.beitrag; } },
+    { g: "Mitgliedschaft", k: "antrag", t: "Antrag", w: function (m) { return m.antrag ? "vorhanden" : ""; }, p: 1 },
+    { g: "Beitrag", k: "zahlart", t: "Zahlart", s: 1, w: function (m) { return m.zahlart; } },
+    { g: "Beitrag", k: "mandat", t: "SEPA-Mandat", s: 1, w: function (m) { return m.mandat ? "vorhanden" : ""; }, p: mlMandatNoetig },
+    { g: "Beitrag", k: "inhaber", t: "Kontoinhaber", w: function (m) { return m.inhaber; } },
+    { g: "Beitrag", k: "ibank", t: "IBAN (gekürzt)", w: function (m) { return m.ibanK; } },
+    { g: "Schach", k: "dsbnr", t: "Nr. DSB", w: function (m) { return m.dsbnr || ""; } },
+    { g: "Schach", k: "dsbstatus", t: "DSB-Status", w: function (m) { return m.dsbstatus; } },
+    { g: "Schach", k: "dwz", t: "DWZ", w: function (m) { return m.dwz ? String(m.dwz) : ""; } },
+    { g: "Schach", k: "elo", t: "Elo", w: function (m) { return m.elo ? String(m.elo) : ""; } },
+    { g: "Schach", k: "fide", t: "FIDE-Titel", w: function (m) { return m.fide; } },
+    { g: "Schach", k: "mannschaft", t: "Mannschaft(en)", w: function (m) { return (m.mannschaften || []).join(", "); } },
+    { g: "Schach", k: "konto", t: "Website-Konto", w: function (m) { return m.konto ? "ja" : "nein"; } },
+    { g: "Prüfung", k: "abw", t: "Abweichung Buhl/DSB", w: mlAbw },
+    { g: "Prüfung", k: "anzfehlt", t: "Anzahl fehlender Angaben", w: function (m) { return String(mlFehlend(m).length); } },
+    { g: "Prüfung", k: "auff", t: "Auffälligkeiten", w: function (m) { return mlFehlend(m).map(function (x) { return x + " fehlt"; }).concat(mlPruefe(m)).join("; "); } }
+  ];
+  var ML_LINKS = { vorname: 1, nachname: 1 };
+  function mlBuhl(m, club) { return "https://web.meinverein.de/club/" + club + "/members/member/" + m.id + "/edit"; }
+  // Zelle: { txt, art: "" | "fehlt" | "abw" | "warn" }
+  function mlZelle(s, m) {
+    var txt = s.w(m) || "";
+    if (s.k === "nr" && m.dsbnr && String(m.nr) !== String(m.dsbnr)) return { txt: (m.nr || "–") + "  (DSB " + m.dsbnr + ")", art: "abw" };
+    if (s.k === "abw" && txt) return { txt: txt, art: "abw" };
+    if (s.k === "plz" && txt && !/^\d{5}$/.test(txt)) return { txt: txt, art: "warn" };
+    if (s.k === "mail" && txt && mlPruefe(m).indexOf("E-Mail ungültig") >= 0) return { txt: txt, art: "warn" };
+    if (s.k === "auff" && txt) return { txt: txt, art: "warn" };
+    var pflicht = typeof s.p === "function" ? s.p(m) : !!s.p;
+    if (mlLeer(txt) && pflicht && m.status !== "nurdsb") return { txt: "fehlt", art: "fehlt" };
+    return { txt: txt, art: "" };
+  }
+  function mlSpaltenGewaehlt() {
+    if (!ML_WAHL) { ML_WAHL = {}; ML_SPALTEN.forEach(function (s) { if (s.s) ML_WAHL[s.k] = true; }); }
+    return ML_SPALTEN.filter(function (s) { return ML_WAHL[s.k]; });
+  }
+  function mlMitglieder(L) {
+    var o = ML_OPT;
+    var l = L.mitglieder.filter(function (m) { return o[m.status]; });
+    if (o.unvoll) l = l.filter(function (m) { return mlFehlend(m).length || mlPruefe(m).length; });
+    if (o.jugend) l = l.filter(mlJung);
+    if (o.abw) l = l.filter(function (m) { return mlAbw(m); });
+    function nameCmp(a, b) { return (a.nachname + " " + a.vorname).localeCompare(b.nachname + " " + b.vorname, "de"); }
+    function luecken(m) { return mlFehlend(m).length + mlPruefe(m).length; }
+    l.sort(o.sort === "nr" ? function (a, b) { return (+a.nr || 1e9) - (+b.nr || 1e9) || nameCmp(a, b); }
+      : o.sort === "fehlt" ? function (a, b) { return luecken(b) - luecken(a) || nameCmp(a, b); } : nameCmp);
+    return l;
+  }
+  function mlListe(teil, L) {
+    var sp = mlSpaltenGewaehlt(), ml = mlMitglieder(L), o = ML_OPT;
+    var buhl = L.mitglieder.filter(function (m) { return m.status !== "nurdsb"; });
+    function n(f) { return buhl.filter(f).length; }
+    var gruppen = [];
+    ML_SPALTEN.forEach(function (s) { var g = gruppen.filter(function (x) { return x.g === s.g; })[0]; if (!g) gruppen.push(g = { g: s.g, l: [] }); g.l.push(s); });
+    function check(id, text, an) { return '<label class="kt-check ml-check"><input type="checkbox" data-ml-opt="' + id + '"' + (an ? " checked" : "") + "> <span>" + text + "</span></label>"; }
+    function radio(v, text) { return '<label class="kt-check ml-check"><input type="radio" name="ml-sort" data-ml-sort="' + v + '"' + (o.sort === v ? " checked" : "") + "> <span>" + text + "</span></label>"; }
+    teil.innerHTML =
+      '<div class="kt-karte"><h3 class="ml-h">Spalten</h3><div class="ml-gruppen">' +
+      gruppen.map(function (g) {
+        return '<div><b class="ml-gtitel">' + esc(g.g) + "</b>" + g.l.map(function (s) {
+          return '<label class="kt-check ml-check"><input type="checkbox" data-ml-sp="' + s.k + '"' + (ML_WAHL[s.k] ? " checked" : "") + "> <span>" + esc(s.t) + "</span></label>";
+        }).join("") + "</div>";
+      }).join("") + "</div>" +
+      '<div class="kt-zeile"><button type="button" class="kt-btn leise" data-ml-wahl="standard">Standard</button><button type="button" class="kt-btn leise" data-ml-wahl="alle">Alle</button><button type="button" class="kt-btn leise" data-ml-wahl="keine">Keine</button></div></div>' +
+      '<div class="kt-karte"><div class="ml-gruppen">' +
+      '<div><b class="ml-gtitel">Mitglieder</b>' + check("aktiv", "Aktive (laut DSB)", o.aktiv) + check("nurbuhl", "Nur in Buhl, nicht beim DSB", o.nurbuhl) + check("nurdsb", "Nur beim DSB, nicht in Buhl", o.nurdsb) + "</div>" +
+      '<div><b class="ml-gtitel">Filter</b>' + check("unvoll", "nur Unvollständige", o.unvoll) + check("jugend", "nur Jugend (unter 18)", o.jugend) + check("abw", "nur Abweichungen Buhl/DSB", o.abw) + "</div>" +
+      '<div><b class="ml-gtitel">Sortierung</b>' + radio("name", "Name") + radio("nr", "Mitgliedsnummer") + radio("fehlt", "meiste Lücken zuerst") + "</div>" +
+      '<div><b class="ml-gtitel">Überblick</b><div class="md-zahlen">' +
+      '<span class="md-zahl"><b>' + n(function (m) { return m.status === "aktiv"; }) + "</b> aktiv</span>" +
+      '<span class="md-zahl ml-rot"><b>' + n(function (m) { return mlFehlend(m).length || mlPruefe(m).length; }) + "</b> unvollständig</span>" +
+      '<span class="md-zahl ml-rot"><b>' + L.mitglieder.filter(function (m) { return mlAbw(m); }).length + "</b> Abweichungen</span>" +
+      '<span class="md-zahl"><b>' + n(mlJung) + "</b> Jugend</span></div></div>" +
+      "</div></div>" +
+      '<div class="kt-zeile ml-aktion"><button type="button" class="kt-btn" data-ml-pdf' + (sp.length && ml.length ? "" : " disabled") + ">PDF öffnen (A3 quer)</button>" +
+      '<span class="kt-klein">' + ml.length + " Mitglieder · " + sp.length + " Spalten</span></div>" +
+      '<div class="kt-karte kt-tabelle-rahmen ml-rahmen"><table class="kt-tab ml-tab"><thead><tr>' + sp.map(function (s) { return "<th>" + esc(s.t) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      ml.map(function (m) {
+        return '<tr class="' + (m.status === "nurdsb" ? "ml-grau" : "") + '">' + sp.map(function (s) {
+          var z = mlZelle(s, m), h = esc(z.txt);
+          if (ML_LINKS[s.k] && m.id && z.txt) h = '<a href="' + esc(mlBuhl(m, L.club)) + '" target="_blank" rel="noopener" title="in Buhl bearbeiten">' + h + "</a>";
+          return '<td class="ml-' + (z.art || "n") + '">' + h + "</td>";
+        }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div>" +
+      '<p class="kt-klein links">Stand ' + esc(mlStand(L.stand)) + " (wöchentlich aus Buhl + DSB). Die volle IBAN gibt es hier bewusst nicht – nur gekürzt; vollständig steht sie in Buhl. " +
+      "Klick auf Vor- oder Nachname öffnet das Mitglied in Buhl (nur mit Buhl-Zugang). Das Laden dieser Liste wird protokolliert.</p>";
+
+    [].forEach.call(teil.querySelectorAll("[data-ml-sp]"), function (c) { c.addEventListener("change", function () { ML_WAHL[c.getAttribute("data-ml-sp")] = c.checked; mlListe(teil, L); }); });
+    [].forEach.call(teil.querySelectorAll("[data-ml-opt]"), function (c) { c.addEventListener("change", function () { ML_OPT[c.getAttribute("data-ml-opt")] = c.checked; mlListe(teil, L); }); });
+    [].forEach.call(teil.querySelectorAll("[data-ml-sort]"), function (c) { c.addEventListener("change", function () { ML_OPT.sort = c.getAttribute("data-ml-sort"); mlListe(teil, L); }); });
+    [].forEach.call(teil.querySelectorAll("[data-ml-wahl]"), function (b) {
+      b.addEventListener("click", function () {
+        var w = b.getAttribute("data-ml-wahl");
+        ML_SPALTEN.forEach(function (s) { ML_WAHL[s.k] = w === "alle" ? true : w === "keine" ? false : !!s.s; });
+        mlListe(teil, L);
+      });
+    });
+    var knopf = teil.querySelector("[data-ml-pdf]");
+    knopf.addEventListener("click", function () {
+      knopf.disabled = true;
+      mlPdfLib().then(function () { return mlPdf(L, mlSpaltenGewaehlt(), mlMitglieder(L)); }).then(function (bytes) {
+        knopf.disabled = false;
+        window.open(URL.createObjectURL(new Blob([bytes], { type: "application/pdf" })), "_blank");
+      }, function () { knopf.disabled = false; alert("PDF konnte nicht erstellt werden."); });
+    });
+  }
+  var ML_PDFLIB = null;
+  function mlPdfLib() {
+    if (window.PDFLib) return Promise.resolve();
+    return ML_PDFLIB || (ML_PDFLIB = new Promise(function (ok, fehler) {
+      var s = document.createElement("script"); s.src = PFAD + "pdf-lib.min.js"; s.onload = ok; s.onerror = function () { ML_PDFLIB = null; fehler(); };
+      document.head.appendChild(s);
+    }));
+  }
+  // Standardschrift kann nur WinAnsi: Zeichen außerhalb ersetzen
+  function mlAnsi(s) { return String(s).replace(/[^\x20-\x7E\xA0-\xFF\u20AC\u2013\u2014\u201E\u201C\u201D\u2019\u2026\u2022]/g, "?"); }
+  function mlPdf(L, sp, ml) {
+    var P = window.PDFLib, rgb = P.rgb;
+    return P.PDFDocument.create().then(function (doc) {
+      doc.setTitle("Mitgliederliste SG AFK – vertraulich");
+      return Promise.all([doc.embedFont(P.StandardFonts.Helvetica), doc.embedFont(P.StandardFonts.HelveticaBold), doc.embedFont(P.StandardFonts.HelveticaOblique)]).then(function (fo) {
+        var f = fo[0], fb = fo[1], fi = fo[2];
+        var W = 1190.55, H = 841.89, R = 28, BREIT = W - 2 * R, PAD = 4;
+        var BLAU = rgb(0.106, 0.165, 0.29), ZEBRA = rgb(0.965, 0.972, 0.984), ROTH = rgb(0.992, 0.925, 0.918),
+          ROT = rgb(0.753, 0.224, 0.169), ORANGE = rgb(0.706, 0.325, 0.035), GRAU = rgb(0.42, 0.45, 0.5),
+          SCHWARZ = rgb(0.12, 0.16, 0.2), LINIE = rgb(0.85, 0.87, 0.9);
+        var zellen = ml.map(function (m) { return sp.map(function (s) { var z = mlZelle(s, m); z.txt = mlAnsi(z.txt); return z; }); });
+        var kopf = sp.map(function (s) { return mlAnsi(s.t); });
+        var fs = 8.5;
+        function natuerlich(size) {
+          return sp.map(function (s, j) {
+            var m = fb.widthOfTextAtSize(kopf[j], size);
+            zellen.forEach(function (r) { m = Math.max(m, (r[j].art === "fehlt" ? fi : f).widthOfTextAtSize(r[j].txt, size)); });
+            return Math.min(220, Math.max(m, 10)) + 2 * PAD;
+          });
+        }
+        function summe(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+        var w = natuerlich(fs), su = summe(w);
+        if (su > BREIT) { fs = Math.max(6, fs * BREIT / su); w = natuerlich(fs); su = summe(w); }
+        if (su > BREIT || sp.length > 3) w = w.map(function (x) { return x * BREIT / su; });
+        var tb = summe(w);
+        function passe(txt, font, max) {
+          if (font.widthOfTextAtSize(txt, fs) <= max) return txt;
+          while (txt.length > 1 && font.widthOfTextAtSize(txt + "…", fs) > max) txt = txt.slice(0, -1);
+          return txt + "…";
+        }
+        var ZH = fs * 2, KH = fs * 2.3, seiten = [], seite, y;
+        var auswahl = [ML_OPT.aktiv && "aktive Mitglieder (DSB)", ML_OPT.nurbuhl && "nur in Buhl", ML_OPT.nurdsb && "nur beim DSB"].filter(Boolean).join(", ");
+        var filter = [ML_OPT.unvoll && "nur Unvollständige", ML_OPT.jugend && "nur Jugend", ML_OPT.abw && "nur Abweichungen"].filter(Boolean).join(", ");
+        function neueSeite(erste) {
+          seite = doc.addPage([W, H]); seiten.push(seite); y = H - R;
+          if (erste) {
+            seite.drawText("Mitgliederliste SG AFK", { x: R, y: y - 16, size: 16, font: fb, color: BLAU });
+            seite.drawText(mlAnsi(auswahl + (filter ? " – " + filter : "") + " – " + ml.length + " Mitglieder"), { x: R, y: y - 31, size: 9.5, font: f, color: GRAU });
+            y -= 44;
+          }
+          seite.drawRectangle({ x: R, y: y - KH, width: tb, height: KH, color: BLAU });
+          var x = R;
+          sp.forEach(function (s, j) { seite.drawText(passe(kopf[j], fb, w[j] - 2 * PAD), { x: x + PAD, y: y - KH + KH * 0.36, size: fs, font: fb, color: rgb(1, 1, 1) }); x += w[j]; });
+          y -= KH;
+        }
+        neueSeite(true);
+        zellen.forEach(function (r, i) {
+          if (y - ZH < R + 20) neueSeite(false);
+          if (i % 2) seite.drawRectangle({ x: R, y: y - ZH, width: tb, height: ZH, color: ZEBRA });
+          var grau = ml[i].status === "nurdsb", x = R;
+          r.forEach(function (z, j) {
+            if (z.art === "fehlt") seite.drawRectangle({ x: x, y: y - ZH, width: w[j], height: ZH, color: ROTH });
+            var font = z.art === "fehlt" ? fi : z.art === "abw" ? fb : f;
+            var farbe = z.art === "fehlt" || z.art === "abw" ? ROT : z.art === "warn" ? ORANGE : grau ? GRAU : SCHWARZ;
+            if (z.txt) seite.drawText(passe(z.txt, font, w[j] - 2 * PAD), { x: x + PAD, y: y - ZH + ZH * 0.32, size: fs, font: font, color: farbe });
+            if (z.txt && ML_LINKS[sp[j].k] && ml[i].id) {
+              seite.node.addAnnot(doc.context.register(doc.context.obj({ Type: "Annot", Subtype: "Link", Rect: [x, y - ZH, x + w[j], y], Border: [0, 0, 0],
+                A: { Type: "Action", S: "URI", URI: P.PDFString.of(mlBuhl(ml[i], L.club)) } })));
+            }
+            x += w[j];
+          });
+          seite.drawLine({ start: { x: R, y: y - ZH }, end: { x: R + tb, y: y - ZH }, thickness: 0.4, color: LINIE });
+          y -= ZH;
+        });
+        var stand = "Stand: " + mlStand(L.stand);
+        seiten.forEach(function (p, i) {
+          var fy = R - 12, nr = "Seite " + (i + 1) + " von " + seiten.length;
+          p.drawText("vertraulich – nur für Berechtigte", { x: R, y: fy, size: 8, font: fb, color: ROT });
+          p.drawText(stand, { x: W / 2 - f.widthOfTextAtSize(stand, 8) / 2, y: fy, size: 8, font: f, color: GRAU });
+          p.drawText(nr, { x: W - R - f.widthOfTextAtSize(nr, 8), y: fy, size: 8, font: f, color: GRAU });
+        });
+        return doc.save();
+      });
+    });
+  }
+  var ML_TEIL = null;
+  function mlAnzeigen(teil) {
+    ML_TEIL = teil;
+    if (!ML_DATEN) {
+      teil.innerHTML = '<p class="kt-klein links">Lädt …</p>';
+      ML_DATEN = "laedt";
+      api("m_mitgliederliste").then(function (x) { ML_DATEN = x; if (ML_TEIL && document.body.contains(ML_TEIL)) mlAnzeigen(ML_TEIL); });
+      return;
+    }
+    if (ML_DATEN === "laedt") { teil.innerHTML = '<p class="kt-klein links">Lädt …</p>'; return; }
+    var x = ML_DATEN;
+    if (!x.ok) { teil.innerHTML = '<p class="kt-warn">' + esc(x.fehler === "Unbekannte Anfrage" ? "Das Apps Script kennt die Liste noch nicht – einmal update_all laufen lassen." : x.fehler || "Nicht geladen") + "</p>"; ML_DATEN = null; return; }
+    if (x.leer || x.alt) { teil.innerHTML = '<p class="kt-klein links">Die Liste kommt mit dem nächsten WISO-Abgleich (einmal pro Woche über update_all, sofort mit <b>py wiso.py</b> in der Mitgliederverwaltung).</p>'; return; }
+    mlListe(teil, x);
   }
 
   // Verwaltung → Reiter "Mails" (nur Inhaber)

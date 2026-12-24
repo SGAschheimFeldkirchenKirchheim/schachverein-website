@@ -24,7 +24,7 @@
       columns: (auto,1fr,auto),
       [],
       [#align(center)[
-      Falls euch bei den Ergebnissen ein Fehler auffällt, wendet euch bitte umgehend an #link("mailto:pierre.tassell@gmail.com")[Pierre] oder #link("mailto:Korbinian.ruff@t-online.de")[Korbinian].
+      Falls euch bei den Ergebnissen ein Fehler auffällt, wendet euch bitte umgehend an #link("mailto:spielleiter@sg-afk.de")[die Spielleitung (Pierre oder Korbinian)].
     ]],
     )
   ],

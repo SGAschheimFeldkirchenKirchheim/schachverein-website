@@ -3,6 +3,8 @@ __pycache__/
 turniere/blitzjahreswertung/output*.svg
 turniere/blitzjahreswertung/archiv/*/output*.svg
 konto_schluessel.txt
+# Editor-Einstellungen (lokale Pfade)
+.vscode/
 # Ausgefuellte Mitgliedsantraege (persoenliche Daten, IBAN) - nie hochladen
 Mitgliedsantrag/ausgefuellt/
 Mitgliedsantrag/*.pdf

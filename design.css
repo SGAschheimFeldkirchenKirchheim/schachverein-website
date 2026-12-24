@@ -1254,3 +1254,26 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
 .md-protokoll { margin-top: .6rem; }
 .kt-daten h2 { margin-bottom: .4rem; }
 .kt-daten-form { max-width: 32rem; }
+/* Verwaltung → Mitgliederdaten → Liste & PDF */
+.ml-umschalter { display: inline-flex; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0 0 1rem; }
+.ml-umschalter button { border: 0; background: none; font: inherit; font-weight: 600; padding: .45rem 1rem; color: var(--muted); cursor: pointer; }
+.ml-umschalter button.an { background: var(--soft); color: var(--head); }
+.ml-h { margin: 0 0 .7rem; }
+.ml-gruppen { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .6rem 1.4rem; margin-bottom: .8rem; }
+.ml-gtitel { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: .25rem; }
+.kt-check.ml-check { margin: .1rem 0; font-size: .9rem; align-items: center; }
+.kt-check.ml-check input { margin-top: 0; }
+.ml-aktion { margin: 0 0 1rem; }
+.ml-rahmen { max-height: 32rem; overflow: auto; padding: 0; }
+.ml-tab { font-size: .84rem; }
+.ml-tab th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.ml-tab td { white-space: nowrap; padding: .4rem .6rem; }
+.ml-tab td a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.ml-tab td a:hover { color: var(--link-c); border-bottom-color: var(--link-c); }
+.ml-tab td.ml-fehlt { background: #e0675c1f; color: #c0392b; font-style: italic; }
+.ml-tab td.ml-abw { color: #c0392b; font-weight: 700; }
+.ml-tab td.ml-warn { color: #b45309; }
+.ml-tab tr.ml-grau td { color: var(--muted); }
+.md-zahl.ml-rot { background: #e0675c22; color: #c0392b; }
+:root[data-theme="dark"] .ml-tab td.ml-fehlt, :root[data-theme="dark"] .ml-tab td.ml-abw, :root[data-theme="dark"] .md-zahl.ml-rot { color: #ff8a80; }
+:root[data-theme="dark"] .ml-tab td.ml-warn { color: #f2c37a; }

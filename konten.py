@@ -176,7 +176,9 @@ def _laden():
             os.remove(pfad)
     os.makedirs(os.path.dirname(DATEN), exist_ok=True)
     with open(DATEN, "w", encoding="utf-8") as f:
-        json.dump(sorted(neu.values(), key=lambda p: p["slug"]), f, ensure_ascii=False, indent=1)
+        # Benutzernamen bleiben intern (nur für den Foto-Abruf) – die Datei ist öffentlich
+        json.dump([{k: v for k, v in p.items() if k != "benutzer"} for p in sorted(neu.values(), key=lambda p: p["slug"])],
+                  f, ensure_ascii=False, indent=1)
     PROFILE = neu
     print(f"Mitgliederbereich: {len(neu)} registrierte Profile")
     return PROFILE

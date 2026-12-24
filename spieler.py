@@ -564,7 +564,7 @@ def seite_html(p, dsb, saison_jahr, verlauf=(), berichte=(), tour="", bild="", g
               f"{' seit ' + esc(p['partien'][-1]['saison']) if len({x['jahr'] for x in p['partien']}) > 1 else ''}</dd>"
               if n else "")
     nur_profil = not p["meldungen"] and not p["partien"]          # Mitglied ohne Mannschaftseinsätze
-    daten = (f' data-profil-slug="{esc(slug(p["name"]))}"' + (f' data-benutzer="{esc(konto["benutzer"])}"' if konto else ""))
+    daten = (f' data-profil-slug="{esc(slug(p["name"]))}"' + (' data-konto="1"' if konto else ""))
     zurueck = p["meldungen"][0]["datei"] if p["meldungen"] else (p["partien"][0]["datei"] if p["partien"] else "ueber-uns.html")
     zurueck_text = p["meldungen"][0]["team"] if p["meldungen"] else (p["partien"][0]["team"] if p["partien"] else "Über uns")
     return f"""
