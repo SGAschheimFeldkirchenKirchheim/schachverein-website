@@ -2859,7 +2859,7 @@ def build_hall_of_fame():
 # Beim Build werden geänderte Quellen zu PDF übersetzt; die Geschichte wird zusätzlich eine Webseite.
 # ==========================================
 DOKUMENTE_ORDNER = "dokumente"
-DOKUMENTE = ["satzung", "historie"]
+DOKUMENTE = ["satzung", "historie", "partiezettel"]
 
 GESCHICHTE_CSS = """<style>
       :root { --afk-navy: #1c2d52; }   /* fest, unabhängig von --navy aus style.css */
@@ -4392,7 +4392,7 @@ if __name__ == "__main__":
     konten.laden()
     konten.seiten_bauen(render_page)
     _uhr("Konten/Saisons")
-    WEITERLEITUNGEN.update({"mein-profil.html", "verwaltung.html", "listen.html", "umfrage.html", "mitmachen.html", "mail.html"})   # nicht in die Sitemap
+    WEITERLEITUNGEN.update({"mein-profil.html", "verwaltung.html", "listen.html", "umfrage.html", "mitmachen.html", "mail.html", "unterlagen.html"})   # nicht in die Sitemap
     build_chessresults()
     _uhr("chess-results")
     if senioren.LIGA_TEAM_KURZ not in {d["kurz"] for d in teams}:   # Senioren ohne Tabellenrechner-Daten: eigene Seite

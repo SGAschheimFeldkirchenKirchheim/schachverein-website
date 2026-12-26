@@ -203,7 +203,8 @@ def seiten_bauen(render_page):
     for datei, titel, art in (("mein-profil.html", "Mein Profil", "profil"), ("verwaltung.html", "Verwaltung", "verwaltung"),
                              ("listen.html", "Listen", "listen"), ("umfrage.html", "Umfrage", "umfrage"),
                              ("mitmachen.html", "Mitmachen", "mitmachen"), ("mail.html", "E-Mail-Benachrichtigungen", "mail"),
-                             ("live.html", "Live", "live"), ("vorstand.html", "Vorstands-Ordner", "vorstand")):
+                             ("live.html", "Live", "live"), ("vorstand.html", "Vorstands-Ordner", "vorstand"),
+                             ("unterlagen.html", "Vereinsunterlagen", "unterlagen")):
         content = (f'<h1>{titel}</h1><div id="kt-seite" data-seite="{art}">'
                    '<noscript><p>Für diese Seite wird JavaScript benötigt.</p></noscript></div>')
         render_page(titel, content, datei, description=f"{titel} – Mitgliederbereich der SG AFK.")

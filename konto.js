@@ -125,6 +125,7 @@
       '<div class="kt-menue-kopf">Angemeldet als <b>' + esc(a.ich.benutzer) + "</b></div>" +
       '<a href="' + PFAD + 'mein-profil.html">Profil bearbeiten</a>' +
       '<a href="' + PFAD + "spieler/" + esc(a.ich.slug) + '.html">Meine Spielerseite</a>' +
+      '<a href="' + PFAD + 'unterlagen.html">Vereinsunterlagen</a>' +
       ((a.listen && a.listen.length) || a.ich.darf.listen || (a.umfragen && a.umfragen.length) || a.ich.darf.terminfinder ? '<div class="kt-menue-trenner"></div>' : "") +
       ((a.listen && a.listen.length) || a.ich.darf.listen ? '<a href="' + PFAD + 'listen.html">Listen' + (a.listen && a.listen.length ? ' <span class="kt-zahl innen leise">' + a.listen.length + "</span>" : "") + "</a>" : "") +
       ((a.umfragen && a.umfragen.length) || a.ich.darf.terminfinder ? '<a href="' + PFAD + 'umfrage.html">Umfragen' + (a.umfragen && a.umfragen.length ? ' <span class="kt-zahl innen leise">' + a.umfragen.length + "</span>" : "") + "</a>" : "") +
@@ -2387,7 +2388,7 @@
 
   // Verwaltung → Mitgliederdaten → "Liste & PDF": alle Mitglieder (ohne Bankdaten) mit Spaltenwahl, Filtern und
   // PDF (A3 quer, pdf-lib im Browser). Nur mit Recht "mitgliederdaten"; das Laden der Liste wird protokolliert.
-  var ML_ANSICHT = "uebersicht", ML_DATEN = null, ML_WAHL = null, ML_OPT = { aktiv: true, nurbuhl: false, nurdsb: false, unvoll: false, jugend: false, abw: false, sort: "name" };
+  var ML_ANSICHT = "uebersicht", ML_DATEN = null, ML_WAHL = null, ML_OPT = { aktiv: true, nurbuhl: false, nurdsb: false, unvoll: false, jugend: false, abw: false, gebmonat: false, sort: "name" };
   function mlLeer(s) { return !String(s == null ? "" : s).trim(); }
   function mlDatum(s) { return s ? String(s).slice(0, 10).split("-").reverse().join(".") : ""; }
   function mlAlter(geb, bis) {
@@ -2429,6 +2430,19 @@
     if (String(m.nr) !== String(m.dsbnr)) return "Nr. " + (m.nr || "–") + " / DSB " + m.dsbnr;
     return "";
   }
+  // Tage bis zum nächsten Geburtstag (0 = heute), null ohne Datum; 29.02. zählt in Nicht-Schaltjahren als 28.02.
+  function mlBisGeb(geb) {
+    if (!geb) return null;
+    var g = String(geb).slice(0, 10).split("-"), h = new Date(); h.setHours(12, 0, 0, 0);
+    function am(j) { var d = new Date(j, +g[1] - 1, +g[2], 12); if (d.getMonth() !== +g[1] - 1) d = new Date(j, +g[1] - 1, 28, 12); return d; }
+    var n = am(h.getFullYear()); if (n < h) n = am(h.getFullYear() + 1);
+    return Math.round((n - h) / 864e5);
+  }
+  function mlNaechsterGeb(m) {
+    var t = mlBisGeb(m.geb); if (t === null) return "";
+    var g = String(m.geb).slice(0, 10).split("-"), d = new Date(); d.setDate(d.getDate() + t);
+    return g[2] + "." + g[1] + ". – wird " + (d.getFullYear() - +g[0]) + (t === 0 ? " (heute)" : t === 1 ? " (morgen)" : " (in " + t + " Tagen)");
+  }
   function mlJung(m) { var a = mlAlter(m.geb); return a !== null && a < 18; }
   var ML_SPALTEN = [
     { g: "Person", k: "nr", t: "Nr.", s: 1, w: function (m) { return m.nr || ""; }, p: 1 },
@@ -2438,6 +2452,7 @@
     { g: "Person", k: "nachname", t: "Nachname", s: 1, w: function (m) { return m.nachname; }, p: 1 },
     { g: "Person", k: "geschlecht", t: "Geschlecht", w: function (m) { return m.geschlecht === "keine Angabe" ? "" : m.geschlecht; }, p: 1 },
     { g: "Person", k: "geb", t: "Geburtstag", w: function (m) { return mlDatum(m.geb); }, p: 1 },
+    { g: "Person", k: "naechster", t: "Nächster Geburtstag", w: mlNaechsterGeb },
     { g: "Person", k: "alter", t: "Alter", w: function (m) { var a = mlAlter(m.geb); return a === null ? "" : String(a); } },
     { g: "Adresse", k: "str", t: "Straße", s: 1, w: function (m) { return m.str; }, p: 1 },
     { g: "Adresse", k: "plz", t: "PLZ", s: 1, w: function (m) { return m.plz; }, p: 1 },
@@ -2489,10 +2504,12 @@
     if (o.unvoll) l = l.filter(function (m) { return mlFehlend(m).length || mlPruefe(m).length; });
     if (o.jugend) l = l.filter(mlJung);
     if (o.abw) l = l.filter(function (m) { return mlAbw(m); });
+    if (o.gebmonat) { var mon = ("0" + (new Date().getMonth() + 1)).slice(-2); l = l.filter(function (m) { return m.geb && String(m.geb).slice(5, 7) === mon; }); }
     function nameCmp(a, b) { return (a.nachname + " " + a.vorname).localeCompare(b.nachname + " " + b.vorname, "de"); }
     function luecken(m) { return mlFehlend(m).length + mlPruefe(m).length; }
     l.sort(o.sort === "nr" ? function (a, b) { return (+a.nr || 1e9) - (+b.nr || 1e9) || nameCmp(a, b); }
-      : o.sort === "fehlt" ? function (a, b) { return luecken(b) - luecken(a) || nameCmp(a, b); } : nameCmp);
+      : o.sort === "fehlt" ? function (a, b) { return luecken(b) - luecken(a) || nameCmp(a, b); }
+      : o.sort === "geb" ? function (a, b) { var x = mlBisGeb(a.geb), y = mlBisGeb(b.geb); return (x === null ? 1e4 : x) - (y === null ? 1e4 : y) || nameCmp(a, b); } : nameCmp);
     return l;
   }
   function mlListe(teil, L) {
@@ -2510,11 +2527,11 @@
           return '<label class="kt-check ml-check"><input type="checkbox" data-ml-sp="' + s.k + '"' + (ML_WAHL[s.k] ? " checked" : "") + "> <span>" + esc(s.t) + "</span></label>";
         }).join("") + "</div>";
       }).join("") + "</div>" +
-      '<div class="kt-zeile"><button type="button" class="kt-btn leise" data-ml-wahl="standard">Standard</button><button type="button" class="kt-btn leise" data-ml-wahl="alle">Alle</button><button type="button" class="kt-btn leise" data-ml-wahl="keine">Keine</button></div></div>' +
+      '<div class="kt-zeile"><button type="button" class="kt-btn leise" data-ml-wahl="standard">Standard</button><button type="button" class="kt-btn leise" data-ml-wahl="alle">Alle</button><button type="button" class="kt-btn leise" data-ml-wahl="keine">Keine</button><button type="button" class="kt-btn leise" data-ml-wahl="geb">Geburtstagsliste</button></div></div>' +
       '<div class="kt-karte"><div class="ml-gruppen">' +
       '<div><b class="ml-gtitel">Mitglieder</b>' + check("aktiv", "Aktive (laut DSB)", o.aktiv) + check("nurbuhl", "Nur in Buhl, nicht beim DSB", o.nurbuhl) + check("nurdsb", "Nur beim DSB, nicht in Buhl", o.nurdsb) + "</div>" +
-      '<div><b class="ml-gtitel">Filter</b>' + check("unvoll", "nur Unvollständige", o.unvoll) + check("jugend", "nur Jugend (unter 18)", o.jugend) + check("abw", "nur Abweichungen Buhl/DSB", o.abw) + "</div>" +
-      '<div><b class="ml-gtitel">Sortierung</b>' + radio("name", "Name") + radio("nr", "Mitgliedsnummer") + radio("fehlt", "meiste Lücken zuerst") + "</div>" +
+      '<div><b class="ml-gtitel">Filter</b>' + check("unvoll", "nur Unvollständige", o.unvoll) + check("jugend", "nur Jugend (unter 18)", o.jugend) + check("abw", "nur Abweichungen Buhl/DSB", o.abw) + check("gebmonat", "nur Geburtstage im " + ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"][new Date().getMonth()], o.gebmonat) + "</div>" +
+      '<div><b class="ml-gtitel">Sortierung</b>' + radio("name", "Name") + radio("nr", "Mitgliedsnummer") + radio("fehlt", "meiste Lücken zuerst") + radio("geb", "nächster Geburtstag") + "</div>" +
       '<div><b class="ml-gtitel">Überblick</b><div class="md-zahlen">' +
       '<span class="md-zahl"><b>' + n(function (m) { return m.status === "aktiv"; }) + "</b> aktiv</span>" +
       '<span class="md-zahl ml-rot"><b>' + n(function (m) { return mlFehlend(m).length || mlPruefe(m).length; }) + "</b> unvollständig</span>" +
@@ -2540,7 +2557,8 @@
     [].forEach.call(teil.querySelectorAll("[data-ml-wahl]"), function (b) {
       b.addEventListener("click", function () {
         var w = b.getAttribute("data-ml-wahl");
-        ML_SPALTEN.forEach(function (s) { ML_WAHL[s.k] = w === "alle" ? true : w === "keine" ? false : !!s.s; });
+        ML_SPALTEN.forEach(function (s) { ML_WAHL[s.k] = w === "alle" ? true : w === "keine" ? false : w === "geb" ? ["vorname", "nachname", "geb", "naechster", "mail", "mannschaft"].indexOf(s.k) >= 0 : !!s.s; });
+        if (w === "geb") { ML_OPT.sort = "geb"; ML_OPT.nurbuhl = true; }
         mlListe(teil, L);
       });
     });
@@ -2595,7 +2613,7 @@
         }
         var ZH = fs * 2, KH = fs * 2.3, seiten = [], seite, y;
         var auswahl = [ML_OPT.aktiv && "aktive Mitglieder (DSB)", ML_OPT.nurbuhl && "nur in Buhl", ML_OPT.nurdsb && "nur beim DSB"].filter(Boolean).join(", ");
-        var filter = [ML_OPT.unvoll && "nur Unvollständige", ML_OPT.jugend && "nur Jugend", ML_OPT.abw && "nur Abweichungen"].filter(Boolean).join(", ");
+        var filter = [ML_OPT.unvoll && "nur Unvollständige", ML_OPT.jugend && "nur Jugend", ML_OPT.abw && "nur Abweichungen", ML_OPT.gebmonat && "Geburtstage diesen Monat", ML_OPT.sort === "geb" && "sortiert nach nächstem Geburtstag"].filter(Boolean).join(", ");
         function neueSeite(erste) {
           seite = doc.addPage([W, H]); seiten.push(seite); y = H - R;
           if (erste) {
@@ -3068,6 +3086,274 @@
     window.addEventListener("scroll", setzen, { passive: true });
     window.addEventListener("resize", setzen);
   })();
+  // Vereinsunterlagen: Formulare, die im Browser ein PDF erzeugen (pdf-lib). Nichts wird gespeichert oder verschickt.
+  // Leere Felder werden als Schreiblinie gedruckt – man kann online ausfüllen oder leer drucken und von Hand schreiben.
+  var FO_VEREIN = "Schachgemeinschaft Aschheim / Feldkirchen / Kirchheim e.V.";
+  var FO_ANSCHRIFT = "Am Gangsteig 19, 85551 Kirchheim · vorstand@sg-afk.de";
+  var FO_FORMULARE = [
+    { id: "antrag", titel: "Mitgliedsantrag", text: "Aufnahme in den Verein – mit SEPA-Lastschrift und Foto-Einwilligung.",
+      felder: [
+        { k: "art", t: "Mitgliedschaft", typ: "radio", optionen: ["Aktives Mitglied", "Passives Mitglied"] },
+        { k: "foerder", t: "Zusätzlich Fördermitglied (monatlicher Betrag)", typ: "text", platz: "z. B. 5 €" },
+        { k: "nachname", t: "Name" }, { k: "vorname", t: "Vorname" },
+        { k: "strasse", t: "Straße, Hausnr.", breit: 1 }, { k: "plz", t: "PLZ" }, { k: "ort", t: "Ort" },
+        { k: "geb", t: "Geburtstag", platz: "TT.MM.JJJJ" }, { k: "geburtsort", t: "Geburtsort" },
+        { k: "staat", t: "Staatsangehörigkeit" }, { k: "tel", t: "Telefon" }, { k: "mail", t: "E-Mail", breit: 1 },
+        { k: "inhaber", t: "Kontoinhaber", breit: 1 }, { k: "iban", t: "IBAN", breit: 1 }, { k: "bic", t: "BIC" },
+        { k: "fotos", t: "Fotos auf der Website und in Berichten", typ: "radio", optionen: ["Ja, einverstanden", "Nein, bitte keine Fotos"] },
+        { k: "ortdatum", t: "Ort, Datum" }
+      ],
+      pdf: function (d) {
+        return [
+          { art: "text", txt: "Ich beantrage die Mitgliedschaft in der " + FO_VEREIN + " und erkenne die Satzung an." },
+          { art: "kaestchen", items: [["Aktives Mitglied", d.art === "Aktives Mitglied"], ["Passives Mitglied", d.art === "Passives Mitglied"],
+            ["Zusätzlich Fördermitglied, monatlich: " + (d.foerder || "________"), !!d.foerder]] },
+          { art: "felder", paare: [["Name", d.nachname], ["Vorname", d.vorname], ["Straße, Hausnr.", d.strasse, 1], ["PLZ", d.plz], ["Ort", d.ort],
+            ["Geburtstag", d.geb], ["Geburtsort", d.geburtsort], ["Staatsangeh.", d.staat], ["Telefon", d.tel], ["E-Mail", d.mail, 1]] },
+          { art: "text", txt: "Bankverbindung: Die Einzugsermächtigung durch Lastschrift für die Mitgliedsbeiträge wird für folgendes Konto widerruflich erteilt:", fett: "Bankverbindung:" },
+          { art: "felder", paare: [["Kontoinhaber", d.inhaber, 1], ["IBAN", d.iban, 1], ["BIC", d.bic]] },
+          { art: "text", klein: 1, fett: "Fotos:", txt: "Fotos: Bei Turnieren und Vereinsabenden entstehen Fotos. Ich bin damit einverstanden, dass Fotos, auf denen ich (bei Minderjährigen: mein Kind) zu sehen bin, auf der Vereinswebsite und in Berichten des Vereins veröffentlicht werden. Die Einwilligung ist freiwillig und kann jederzeit formlos widerrufen werden." },
+          { art: "kaestchen", items: [["Ja, einverstanden", d.fotos === "Ja, einverstanden"], ["Nein, bitte keine Fotos", d.fotos === "Nein, bitte keine Fotos"]] },
+          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten, bei abweichendem Konto auch des Kontoinhabers", ""] }
+        ];
+      } },
+    { id: "austritt", titel: "Austrittserklärung", text: "Kündigung der Mitgliedschaft (wirksam zum Ende des Monats, Satzung § 5).",
+      felder: [
+        { k: "nachname", t: "Name" }, { k: "vorname", t: "Vorname" }, { k: "geb", t: "Geburtstag", platz: "TT.MM.JJJJ" },
+        { k: "strasse", t: "Straße, Hausnr.", breit: 1 }, { k: "plzort", t: "PLZ, Ort", breit: 1 },
+        { k: "zum", t: "Austritt zum", typ: "radio", optionen: ["Ende des laufenden Monats", "Ende des Monats:"] }, { k: "monat", t: "Monat (falls später)", platz: "z. B. Juni 2027" },
+        { k: "grund", t: "Grund (freiwillig)", typ: "textarea", breit: 1 }, { k: "ortdatum", t: "Ort, Datum" }
+      ],
+      pdf: function (d) {
+        var zum = d.zum === "Ende des Monats:" && d.monat ? "zum Ende des Monats " + d.monat : "zum Ende des laufenden Monats";
+        return [
+          { art: "felder", paare: [["Name", d.nachname], ["Vorname", d.vorname], ["Geburtstag", d.geb], ["", ""], ["Straße, Hausnr.", d.strasse, 1], ["PLZ, Ort", d.plzort, 1]] },
+          { art: "text", txt: "Hiermit erkläre ich meinen Austritt aus der " + FO_VEREIN + " " + zum + "." },
+          { art: "text", klein: 1, txt: "Der Austritt wird laut Satzung zum Ende des Monats wirksam, in dem er der Vorstandschaft schriftlich angezeigt wurde. Anteilige Beiträge werden nicht zurückerstattet. Ein erteiltes SEPA-Lastschriftmandat endet mit der Mitgliedschaft." },
+          d.grund ? { art: "text", txt: "Grund: " + d.grund, fett: "Grund:" } : null,
+          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten", ""] },
+          { art: "text", klein: 1, txt: "Bitte unterschrieben an die Vorstandschaft geben oder an " + FO_ANSCHRIFT + "." }
+        ];
+      } },
+    { id: "vollmacht", titel: "Stimmenvollmacht", text: "Vertretung bei der Mitgliederversammlung.",
+      felder: [
+        { k: "gname", t: "Vollmachtgeber: Name" }, { k: "gadr", t: "Vollmachtgeber: Adresse" },
+        { k: "bname", t: "Bevollmächtigte/r: Name" }, { k: "badr", t: "Bevollmächtigte/r: Adresse" },
+        { k: "mvdatum", t: "Datum der Versammlung" }, { k: "mvort", t: "Ort der Versammlung" }, { k: "ortdatum", t: "Ort, Datum" }
+      ],
+      pdf: function (d) {
+        return [
+          { art: "text", txt: "Hiermit bevollmächtige ich" },
+          { art: "felder", paare: [["Name", d.gname, 1], ["Adresse", d.gadr, 1]] },
+          { art: "text", txt: "die nachfolgend genannte Person, mich bei der Mitgliederversammlung der " + FO_VEREIN + " zu vertreten:" },
+          { art: "felder", paare: [["Name", d.bname, 1], ["Adresse", d.badr, 1]] },
+          { art: "felder", paare: [["Datum der Versammlung", d.mvdatum], ["Ort", d.mvort]] },
+          { art: "text", txt: "Die oder der Bevollmächtigte ist berechtigt, mich vollumfänglich zu vertreten, das Wort zu ergreifen, Anträge zu stellen sowie an Abstimmungen und Wahlen teilzunehmen. Diese Vollmacht gilt ausschließlich für die oben genannte Mitgliederversammlung." },
+          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift Vollmachtgeber/in", ""] },
+          { art: "unterschrift", links: ["", ""], rechts: ["Unterschrift Bevollmächtigte/r", ""] }
+        ];
+      } },
+    { id: "auslagen", titel: "Auslagenerstattung", text: "Rechnung an den Verein, z. B. Startgeld, Fahrtkosten, Material.",
+      felder: [
+        { k: "name", t: "Name" }, { k: "anlass", t: "Anlass", platz: "z. B. OIS 2026" },
+        { k: "pos", t: "Positionen", typ: "positionen", breit: 1 },
+        { k: "inhaber", t: "Kontoinhaber", breit: 1 }, { k: "iban", t: "IBAN", breit: 1 }, { k: "ortdatum", t: "Ort, Datum" }
+      ],
+      pdf: function (d) {
+        var zeilen = (d.pos || []).filter(function (p) { return p.grund || p.betrag; });
+        return [
+          { art: "felder", paare: [["Name", d.name], ["Anlass", d.anlass]] },
+          { art: "text", txt: "Ich bitte um Erstattung folgender Auslagen, die ich für den Verein vorgestreckt habe (Belege liegen bei):" },
+          { art: "tabelle", zeilen: zeilen, leer: zeilen.length ? 0 : 5 },
+          { art: "text", txt: "Bitte überweisen an:" },
+          { art: "felder", paare: [["Kontoinhaber", d.inhaber, 1], ["IBAN", d.iban, 1]] },
+          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift", ""] },
+          { art: "text", klein: 1, txt: "Vom Verein auszufüllen:  sachlich richtig ________   genehmigt (Vorstand) ________   ausgezahlt am ________" }
+        ];
+      } },
+    { id: "fotos", titel: "Foto-Einwilligung", text: "Für bestehende Mitglieder: Fotos auf der Website ja oder nein.",
+      felder: [
+        { k: "name", t: "Name des Mitglieds", breit: 1 }, { k: "erz", t: "bei Minderjährigen: Name Erziehungsberechtigte/r", breit: 1 },
+        { k: "fotos", t: "Fotos", typ: "radio", optionen: ["Ja, einverstanden", "Nein, bitte keine Fotos"] }, { k: "ortdatum", t: "Ort, Datum" }
+      ],
+      pdf: function (d) {
+        return [
+          { art: "felder", paare: [["Mitglied", d.name, 1], ["Erziehungsberecht.", d.erz, 1]] },
+          { art: "text", txt: "Bei Turnieren, Mannschaftskämpfen und Vereinsabenden entstehen Fotos. Ich bin damit einverstanden, dass Fotos, auf denen ich (bei Minderjährigen: mein Kind) zu sehen bin, auf der Vereinswebsite mein-afk.net und in Berichten des Vereins veröffentlicht werden. Namen werden nur in Verbindung mit Ergebnissen genannt." },
+          { art: "kaestchen", items: [["Ja, einverstanden", d.fotos === "Ja, einverstanden"], ["Nein, bitte keine Fotos von mir / meinem Kind", d.fotos === "Nein, bitte keine Fotos"]] },
+          { art: "text", klein: 1, txt: "Die Einwilligung ist freiwillig. Sie kann jederzeit formlos (z. B. per Mail an vorstand@sg-afk.de) widerrufen werden; bereits veröffentlichte Fotos werden dann von der Website entfernt." },
+          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten", ""] }
+        ];
+      } }
+  ];
+
+  // ---------- Oberfläche ----------
+  function seiteUnterlagen(box) {
+    if (!token()) return bitteAnmelden(box, "Nur für angemeldete Mitglieder.");
+    foListe(box);
+  }
+  function foListe(teil) {
+    teil.innerHTML = '<div class="fo-raster">' + FO_FORMULARE.map(function (f) {
+      return '<button type="button" class="kt-karte fo-karte" data-fo="' + f.id + '"><b>' + esc(f.titel) + '</b><span class="kt-klein">' + esc(f.text) + "</span></button>";
+    }).join("") + '<a class="kt-karte fo-karte" href="' + PFAD + 'dokumente/partiezettel.pdf" target="_blank"><b>Partiezettel</b><span class="kt-klein">A4 quer, zwei Zettel zum Ausdrucken und Schneiden.</span></a>' +
+      '<a class="kt-karte fo-karte" href="' + PFAD + 'dokumente/satzung.pdf" target="_blank"><b>Satzung</b><span class="kt-klein">Fassung vom 11. Juli 2014 (PDF).</span></a></div>' +
+      '<p class="kt-klein links">Alle Formulare kann man online ausfüllen oder leer drucken. Was du hier einträgst, bleibt in deinem Browser – es wird nichts gespeichert oder verschickt.</p>';
+    [].forEach.call(teil.querySelectorAll("[data-fo]"), function (b) {
+      b.addEventListener("click", function () { foFormular(teil, FO_FORMULARE.filter(function (f) { return f.id === b.getAttribute("data-fo"); })[0]); });
+    });
+  }
+  function foFeldHtml(f) {
+    var id = "fo-" + f.k, kopf = '<label class="fo-l" for="' + id + '">' + esc(f.t) + "</label>";
+    if (f.typ === "radio") return '<div class="fo-f fo-breit"><span class="fo-l">' + esc(f.t) + "</span>" + f.optionen.map(function (o) {
+      return '<label class="kt-check fo-r"><input type="radio" name="' + id + '" value="' + esc(o) + '"> <span>' + esc(o) + "</span></label>"; }).join("") + "</div>";
+    if (f.typ === "textarea") return '<div class="fo-f fo-breit">' + kopf + '<textarea id="' + id + '" rows="2"></textarea></div>';
+    if (f.typ === "positionen") return '<div class="fo-f fo-breit"><span class="fo-l">' + esc(f.t) + '</span><div class="fo-pos"></div><button type="button" class="kt-btn leise" data-fo-plus>+ Position</button></div>';
+    return '<div class="fo-f' + (f.breit ? " fo-breit" : "") + '">' + kopf + '<input id="' + id + '" type="text" placeholder="' + esc(f.platz || "") + '"></div>';
+  }
+  function foFormular(teil, f) {
+    teil.innerHTML = '<button type="button" class="kt-btn leise" data-fo-zurueck>← alle Vereinsunterlagen</button>' +
+      '<div class="kt-karte"><h3 class="fo-h">' + esc(f.titel) + '</h3><p class="kt-klein links">' + esc(f.text) + ' Leer gelassene Felder werden als Linie zum Ausfüllen von Hand gedruckt.</p>' +
+      '<div class="fo-form">' + f.felder.map(foFeldHtml).join("") + "</div>" +
+      '<div class="kt-zeile"><button type="button" class="kt-btn" data-fo-pdf>PDF erstellen</button><button type="button" class="kt-btn leise" data-fo-leer>Leeres Formular</button></div></div>';
+    teil.querySelector("[data-fo-zurueck]").addEventListener("click", function () { foListe(teil); });
+    var pos = teil.querySelector(".fo-pos");
+    function zeile() {
+      var z = document.createElement("div"); z.className = "fo-pz";
+      z.innerHTML = '<input type="text" placeholder="Grund, z. B. Startgeld OIS 2026" data-pg><input type="text" placeholder="Betrag €" data-pb inputmode="decimal">';
+      pos.appendChild(z);
+    }
+    if (pos) { zeile(); zeile(); zeile(); teil.querySelector("[data-fo-plus]").addEventListener("click", zeile); }
+    function daten(leer) {
+      var d = {};
+      f.felder.forEach(function (x) {
+        if (leer) return;
+        if (x.typ === "radio") { var r = teil.querySelector('input[name="fo-' + x.k + '"]:checked'); d[x.k] = r ? r.value : ""; }
+        else if (x.typ === "positionen") d[x.k] = [].map.call(teil.querySelectorAll(".fo-pz"), function (z) {
+          return { grund: z.querySelector("[data-pg]").value.trim(), betrag: z.querySelector("[data-pb]").value.trim() }; });
+        else d[x.k] = (teil.querySelector("#fo-" + x.k).value || "").trim();
+      });
+      return d;
+    }
+    function los(leer, knopf) {
+      knopf.disabled = true;
+      foPdfLib().then(function () { return foPdf(f, daten(leer)); }).then(function (b) {
+        knopf.disabled = false; window.open(URL.createObjectURL(new Blob([b], { type: "application/pdf" })), "_blank");
+      }, function (e) { knopf.disabled = false; alert("PDF konnte nicht erstellt werden."); });
+    }
+    teil.querySelector("[data-fo-pdf]").addEventListener("click", function () { los(false, this); });
+    teil.querySelector("[data-fo-leer]").addEventListener("click", function () { los(true, this); });
+  }
+  var FO_LIB = null;
+  function foPdfLib() {
+    if (window.PDFLib) return Promise.resolve();
+    return FO_LIB || (FO_LIB = new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = PFAD + "pdf-lib.min.js"; s.onload = ok; s.onerror = function () { FO_LIB = null; no(); };
+      document.head.appendChild(s);
+    }));
+  }
+
+  // ---------- PDF ----------
+  function foAnsi(s) { return String(s == null ? "" : s).replace(/[^\x20-\x7E\xA0-\xFF\u20AC\u2013\u2014\u201E\u201C\u201D\u2019\u2026\u2022]/g, "?"); }
+  function foPdf(f, d) {
+    var P = window.PDFLib, rgb = P.rgb;
+    return P.PDFDocument.create().then(function (doc) {
+      doc.setTitle(f.titel + " – SG AFK");
+      return Promise.all([doc.embedFont(P.StandardFonts.Helvetica), doc.embedFont(P.StandardFonts.HelveticaBold),
+        fetch(PFAD + "Logo.png").then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; })]).then(function (x) {
+        var F = x[0], FB = x[1];
+        return (x[2] ? doc.embedPng(x[2]) : Promise.resolve(null)).then(function (logo) {
+          var NAVY = rgb(0.11, 0.18, 0.32), BLAU = rgb(0.44, 0.64, 0.86), GRAU = rgb(0.36, 0.39, 0.46), SCHWARZ = rgb(0.1, 0.1, 0.12);
+          var W = 595.28, H = 841.89, L = 62, R = W - 62, B = R - L, page = doc.addPage([W, H]), y = H - 56;
+          function wrap(t, font, size, w) {
+            var out = [], z = "";
+            String(t).split(/\s+/).forEach(function (wort) { var p = z ? z + " " + wort : wort; if (font.widthOfTextAtSize(p, size) > w && z) { out.push(z); z = wort; } else z = p; });
+            if (z) out.push(z); return out;
+          }
+          function neueSeiteWennNoetig(h) { if (y - h < 70) { page = doc.addPage([W, H]); y = H - 60; } }
+          // Kopf
+          if (logo) { var s = 62 / logo.height; page.drawImage(logo, { x: R - logo.width * s, y: y - 50, width: logo.width * s, height: 62 }); }
+          page.drawText(foAnsi(FO_VEREIN), { x: L, y: y - 8, size: 10.5, font: FB, color: NAVY });
+          page.drawText(foAnsi(FO_ANSCHRIFT), { x: L, y: y - 22, size: 8.5, font: F, color: GRAU });
+          page.drawText(foAnsi(f.titel), { x: L, y: y - 52, size: 22, font: FB, color: NAVY });
+          y -= 64; page.drawRectangle({ x: L, y: y, width: B, height: 2.2, color: BLAU }); y -= 22;
+          (f.pdf(d) || []).forEach(function (bl) {
+            if (!bl) return;
+            if (bl.art === "text") {
+              var size = bl.klein ? 8.8 : 10.5, zeilen = wrap(foAnsi(bl.txt), F, size, B);
+              neueSeiteWennNoetig(zeilen.length * size * 1.45);
+              zeilen.forEach(function (z, i) {
+                if (i === 0 && bl.fett && z.indexOf(foAnsi(bl.fett)) === 0) {
+                  page.drawText(foAnsi(bl.fett), { x: L, y: y, size: size, font: FB, color: SCHWARZ });
+                  page.drawText(z.slice(foAnsi(bl.fett).length), { x: L + FB.widthOfTextAtSize(foAnsi(bl.fett), size), y: y, size: size, font: F, color: SCHWARZ });
+                } else page.drawText(z, { x: L, y: y, size: size, font: F, color: bl.klein ? GRAU : SCHWARZ });
+                y -= size * 1.45;
+              });
+              y -= 8;
+            } else if (bl.art === "felder") {
+              var sp = (B - 18) / 2, lw = 82, col = 0;
+              bl.paare.forEach(function (p) {
+                var breit = !!p[2]; if (breit && col === 1) { col = 0; y -= 25; }
+                neueSeiteWennNoetig(25);
+                var x0 = L + col * (sp + 18), w = breit ? B : sp;
+                if (p[0]) {
+                  page.drawText(foAnsi(p[0]) + ":", { x: x0, y: y, size: 9.5, font: F, color: GRAU });
+                  page.drawLine({ start: { x: x0 + lw, y: y - 3 }, end: { x: x0 + w, y: y - 3 }, thickness: 0.6, color: SCHWARZ });
+                  if (p[1]) page.drawText(foAnsi(p[1]), { x: x0 + lw + 4, y: y, size: 10.5, font: F, color: SCHWARZ });
+                }
+                if (breit || col === 1) { col = 0; y -= 25; } else col = 1;
+              });
+              if (col === 1) y -= 25;
+              y -= 6;
+            } else if (bl.art === "kaestchen") {
+              neueSeiteWennNoetig(22 * Math.ceil(bl.items.length / 2));
+              bl.items.forEach(function (it, i) {
+                var x0 = L + (i % 2) * (B / 2 + 9);
+                page.drawRectangle({ x: x0, y: y - 2, width: 9.5, height: 9.5, borderColor: SCHWARZ, borderWidth: 0.7 });
+                if (it[1]) page.drawText("X", { x: x0 + 1.8, y: y - 0.3, size: 9, font: FB, color: SCHWARZ });
+                page.drawText(foAnsi(it[0]), { x: x0 + 15, y: y, size: 10, font: F, color: SCHWARZ });
+                if (i % 2 === 1 || i === bl.items.length - 1) y -= 20;
+              });
+              y -= 6;
+            } else if (bl.art === "tabelle") {
+              var zh = 20, n = bl.zeilen.length + bl.leer, summe = 0;
+              neueSeiteWennNoetig(zh * (n + 2));
+              page.drawRectangle({ x: L, y: y - 6, width: B, height: zh, color: rgb(0.93, 0.95, 0.98) });
+              page.drawText("Grund / Beschreibung", { x: L + 6, y: y, size: 9.5, font: FB, color: NAVY });
+              page.drawText("Betrag", { x: R - 70, y: y, size: 9.5, font: FB, color: NAVY });
+              y -= zh;
+              for (var i = 0; i < n; i++) {
+                var z = bl.zeilen[i];
+                if (z) {
+                  page.drawText(foAnsi(z.grund), { x: L + 6, y: y, size: 10.5, font: F, color: SCHWARZ });
+                  var b = parseFloat(String(z.betrag).replace(/[^\d,.-]/g, "").replace(",", "."));
+                  if (!isNaN(b)) { summe += b; var bt = b.toFixed(2).replace(".", ",") + " €"; page.drawText(foAnsi(bt), { x: R - 6 - F.widthOfTextAtSize(foAnsi(bt), 10.5), y: y, size: 10.5, font: F, color: SCHWARZ }); }
+                }
+                page.drawLine({ start: { x: L, y: y - 6 }, end: { x: R, y: y - 6 }, thickness: 0.4, color: GRAU });
+                y -= zh;
+              }
+              var st = bl.zeilen.length ? summe.toFixed(2).replace(".", ",") + " €" : "";
+              page.drawText("Summe", { x: R - 140, y: y, size: 10.5, font: FB, color: SCHWARZ });
+              if (st) page.drawText(foAnsi(st), { x: R - 6 - FB.widthOfTextAtSize(foAnsi(st), 10.5), y: y, size: 10.5, font: FB, color: SCHWARZ });
+              page.drawLine({ start: { x: R - 80, y: y - 4 }, end: { x: R, y: y - 4 }, thickness: 0.8, color: SCHWARZ });
+              y -= 30;
+            } else if (bl.art === "unterschrift") {
+              neueSeiteWennNoetig(70); y -= 34;
+              [[bl.links, L], [bl.rechts, L + B / 2 + 9]].forEach(function (e) {
+                if (!e[0][0]) return;
+                var w = B / 2 - 9;
+                if (e[0][1]) page.drawText(foAnsi(e[0][1]), { x: e[1] + 2, y: y + 4, size: 10.5, font: F, color: SCHWARZ });
+                page.drawLine({ start: { x: e[1], y: y }, end: { x: e[1] + w, y: y }, thickness: 0.6, color: SCHWARZ });
+                wrap(foAnsi(e[0][0]), F, 8, w).forEach(function (z, i) { page.drawText(z, { x: e[1], y: y - 11 - i * 10, size: 8, font: F, color: GRAU }); });
+              });
+              y -= 40;
+            }
+          });
+          return doc.save();
+        });
+      });
+    });
+  }
+
   // ---------- Start ----------
   liveReiter();
   ich().then(function (a) {
@@ -3083,6 +3369,7 @@
       if (art === "mail") seiteMail(seite);
       if (art === "live") seiteLive(seite, a);
       if (art === "vorstand") seiteVorstand(seite, a);
+      if (art === "unterlagen") seiteUnterlagen(seite);
     }
     spielerseite(a);
     startseite(a);
