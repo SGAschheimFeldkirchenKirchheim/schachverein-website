@@ -767,11 +767,14 @@ TIME_RE = re.compile(r'(\d{1,2}):(\d{2})')
 
 
 def plain_text(html_str):
+    # Heim/Auswärts-Etikett ausschreiben ("H" + "Haar 1" würde sonst "HHaar 1")
+    html_str = re.sub(r'<span class="ha ha-([ha])"[^>]*>[HA]</span>\s*',
+                      lambda m: "Heim: " if m.group(1) == "h" else "Auswärts: ", html_str)
     return htmllib.unescape(re.sub(r'<[^>]+>', '', html_str)).strip()
 
 
 def slugify(text):
-    text = plain_text(text).lower()
+    text = htmllib.unescape(re.sub(r'<[^>]+>', '', text)).strip().lower()   # wie bisher (Anker/Kalender-IDs bleiben gleich)
     for a, b in (('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('ß', 'ss')):
         text = text.replace(a, b)
     return re.sub(r'[^a-z0-9]+', '-', text).strip('-') or 'x'
