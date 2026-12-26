@@ -3190,7 +3190,9 @@
   // ---------- Oberfläche ----------
   function seiteUnterlagen(box) {
     if (!token()) return bitteAnmelden(box, "Nur für angemeldete Mitglieder.");
-    foListe(box);
+    // Direktlink auf ein Formular, z. B. unterlagen.html#vollmacht
+    var f = FO_FORMULARE.filter(function (x) { return "#" + x.id === location.hash; })[0];
+    if (f) foFormular(box, f); else foListe(box);
   }
   function foListe(teil) {
     teil.innerHTML = '<div class="fo-raster">' + FO_FORMULARE.map(function (f) {
@@ -3215,7 +3217,11 @@
       '<div class="kt-karte"><h3 class="fo-h">' + esc(f.titel) + '</h3><p class="kt-klein links">' + esc(f.text) + ' Leer gelassene Felder werden als Linie zum Ausfüllen von Hand gedruckt.</p>' +
       '<div class="fo-form">' + f.felder.map(foFeldHtml).join("") + "</div>" +
       '<div class="kt-zeile"><button type="button" class="kt-btn" data-fo-pdf>PDF erstellen</button><button type="button" class="kt-btn leise" data-fo-leer>Leeres Formular</button></div></div>';
-    teil.querySelector("[data-fo-zurueck]").addEventListener("click", function () { foListe(teil); });
+    if (/unterlagen(\.html)?$/.test(location.pathname)) history.replaceState(null, "", "#" + f.id);
+    teil.querySelector("[data-fo-zurueck]").addEventListener("click", function () {
+      if (/unterlagen(\.html)?$/.test(location.pathname)) history.replaceState(null, "", location.pathname);
+      foListe(teil);
+    });
     var pos = teil.querySelector(".fo-pos");
     function zeile() {
       var z = document.createElement("div"); z.className = "fo-pz";
