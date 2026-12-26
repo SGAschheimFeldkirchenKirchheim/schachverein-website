@@ -3185,7 +3185,7 @@
           { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten", ""] }
         ];
       } },
-    { id: "einladung", titel: "Einladung zur Mitgliederversammlung", vorstand: 1, keinLeer: 1,
+    { id: "einladung", titel: "Einladung zur Mitgliederversammlung", vorstand: 1, keinLeer: 1, luftig: 1.5,
       text: "Nur für den Vorstand: Datum, Ort und Tagesordnung eintragen, PDF erstellen und verschicken.",
       kopfTitel: function (d) { return "Einladung zur " + (d.art === "außerordentliche" ? "außerordentlichen" : "ordentlichen") + " Mitgliederversammlung"; },
       felder: [
@@ -3308,7 +3308,7 @@
         var F = x[0], FB = x[1];
         return (x[2] ? doc.embedPng(x[2]) : Promise.resolve(null)).then(function (logo) {
           var NAVY = rgb(0.11, 0.18, 0.32), BLAU = rgb(0.44, 0.64, 0.86), GRAU = rgb(0.36, 0.39, 0.46), SCHWARZ = rgb(0.1, 0.1, 0.12);
-          var W = 595.28, H = 841.89, L = 62, R = W - 62, B = R - L, page = doc.addPage([W, H]), y = H - 56;
+          var W = 595.28, H = 841.89, L = 62, R = W - 62, B = R - L, page = doc.addPage([W, H]), LU = f.luftig || 1, y = H - 56 - (LU > 1 ? 22 : 0);
           function wrap(t, font, size, w) {
             var out = [], z = "";
             String(t).split(/\s+/).forEach(function (wort) { var p = z ? z + " " + wort : wort; if (font.widthOfTextAtSize(p, size) > w && z) { out.push(z); z = wort; } else z = p; });
@@ -3322,11 +3322,11 @@
           var kt = foAnsi(f.kopfTitel ? f.kopfTitel(d) : f.titel), ks = 22;
           while (ks > 12 && FB.widthOfTextAtSize(kt, ks) > B - (logo ? 80 : 0)) ks -= 0.5;
           page.drawText(kt, { x: L, y: y - 52, size: ks, font: FB, color: NAVY });
-          y -= 64; page.drawRectangle({ x: L, y: y, width: B, height: 2.2, color: BLAU }); y -= 22;
+          y -= 64; page.drawRectangle({ x: L, y: y, width: B, height: 2.2, color: BLAU }); y -= 22 * LU;
           (f.pdf(d) || []).forEach(function (bl) {
             if (!bl) return;
             if (bl.art === "text") {
-              var size = bl.klein ? 8.8 : 10.5, zeilen = wrap(foAnsi(bl.txt), F, size, B);
+              var size = bl.klein ? 8.8 : LU > 1 ? 11 : 10.5, zeilen = wrap(foAnsi(bl.txt), F, size, B);
               neueSeiteWennNoetig(zeilen.length * size * 1.45);
               zeilen.forEach(function (z, i) {
                 if (i === 0 && bl.fett && z.indexOf(foAnsi(bl.fett)) === 0) {
@@ -3335,7 +3335,7 @@
                 } else page.drawText(z, { x: L, y: y, size: size, font: F, color: bl.klein ? GRAU : SCHWARZ });
                 y -= size * 1.45;
               });
-              y -= 8;
+              y -= 8 * LU;
             } else if (bl.art === "felder") {
               var sp = (B - 18) / 2, lw = 82, col = 0;
               bl.paare.forEach(function (p) {
@@ -3386,24 +3386,24 @@
             } else if (bl.art === "zweispaltig") {
               bl.links.forEach(function (z, i) { page.drawText(foAnsi(z), { x: L, y: y - i * 12, size: 8.8, font: F, color: GRAU }); });
               if (bl.rechts) page.drawText(foAnsi(bl.rechts), { x: R - F.widthOfTextAtSize(foAnsi(bl.rechts), 10.5), y: y, size: 10.5, font: F, color: SCHWARZ });
-              y -= bl.links.length * 12 + 22;
+              y -= bl.links.length * 12 + 22 * LU * LU;
             } else if (bl.art === "kasten") {
-              var kh = 30 + bl.zeilen.length * 14;
+              var kh = (30 + bl.zeilen.length * 14) * (LU > 1 ? 1.2 : 1);
               neueSeiteWennNoetig(kh + 10);
               page.drawRectangle({ x: L, y: y - kh + 14, width: B, height: kh, color: rgb(0.89, 0.93, 0.98) });
               var tt = foAnsi(bl.titel);
-              page.drawText(tt, { x: L + B / 2 - FB.widthOfTextAtSize(tt, 13) / 2, y: y - 6, size: 13, font: FB, color: NAVY });
-              bl.zeilen.forEach(function (z, i) { z = foAnsi(z); page.drawText(z, { x: L + B / 2 - F.widthOfTextAtSize(z, 10.5) / 2, y: y - 24 - i * 14, size: 10.5, font: F, color: SCHWARZ }); });
-              y -= kh + 10;
+              page.drawText(tt, { x: L + B / 2 - FB.widthOfTextAtSize(tt, 13) / 2, y: y - 6 - (LU > 1 ? 4 : 0), size: 13, font: FB, color: NAVY });
+              bl.zeilen.forEach(function (z, i) { z = foAnsi(z); page.drawText(z, { x: L + B / 2 - F.widthOfTextAtSize(z, 10.5) / 2, y: y - 24 - (LU > 1 ? 7 : 0) - i * 14, size: 10.5, font: F, color: SCHWARZ }); });
+              y -= kh + 10 * LU;
             } else if (bl.art === "liste") {
               bl.punkte.forEach(function (pkt, i) {
                 var zl = wrap(foAnsi(pkt), F, 10.5, B - 30);
                 neueSeiteWennNoetig(zl.length * 14);
                 page.drawText((i + 1) + ".", { x: L + 8, y: y, size: 10.5, font: F, color: SCHWARZ });
                 zl.forEach(function (z, j) { page.drawText(z, { x: L + 26, y: y - j * 14, size: 10.5, font: F, color: SCHWARZ }); });
-                y -= zl.length * 14 + 3;
+                y -= zl.length * 14 + 3 * LU * LU;
               });
-              y -= 8;
+              y -= 8 * LU;
             } else if (bl.art === "hinweis") {
               var hz = wrap(foAnsi(bl.txt), F, 9.8, B - 14), hh = hz.length * 13.5;
               neueSeiteWennNoetig(hh + 8);
@@ -3411,9 +3411,9 @@
               hz.forEach(function (z, j) { page.drawText(z, { x: L + 12, y: y - j * 13.5, size: 9.8, font: F, color: SCHWARZ }); });
               if (bl.link) page.node.addAnnot(doc.context.register(doc.context.obj({ Type: "Annot", Subtype: "Link", Rect: [L, y - hh + 8, R, y + 12], Border: [0, 0, 0],
                 A: { Type: "Action", S: "URI", URI: P.PDFString.of(bl.link) } })));
-              y -= hh + 10;
+              y -= hh + 10 * LU;
             } else if (bl.art === "gruss") {
-              neueSeiteWennNoetig(50); y -= 16;
+              neueSeiteWennNoetig(50); y -= 16 * LU * LU;
               page.drawText(foAnsi(bl.name), { x: L, y: y, size: 10.5, font: F, color: SCHWARZ });
               page.drawText(foAnsi(bl.amt), { x: L, y: y - 13, size: 9, font: F, color: GRAU });
               y -= 30;
