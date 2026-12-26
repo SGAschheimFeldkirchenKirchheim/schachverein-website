@@ -2388,7 +2388,9 @@
 
   // Verwaltung → Mitgliederdaten → "Liste & PDF": alle Mitglieder (ohne Bankdaten) mit Spaltenwahl, Filtern und
   // PDF (A3 quer, pdf-lib im Browser). Nur mit Recht "mitgliederdaten"; das Laden der Liste wird protokolliert.
-  var ML_ANSICHT = "uebersicht", ML_DATEN = null, ML_WAHL = null, ML_OPT = { aktiv: true, nurbuhl: false, nurdsb: false, unvoll: false, jugend: false, abw: false, gebmonat: false, sort: "name" };
+  var ML_ANSICHT = "uebersicht", ML_DATEN = null, ML_WAHL = null, ML_OPT = { aktiv: true, nurbuhl: false, nurdsb: false, unvoll: false, jugend: false, abw: false, gebmonat: "", sort: "name" };
+  var ML_MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  function mlMonat(m) { return m.geb ? +String(m.geb).slice(5, 7) : 0; }
   function mlLeer(s) { return !String(s == null ? "" : s).trim(); }
   function mlDatum(s) { return s ? String(s).slice(0, 10).split("-").reverse().join(".") : ""; }
   function mlAlter(geb, bis) {
@@ -2504,11 +2506,12 @@
     if (o.unvoll) l = l.filter(function (m) { return mlFehlend(m).length || mlPruefe(m).length; });
     if (o.jugend) l = l.filter(mlJung);
     if (o.abw) l = l.filter(function (m) { return mlAbw(m); });
-    if (o.gebmonat) { var mon = ("0" + (new Date().getMonth() + 1)).slice(-2); l = l.filter(function (m) { return m.geb && String(m.geb).slice(5, 7) === mon; }); }
+    if (o.gebmonat) l = l.filter(function (m) { return mlMonat(m) === +o.gebmonat; });
     function nameCmp(a, b) { return (a.nachname + " " + a.vorname).localeCompare(b.nachname + " " + b.vorname, "de"); }
     function luecken(m) { return mlFehlend(m).length + mlPruefe(m).length; }
     l.sort(o.sort === "nr" ? function (a, b) { return (+a.nr || 1e9) - (+b.nr || 1e9) || nameCmp(a, b); }
       : o.sort === "fehlt" ? function (a, b) { return luecken(b) - luecken(a) || nameCmp(a, b); }
+      : o.sort === "monat" ? function (a, b) { var x = a.geb ? String(a.geb).slice(5, 10) : "99", y = b.geb ? String(b.geb).slice(5, 10) : "99"; return x < y ? -1 : x > y ? 1 : nameCmp(a, b); }
       : o.sort === "geb" ? function (a, b) { var x = mlBisGeb(a.geb), y = mlBisGeb(b.geb); return (x === null ? 1e4 : x) - (y === null ? 1e4 : y) || nameCmp(a, b); } : nameCmp);
     return l;
   }
@@ -2530,8 +2533,9 @@
       '<div class="kt-zeile"><button type="button" class="kt-btn leise" data-ml-wahl="standard">Standard</button><button type="button" class="kt-btn leise" data-ml-wahl="alle">Alle</button><button type="button" class="kt-btn leise" data-ml-wahl="keine">Keine</button><button type="button" class="kt-btn leise" data-ml-wahl="geb">Geburtstagsliste</button></div></div>' +
       '<div class="kt-karte"><div class="ml-gruppen">' +
       '<div><b class="ml-gtitel">Mitglieder</b>' + check("aktiv", "Aktive (laut DSB)", o.aktiv) + check("nurbuhl", "Nur in Buhl, nicht beim DSB", o.nurbuhl) + check("nurdsb", "Nur beim DSB, nicht in Buhl", o.nurdsb) + "</div>" +
-      '<div><b class="ml-gtitel">Filter</b>' + check("unvoll", "nur Unvollständige", o.unvoll) + check("jugend", "nur Jugend (unter 18)", o.jugend) + check("abw", "nur Abweichungen Buhl/DSB", o.abw) + check("gebmonat", "nur Geburtstage im " + ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"][new Date().getMonth()], o.gebmonat) + "</div>" +
-      '<div><b class="ml-gtitel">Sortierung</b>' + radio("name", "Name") + radio("nr", "Mitgliedsnummer") + radio("fehlt", "meiste Lücken zuerst") + radio("geb", "nächster Geburtstag") + "</div>" +
+      '<div><b class="ml-gtitel">Filter</b>' + check("unvoll", "nur Unvollständige", o.unvoll) + check("jugend", "nur Jugend (unter 18)", o.jugend) + check("abw", "nur Abweichungen Buhl/DSB", o.abw) + '<div class="ml-monatzeile">Geburtstage im<select class="ml-monatwahl" data-ml-monat><option value="">allen Monaten</option>' +
+        ML_MONATE.map(function (n, i) { return '<option value="' + (i + 1) + '"' + (+o.gebmonat === i + 1 ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></div></div>" +
+      '<div><b class="ml-gtitel">Sortierung</b>' + radio("name", "Name") + radio("nr", "Mitgliedsnummer") + radio("fehlt", "meiste Lücken zuerst") + radio("monat", "Geburtstag nach Monaten") + radio("geb", "nächster Geburtstag") + "</div>" +
       '<div><b class="ml-gtitel">Überblick</b><div class="md-zahlen">' +
       '<span class="md-zahl"><b>' + n(function (m) { return m.status === "aktiv"; }) + "</b> aktiv</span>" +
       '<span class="md-zahl ml-rot"><b>' + n(function (m) { return mlFehlend(m).length || mlPruefe(m).length; }) + "</b> unvollständig</span>" +
@@ -2541,8 +2545,9 @@
       '<div class="kt-zeile ml-aktion"><button type="button" class="kt-btn" data-ml-pdf' + (sp.length && ml.length ? "" : " disabled") + ">PDF öffnen (A3 quer)</button>" +
       '<span class="kt-klein">' + ml.length + " Mitglieder · " + sp.length + " Spalten</span></div>" +
       '<div class="kt-karte kt-tabelle-rahmen ml-rahmen"><table class="kt-tab ml-tab"><thead><tr>' + sp.map(function (s) { return "<th>" + esc(s.t) + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      ml.map(function (m) {
-        return '<tr class="' + (m.status === "nurdsb" ? "ml-grau" : "") + '">' + sp.map(function (s) {
+      ml.map(function (m, i) {
+        var mk = o.sort === "monat" && (i === 0 || mlMonat(ml[i - 1]) !== mlMonat(m)) ? '<tr class="ml-monat"><td colspan="' + sp.length + '">' + (mlMonat(m) ? ML_MONATE[mlMonat(m) - 1] : "ohne Geburtstag") + "</td></tr>" : "";
+        return mk + '<tr class="' + (m.status === "nurdsb" ? "ml-grau" : "") + '">' + sp.map(function (s) {
           var z = mlZelle(s, m), h = esc(z.txt);
           if (ML_LINKS[s.k] && m.id && z.txt) h = '<a href="' + esc(mlBuhl(m, L.club)) + '" target="_blank" rel="noopener" title="in Buhl bearbeiten">' + h + "</a>";
           return '<td class="ml-' + (z.art || "n") + '">' + h + "</td>";
@@ -2553,12 +2558,14 @@
 
     [].forEach.call(teil.querySelectorAll("[data-ml-sp]"), function (c) { c.addEventListener("change", function () { ML_WAHL[c.getAttribute("data-ml-sp")] = c.checked; mlListe(teil, L); }); });
     [].forEach.call(teil.querySelectorAll("[data-ml-opt]"), function (c) { c.addEventListener("change", function () { ML_OPT[c.getAttribute("data-ml-opt")] = c.checked; mlListe(teil, L); }); });
+    var mw = teil.querySelector("[data-ml-monat]");
+    if (mw) mw.addEventListener("change", function () { ML_OPT.gebmonat = mw.value; mlListe(teil, L); });
     [].forEach.call(teil.querySelectorAll("[data-ml-sort]"), function (c) { c.addEventListener("change", function () { ML_OPT.sort = c.getAttribute("data-ml-sort"); mlListe(teil, L); }); });
     [].forEach.call(teil.querySelectorAll("[data-ml-wahl]"), function (b) {
       b.addEventListener("click", function () {
         var w = b.getAttribute("data-ml-wahl");
         ML_SPALTEN.forEach(function (s) { ML_WAHL[s.k] = w === "alle" ? true : w === "keine" ? false : w === "geb" ? ["vorname", "nachname", "geb", "naechster", "mail", "mannschaft"].indexOf(s.k) >= 0 : !!s.s; });
-        if (w === "geb") { ML_OPT.sort = "geb"; ML_OPT.nurbuhl = true; }
+        if (w === "geb") { ML_OPT.sort = "monat"; ML_OPT.nurbuhl = true; }
         mlListe(teil, L);
       });
     });
@@ -2613,7 +2620,7 @@
         }
         var ZH = fs * 2, KH = fs * 2.3, seiten = [], seite, y;
         var auswahl = [ML_OPT.aktiv && "aktive Mitglieder (DSB)", ML_OPT.nurbuhl && "nur in Buhl", ML_OPT.nurdsb && "nur beim DSB"].filter(Boolean).join(", ");
-        var filter = [ML_OPT.unvoll && "nur Unvollständige", ML_OPT.jugend && "nur Jugend", ML_OPT.abw && "nur Abweichungen", ML_OPT.gebmonat && "Geburtstage diesen Monat", ML_OPT.sort === "geb" && "sortiert nach nächstem Geburtstag"].filter(Boolean).join(", ");
+        var filter = [ML_OPT.unvoll && "nur Unvollständige", ML_OPT.jugend && "nur Jugend", ML_OPT.abw && "nur Abweichungen", ML_OPT.gebmonat && "Geburtstage im " + ML_MONATE[ML_OPT.gebmonat - 1], ML_OPT.sort === "geb" && "sortiert nach nächstem Geburtstag", ML_OPT.sort === "monat" && "nach Geburtsmonat"].filter(Boolean).join(", ");
         function neueSeite(erste) {
           seite = doc.addPage([W, H]); seiten.push(seite); y = H - R;
           if (erste) {
@@ -2628,6 +2635,12 @@
         }
         neueSeite(true);
         zellen.forEach(function (r, i) {
+          if (ML_OPT.sort === "monat" && (i === 0 || mlMonat(ml[i - 1]) !== mlMonat(ml[i]))) {
+            if (y - 2 * ZH < R + 20) neueSeite(false);
+            seite.drawRectangle({ x: R, y: y - ZH, width: tb, height: ZH, color: rgb(0.86, 0.91, 0.97) });
+            seite.drawText(mlAnsi(mlMonat(ml[i]) ? ML_MONATE[mlMonat(ml[i]) - 1] : "ohne Geburtstag"), { x: R + PAD, y: y - ZH + ZH * 0.32, size: fs, font: fb, color: BLAU });
+            y -= ZH;
+          }
           if (y - ZH < R + 20) neueSeite(false);
           if (i % 2) seite.drawRectangle({ x: R, y: y - ZH, width: tb, height: ZH, color: ZEBRA });
           var grau = ml[i].status === "nurdsb", x = R;
