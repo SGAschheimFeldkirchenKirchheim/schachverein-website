@@ -32,23 +32,24 @@ SUMMARY:Neujahrsblitz
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-22-19-senioren-hhaar-1-vs-sc-haar-1931-1-senioren@sg-afk
+UID:2027-01-22-19-senioren-heim-haar-1-vs-sc-haar-1931-1-senioren@sg-afk
 DTSTAMP:20270122T000000Z
 DTSTART:20270122T183000Z
 DTEND:20270122T213000Z
-SUMMARY:Senioren: HHaar 1 – vs. SC Haar 1931 1
+SUMMARY:Senioren: Heim: Haar 1 – vs. SC Haar 1931 1
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen SC Haar 1931 1\nhttps://mein-afk.net/senioren.h
  tml
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-24-19-senioren-amuenchen-suedost-1-bei-sk-muenchen-suedost-1-se
- nioren@sg-afk
+UID:2027-02-24-19-senioren-auswaerts-muenchen-suedost-1-bei-sk-muenchen-sue
+ dost-1-senioren@sg-afk
 DTSTAMP:20270224T000000Z
 DTSTART:20270224T183000Z
 DTEND:20270224T213000Z
-SUMMARY:Senioren: AMünchen Südost 1 – bei SK München Südost 1
+SUMMARY:Senioren: Auswärts: München Südost 1 – bei SK München Südos
+ t 1
 LOCATION:Ara-Gebäude (Eingang Arastraße) - 1. StockArastraße 285579 Neub
  ibergLageplan siehe www.schachklub.info (Spiellokale)Routenplaner
 DESCRIPTION:Auswärts bei SK München Südost 1\nhttps://mein-afk.net/senio
@@ -56,22 +57,23 @@ DESCRIPTION:Auswärts bei SK München Südost 1\nhttps://mein-afk.net/senio
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-19-19-senioren-hsolln-1-vs-tsv-solln-1-senioren@sg-afk
+UID:2027-03-19-19-senioren-heim-solln-1-vs-tsv-solln-1-senioren@sg-afk
 DTSTAMP:20270319T000000Z
 DTSTART:20270319T183000Z
 DTEND:20270319T213000Z
-SUMMARY:Senioren: HSolln 1 – vs. TSV Solln 1
+SUMMARY:Senioren: Heim: Solln 1 – vs. TSV Solln 1
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen TSV Solln 1\nhttps://mein-afk.net/senioren.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-13-19-senioren-aschwabing-2-bei-sg-schwabing-muenchen-nord-2-se
- nioren@sg-afk
+UID:2027-04-13-19-senioren-auswaerts-schwabing-2-bei-sg-schwabing-muenchen-
+ nord-2-senioren@sg-afk
 DTSTAMP:20270413T000000Z
 DTSTART:20270413T170000Z
 DTEND:20270413T200000Z
-SUMMARY:Senioren: ASchwabing 2 – bei SG Schwabing München Nord 2
+SUMMARY:Senioren: Auswärts: Schwabing 2 – bei SG Schwabing München Nor
+ d 2
 LOCATION:ASZ Milbertshofen\, Schleißheimerstr. 378\, 80809 München\, barr
  ierefrei
 DESCRIPTION:Auswärts bei SG Schwabing München Nord 2\nhttps://mein-afk.ne
@@ -79,12 +81,12 @@ DESCRIPTION:Auswärts bei SG Schwabing München Nord 2\nhttps://mein-afk.ne
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-14-19-senioren-hmuenchener-sc-2-vs-muenchener-sc-1836-2-seniore
- n@sg-afk
+UID:2027-05-14-19-senioren-heim-muenchener-sc-2-vs-muenchener-sc-1836-2-sen
+ ioren@sg-afk
 DTSTAMP:20270514T000000Z
 DTSTART:20270514T173000Z
 DTEND:20270514T203000Z
-SUMMARY:Senioren: HMünchener SC 2 – vs. Münchener SC 1836 2
+SUMMARY:Senioren: Heim: Münchener SC 2 – vs. Münchener SC 1836 2
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen Münchener SC 1836 2\nhttps://mein-afk.net/seni
  oren.html

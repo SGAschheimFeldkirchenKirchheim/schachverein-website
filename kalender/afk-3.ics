@@ -32,53 +32,55 @@ SUMMARY:Neujahrsblitz
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-28-19-afk-3-asolln-2-bei-tsv-solln-2-afk-3@sg-afk
+UID:2027-01-28-19-afk-3-auswaerts-solln-2-bei-tsv-solln-2-afk-3@sg-afk
 DTSTAMP:20270128T000000Z
 DTSTART:20270128T183000Z
 DTEND:20270128T213000Z
-SUMMARY:AFK 3: ASolln 2 – bei TSV Solln 2
+SUMMARY:AFK 3: Auswärts: Solln 2 – bei TSV Solln 2
 LOCATION:Gaststätte Herterichstuben\, Herterichstr. 139\, 81476 München
 DESCRIPTION:Auswärts bei TSV Solln 2\nhttps://mein-afk.net/afk-3.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-3-hbayern-8-vs-fc-bayern-muenchen-8-afk-3@sg-afk
+UID:2027-02-19-19-afk-3-heim-bayern-8-vs-fc-bayern-muenchen-8-afk-3@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AFK 3: HBayern 8 – vs. FC Bayern München 8
+SUMMARY:AFK 3: Heim: Bayern 8 – vs. FC Bayern München 8
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen FC Bayern München 8\nhttps://mein-afk.net/afk-
  3.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-3-adeisenhofen-2-bei-sf-deisenhofen-2-afk-3@sg-afk
+UID:2027-03-12-19-afk-3-auswaerts-deisenhofen-2-bei-sf-deisenhofen-2-afk-3@
+ sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:AFK 3: ADeisenhofen 2 – bei SF Deisenhofen 2
+SUMMARY:AFK 3: Auswärts: Deisenhofen 2 – bei SF Deisenhofen 2
 LOCATION:Evangelisches Gemeindehaus\, Alpenstr. 16\, 82041 Oberhaching\, (g
  egenüber dem Rathaus)
 DESCRIPTION:Auswärts bei SF Deisenhofen 2\nhttps://mein-afk.net/afk-3.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-afk-3-heching-2-vs-sc-eching-2-afk-3@sg-afk
+UID:2027-04-09-19-afk-3-heim-eching-2-vs-sc-eching-2-afk-3@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:AFK 3: HEching 2 – vs. SC Eching 2
+SUMMARY:AFK 3: Heim: Eching 2 – vs. SC Eching 2
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen SC Eching 2\nhttps://mein-afk.net/afk-3.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-afk-3-agarching-7-bei-sc-garching-1980-7-afk-3@sg-afk
+UID:2027-04-30-19-afk-3-auswaerts-garching-7-bei-sc-garching-1980-7-afk-3@s
+ g-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:AFK 3: AGarching 7 – bei SC Garching 1980 7
+SUMMARY:AFK 3: Auswärts: Garching 7 – bei SC Garching 1980 7
 LOCATION:Bürgerhaus Garching - Clubräume\, Bürgerplatz 9\, 85748 Garchin
  g\, Eingang gegenüber der Kreissparkasse - nicht durch das Bürgerhaus
 DESCRIPTION:Auswärts bei SC Garching 1980 7\nhttps://mein-afk.net/afk-3.ht

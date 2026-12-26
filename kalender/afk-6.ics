@@ -32,45 +32,47 @@ SUMMARY:Neujahrsblitz
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-25-19-afk-6-aobermenzing-1-bei-schachtreff-obermenzing-1-afk-6@
- sg-afk
+UID:2027-01-25-19-afk-6-auswaerts-obermenzing-1-bei-schachtreff-obermenzing
+ -1-afk-6@sg-afk
 DTSTAMP:20270125T000000Z
 DTSTART:20270125T180000Z
 DTEND:20270125T210000Z
-SUMMARY:AFK 6: AObermenzing 1 – bei Schachtreff Obermenzing 1
+SUMMARY:AFK 6: Auswärts: Obermenzing 1 – bei Schachtreff Obermenzing 1
 LOCATION:Pfarrheim Leiden Christi\, Passionistenstraße 12\, 81247 München
 DESCRIPTION:Auswärts bei Schachtreff Obermenzing 1\nhttps://mein-afk.net/a
  fk-6.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-6-hunterhaching-3-vs-sc-unterhaching-3-afk-6@sg-afk
+UID:2027-02-19-19-afk-6-heim-unterhaching-3-vs-sc-unterhaching-3-afk-6@sg-a
+ fk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AFK 6: HUnterhaching 3 – vs. SC Unterhaching 3
+SUMMARY:AFK 6: Heim: Unterhaching 3 – vs. SC Unterhaching 3
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen SC Unterhaching 3\nhttps://mein-afk.net/afk-6.h
  tml
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-09-19-afk-6-akirchseeon-2-bei-sc-kirchseeon-2-afk-6@sg-afk
+UID:2027-03-09-19-afk-6-auswaerts-kirchseeon-2-bei-sc-kirchseeon-2-afk-6@sg
+ -afk
 DTSTAMP:20270309T000000Z
 DTSTART:20270309T183000Z
 DTEND:20270309T213000Z
-SUMMARY:AFK 6: AKirchseeon 2 – bei SC Kirchseeon 2
+SUMMARY:AFK 6: Auswärts: Kirchseeon 2 – bei SC Kirchseeon 2
 LOCATION:Generationencafe ´´Cafe zam´´\, Münchner Str. 8\, 85614 Kirch
  seeon\, Zugang für Rollstuhl über mobile Rampe möglich
 DESCRIPTION:Auswärts bei SC Kirchseeon 2\nhttps://mein-afk.net/afk-6.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-afk-6-hdachau-4-vs-sf-dachau-1932-4-afk-6@sg-afk
+UID:2027-04-09-19-afk-6-heim-dachau-4-vs-sf-dachau-1932-4-afk-6@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:AFK 6: HDachau 4 – vs. SF Dachau 1932 4
+SUMMARY:AFK 6: Heim: Dachau 4 – vs. SF Dachau 1932 4
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen SF Dachau 1932 4\nhttps://mein-afk.net/afk-6.ht
  ml

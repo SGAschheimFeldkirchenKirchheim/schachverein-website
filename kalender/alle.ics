@@ -32,11 +32,11 @@ SUMMARY:Neujahrsblitz
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-22-19-hhaar-1-senioren-alle@sg-afk
+UID:2027-01-22-19-heim-haar-1-senioren-alle@sg-afk
 DTSTAMP:20270122T000000Z
 DTSTART:20270122T183000Z
 DTEND:20270122T213000Z
-SUMMARY:HHaar 1 (Senioren)
+SUMMARY:Heim: Haar 1 (Senioren)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
@@ -56,51 +56,51 @@ SUMMARY:U20 MMM\, 1.Liga Runde 4+5 (Jugend)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-25-19-aobermenzing-1-afk-6-alle@sg-afk
+UID:2027-01-25-19-auswaerts-obermenzing-1-afk-6-alle@sg-afk
 DTSTAMP:20270125T000000Z
 DTSTART:20270125T180000Z
 DTEND:20270125T210000Z
-SUMMARY:AObermenzing 1 (AFK 6)
+SUMMARY:Auswärts: Obermenzing 1 (AFK 6)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-28-19-asolln-2-afk-3-alle@sg-afk
+UID:2027-01-28-19-auswaerts-solln-2-afk-3-alle@sg-afk
 DTSTAMP:20270128T000000Z
 DTSTART:20270128T183000Z
 DTEND:20270128T213000Z
-SUMMARY:ASolln 2 (AFK 3)
+SUMMARY:Auswärts: Solln 2 (AFK 3)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-aforstenried-1-afk-2-alle@sg-afk
+UID:2027-01-29-19-auswaerts-forstenried-1-afk-2-alle@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T180000Z
 DTEND:20270129T210000Z
-SUMMARY:AForstenried 1 (AFK 2)
+SUMMARY:Auswärts: Forstenried 1 (AFK 2)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-hbayern-4-afk-1-alle@sg-afk
+UID:2027-01-29-19-heim-bayern-4-afk-1-alle@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:HBayern 4 (AFK 1)
+SUMMARY:Heim: Bayern 4 (AFK 1)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-hbayern-10-afk-4-alle@sg-afk
+UID:2027-01-29-19-heim-bayern-10-afk-4-alle@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:HBayern 10 (AFK 4)
+SUMMARY:Heim: Bayern 10 (AFK 4)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-hmarkt-schwaben-2-afk-5-alle@sg-afk
+UID:2027-01-29-19-heim-markt-schwaben-2-afk-5-alle@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:HMarkt Schwaben 2 (AFK 5)
+SUMMARY:Heim: Markt Schwaben 2 (AFK 5)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
@@ -112,51 +112,51 @@ SUMMARY:Schulschach MMM (Jugend)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-18-19-aallianz-muenchen-1-afk-4-alle@sg-afk
+UID:2027-02-18-19-auswaerts-allianz-muenchen-1-afk-4-alle@sg-afk
 DTSTAMP:20270218T000000Z
 DTSTART:20270218T180000Z
 DTEND:20270218T210000Z
-SUMMARY:AAllianz München 1 (AFK 4)
+SUMMARY:Auswärts: Allianz München 1 (AFK 4)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-amuenchener-sc-3-afk-1-alle@sg-afk
+UID:2027-02-19-19-auswaerts-muenchener-sc-3-afk-1-alle@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AMünchener SC 3 (AFK 1)
+SUMMARY:Auswärts: Münchener SC 3 (AFK 1)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-hunterhaching-2-afk-2-alle@sg-afk
+UID:2027-02-19-19-heim-unterhaching-2-afk-2-alle@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:HUnterhaching 2 (AFK 2)
+SUMMARY:Heim: Unterhaching 2 (AFK 2)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-hbayern-8-afk-3-alle@sg-afk
+UID:2027-02-19-19-heim-bayern-8-afk-3-alle@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:HBayern 8 (AFK 3)
+SUMMARY:Heim: Bayern 8 (AFK 3)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-amuenchener-sc-5-afk-5-alle@sg-afk
+UID:2027-02-19-19-auswaerts-muenchener-sc-5-afk-5-alle@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AMünchener SC 5 (AFK 5)
+SUMMARY:Auswärts: Münchener SC 5 (AFK 5)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-hunterhaching-3-afk-6-alle@sg-afk
+UID:2027-02-19-19-heim-unterhaching-3-afk-6-alle@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:HUnterhaching 3 (AFK 6)
+SUMMARY:Heim: Unterhaching 3 (AFK 6)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
@@ -176,123 +176,123 @@ SUMMARY:U20 MMM\, 1.Liga Runde 6+7 (Jugend)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-24-19-amuenchen-suedost-1-senioren-alle@sg-afk
+UID:2027-02-24-19-auswaerts-muenchen-suedost-1-senioren-alle@sg-afk
 DTSTAMP:20270224T000000Z
 DTSTART:20270224T183000Z
 DTEND:20270224T213000Z
-SUMMARY:AMünchen Südost 1 (Senioren)
+SUMMARY:Auswärts: München Südost 1 (Senioren)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-09-19-akirchseeon-2-afk-6-alle@sg-afk
+UID:2027-03-09-19-auswaerts-kirchseeon-2-afk-6-alle@sg-afk
 DTSTAMP:20270309T000000Z
 DTSTART:20270309T183000Z
 DTEND:20270309T213000Z
-SUMMARY:AKirchseeon 2 (AFK 6)
+SUMMARY:Auswärts: Kirchseeon 2 (AFK 6)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-apoing-1-afk-2-alle@sg-afk
+UID:2027-03-12-19-auswaerts-poing-1-afk-2-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T180000Z
 DTEND:20270312T210000Z
-SUMMARY:APoing 1 (AFK 2)
+SUMMARY:Auswärts: Poing 1 (AFK 2)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-hdeisenhofen-1-afk-1-alle@sg-afk
+UID:2027-03-12-19-heim-deisenhofen-1-afk-1-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:HDeisenhofen 1 (AFK 1)
+SUMMARY:Heim: Deisenhofen 1 (AFK 1)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-adeisenhofen-2-afk-3-alle@sg-afk
+UID:2027-03-12-19-auswaerts-deisenhofen-2-afk-3-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:ADeisenhofen 2 (AFK 3)
+SUMMARY:Auswärts: Deisenhofen 2 (AFK 3)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-hsf-muenchen-4-afk-4-alle@sg-afk
+UID:2027-03-12-19-heim-sf-muenchen-4-afk-4-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:HSF München 4 (AFK 4)
+SUMMARY:Heim: SF München 4 (AFK 4)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-hmuenchen-suedost-5-afk-5-alle@sg-afk
+UID:2027-03-12-19-heim-muenchen-suedost-5-afk-5-alle@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:HMünchen Südost 5 (AFK 5)
+SUMMARY:Heim: München Südost 5 (AFK 5)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-19-19-hsolln-1-senioren-alle@sg-afk
+UID:2027-03-19-19-heim-solln-1-senioren-alle@sg-afk
 DTSTAMP:20270319T000000Z
 DTSTART:20270319T183000Z
 DTEND:20270319T213000Z
-SUMMARY:HSolln 1 (Senioren)
+SUMMARY:Heim: Solln 1 (Senioren)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-06-19-aschwabing-1-afk-1-alle@sg-afk
+UID:2027-04-06-19-auswaerts-schwabing-1-afk-1-alle@sg-afk
 DTSTAMP:20270406T000000Z
 DTSTART:20270406T173000Z
 DTEND:20270406T203000Z
-SUMMARY:ASchwabing 1 (AFK 1)
+SUMMARY:Auswärts: Schwabing 1 (AFK 1)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-08-19-asendling-3-afk-4-alle@sg-afk
+UID:2027-04-08-19-auswaerts-sendling-3-afk-4-alle@sg-afk
 DTSTAMP:20270408T000000Z
 DTSTART:20270408T173000Z
 DTEND:20270408T203000Z
-SUMMARY:ASendling 3 (AFK 4)
+SUMMARY:Auswärts: Sendling 3 (AFK 4)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-hschwabing-2-afk-2-alle@sg-afk
+UID:2027-04-09-19-heim-schwabing-2-afk-2-alle@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:HSchwabing 2 (AFK 2)
+SUMMARY:Heim: Schwabing 2 (AFK 2)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-heching-2-afk-3-alle@sg-afk
+UID:2027-04-09-19-heim-eching-2-afk-3-alle@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:HEching 2 (AFK 3)
+SUMMARY:Heim: Eching 2 (AFK 3)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-atarrasch-6-afk-5-alle@sg-afk
+UID:2027-04-09-19-auswaerts-tarrasch-6-afk-5-alle@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:ATarrasch 6 (AFK 5)
+SUMMARY:Auswärts: Tarrasch 6 (AFK 5)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-hdachau-4-afk-6-alle@sg-afk
+UID:2027-04-09-19-heim-dachau-4-afk-6-alle@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:HDachau 4 (AFK 6)
+SUMMARY:Heim: Dachau 4 (AFK 6)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-13-19-aschwabing-2-senioren-alle@sg-afk
+UID:2027-04-13-19-auswaerts-schwabing-2-senioren-alle@sg-afk
 DTSTAMP:20270413T000000Z
 DTSTART:20270413T170000Z
 DTEND:20270413T200000Z
-SUMMARY:ASchwabing 2 (Senioren)
+SUMMARY:Auswärts: Schwabing 2 (Senioren)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
@@ -312,51 +312,51 @@ SUMMARY:U20 MMM\, Ab 2.Liga Runde 4+5 (Jugend)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-27-19-aneuperlach-1-afk-2-alle@sg-afk
+UID:2027-04-27-19-auswaerts-neuperlach-1-afk-2-alle@sg-afk
 DTSTAMP:20270427T000000Z
 DTSTART:20270427T173000Z
 DTEND:20270427T203000Z
-SUMMARY:ANeuperlach 1 (AFK 2)
+SUMMARY:Auswärts: Neuperlach 1 (AFK 2)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-hsu-muenchen-1-afk-1-alle@sg-afk
+UID:2027-04-30-19-heim-su-muenchen-1-afk-1-alle@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:HSU München 1 (AFK 1)
+SUMMARY:Heim: SU München 1 (AFK 1)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-agarching-7-afk-3-alle@sg-afk
+UID:2027-04-30-19-auswaerts-garching-7-afk-3-alle@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:AGarching 7 (AFK 3)
+SUMMARY:Auswärts: Garching 7 (AFK 3)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-hneuperlach-2-afk-4-alle@sg-afk
+UID:2027-04-30-19-heim-neuperlach-2-afk-4-alle@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:HNeuperlach 2 (AFK 4)
+SUMMARY:Heim: Neuperlach 2 (AFK 4)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-hgarching-8-afk-5-alle@sg-afk
+UID:2027-04-30-19-heim-garching-8-afk-5-alle@sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:HGarching 8 (AFK 5)
+SUMMARY:Heim: Garching 8 (AFK 5)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-05-14-19-hmuenchener-sc-2-senioren-alle@sg-afk
+UID:2027-05-14-19-heim-muenchener-sc-2-senioren-alle@sg-afk
 DTSTAMP:20270514T000000Z
 DTSTART:20270514T173000Z
 DTEND:20270514T203000Z
-SUMMARY:HMünchener SC 2 (Senioren)
+SUMMARY:Heim: Münchener SC 2 (Senioren)
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT

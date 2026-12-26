@@ -32,56 +32,59 @@ SUMMARY:Neujahrsblitz
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-afk-2-aforstenried-1-bei-tsv-forstenried-1-afk-2@sg-afk
+UID:2027-01-29-19-afk-2-auswaerts-forstenried-1-bei-tsv-forstenried-1-afk-2
+ @sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T180000Z
 DTEND:20270129T210000Z
-SUMMARY:AFK 2: AForstenried 1 – bei TSV Forstenried 1
+SUMMARY:AFK 2: Auswärts: Forstenried 1 – bei TSV Forstenried 1
 LOCATION:St. Matthias - Pfarrsaal\, Appenzeller Str. 2\, 81475 München
 DESCRIPTION:Auswärts bei TSV Forstenried 1\nhttps://mein-afk.net/afk-2.htm
  l
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-2-hunterhaching-2-vs-sc-unterhaching-2-afk-2@sg-afk
+UID:2027-02-19-19-afk-2-heim-unterhaching-2-vs-sc-unterhaching-2-afk-2@sg-a
+ fk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AFK 2: HUnterhaching 2 – vs. SC Unterhaching 2
+SUMMARY:AFK 2: Heim: Unterhaching 2 – vs. SC Unterhaching 2
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen SC Unterhaching 2\nhttps://mein-afk.net/afk-2.h
  tml
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-2-apoing-1-bei-tsv-poing-1-afk-2@sg-afk
+UID:2027-03-12-19-afk-2-auswaerts-poing-1-bei-tsv-poing-1-afk-2@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T180000Z
 DTEND:20270312T210000Z
-SUMMARY:AFK 2: APoing 1 – bei TSV Poing 1
+SUMMARY:AFK 2: Auswärts: Poing 1 – bei TSV Poing 1
 LOCATION:Anzinger Str.1\, 85586 Poing\, (separater Eingang neben Osteria Mi
  a)\, für Kaltgetränke ist gesorgt
 DESCRIPTION:Auswärts bei TSV Poing 1\nhttps://mein-afk.net/afk-2.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-09-19-afk-2-hschwabing-2-vs-sg-schwabing-muenchen-nord-2-afk-2@
- sg-afk
+UID:2027-04-09-19-afk-2-heim-schwabing-2-vs-sg-schwabing-muenchen-nord-2-af
+ k-2@sg-afk
 DTSTAMP:20270409T000000Z
 DTSTART:20270409T173000Z
 DTEND:20270409T203000Z
-SUMMARY:AFK 2: HSchwabing 2 – vs. SG Schwabing München Nord 2
+SUMMARY:AFK 2: Heim: Schwabing 2 – vs. SG Schwabing München Nord 2
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen SG Schwabing München Nord 2\nhttps://mein-afk.
  net/afk-2.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-27-19-afk-2-aneuperlach-1-bei-1-sk-neuperlach-1-afk-2@sg-afk
+UID:2027-04-27-19-afk-2-auswaerts-neuperlach-1-bei-1-sk-neuperlach-1-afk-2@
+ sg-afk
 DTSTAMP:20270427T000000Z
 DTSTART:20270427T173000Z
 DTEND:20270427T203000Z
-SUMMARY:AFK 2: ANeuperlach 1 – bei 1. SK Neuperlach 1
+SUMMARY:AFK 2: Auswärts: Neuperlach 1 – bei 1. SK Neuperlach 1
 LOCATION:Parkstüberl der Arbeiterwohlfahrt - AWO Horst-Salzmann-Zentrum\, 
  Plievierpark 5-15\, 81737 München\, Der Zugang (nur über Putzbrunner Str
  aße möglich) ist barrierefrei

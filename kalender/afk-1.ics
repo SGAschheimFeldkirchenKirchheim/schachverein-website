@@ -32,23 +32,23 @@ SUMMARY:Neujahrsblitz
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-29-19-afk-1-hbayern-4-vs-fc-bayern-muenchen-4-afk-1@sg-afk
+UID:2027-01-29-19-afk-1-heim-bayern-4-vs-fc-bayern-muenchen-4-afk-1@sg-afk
 DTSTAMP:20270129T000000Z
 DTSTART:20270129T183000Z
 DTEND:20270129T213000Z
-SUMMARY:AFK 1: HBayern 4 – vs. FC Bayern München 4
+SUMMARY:AFK 1: Heim: Bayern 4 – vs. FC Bayern München 4
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen FC Bayern München 4\nhttps://mein-afk.net/afk-
  1.html
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-02-19-19-afk-1-amuenchener-sc-3-bei-muenchener-sc-1836-3-afk-1@sg-
- afk
+UID:2027-02-19-19-afk-1-auswaerts-muenchener-sc-3-bei-muenchener-sc-1836-3-
+ afk-1@sg-afk
 DTSTAMP:20270219T000000Z
 DTSTART:20270219T183000Z
 DTEND:20270219T213000Z
-SUMMARY:AFK 1: AMünchener SC 3 – bei Münchener SC 1836 3
+SUMMARY:AFK 1: Auswärts: Münchener SC 3 – bei Münchener SC 1836 3
 LOCATION:Alten- und Service-Zentrum Harlaching\, Rotbuchenstraße 32\, 8154
  7 München\, Am Spielort bei ´´ASZ Harlaching´´ klingeln und die Haust
  ür öffnet sich automatisch. Im Eingangsbereich den Schalter rechts druck
@@ -59,23 +59,23 @@ DESCRIPTION:Auswärts bei Münchener SC 1836 3\nhttps://mein-afk.net/afk-1.
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-03-12-19-afk-1-hdeisenhofen-1-vs-sf-deisenhofen-1-afk-1@sg-afk
+UID:2027-03-12-19-afk-1-heim-deisenhofen-1-vs-sf-deisenhofen-1-afk-1@sg-afk
 DTSTAMP:20270312T000000Z
 DTSTART:20270312T183000Z
 DTEND:20270312T213000Z
-SUMMARY:AFK 1: HDeisenhofen 1 – vs. SF Deisenhofen 1
+SUMMARY:AFK 1: Heim: Deisenhofen 1 – vs. SF Deisenhofen 1
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen SF Deisenhofen 1\nhttps://mein-afk.net/afk-1.ht
  ml
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-06-19-afk-1-aschwabing-1-bei-sg-schwabing-muenchen-nord-1-afk-1
- @sg-afk
+UID:2027-04-06-19-afk-1-auswaerts-schwabing-1-bei-sg-schwabing-muenchen-nor
+ d-1-afk-1@sg-afk
 DTSTAMP:20270406T000000Z
 DTSTART:20270406T173000Z
 DTEND:20270406T203000Z
-SUMMARY:AFK 1: ASchwabing 1 – bei SG Schwabing München Nord 1
+SUMMARY:AFK 1: Auswärts: Schwabing 1 – bei SG Schwabing München Nord 1
 LOCATION:ASZ Milbertshofen\, Schleißheimerstr. 378\, 80809 München\, barr
  ierefrei
 DESCRIPTION:Auswärts bei SG Schwabing München Nord 1\nhttps://mein-afk.ne
@@ -83,12 +83,12 @@ DESCRIPTION:Auswärts bei SG Schwabing München Nord 1\nhttps://mein-afk.ne
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-04-30-19-afk-1-hsu-muenchen-1-vs-schach-union-muenchen-1-afk-1@sg-
- afk
+UID:2027-04-30-19-afk-1-heim-su-muenchen-1-vs-schach-union-muenchen-1-afk-1
+ @sg-afk
 DTSTAMP:20270430T000000Z
 DTSTART:20270430T173000Z
 DTEND:20270430T203000Z
-SUMMARY:AFK 1: HSU München 1 – vs. Schach-Union München 1
+SUMMARY:AFK 1: Heim: SU München 1 – vs. Schach-Union München 1
 LOCATION:Gymnasium Kirchheim\, Heimstettner Str. 20\, 85551 Kirchheim
 DESCRIPTION:Heimspiel gegen Schach-Union München 1\nhttps://mein-afk.net/a
  fk-1.html
