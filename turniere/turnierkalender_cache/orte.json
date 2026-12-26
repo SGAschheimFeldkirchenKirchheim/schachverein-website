@@ -422,6 +422,7 @@
    38.468054,
    27.2125652
   ],
+  "Backa Palanka, Gimnazija 20 oktobar, Serbien": null,
   "Bacoli, Italien": [
    40.7965939,
    14.0777733
@@ -445,6 +446,10 @@
   "Bad Koenigshofen, Deutschland": [
    50.2993334,
    10.4674873
+  ],
+  "Bad Kreuznach, Deutschland": [
+   49.8153468,
+   7.9125221
   ],
   "Bad Leonfelden, Österreich": [
    48.5226514,
@@ -649,6 +654,7 @@
    40.9449286,
    -8.4045462
   ],
+  "Biblioteka Gimnazije u Indjiji, Serbien": null,
   "Bielefeld - Brackwede, Deutschland": [
    51.9972661,
    8.4984841
@@ -929,6 +935,7 @@
    48.7594008,
    16.8813137
   ],
+  "Břeclav, sál Domu školství, Tschechien": null,
   "Bəsti Bağırova 2, Aserbaidschan": [
    40.3836597,
    49.8241135
@@ -1063,6 +1070,10 @@
   "Campulung Moldovenesc, Rumänien": [
    47.5297764,
    25.5597482
+  ],
+  "Canham Turner, University of Hull, Cottingham Road, Hull HU6 7RX, England": [
+   53.7623863,
+   -0.3301214
   ],
   "Capriolo, Italien": [
    45.6378533,
@@ -1509,6 +1520,7 @@
    45.8817402,
    22.9008611
   ],
+  "Dečiji šahovski klub \"OSNOVAC\", Niš - TPC \"Kalča\", I sprat, lamela B, lokal 40, Serbien": null,
   "Didim İlçe Gençlik Merkezi Salonu, Türkei": null,
   "Dinkelsbühl, Deutschland": [
    49.0691672,
@@ -2270,6 +2282,10 @@
    53.3851981,
    -1.4721779
   ],
+  "Hampton by Hilton, West Bar Green, Sheffield, England": [
+   53.3851981,
+   -1.4721779
+  ],
   "Hanau, Deutschland": [
    50.132881,
    8.9169797
@@ -2717,6 +2733,10 @@
    20.4430418
   ],
   "Isparta Gençlik Merkezi Satranç Salonu, Türkei": null,
+  "Israel": [
+   30.8124247,
+   34.8594762
+  ],
   "Isusovačka klasična gimnazija s pravom javnosti Osijek, Trg V. Lisinskog 1, Kroatien": null,
   "Itzehoe, Deutschland": [
    53.919448,
@@ -2777,6 +2797,7 @@
    50.2758707,
    17.1808923
   ],
+  "Jince, Společenské centrum JS, Tschechien": null,
   "Jiráskovo gymnázium Náchod, Tschechien": [
    50.4135667,
    16.1605209
@@ -4036,6 +4057,7 @@
    28.5249212,
    -16.1532628
   ],
+  "POLIDEPORTIVO MUNICIPAL EL PIJORRO - NAVALCARNERO, Spanien": null,
   "Pabellón Deportes Miguel Buigues Andrés, Av. dels Furs 14, 03730, Xàbia, Alicante, Spanien": [
    38.3436365,
    -0.4881708
@@ -4449,6 +4471,10 @@
   "Prato, Italien": [
    43.9357181,
    11.0941473
+  ],
+  "Presov, Hotel LINEAS, Budovatelska 14, Slowakei": [
+   48.1494173,
+   17.1271066
   ],
   "Primaria Municipiului Ploiesti, Rumänien": null,
   "Prishtina, Kosovo": [
@@ -5046,6 +5072,7 @@
    45.7259883,
    21.202376
   ],
+  "Shoqata Kulturore - Vizioni - M, Nordmazedonien": null,
   "Shtepia e Shahut / Akademia Kombetare e Shahut, Zayed Center Tirane, Albanien": [
    41.3188249,
    19.8133997
@@ -5201,6 +5228,10 @@
   "St Peter's School, Cottonmill Lane, St Albans AL1 1HL, England": [
    51.7461254,
    -0.334762
+  ],
+  "Stadshotellet Karlstad, Schweden": [
+   59.3813113,
+   13.5005257
   ],
   "Stadtsäle Traiskirchen (Hauptplatz 18, 2514 Traiskirchen), Österreich": [
    48.0136418,
@@ -5407,6 +5438,7 @@
    -49.2325264
   ],
   "TCMB ATAŞEHİR FİNANSKENT, Türkei": null,
+  "TEKFEN KOLEJİ GAZİEMİR KAMPÜSÜ, Türkei": null,
   "TEPLICE CHESS CLUB, Masarykova 1233/82, 415 01 Teplice (1. patro), Tschechien": null,
   "TEPLICE CHESS CLUB, Masarykova 1233/82, 415 01 Teplice 1 (1. patro), Tschechien": null,
   "TEPLICE CHESS CLUB, Masarykova 1233/82, 415 01 Teplice, Tschechien": [
@@ -5607,6 +5639,7 @@
    49.2986907,
    21.2719121
   ],
+  "Topoľníky, klub pre dôchodcov, Slowakei": null,
   "Topoľčany, zasadačka Okresného úradu, Slowakei": null,
   "Topoľčianky, Slowakei": [
    48.4202711,
@@ -5671,6 +5704,7 @@
    21.7678844
   ],
   "Trnava, CVČ V jame, Slowakei": null,
+  "Trnava-Modranka Denné Centrum, Slowakei": null,
   "Trnava-Modranka Denné centrum, Dedinská 9, Slowakei": [
    48.3499352,
    17.6073754
