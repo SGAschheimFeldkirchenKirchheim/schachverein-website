@@ -3184,6 +3184,40 @@
           { art: "text", klein: 1, txt: "Die Einwilligung ist freiwillig. Sie kann jederzeit formlos (z. B. per Mail an vorstand@sg-afk.de) widerrufen werden; bereits veröffentlichte Fotos werden dann von der Website entfernt." },
           { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten", ""] }
         ];
+      } },
+    { id: "einladung", titel: "Einladung zur Mitgliederversammlung", vorstand: 1, keinLeer: 1,
+      text: "Nur für den Vorstand: Datum, Ort und Tagesordnung eintragen, PDF erstellen und verschicken.",
+      kopfTitel: function (d) { return "Einladung zur " + (d.art === "außerordentliche" ? "außerordentlichen" : "ordentlichen") + " Mitgliederversammlung"; },
+      felder: [
+        { k: "art", t: "Art der Versammlung", typ: "radio", optionen: ["ordentliche", "außerordentliche"], wert: "ordentliche" },
+        { k: "ortdatum", t: "Ort und Datum des Schreibens", platz: "z. B. Kirchheim, 22.05.2027" },
+        { k: "termin", t: "Termin der Versammlung", platz: "z. B. Freitag, 16. Juli 2027, um 18:30 Uhr" },
+        { k: "ort", t: "Versammlungsort (eine Zeile pro Zeile im PDF)", typ: "textarea", zeilen: 2,
+          wert: "Gymnasium Kirchheim, Heimstettner Str. 3, 85551 Kirchheim\nOberstufengebäude, Räume 081 & 082 (geöffnete Zwischenwand)" },
+        { k: "top", t: "Tagesordnung (ein Punkt pro Zeile)", typ: "textarea", zeilen: 9,
+          wert: ["Begrüßung durch den 1. Vorsitzenden", "Feststellung der ordnungsgemäßen Einberufung und der Beschlussfähigkeit der Mitgliederversammlung",
+            "Bericht der Vorstandsmitglieder", "Bericht des Kassenprüfers", "Aussprache mit dem aktuellen Vorstand", "Neuwahl des Vorstandes",
+            "Verschiedenes", "Schlusswort des neu gewählten Vorstandes"].join("\n") },
+        { k: "vollmacht", t: "Hinweis auf die Stimmenvollmacht", typ: "radio", optionen: ["mit Hinweis", "ohne Hinweis"], wert: "mit Hinweis" },
+        { k: "zusatz", t: "Zusätzlicher Hinweis (freiwillig)", typ: "textarea", platz: "z. B. Anträge bitte bis 1. Juli schriftlich an den Vorstand" },
+        { k: "gruss", t: "Unterschrift (Name)", wert: "Andreas Schwarz" }, { k: "amt", t: "Amt", wert: "1. Vorsitzender" },
+        { k: "tel", t: "Telefon (freiwillig)", wert: "0179/7533981" }
+      ],
+      pdf: function (d) {
+        var art = d.art === "außerordentliche" ? "außerordentliche" : "ordentliche";
+        return [
+          { art: "zweispaltig", links: ["Geschäftsanschrift: Am Gangsteig 19, 85551 Kirchheim", (d.amt || "1. Vorsitzender") + ": " + (d.gruss || "") + (d.tel ? " · Tel. " + d.tel : "")], rechts: d.ortdatum || "" },
+          { art: "text", txt: "Liebe Schachfreundinnen und Schachfreunde," },
+          { art: "text", txt: "unsere diesjährige " + art + " Mitgliederversammlung findet statt am" },
+          { art: "kasten", titel: d.termin || "", zeilen: (d.ort || "").split("\n").filter(function (z) { return z.trim(); }) },
+          { art: "text", txt: "Die Tagesordnung umfasst folgende Punkte:" },
+          { art: "liste", punkte: (d.top || "").split("\n").map(function (z) { return z.trim(); }).filter(Boolean) },
+          d.vollmacht !== "ohne Hinweis" ? { art: "hinweis", txt: "Wer nicht teilnehmen kann, darf sich mit einer Stimmenvollmacht vertreten lassen – das Formular gibt es im Mitgliederbereich der Website unter „Vereinsunterlagen“: mein-afk.net/unterlagen.html#vollmacht",
+            link: "https://mein-afk.net/unterlagen.html#vollmacht" } : null,
+          d.zusatz ? { art: "hinweis", txt: d.zusatz } : null,
+          { art: "text", txt: "Mit der Bitte um pünktliches Erscheinen und mit schachfreundlichen Grüßen" },
+          { art: "gruss", name: d.gruss || "", amt: d.amt || "" }
+        ];
       } }
   ];
 
@@ -3191,11 +3225,16 @@
   function seiteUnterlagen(box) {
     if (!token()) return bitteAnmelden(box, "Nur für angemeldete Mitglieder.");
     // Direktlink auf ein Formular, z. B. unterlagen.html#vollmacht
-    var f = FO_FORMULARE.filter(function (x) { return "#" + x.id === location.hash; })[0];
-    if (f) foFormular(box, f); else foListe(box);
+    box.innerHTML = '<p class="kt-klein links">Lädt …</p>';
+    ich().then(function (a) {
+      FO_VORSTAND = !!(a && a.ich && a.ich.darf && (a.ich.darf.vorstand || a.ich.darf.verwaltung));
+      var f = FO_FORMULARE.filter(function (x) { return "#" + x.id === location.hash && (!x.vorstand || FO_VORSTAND); })[0];
+      if (f) foFormular(box, f); else foListe(box);
+    });
   }
+  var FO_VORSTAND = false;
   function foListe(teil) {
-    teil.innerHTML = '<div class="fo-raster">' + FO_FORMULARE.map(function (f) {
+    teil.innerHTML = '<div class="fo-raster">' + FO_FORMULARE.filter(function (f) { return !f.vorstand || FO_VORSTAND; }).map(function (f) {
       return '<button type="button" class="kt-karte fo-karte" data-fo="' + f.id + '"><b>' + esc(f.titel) + '</b><span class="kt-klein">' + esc(f.text) + "</span></button>";
     }).join("") + '<a class="kt-karte fo-karte" href="' + PFAD + 'dokumente/partiezettel.pdf" target="_blank"><b>Partiezettel</b><span class="kt-klein">A4 quer, zwei Zettel zum Ausdrucken und Schneiden.</span></a>' +
       '<a class="kt-karte fo-karte" href="' + PFAD + 'dokumente/satzung.pdf" target="_blank"><b>Satzung</b><span class="kt-klein">Fassung vom 11. Juli 2014 (PDF).</span></a></div>' +
@@ -3207,16 +3246,16 @@
   function foFeldHtml(f) {
     var id = "fo-" + f.k, kopf = '<label class="fo-l" for="' + id + '">' + esc(f.t) + "</label>";
     if (f.typ === "radio") return '<div class="fo-f fo-breit"><span class="fo-l">' + esc(f.t) + "</span>" + f.optionen.map(function (o) {
-      return '<label class="kt-check fo-r"><input type="radio" name="' + id + '" value="' + esc(o) + '"> <span>' + esc(o) + "</span></label>"; }).join("") + "</div>";
-    if (f.typ === "textarea") return '<div class="fo-f fo-breit">' + kopf + '<textarea id="' + id + '" rows="2"></textarea></div>';
+      return '<label class="kt-check fo-r"><input type="radio" name="' + id + '" value="' + esc(o) + '"' + (f.wert === o ? " checked" : "") + '> <span>' + esc(o) + "</span></label>"; }).join("") + "</div>";
+    if (f.typ === "textarea") return '<div class="fo-f fo-breit">' + kopf + '<textarea id="' + id + '" rows="' + (f.zeilen || 2) + '" placeholder="' + esc(f.platz || "") + '">' + esc(f.wert || "") + "</textarea></div>";
     if (f.typ === "positionen") return '<div class="fo-f fo-breit"><span class="fo-l">' + esc(f.t) + '</span><div class="fo-pos"></div><button type="button" class="kt-btn leise" data-fo-plus>+ Position</button></div>';
-    return '<div class="fo-f' + (f.breit ? " fo-breit" : "") + '">' + kopf + '<input id="' + id + '" type="text" placeholder="' + esc(f.platz || "") + '"></div>';
+    return '<div class="fo-f' + (f.breit ? " fo-breit" : "") + '">' + kopf + '<input id="' + id + '" type="text" placeholder="' + esc(f.platz || "") + '" value="' + esc(f.wert || "") + '"></div>';
   }
   function foFormular(teil, f) {
     teil.innerHTML = '<button type="button" class="kt-btn leise" data-fo-zurueck>← alle Vereinsunterlagen</button>' +
-      '<div class="kt-karte"><h3 class="fo-h">' + esc(f.titel) + '</h3><p class="kt-klein links">' + esc(f.text) + ' Leer gelassene Felder werden als Linie zum Ausfüllen von Hand gedruckt.</p>' +
+      '<div class="kt-karte"><h3 class="fo-h">' + esc(f.titel) + '</h3><p class="kt-klein links">' + esc(f.text) + ''+ (f.keinLeer ? "" : " Leer gelassene Felder werden als Linie zum Ausfüllen von Hand gedruckt.") + '</p>' +
       '<div class="fo-form">' + f.felder.map(foFeldHtml).join("") + "</div>" +
-      '<div class="kt-zeile"><button type="button" class="kt-btn" data-fo-pdf>PDF erstellen</button><button type="button" class="kt-btn leise" data-fo-leer>Leeres Formular</button></div></div>';
+      '<div class="kt-zeile"><button type="button" class="kt-btn" data-fo-pdf>PDF erstellen</button>' + (f.keinLeer ? "" : '<button type="button" class="kt-btn leise" data-fo-leer>Leeres Formular</button>') + "</div></div>";
     if (/unterlagen(\.html)?$/.test(location.pathname)) history.replaceState(null, "", "#" + f.id);
     teil.querySelector("[data-fo-zurueck]").addEventListener("click", function () {
       if (/unterlagen(\.html)?$/.test(location.pathname)) history.replaceState(null, "", location.pathname);
@@ -3247,7 +3286,7 @@
       }, function (e) { knopf.disabled = false; alert("PDF konnte nicht erstellt werden."); });
     }
     teil.querySelector("[data-fo-pdf]").addEventListener("click", function () { los(false, this); });
-    teil.querySelector("[data-fo-leer]").addEventListener("click", function () { los(true, this); });
+    if (teil.querySelector("[data-fo-leer]")) teil.querySelector("[data-fo-leer]").addEventListener("click", function () { los(true, this); });
   }
   var FO_LIB = null;
   function foPdfLib() {
@@ -3280,7 +3319,9 @@
           if (logo) { var s = 62 / logo.height; page.drawImage(logo, { x: R - logo.width * s, y: y - 50, width: logo.width * s, height: 62 }); }
           page.drawText(foAnsi(FO_VEREIN), { x: L, y: y - 8, size: 10.5, font: FB, color: NAVY });
           page.drawText(foAnsi(FO_ANSCHRIFT), { x: L, y: y - 22, size: 8.5, font: F, color: GRAU });
-          page.drawText(foAnsi(f.titel), { x: L, y: y - 52, size: 22, font: FB, color: NAVY });
+          var kt = foAnsi(f.kopfTitel ? f.kopfTitel(d) : f.titel), ks = 22;
+          while (ks > 12 && FB.widthOfTextAtSize(kt, ks) > B - (logo ? 80 : 0)) ks -= 0.5;
+          page.drawText(kt, { x: L, y: y - 52, size: ks, font: FB, color: NAVY });
           y -= 64; page.drawRectangle({ x: L, y: y, width: B, height: 2.2, color: BLAU }); y -= 22;
           (f.pdf(d) || []).forEach(function (bl) {
             if (!bl) return;
@@ -3342,6 +3383,40 @@
               if (st) page.drawText(foAnsi(st), { x: R - 6 - FB.widthOfTextAtSize(foAnsi(st), 10.5), y: y, size: 10.5, font: FB, color: SCHWARZ });
               page.drawLine({ start: { x: R - 80, y: y - 4 }, end: { x: R, y: y - 4 }, thickness: 0.8, color: SCHWARZ });
               y -= 30;
+            } else if (bl.art === "zweispaltig") {
+              bl.links.forEach(function (z, i) { page.drawText(foAnsi(z), { x: L, y: y - i * 12, size: 8.8, font: F, color: GRAU }); });
+              if (bl.rechts) page.drawText(foAnsi(bl.rechts), { x: R - F.widthOfTextAtSize(foAnsi(bl.rechts), 10.5), y: y, size: 10.5, font: F, color: SCHWARZ });
+              y -= bl.links.length * 12 + 22;
+            } else if (bl.art === "kasten") {
+              var kh = 30 + bl.zeilen.length * 14;
+              neueSeiteWennNoetig(kh + 10);
+              page.drawRectangle({ x: L, y: y - kh + 14, width: B, height: kh, color: rgb(0.89, 0.93, 0.98) });
+              var tt = foAnsi(bl.titel);
+              page.drawText(tt, { x: L + B / 2 - FB.widthOfTextAtSize(tt, 13) / 2, y: y - 6, size: 13, font: FB, color: NAVY });
+              bl.zeilen.forEach(function (z, i) { z = foAnsi(z); page.drawText(z, { x: L + B / 2 - F.widthOfTextAtSize(z, 10.5) / 2, y: y - 24 - i * 14, size: 10.5, font: F, color: SCHWARZ }); });
+              y -= kh + 10;
+            } else if (bl.art === "liste") {
+              bl.punkte.forEach(function (pkt, i) {
+                var zl = wrap(foAnsi(pkt), F, 10.5, B - 30);
+                neueSeiteWennNoetig(zl.length * 14);
+                page.drawText((i + 1) + ".", { x: L + 8, y: y, size: 10.5, font: F, color: SCHWARZ });
+                zl.forEach(function (z, j) { page.drawText(z, { x: L + 26, y: y - j * 14, size: 10.5, font: F, color: SCHWARZ }); });
+                y -= zl.length * 14 + 3;
+              });
+              y -= 8;
+            } else if (bl.art === "hinweis") {
+              var hz = wrap(foAnsi(bl.txt), F, 9.8, B - 14), hh = hz.length * 13.5;
+              neueSeiteWennNoetig(hh + 8);
+              page.drawRectangle({ x: L, y: y - hh + 10, width: 2, height: hh + 2, color: BLAU });
+              hz.forEach(function (z, j) { page.drawText(z, { x: L + 12, y: y - j * 13.5, size: 9.8, font: F, color: SCHWARZ }); });
+              if (bl.link) page.node.addAnnot(doc.context.register(doc.context.obj({ Type: "Annot", Subtype: "Link", Rect: [L, y - hh + 8, R, y + 12], Border: [0, 0, 0],
+                A: { Type: "Action", S: "URI", URI: P.PDFString.of(bl.link) } })));
+              y -= hh + 10;
+            } else if (bl.art === "gruss") {
+              neueSeiteWennNoetig(50); y -= 16;
+              page.drawText(foAnsi(bl.name), { x: L, y: y, size: 10.5, font: F, color: SCHWARZ });
+              page.drawText(foAnsi(bl.amt), { x: L, y: y - 13, size: 9, font: F, color: GRAU });
+              y -= 30;
             } else if (bl.art === "unterschrift") {
               neueSeiteWennNoetig(70); y -= 34;
               [[bl.links, L], [bl.rechts, L + B / 2 + 9]].forEach(function (e) {
@@ -3354,6 +3429,8 @@
               y -= 40;
             }
           });
+          var fuss = "Eingetragen im Vereinsregister München unter VR 205610 · Sitz Aschheim · mein-afk.net";
+          doc.getPages().forEach(function (pg) { pg.drawText(foAnsi(fuss), { x: W / 2 - F.widthOfTextAtSize(foAnsi(fuss), 7.5) / 2, y: 34, size: 7.5, font: F, color: GRAU }); });
           return doc.save();
         });
       });
