@@ -305,14 +305,22 @@
 ]
 
 #jahr("2026")[
-  // OFFEN: Senioren und Jugend 2025/26, Mitgliederzahl, Blitzserienmeister 2026 (nach dem Weihnachtsblitz)
+  // OFFEN: Senioren 2025/26
   Mit sechs Mannschaften ist die Schachgemeinschaft in der Saison 2025/26 so breit aufgestellt wie nie. Die Aufsteiger des Vorjahres, jetzt als 3. Mannschaft in der C-Klasse, marschieren direkt durch und steigen in die B-Klasse auf. Auch die 2. Mannschaft feiert den Aufstieg, sie spielt künftig in der A-Klasse. Alle anderen Mannschaften halten ihre Klasse.
 
-  Im September zieht der Verein in das Gymnasium Kirchheim um. Die Schule ist Schachschule und unser neuer Spielort.
+  Ein Meilenstein: Erstmals in der Vereinsgeschichte zählt die Schachgemeinschaft mehr als 100 Mitglieder.
+
+  Im September zieht der Verein mit Sack und Pack in das Gymnasium Kirchheim um – nicht ganz ohne Startschwierigkeiten. Die Schule ist Schachschule und unser neuer Spielort.
+
+  Zur Saison 2026/27 stellt der Verein erstmals eine U14-Mannschaft, die bei ihrem ersten Auftritt in der 3. U14-Bezirksliga gleich den 3. Platz belegt. Andreas Schwarz und Jugendleiter Anton Mai begleiten die Jugend durch den Turnierherbst.
+
+  Ende des Jahres geht die neue Vereins-Homepage online, gestaltet von Korbinian Ruff.
 
   Alexander Wittko wird Vereinsmeister und gewinnt auch den Pokal.
 
   Dominik Dax ist der Mann des Herbstes: Beim OIS gewinnt er das C-Turnier souverän mit 6,5 aus 7 Punkten, kurz darauf den Herbstblitz (10,5 aus 13) und schließlich die Schnellschach-Vereinsmeisterschaft. Diese wird als Kooperationsturnier mit der SU Ebersberg-Grafing ausgetragen und bringt mit 40 Teilnehmern einen Rekord. Arthur Krumm wird punktgleich Zweiter, Schnellschach-Jugendmeister Konrad Keblat.
 
   Beim Kooperationsturnier mit dem Gymnasium Kirchheim gewinnen Poldi Elger und Stefans Kasims das Profiturnier.
+
+  Lars Goldbeck wird Münchner Schnellschachmeister und gewinnt die Blitzjahreswertung 2026 vor Anton Mai und Fabian Müller. Das Oberlandquartett gewinnt die Schachgemeinschaft zum fünften Mal in Folge.
 ]

@@ -476,7 +476,7 @@ def jahrzehnt(jahr):
 
 
 def chronik_html(chronik, meilensteine, pdf):
-    """Chronik nach Jahrzehnten, Meilensteine stehen beim passenden Jahr (alt -> neu)."""
+    """Chronik nach Jahrzehnten, Meilensteine stehen beim passenden Jahr (neuestes Jahr oben)."""
     jahre = {}                                     # Schlüsseljahr -> {"titel", "text", "marken"}
     for titel, text in chronik:
         k = jahr_schluessel(titel)
@@ -488,7 +488,7 @@ def chronik_html(chronik, meilensteine, pdf):
         k = j + 1                                  # Saison 2025/26 steht in der Chronik bei 2026
         jahre.setdefault(k, {"titel": str(k), "text": "", "marken": []})["marken"].append(html.rstrip("."))
     dek = {}
-    for k in sorted(jahre):                       # alt -> neu (oben -> unten)
+    for k in sorted(jahre, reverse=True):         # neu -> alt (das neueste Jahr steht oben)
         dek.setdefault(jahrzehnt(k), []).append(k)
     namen = sorted(dek, key=lambda d: int(d[:4]), reverse=True)
     pillen = "".join(f'<button type="button" data-dek="{d}"{" class=an" if d == namen[0] else ""}>{d}</button>'
