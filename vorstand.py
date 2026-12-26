@@ -35,6 +35,7 @@ MANNSCHAFTSFUEHRER = {
     "AFK 4": "Tobias Felser",
     "AFK 5": "Bastian Fischer",
     "AFK 6": "Andreas Schwarz",
+    "Senioren": "Andreas Schwarz",
 }
 MF_MAIL = "spielleiter@sg-afk.de"    # Kontakt zu den Mannschaftsführern ("" = keiner)
 
