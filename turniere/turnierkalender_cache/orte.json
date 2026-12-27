@@ -115,6 +115,10 @@
   ],
   "6ο Δημοτικό Σχολείο Δάφνης, οδ. Γυμναστηρίου αρ.64, ΤΚ 172 37, Griechenland": null,
   "74 Kuldigas street Tukums, Lettland": null,
+  "8900 Zalaegerszeg, Kispest utca 11., Ungarn": [
+   46.8401005,
+   16.8379184
+  ],
   "90.YIL SPOR SALONU, Türkei": null,
   "9178 Hédervár, Arany János utca 1., 9221 Levél, Fő utca 30., Ungarn": [
    47.8228601,
@@ -722,6 +726,10 @@
    39.9182439,
    -8.6287074
   ],
+  "Bonn Bad Godesberg, Deutschland": [
+   50.6838092,
+   7.1596754
+  ],
   "Bonn-Bads Godesberg, Deutschland": null,
   "Bordeaux, Frankreich": [
    44.841225,
@@ -1197,6 +1205,10 @@
    28.4375209,
    -16.4392783
   ],
+  "Centro Sociocultural de Fuente del Lomo, C. San Diego 19, 38370 - La Matanza, Spanien": [
+   28.4468445,
+   -16.4562125
+  ],
   "Centro Sportivo La Favorita, Via degli Abeti 9, Spilimbergo, Italien": [
    46.1113355,
    12.9016287
@@ -1396,6 +1408,10 @@
    -15.4407759
   ],
   "Complex Esportiu dels Serradells, Andorra": null,
+  "Complex hotelier Mercure & Ibis Styles Arsenal, Bulevardul Victoriei Nr.48 Sibiu, Rumänien": [
+   45.7804834,
+   24.1368576
+  ],
   "Comunidad Valenciana, Spanien": [
    39.6819591,
    -0.7654406
@@ -1620,6 +1636,10 @@
    48.1611099,
    17.1578448
   ],
+  "Drogheda, Irland": [
+   53.7149877,
+   -6.3524183
+  ],
   "Druskininkai, Litauen": [
    54.0171932,
    23.9772282
@@ -1727,6 +1747,10 @@
    22.5119669
   ],
   "Edificio Carmen Jiménez, La Zubia  (entrada por la Calle Rosa), Spanien": null,
+  "Edificio Roque Baños, (Sala la Bodeguilla) – Pza. Alcoholera, 3 - JUMILLA, Spanien": [
+   40.4896422,
+   -3.8878522
+  ],
   "Edinburgh Chess Club, 1 Alva St, Edinburgh, EH2, Schottland": [
    55.9553787,
    -3.1946564
@@ -2866,6 +2890,10 @@
    23.6834256
   ],
   "KAYSERİ CIRGALAN SATRANÇ EĞİTİM VE TURNUVA MERKEZİ, Türkei": null,
+  "KAĞITHANE ANADOLU LİSESİ, Türkei": [
+   41.0826845,
+   28.9834744
+  ],
   "KD Baška, Tschechien": [
    49.6458449,
    18.3723334
@@ -2983,6 +3011,10 @@
   "Kielce, Polen": [
    50.8540285,
    20.6099157
+  ],
+  "Kindberg, Österreich": [
+   47.5049711,
+   15.4498601
   ],
   "King Edward VI Camp Hill School for Boys, King's Heath, Birmingham, England": [
    52.4948994,
@@ -3239,6 +3271,10 @@
    56.9425788,
    24.1232349
   ],
+  "Kėdainių Ryto progimnazija, Pavasario g. 6, Kėdainiai, Litauen": [
+   55.2887322,
+   23.9758359
+  ],
   "Kırklareli Dr Sadık Ahmet Gençlik Merkezi, Türkei": null,
   "Kłaj, Polen": [
    49.9925308,
@@ -3336,6 +3372,10 @@
   "Legionowo, Polen": [
    52.3952285,
    20.9308309
+  ],
+  "Leipzig, Deutschland": [
+   51.3406321,
+   12.3747329
   ],
   "Leiria, Portugal": [
    39.7437902,
@@ -3514,6 +3554,10 @@
   "MONT de MARSAN, Frankreich": [
    43.8911318,
    -0.500972
+  ],
+  "MPG Trier, Deutschland": [
+   49.7564069,
+   6.6472907
   ],
   "MTK Sportpark 1087 Budapest, Kerepesi út 17., Ungarn": [
    47.4941643,
@@ -3791,6 +3835,7 @@
   ],
   "Mārupes novada pašvaldības Babītes sporta komplekss, Lettland": null,
   "Městské kulturní centrum Hroznětín, Tschechien": null,
+  "MİMAR SİNAN SPOR SALONU/BÜYÜKÇEKMECE, Türkei": null,
   "Məmmədyarovlar Şahmat Mərkəzi, Aserbaidschan": null,
   "N. Köpmansgatan 12 A, GÄVLE, Schweden": [
    60.6750132,
@@ -4030,6 +4075,10 @@
   "Our Lady of Lourdes and Saint Michael, Osborn Rd, Uxbridge UB8 1UE, England": [
    51.5449509,
    -0.4816672
+  ],
+  "OŠ Augusta Cesarca Krapina, Ivana Vrencea 1, Kroatien": [
+   46.1683085,
+   15.8630313
   ],
   "OŠ Col, Slowenien": [
    45.8805891,
@@ -4500,6 +4549,10 @@
   "Prostorije šahovskog kluba \"GAMBIT\" Banjaluka - ul. Slobodana Kusturića 18, Bosnien": null,
   "Public Library Neas Magnisias, P.O. 57008, Ionia - Thessaloniki, Griechenland": null,
   "Pula, Hotel Park Plaza Histria (Congress hall), Kroatien": null,
+  "Pòrtol (Marratxí), Spanien": [
+   39.6173362,
+   2.77162
+  ],
   "Pólya György Általános Iskola (SÁRBERKI), 2800 Tatabánya, Sárberki ltp.503., Ungarn": [
    47.5536774,
    18.4242402
@@ -4562,6 +4615,10 @@
   "Regensburg, Deutschland": [
    49.0195333,
    12.0974869
+  ],
+  "Reichenbach, Deutschland": [
+   50.6200492,
+   12.2992696
   ],
   "Reichenbach, Goethe-Gymnasium (Schulteil Friedensschule), F.-Engels-Platz 7, Deutschland": null,
   "Residency Prestige, Paracin, Serbien": [
@@ -5187,6 +5244,14 @@
   "Sporto 3, Vilkaviškis, Litauen": [
    54.6600166,
    23.0364578
+  ],
+  "Sportovni hala Bospor, Kopernikova 1222, Bohumin 735 81, Tschechien": [
+   49.9007495,
+   18.3595973
+  ],
+  "Sportovní hala Bospor, Koperníkova 1222, Bohumín 735 81, Tschechien": [
+   49.9007495,
+   18.3595973
   ],
   "Sportovní hala, Boršická 1313, 687 25 Hluk, Tschechien": [
    48.9851193,
@@ -6273,6 +6338,10 @@
    47.3744489,
    8.5410422
   ],
+  "Základná škola Sládkovičova 10, Ruzomberok, Slowakei": [
+   49.0815718,
+   19.3034168
+  ],
   "Základná škola Zákopčie, U Fľašíka 957, 023 11 Zákopčie, okr. Čadca, Slowakei": null,
   "Základní škola, Metelkovo nám. 968, Teplice, Tschechien": [
    50.6406644,
@@ -6377,6 +6446,7 @@
   "ÇAVDIR KAPALI SPOR SALONU, Türkei": null,
   "ÇORUM KAPALI SPOR SALONU, Türkei": null,
   "ÇORUM SPOR SALONU, Türkei": null,
+  "ÇUBUKLU ANADOLU İMAM HATİP LİSESİ SPOR SALONU, Türkei": null,
   "ÖDEMİŞ GENÇLİK MERKEZİ, Türkei": null,
   "ÖRNEK MİLLET BAHÇESİ, Türkei": null,
   "ÖZEL BANDIRMA KOLEJİ KAMPÜSÜ, Türkei": null,
@@ -6629,6 +6699,11 @@
    22.41972
   ],
   "Παπαναστασίου 14, Ηλιούπολη (πολύ κοντά στο σταθμό του Μετρό «Άλιμος»), Griechenland": null,
+  "Πνευματικό Κέντρο Αγίου Γεωργίου Πόρου, Κομνηνών & Κονίτσης, Griechenland": null,
+  "Πνευματικό Κέντρο Αγίου Γεωργίου Πόρου, Κομνηνών & Κονίτσης, Ηράκλειο, Κρήτη, Griechenland": [
+   35.3084952,
+   24.4633423
+  ],
   "Πνευματικό Κέντρο Μεγαλόπολης \"Ο Πολύβιος\", Griechenland": null,
   "Πρότυπα Εκπαιδευτήρια Θεσ/νίκης | Ελαιώνων 24, Πυλαία, Griechenland": [
    40.6012456,
