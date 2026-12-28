@@ -30,7 +30,8 @@ FRAGEN = [
         ("Was muss ich mitbringen?",
          "Nichts. Bretter, Figuren und Uhren sind vor Ort."),
         ("Wann und wo spielt ihr?",
-         "Jeden Freitag im Gymnasium Kirchheim (GyKi), {spielort}. Die Jugend trainiert von 18:00 bis 19:30 Uhr, "
+         "Jeden Freitag im Gymnasium Kirchheim (GyKi), {spielort} – Neubau, Eingang Mensa "
+         '(<a href="spielort.html">Anfahrt &amp; Lageplan</a>). Die Jugend trainiert von 18:00 bis 19:30 Uhr, '
          "Erwachsene spielen ab 19:30 Uhr mit Open End. Das GyKi ist eine Schachschule und unser Spielort. "
          '<a href="ueber-uns.html#neu-hier">So kommst du vorbei →</a>'),
         ("Findet der Spielabend auch in den Ferien statt?",

@@ -1623,7 +1623,7 @@ def neu_hier_html():
 
       <div class="neu-card">
         <h3>Wo?</h3>
-        <p><strong>Gymnasium Kirchheim</strong><br>Heimstettner Str. 20<br>85551 Kirchheim</p>
+        <p><a href="spielort.html"><strong>Gymnasium Kirchheim</strong><br>Heimstettner Str. 20<br>85551 Kirchheim</a><br>Neubau, Eingang Mensa</p>
         {f'<p class="klein">{SPIELORT_HINWEIS}</p>' if SPIELORT_HINWEIS else ''}
         <a href="spielort.html" class="btn btn-outline">Anfahrt &amp; Lageplan</a>
       </div>

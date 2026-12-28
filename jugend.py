@@ -277,7 +277,7 @@ def seite(termine, berichte, beitrag="", liga_seiten=None):
       <div class="card jugend-box jugend-training">
         <h3>Jugendtraining</h3>
         <p><strong>{esc(TRAINING["tag"])}, {esc(TRAINING["zeit"])}</strong></p>
-        <p>{esc(TRAINING["ort"])}</p>
+        <p><a href="spielort.html">{esc(TRAINING["ort"])}</a> – <a href="spielort.html">Anfahrt &amp; Lageplan</a></p>
         <p><a class="btn" href="ueber-uns.html#neu-hier">Zum Schnuppern vorbeikommen →</a></p>
       </div>
       <div class="card jugend-box">

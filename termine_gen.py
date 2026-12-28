@@ -28,6 +28,7 @@ NORMAL_TAG, NORMAL_ZEIT = "Fr", "19:30"     # Spielabend fett, Abweichungen oran
 ABWEICHUNG_SPALTEN = ["AFK 1", "AFK 2", "AFK 3", "AFK 4", "AFK 5", "AFK 6", "Senioren"]
 SPLIT_RICHTUNG = "untereinander"
 ORT_ZEIGEN = False                         # True = Ort aus der Verwaltung hinter den Titel schreiben (" · Ort")
+SPIELORT_URL = "https://mein-afk.net/spielort.html"   # Ort = unser Spielort -> auf die Spielort-Seite statt Google Maps
 ORT_ALS_KARTENLINK = False                 # True = ohne eigenen Link auf Google Maps (Ort) verlinken
 FILE_MARKER = "// AUTO-GENERATED: termine_db (Website-Build, termine_gen.py)"
 # -----------------------------------
@@ -94,7 +95,8 @@ def mit_zusaetzen(t):
             continue
         text = t[s] + (f" (bis {_dm(t['bis'])})" if t.get("bis") else "") + (f" · {t['ort']}" if ORT_ZEIGEN and t.get("ort") else "")
         if ORT_ALS_KARTENLINK and t.get("ort") and not t["links"].get(s):
-            t["links"][s] = "https://www.google.com/maps/search/?api=1&query=" + quote(t["ort"])
+            t["links"][s] = (SPIELORT_URL if any(w in t["ort"] for w in ("Heimstettner", "Gymnasium Kirchheim", "GyKi"))
+                             else "https://www.google.com/maps/search/?api=1&query=" + quote(t["ort"]))
         extra = {}
         if t.get("status") == "abgesagt":
             extra = {"strike": True, "zusatz": " (abgesagt)"}
