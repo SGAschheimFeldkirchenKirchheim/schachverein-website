@@ -80,6 +80,21 @@
       .team-kopf h1 { margin: 0; color: var(--navy); display: flex; align-items: center; gap: 0.6rem; }
       .team-platz { font-weight: bold; color: var(--navy); font-size: 1.1rem; }
       .team-mf { margin: -.3rem 0 .8rem; color: var(--muted); }
+      .team-platz { display: inline-flex; align-items: center; gap: .8rem; }
+      .pdf-menue { position: relative; font-size: .95rem; }
+      .pdf-menue summary { list-style: none; cursor: pointer; padding: .3rem .8rem; border: 1.5px solid var(--navy); border-radius: 999px; font-weight: bold; color: var(--navy); }
+      .pdf-menue summary::-webkit-details-marker { display: none; }
+      .pdf-menue summary::after { content: " ▾"; }
+      .pdf-menue[open] summary { background: var(--navy); color: #fff; }
+      .pdf-liste { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 30; width: min(320px, 85vw); background: var(--card, #fff);
+                   border: 1px solid var(--line, #d5dbe6); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.15); padding: .4rem; font-weight: normal; }
+      .pdf-liste > a, .pdf-runden { display: flex; flex-direction: column; padding: .55rem .7rem; border-radius: 8px; text-decoration: none; color: inherit; }
+      .pdf-liste > a:hover { background: var(--soft); }
+      .pdf-liste b { color: var(--navy); } .pdf-liste span { font-size: .82rem; color: var(--muted); }
+      .pdf-runden div { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+      .pdf-r { min-width: 2rem; text-align: center; padding: .25rem .4rem; border-radius: 6px; background: var(--soft); font-weight: bold; text-decoration: none; color: var(--navy); }
+      .pdf-r:hover { background: var(--navy); color: #fff; }
+      .pdf-liste .klein { margin: .3rem .7rem .2rem; }
 
       /* Reiter in einer Zeile; wenn der Platz nicht reicht, seitlich wischen statt umbrechen */
       .reiter { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; position: relative;
@@ -449,7 +464,7 @@
 <h1 class="sp-name" translate="no">Alexander Schmidt</h1>
 <div class="sp-kopf">
 <dl>
-<dt>Club</dt><dd>Member of SG AFK</dd>
+<dt>Club</dt><dd>Mitglied der <span translate="no">SG AFK</span></dd>
 <dt>DWZ</dt><dd>None to date</dd>
 <div class="sp-gb" data-gb-zeile=""><dt>Year of birth</dt><dd>2007</dd></div>
 </dl>
@@ -487,7 +502,7 @@
 <p><a href="../impressum-en.html">Legal notice &amp; privacy</a></p>
 </div>
 </div>
-<p class="footer-unten">© 2026 SG Aschheim / Feldkirchen / Kirchheim e.V. · Last updated: 27.12.2026</p>
+<p class="footer-unten">© 2026 SG Aschheim / Feldkirchen / Kirchheim e.V. · Last updated: 28.12.2026</p>
 </footer>
 <script>
     (function () {
@@ -504,7 +519,7 @@
       knopf.addEventListener("click", function () { setze(html.dataset.themeWahl === "dunkel" ? "hell" : "dunkel", true); });
     })();
   </script>
-<script data-pfad="../" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" data-vorteile='[["Dein Brett live", "bei Vereinsturnieren siehst du sofort Brett, Farbe und Gegner"], ["Eigenes Profil", "Foto, Text, Lichess/Chess.com und der Haken „verifiziert“"], ["Berichte schreiben", "direkt auf der Website, mit Partien und Bildern"], ["Listen, Umfragen, Terminfinder", "mitmachen und selbst anlegen"], ["AFK on Tour", "deine Turniere eintragen"], ["Mail-Benachrichtigungen", "neue Berichte, Ergebnisse, Termine"], ["Ränge", "z. B. Spielleiter oder Jugendleiter auf deiner Spielerseite"]]' defer="" src="../konto.js?v=08196dbf"></script>
+<script data-pfad="../" data-skript="https://script.google.com/macros/s/AKfycbxvMU_7CRADHdkcfSHuLLwmpYOGpZ6YbFqQCXVHSNl0wcG9A0iKRzaElJ2ATgUI0qeV/exec" data-vorteile='[["Dein Brett live", "bei Vereinsturnieren siehst du sofort Brett, Farbe und Gegner"], ["Eigenes Profil", "Foto, Text, Lichess/Chess.com und der Haken „verifiziert“"], ["Berichte schreiben", "direkt auf der Website, mit Partien und Bildern"], ["Listen, Umfragen, Terminfinder", "mitmachen und selbst anlegen"], ["AFK on Tour", "deine Turniere eintragen"], ["Mail-Benachrichtigungen", "neue Berichte, Ergebnisse, Termine"], ["Ränge", "z. B. Spielleiter oder Jugendleiter auf deiner Spielerseite"]]' defer="" src="../konto.js?v=1222010b"></script>
 <script>
 (function () {
   var en = document.documentElement.lang === "en";

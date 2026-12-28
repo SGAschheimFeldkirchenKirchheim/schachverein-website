@@ -1,0 +1,1596 @@
+{
+ "slug": "senioren",
+ "kurz": "Senioren",
+ "klasse": "2. Seniorenliga",
+ "saison": "2026/27",
+ "eigen_name": "SG AFK 1",
+ "aktuelle_runde": 2,
+ "runden": 7,
+ "bretter": 4,
+ "n_teams": 7,
+ "platz": 3,
+ "auf": 1,
+ "ab": 1,
+ "auf_evtl": 2,
+ "ab_evtl": 2,
+ "stand": "25. Dezember 2026",
+ "url": "https://mein-afk.net/senioren.html",
+ "qr": "/mannschaften/qr/senioren.png",
+ "mf": "Andreas Schwarz",
+ "tabelle": [
+  {
+   "platz": 1,
+   "tlnr": 7,
+   "name": "SK München Südost 1",
+   "kurz": "München Südost 1",
+   "sp": 3,
+   "mp": 4,
+   "bp": "5,5",
+   "siege": 2,
+   "gp": 5,
+   "status": "auf",
+   "eigen": false,
+   "delta": 0,
+   "geteilt": false
+  },
+  {
+   "platz": 2,
+   "tlnr": 6,
+   "name": "SC Haar 1931 1",
+   "kurz": "Haar 1",
+   "sp": 3,
+   "mp": 2,
+   "bp": "4,0",
+   "siege": 0,
+   "gp": 2,
+   "status": "auf-evtl",
+   "eigen": false,
+   "delta": 1,
+   "geteilt": false
+  },
+  {
+   "platz": 3,
+   "tlnr": 5,
+   "name": "SG AFK 1",
+   "kurz": "Senioren",
+   "sp": 2,
+   "mp": 2,
+   "bp": "2,5",
+   "siege": 1,
+   "gp": 2,
+   "status": "auf-evtl",
+   "eigen": true,
+   "delta": -2,
+   "geteilt": false
+  },
+  {
+   "platz": 4,
+   "tlnr": 4,
+   "name": "Schachfreunde München 1",
+   "kurz": "SF München 1",
+   "sp": 3,
+   "mp": 1,
+   "bp": "3,5",
+   "siege": 0,
+   "gp": 2,
+   "status": "",
+   "eigen": false,
+   "delta": 1,
+   "geteilt": false
+  },
+  {
+   "platz": 5,
+   "tlnr": 3,
+   "name": "Münchener SC 1836 2",
+   "kurz": "Münchener SC 2",
+   "sp": 3,
+   "mp": 1,
+   "bp": "3,0",
+   "siege": 0,
+   "gp": 2,
+   "status": "ab-evtl",
+   "eigen": false,
+   "delta": -2,
+   "geteilt": false
+  },
+  {
+   "platz": 6,
+   "tlnr": 2,
+   "name": "SG Schwabing München Nord 2",
+   "kurz": "Schwabing 2",
+   "sp": 2,
+   "mp": 0,
+   "bp": "1,5",
+   "siege": 0,
+   "gp": 1,
+   "status": "ab-evtl",
+   "eigen": false,
+   "delta": -1,
+   "geteilt": false
+  },
+  {
+   "platz": 7,
+   "tlnr": 1,
+   "name": "TSV Solln 1",
+   "kurz": "Solln 1",
+   "sp": 1,
+   "mp": 0,
+   "bp": "0,0",
+   "siege": 0,
+   "gp": 0,
+   "status": "ab",
+   "eigen": false,
+   "delta": 0,
+   "geteilt": false
+  }
+ ],
+ "tabellen": [
+  {
+   "runde": 1,
+   "zeilen": [
+    {
+     "platz": 1,
+     "tlnr": 7,
+     "name": "SK München Südost 1",
+     "kurz": "München Südost 1",
+     "sp": 1,
+     "mp": 2,
+     "bp": "2,5",
+     "siege": 1,
+     "gp": 2,
+     "status": "auf",
+     "eigen": false,
+     "delta": null,
+     "geteilt": true
+    },
+    {
+     "platz": 1,
+     "tlnr": 5,
+     "name": "SG AFK 1",
+     "kurz": "Senioren",
+     "sp": 1,
+     "mp": 2,
+     "bp": "2,5",
+     "siege": 1,
+     "gp": 2,
+     "status": "auf",
+     "eigen": true,
+     "delta": null,
+     "geteilt": true
+    },
+    {
+     "platz": 3,
+     "tlnr": 3,
+     "name": "Münchener SC 1836 2",
+     "kurz": "Münchener SC 2",
+     "sp": 1,
+     "mp": 1,
+     "bp": "2,0",
+     "siege": 0,
+     "gp": 1,
+     "status": "auf-evtl",
+     "eigen": false,
+     "delta": null,
+     "geteilt": true
+    },
+    {
+     "platz": 3,
+     "tlnr": 6,
+     "name": "SC Haar 1931 1",
+     "kurz": "Haar 1",
+     "sp": 1,
+     "mp": 1,
+     "bp": "2,0",
+     "siege": 0,
+     "gp": 1,
+     "status": "auf-evtl",
+     "eigen": false,
+     "delta": null,
+     "geteilt": true
+    },
+    {
+     "platz": 5,
+     "tlnr": 2,
+     "name": "SG Schwabing München Nord 2",
+     "kurz": "Schwabing 2",
+     "sp": 1,
+     "mp": 0,
+     "bp": "1,5",
+     "siege": 0,
+     "gp": 1,
+     "status": "ab-evtl",
+     "eigen": false,
+     "delta": null,
+     "geteilt": true
+    },
+    {
+     "platz": 5,
+     "tlnr": 4,
+     "name": "Schachfreunde München 1",
+     "kurz": "SF München 1",
+     "sp": 1,
+     "mp": 0,
+     "bp": "1,5",
+     "siege": 0,
+     "gp": 1,
+     "status": "ab-evtl",
+     "eigen": false,
+     "delta": null,
+     "geteilt": true
+    },
+    {
+     "platz": 7,
+     "tlnr": 1,
+     "name": "TSV Solln 1",
+     "kurz": "Solln 1",
+     "sp": 1,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "ab",
+     "eigen": false,
+     "delta": null,
+     "geteilt": false
+    }
+   ]
+  },
+  {
+   "runde": 2,
+   "zeilen": [
+    {
+     "platz": 1,
+     "tlnr": 7,
+     "name": "SK München Südost 1",
+     "kurz": "München Südost 1",
+     "sp": 2,
+     "mp": 4,
+     "bp": "5,5",
+     "siege": 2,
+     "gp": 5,
+     "status": "auf",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 2,
+     "tlnr": 6,
+     "name": "SC Haar 1931 1",
+     "kurz": "Haar 1",
+     "sp": 2,
+     "mp": 2,
+     "bp": "4,0",
+     "siege": 0,
+     "gp": 2,
+     "status": "auf-evtl",
+     "eigen": false,
+     "delta": 1,
+     "geteilt": false
+    },
+    {
+     "platz": 3,
+     "tlnr": 5,
+     "name": "SG AFK 1",
+     "kurz": "Senioren",
+     "sp": 2,
+     "mp": 2,
+     "bp": "2,5",
+     "siege": 1,
+     "gp": 2,
+     "status": "auf-evtl",
+     "eigen": true,
+     "delta": -2,
+     "geteilt": false
+    },
+    {
+     "platz": 4,
+     "tlnr": 4,
+     "name": "Schachfreunde München 1",
+     "kurz": "SF München 1",
+     "sp": 2,
+     "mp": 1,
+     "bp": "3,5",
+     "siege": 0,
+     "gp": 2,
+     "status": "",
+     "eigen": false,
+     "delta": 1,
+     "geteilt": false
+    },
+    {
+     "platz": 5,
+     "tlnr": 3,
+     "name": "Münchener SC 1836 2",
+     "kurz": "Münchener SC 2",
+     "sp": 2,
+     "mp": 1,
+     "bp": "3,0",
+     "siege": 0,
+     "gp": 2,
+     "status": "ab-evtl",
+     "eigen": false,
+     "delta": -2,
+     "geteilt": false
+    },
+    {
+     "platz": 6,
+     "tlnr": 2,
+     "name": "SG Schwabing München Nord 2",
+     "kurz": "Schwabing 2",
+     "sp": 1,
+     "mp": 0,
+     "bp": "1,5",
+     "siege": 0,
+     "gp": 1,
+     "status": "ab-evtl",
+     "eigen": false,
+     "delta": -1,
+     "geteilt": false
+    },
+    {
+     "platz": 7,
+     "tlnr": 1,
+     "name": "TSV Solln 1",
+     "kurz": "Solln 1",
+     "sp": 1,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "ab",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    }
+   ]
+  }
+ ],
+ "kaempfe": [
+  {
+   "runde": 1,
+   "datum": "Do 29.10.2026",
+   "zeit": "19:30",
+   "heim": "Münchener SC 1836 2",
+   "gast": "SC Haar 1931 1",
+   "heim_kurz": "Münchener SC 2",
+   "gast_kurz": "Haar 1",
+   "gesp": true,
+   "bh": "2,0",
+   "bg": "2,0",
+   "dh": 1919,
+   "dg": 1956,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "u",
+   "lokal": [
+    "Gaststätte im Münchner Sportkegelzentrum (MKV)",
+    "Säbener Straße 49",
+    "81547 München-Harlaching",
+    "(Zugang über Parkplatz Klausener Str.)"
+   ],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Thomas Amelang",
+     "gast": "Cherin Sakkal",
+     "erg": "½ : ½",
+     "dh": 2076,
+     "dg": 2032,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.5,
+     "pg": 0.5
+    },
+    {
+     "brett": 2,
+     "heim": "Markus Höhfeld",
+     "gast": "Ulrich Henning",
+     "erg": "1 : 0",
+     "dh": 1977,
+     "dg": 1987,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 3,
+     "heim": "Theodor Schleich",
+     "gast": "Konrad Bumes",
+     "erg": "0 : 1",
+     "dh": 1860,
+     "dg": 1943,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 4,
+     "heim": "Carlos Maroske",
+     "gast": "Peer Frieß",
+     "erg": "½ : ½",
+     "dh": 1762,
+     "dg": 1861,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.5,
+     "pg": 0.5
+    }
+   ]
+  },
+  {
+   "runde": 1,
+   "datum": "Di 27.10.2026",
+   "zeit": "19:30",
+   "heim": "SG Schwabing München Nord 2",
+   "gast": "SK München Südost 1",
+   "heim_kurz": "Schwabing 2",
+   "gast_kurz": "München Südost 1",
+   "gesp": true,
+   "bh": "1,5",
+   "bg": "2,5",
+   "dh": 1878,
+   "dg": 1928,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [
+    "ASZ Milbertshofen",
+    "Schleißheimerstr. 378",
+    "80809 München",
+    "barrierefrei"
+   ],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Franz-Robert Landstorfer",
+     "gast": "Robert Vogel",
+     "erg": "0 : 1",
+     "dh": 1962,
+     "dg": 2162,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 2,
+     "heim": "Roland Hubka",
+     "gast": "Juri Gendler",
+     "erg": "1 : 0",
+     "dh": 1906,
+     "dg": 1938,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 3,
+     "heim": "Bajram Hajdini",
+     "gast": "Stefan Brunner",
+     "erg": "0 : 1",
+     "dh": "",
+     "dg": 1859,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 4,
+     "heim": "Franz-Josef Sauer",
+     "gast": "Helmut Gilch",
+     "erg": "½ : ½",
+     "dh": 1767,
+     "dg": 1751,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.5,
+     "pg": 0.5
+    }
+   ]
+  },
+  {
+   "runde": 1,
+   "datum": "Mi 28.10.2026",
+   "zeit": "19:30",
+   "heim": "Schachfreunde München 1",
+   "gast": "SG AFK 1",
+   "heim_kurz": "SF München 1",
+   "gast_kurz": "Senioren",
+   "gesp": true,
+   "bh": "1,5",
+   "bg": "2,5",
+   "dh": 1819,
+   "dg": 1947,
+   "eigen": true,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [
+    "AWO Begegnungszentrum am Reinmarplatz 18-20",
+    "barrierefrei"
+   ],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Jochen Straub",
+     "gast": "Christian Graf",
+     "erg": "½ : ½",
+     "dh": 1812,
+     "dg": 2033,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.5,
+     "pg": 0.5
+    },
+    {
+     "brett": 2,
+     "heim": "Manfred Trescher",
+     "gast": "Frederik Prause",
+     "erg": "1 : 0",
+     "dh": 1966,
+     "dg": 1990,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 3,
+     "heim": "Andreas Moser",
+     "gast": "Rudolf Oster",
+     "erg": "0 : 1",
+     "dh": 1735,
+     "dg": 1968,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 4,
+     "heim": "Wynfried Schulz-Nottar",
+     "gast": "Bernd Nowotny",
+     "erg": "0 : 1",
+     "dh": 1761,
+     "dg": 1796,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    }
+   ]
+  },
+  {
+   "runde": 1,
+   "datum": "",
+   "zeit": "",
+   "heim": "TSV Solln 1",
+   "gast": "spielfrei",
+   "heim_kurz": "Solln 1",
+   "gast_kurz": "spielfrei",
+   "gesp": true,
+   "bh": "0,0",
+   "bg": "4,0",
+   "dh": "",
+   "dg": "",
+   "eigen": false,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [
+    "Geschäftsstelle des TSV München-Solln e.V.Herterichstr. 14181476 MünchenTel: 089-79 94 13"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 2,
+   "datum": "Fr 18.12.2026",
+   "zeit": "19:00",
+   "heim": "SC Haar 1931 1",
+   "gast": "Schachfreunde München 1",
+   "heim_kurz": "Haar 1",
+   "gast_kurz": "SF München 1",
+   "gesp": true,
+   "bh": "2,0",
+   "bg": "2,0",
+   "dh": 1981,
+   "dg": 1717,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "u",
+   "lokal": [
+    "Bürgerhaus Haar (Vereinsräume über Gasthof zur Post",
+    "Kirchenplatz 1",
+    "85540 Haar"
+   ],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Hagen Dorendorf",
+     "gast": "Jochen Straub",
+     "erg": "½ : ½",
+     "dh": 2035,
+     "dg": 1812,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.5,
+     "pg": 0.5
+    },
+    {
+     "brett": 2,
+     "heim": "Ulrich Henning",
+     "gast": "Wynfried Schulz-Nottar",
+     "erg": "0 : 1",
+     "dh": 1987,
+     "dg": 1761,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 3,
+     "heim": "Andreas Rippler",
+     "gast": "Peter Eggen",
+     "erg": "½ : ½",
+     "dh": 1965,
+     "dg": 1652,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.5,
+     "pg": 0.5
+    },
+    {
+     "brett": 4,
+     "heim": "Walter Jachs",
+     "gast": "Fedor Kostial",
+     "erg": "1 : 0",
+     "dh": 1938,
+     "dg": 1642,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    }
+   ]
+  },
+  {
+   "runde": 2,
+   "datum": "Mi 16.12.2026",
+   "zeit": "19:30",
+   "heim": "SK München Südost 1",
+   "gast": "Münchener SC 1836 2",
+   "heim_kurz": "München Südost 1",
+   "gast_kurz": "Münchener SC 2",
+   "gesp": true,
+   "bh": "3,0",
+   "bg": "1,0",
+   "dh": 1941,
+   "dg": 1908,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "n",
+   "lokal": [
+    "Ara-Gebäude (Eingang Arastraße) - 1. StockArastraße 285579 NeubibergLageplan siehe www.schachklub.info (Spiellokale)Routenplaner"
+   ],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Robert Vogel",
+     "gast": "Thomas Amelang",
+     "erg": "1 : 0",
+     "dh": 2162,
+     "dg": 2076,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 2,
+     "heim": "Wolfgang Stadler",
+     "gast": "Markus Höhfeld",
+     "erg": "1 : 0",
+     "dh": 1899,
+     "dg": 1977,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 3,
+     "heim": "Stefan Brunner",
+     "gast": "Winfried Bartsch",
+     "erg": "0 : 1",
+     "dh": 1859,
+     "dg": 1818,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 4,
+     "heim": "David Eicher",
+     "gast": "Carlos Maroske",
+     "erg": "+ : −",
+     "dh": 1842,
+     "dg": 1762,
+     "mh": "",
+     "mg": "",
+     "kampflos": true,
+     "ph": null,
+     "pg": null
+    }
+   ]
+  },
+  {
+   "runde": 2,
+   "datum": "Do 04.02.2027",
+   "zeit": "19:30",
+   "heim": "TSV Solln 1",
+   "gast": "SG Schwabing München Nord 2",
+   "heim_kurz": "Solln 1",
+   "gast_kurz": "Schwabing 2",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1976,
+   "dg": 1878,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "Geschäftsstelle des TSV München-Solln e.V.Herterichstr. 14181476 MünchenTel: 089-79 94 13"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 2,
+   "datum": "",
+   "zeit": "",
+   "heim": "spielfrei",
+   "gast": "SG AFK 1",
+   "heim_kurz": "spielfrei",
+   "gast_kurz": "Senioren",
+   "gesp": true,
+   "bh": "4,0",
+   "bg": "0,0",
+   "dh": "",
+   "dg": "",
+   "eigen": true,
+   "wir_heim": false,
+   "art": "n",
+   "lokal": [],
+   "bretter": []
+  },
+  {
+   "runde": 3,
+   "datum": "Do 21.01.2027",
+   "zeit": "19:00",
+   "heim": "Münchener SC 1836 2",
+   "gast": "TSV Solln 1",
+   "heim_kurz": "Münchener SC 2",
+   "gast_kurz": "Solln 1",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 2063,
+   "dg": 1976,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "Gaststätte im Münchner Sportkegelzentrum (MKV)",
+    "Säbener Straße 49",
+    "81547 München-Harlaching",
+    "(Zugang über Parkplatz Klausener Str.)"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 3,
+   "datum": "Fr 22.01.2027",
+   "zeit": "19:30",
+   "heim": "SG AFK 1",
+   "gast": "SC Haar 1931 1",
+   "heim_kurz": "Senioren",
+   "gast_kurz": "Haar 1",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1975,
+   "dg": 2115,
+   "eigen": true,
+   "wir_heim": true,
+   "art": "",
+   "lokal": [
+    "Gymnasium Kirchheim",
+    "Heimstettner Str. 20",
+    "85551 Kirchheim",
+    "Eingang Mensa"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 3,
+   "datum": "",
+   "zeit": "",
+   "heim": "SG Schwabing München Nord 2",
+   "gast": "spielfrei",
+   "heim_kurz": "Schwabing 2",
+   "gast_kurz": "spielfrei",
+   "gesp": true,
+   "bh": "0,0",
+   "bg": "4,0",
+   "dh": "",
+   "dg": "",
+   "eigen": false,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [
+    "ASZ Milbertshofen",
+    "Schleißheimerstr. 378",
+    "80809 München",
+    "barrierefrei"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 3,
+   "datum": "Mi 20.01.2027",
+   "zeit": "19:00",
+   "heim": "Schachfreunde München 1",
+   "gast": "SK München Südost 1",
+   "heim_kurz": "SF München 1",
+   "gast_kurz": "München Südost 1",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1828,
+   "dg": 2123,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "AWO Begegnungszentrum am Reinmarplatz 18-20",
+    "barrierefrei"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 4,
+   "datum": "Di 23.02.2027",
+   "zeit": "19:00",
+   "heim": "SG Schwabing München Nord 2",
+   "gast": "Münchener SC 1836 2",
+   "heim_kurz": "Schwabing 2",
+   "gast_kurz": "Münchener SC 2",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1878,
+   "dg": 2063,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "ASZ Milbertshofen",
+    "Schleißheimerstr. 378",
+    "80809 München",
+    "barrierefrei"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 4,
+   "datum": "Mi 24.02.2027",
+   "zeit": "19:30",
+   "heim": "SK München Südost 1",
+   "gast": "SG AFK 1",
+   "heim_kurz": "München Südost 1",
+   "gast_kurz": "Senioren",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 2123,
+   "dg": 1975,
+   "eigen": true,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "Ara-Gebäude (Eingang Arastraße) - 1. StockArastraße 285579 NeubibergLageplan siehe www.schachklub.info (Spiellokale)Routenplaner"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 4,
+   "datum": "Do 25.02.2027",
+   "zeit": "19:30",
+   "heim": "TSV Solln 1",
+   "gast": "Schachfreunde München 1",
+   "heim_kurz": "Solln 1",
+   "gast_kurz": "SF München 1",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1976,
+   "dg": 1828,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "Geschäftsstelle des TSV München-Solln e.V.Herterichstr. 14181476 MünchenTel: 089-79 94 13"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 4,
+   "datum": "",
+   "zeit": "",
+   "heim": "spielfrei",
+   "gast": "SC Haar 1931 1",
+   "heim_kurz": "spielfrei",
+   "gast_kurz": "Haar 1",
+   "gesp": true,
+   "bh": "4,0",
+   "bg": "0,0",
+   "dh": "",
+   "dg": "",
+   "eigen": false,
+   "wir_heim": false,
+   "art": "n",
+   "lokal": [],
+   "bretter": []
+  },
+  {
+   "runde": 5,
+   "datum": "",
+   "zeit": "",
+   "heim": "Münchener SC 1836 2",
+   "gast": "spielfrei",
+   "heim_kurz": "Münchener SC 2",
+   "gast_kurz": "spielfrei",
+   "gesp": true,
+   "bh": "0,0",
+   "bg": "4,0",
+   "dh": "",
+   "dg": "",
+   "eigen": false,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [
+    "Gaststätte im Münchner Sportkegelzentrum (MKV)",
+    "Säbener Straße 49",
+    "81547 München-Harlaching",
+    "(Zugang über Parkplatz Klausener Str.)"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 5,
+   "datum": "Fr 19.03.2027",
+   "zeit": "19:00",
+   "heim": "SC Haar 1931 1",
+   "gast": "SK München Südost 1",
+   "heim_kurz": "Haar 1",
+   "gast_kurz": "München Südost 1",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 2115,
+   "dg": 2123,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "Bürgerhaus Haar (Vereinsräume über Gasthof zur Post",
+    "Kirchenplatz 1",
+    "85540 Haar"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 5,
+   "datum": "Fr 19.03.2027",
+   "zeit": "19:30",
+   "heim": "SG AFK 1",
+   "gast": "TSV Solln 1",
+   "heim_kurz": "Senioren",
+   "gast_kurz": "Solln 1",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1975,
+   "dg": 1976,
+   "eigen": true,
+   "wir_heim": true,
+   "art": "",
+   "lokal": [
+    "Gymnasium Kirchheim",
+    "Heimstettner Str. 20",
+    "85551 Kirchheim",
+    "Eingang Mensa"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 5,
+   "datum": "Mi 17.03.2027",
+   "zeit": "19:00",
+   "heim": "Schachfreunde München 1",
+   "gast": "SG Schwabing München Nord 2",
+   "heim_kurz": "SF München 1",
+   "gast_kurz": "Schwabing 2",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1828,
+   "dg": 1878,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "AWO Begegnungszentrum am Reinmarplatz 18-20",
+    "barrierefrei"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 6,
+   "datum": "Do 15.04.2027",
+   "zeit": "19:00",
+   "heim": "Münchener SC 1836 2",
+   "gast": "Schachfreunde München 1",
+   "heim_kurz": "Münchener SC 2",
+   "gast_kurz": "SF München 1",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 2063,
+   "dg": 1828,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "Gaststätte im Münchner Sportkegelzentrum (MKV)",
+    "Säbener Straße 49",
+    "81547 München-Harlaching",
+    "(Zugang über Parkplatz Klausener Str.)"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 6,
+   "datum": "Di 13.04.2027",
+   "zeit": "19:00",
+   "heim": "SG Schwabing München Nord 2",
+   "gast": "SG AFK 1",
+   "heim_kurz": "Schwabing 2",
+   "gast_kurz": "Senioren",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1878,
+   "dg": 1975,
+   "eigen": true,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "ASZ Milbertshofen",
+    "Schleißheimerstr. 378",
+    "80809 München",
+    "barrierefrei"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 6,
+   "datum": "Do 15.04.2027",
+   "zeit": "19:30",
+   "heim": "TSV Solln 1",
+   "gast": "SC Haar 1931 1",
+   "heim_kurz": "Solln 1",
+   "gast_kurz": "Haar 1",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1976,
+   "dg": 2115,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "Geschäftsstelle des TSV München-Solln e.V.Herterichstr. 14181476 MünchenTel: 089-79 94 13"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 6,
+   "datum": "",
+   "zeit": "",
+   "heim": "spielfrei",
+   "gast": "SK München Südost 1",
+   "heim_kurz": "spielfrei",
+   "gast_kurz": "München Südost 1",
+   "gesp": true,
+   "bh": "4,0",
+   "bg": "0,0",
+   "dh": "",
+   "dg": "",
+   "eigen": false,
+   "wir_heim": false,
+   "art": "n",
+   "lokal": [],
+   "bretter": []
+  },
+  {
+   "runde": 7,
+   "datum": "Fr 14.05.2027",
+   "zeit": "19:00",
+   "heim": "SC Haar 1931 1",
+   "gast": "SG Schwabing München Nord 2",
+   "heim_kurz": "Haar 1",
+   "gast_kurz": "Schwabing 2",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 2115,
+   "dg": 1878,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "Bürgerhaus Haar (Vereinsräume über Gasthof zur Post",
+    "Kirchenplatz 1",
+    "85540 Haar"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 7,
+   "datum": "Fr 14.05.2027",
+   "zeit": "19:30",
+   "heim": "SG AFK 1",
+   "gast": "Münchener SC 1836 2",
+   "heim_kurz": "Senioren",
+   "gast_kurz": "Münchener SC 2",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 1975,
+   "dg": 2063,
+   "eigen": true,
+   "wir_heim": true,
+   "art": "",
+   "lokal": [
+    "Gymnasium Kirchheim",
+    "Heimstettner Str. 20",
+    "85551 Kirchheim",
+    "Eingang Mensa"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 7,
+   "datum": "Mi 12.05.2027",
+   "zeit": "19:30",
+   "heim": "SK München Südost 1",
+   "gast": "TSV Solln 1",
+   "heim_kurz": "München Südost 1",
+   "gast_kurz": "Solln 1",
+   "gesp": false,
+   "bh": "",
+   "bg": "",
+   "dh": 2123,
+   "dg": 1976,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "",
+   "lokal": [
+    "Ara-Gebäude (Eingang Arastraße) - 1. StockArastraße 285579 NeubibergLageplan siehe www.schachklub.info (Spiellokale)Routenplaner"
+   ],
+   "bretter": []
+  },
+  {
+   "runde": 7,
+   "datum": "",
+   "zeit": "",
+   "heim": "Schachfreunde München 1",
+   "gast": "spielfrei",
+   "heim_kurz": "SF München 1",
+   "gast_kurz": "spielfrei",
+   "gesp": true,
+   "bh": "0,0",
+   "bg": "4,0",
+   "dh": "",
+   "dg": "",
+   "eigen": false,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [
+    "AWO Begegnungszentrum am Reinmarplatz 18-20",
+    "barrierefrei"
+   ],
+   "bretter": []
+  }
+ ],
+ "spieler": [
+  {
+   "name": "Christian Graf",
+   "nr": 1,
+   "stamm": false,
+   "dwz": 2033,
+   "mgl": "",
+   "partien": 1,
+   "pkt": "0,5",
+   "proz": 50,
+   "bretter": "1",
+   "niveau": 1812,
+   "leistung": 1812,
+   "runden": {
+    "1": "½"
+   }
+  },
+  {
+   "name": "Frederik Prause",
+   "nr": 2,
+   "stamm": false,
+   "dwz": 1990,
+   "mgl": "",
+   "partien": 1,
+   "pkt": "0",
+   "proz": 0,
+   "bretter": "2",
+   "niveau": 1966,
+   "leistung": "",
+   "runden": {
+    "1": "0"
+   }
+  },
+  {
+   "name": "Rudolf Oster",
+   "nr": 3,
+   "stamm": false,
+   "dwz": 1968,
+   "mgl": "",
+   "partien": 1,
+   "pkt": "1",
+   "proz": 100,
+   "bretter": "3",
+   "niveau": 1735,
+   "leistung": "",
+   "runden": {
+    "1": "1"
+   }
+  },
+  {
+   "name": "Bernd Nowotny",
+   "nr": 7,
+   "stamm": false,
+   "dwz": 1796,
+   "mgl": "",
+   "partien": 1,
+   "pkt": "1",
+   "proz": 100,
+   "bretter": "4",
+   "niveau": 1761,
+   "leistung": "",
+   "runden": {
+    "1": "1"
+   }
+  }
+ ],
+ "brettbeste": [
+  {
+   "brett": 1,
+   "spieler": [
+    {
+     "name": "Robert Vogel",
+     "team": "SK München Südost 1",
+     "eigen": false,
+     "dwz": 2162,
+     "pkt": "2",
+     "n": 2,
+     "proz": 100,
+     "leistung": ""
+    },
+    {
+     "name": "Jochen Straub",
+     "team": "Schachfreunde München 1",
+     "eigen": false,
+     "dwz": 1812,
+     "pkt": "1",
+     "n": 2,
+     "proz": 50,
+     "leistung": 2034
+    },
+    {
+     "name": "Thomas Amelang",
+     "team": "Münchener SC 1836 2",
+     "eigen": false,
+     "dwz": 2076,
+     "pkt": "0,5",
+     "n": 2,
+     "proz": 25,
+     "leistung": 1906
+    }
+   ]
+  },
+  {
+   "brett": 2,
+   "spieler": [
+    {
+     "name": "Markus Höhfeld",
+     "team": "Münchener SC 1836 2",
+     "eigen": false,
+     "dwz": 1977,
+     "pkt": "1",
+     "n": 2,
+     "proz": 50,
+     "leistung": 1943
+    },
+    {
+     "name": "Ulrich Henning",
+     "team": "SC Haar 1931 1",
+     "eigen": false,
+     "dwz": 1987,
+     "pkt": "0",
+     "n": 2,
+     "proz": 0,
+     "leistung": ""
+    }
+   ]
+  },
+  {
+   "brett": 3,
+   "spieler": [
+    {
+     "name": "Stefan Brunner",
+     "team": "SK München Südost 1",
+     "eigen": false,
+     "dwz": 1859,
+     "pkt": "1",
+     "n": 2,
+     "proz": 50,
+     "leistung": ""
+    }
+   ]
+  },
+  {
+   "brett": 4,
+   "spieler": [
+    {
+     "name": "Carlos Maroske",
+     "team": "Münchener SC 1836 2",
+     "eigen": false,
+     "dwz": 1762,
+     "pkt": "0,5",
+     "n": 2,
+     "proz": 25,
+     "leistung": 1861
+    }
+   ]
+  }
+ ],
+ "kreuz": {
+  "teams": [
+   {
+    "platz": 1,
+    "name": "SK München Südost 1",
+    "eigen": false,
+    "mp": 4,
+    "bp": "5,5"
+   },
+   {
+    "platz": 2,
+    "name": "SC Haar 1931 1",
+    "eigen": false,
+    "mp": 2,
+    "bp": "4,0"
+   },
+   {
+    "platz": 3,
+    "name": "SG AFK 1",
+    "eigen": true,
+    "mp": 2,
+    "bp": "2,5"
+   },
+   {
+    "platz": 4,
+    "name": "Schachfreunde München 1",
+    "eigen": false,
+    "mp": 1,
+    "bp": "3,5"
+   },
+   {
+    "platz": 5,
+    "name": "Münchener SC 1836 2",
+    "eigen": false,
+    "mp": 1,
+    "bp": "3,0"
+   },
+   {
+    "platz": 6,
+    "name": "SG Schwabing München Nord 2",
+    "eigen": false,
+    "mp": 0,
+    "bp": "1,5"
+   },
+   {
+    "platz": 7,
+    "name": "TSV Solln 1",
+    "eigen": false,
+    "mp": 0,
+    "bp": "0,0"
+   }
+  ],
+  "zellen": [
+   [
+    "X",
+    "",
+    "",
+    "",
+    "3,0",
+    "2,5",
+    ""
+   ],
+   [
+    "",
+    "X",
+    "",
+    "2,0",
+    "2,0",
+    "",
+    ""
+   ],
+   [
+    "",
+    "",
+    "X",
+    "2,5",
+    "",
+    "",
+    ""
+   ],
+   [
+    "",
+    "2,0",
+    "1,5",
+    "X",
+    "",
+    "",
+    ""
+   ],
+   [
+    "1,0",
+    "2,0",
+    "",
+    "",
+    "X",
+    "",
+    ""
+   ],
+   [
+    "1,5",
+    "",
+    "",
+    "",
+    "",
+    "X",
+    ""
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "X"
+   ]
+  ]
+ },
+ "verlauf": {
+  "runden": [
+   1,
+   2
+  ],
+  "linien": [
+   {
+    "name": "SK München Südost 1",
+    "kurz": "München Südost 1",
+    "eigen": false,
+    "plaetze": [
+     1,
+     1
+    ],
+    "jetzt": 1
+   },
+   {
+    "name": "SC Haar 1931 1",
+    "kurz": "Haar 1",
+    "eigen": false,
+    "plaetze": [
+     3,
+     2
+    ],
+    "jetzt": 2
+   },
+   {
+    "name": "SG AFK 1",
+    "kurz": "Senioren",
+    "eigen": true,
+    "plaetze": [
+     1,
+     3
+    ],
+    "jetzt": 3
+   },
+   {
+    "name": "Schachfreunde München 1",
+    "kurz": "SF München 1",
+    "eigen": false,
+    "plaetze": [
+     5,
+     4
+    ],
+    "jetzt": 4
+   },
+   {
+    "name": "Münchener SC 1836 2",
+    "kurz": "Münchener SC 2",
+    "eigen": false,
+    "plaetze": [
+     3,
+     5
+    ],
+    "jetzt": 5
+   },
+   {
+    "name": "SG Schwabing München Nord 2",
+    "kurz": "Schwabing 2",
+    "eigen": false,
+    "plaetze": [
+     5,
+     6
+    ],
+    "jetzt": 6
+   },
+   {
+    "name": "TSV Solln 1",
+    "kurz": "Solln 1",
+    "eigen": false,
+    "plaetze": [
+     7,
+     7
+    ],
+    "jetzt": 7
+   }
+  ]
+ },
+ "meldenummern": false
+}

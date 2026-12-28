@@ -1,0 +1,1384 @@
+{
+ "slug": "u16",
+ "kurz": "U16",
+ "klasse": "U16 2. Liga",
+ "saison": "2026/27",
+ "eigen_name": "SG Aschh./F./K.",
+ "aktuelle_runde": 6,
+ "runden": 6,
+ "bretter": 4,
+ "n_teams": 4,
+ "platz": 2,
+ "auf": 0,
+ "ab": 0,
+ "auf_evtl": 0,
+ "ab_evtl": 0,
+ "stand": "20. Dezember 2026",
+ "url": "https://mein-afk.net/u16.html",
+ "qr": "/mannschaften/qr/u16.png",
+ "mf": "",
+ "tabelle": [
+  {
+   "platz": 1,
+   "tlnr": 3,
+   "name": "SK Tarrasch 1945 München",
+   "kurz": "Tarrasch",
+   "sp": 6,
+   "mp": 11,
+   "bp": "21,0",
+   "siege": 5,
+   "gp": 20,
+   "status": "",
+   "eigen": false,
+   "delta": 0,
+   "geteilt": false
+  },
+  {
+   "platz": 2,
+   "tlnr": 1,
+   "name": "SG Aschh./F./K.",
+   "kurz": "U16",
+   "sp": 6,
+   "mp": 9,
+   "bp": "17,5",
+   "siege": 4,
+   "gp": 17,
+   "status": "",
+   "eigen": true,
+   "delta": 0,
+   "geteilt": false
+  },
+  {
+   "platz": 3,
+   "tlnr": 4,
+   "name": "SC Unterhaching",
+   "kurz": "Unterhaching",
+   "sp": 6,
+   "mp": 4,
+   "bp": "9,5",
+   "siege": 2,
+   "gp": 9,
+   "status": "",
+   "eigen": false,
+   "delta": 0,
+   "geteilt": false
+  },
+  {
+   "platz": 4,
+   "tlnr": 2,
+   "name": "SK München Südost",
+   "kurz": "München Südost",
+   "sp": 6,
+   "mp": 0,
+   "bp": "0,0",
+   "siege": 0,
+   "gp": 0,
+   "status": "",
+   "eigen": false,
+   "delta": 0,
+   "geteilt": false
+  }
+ ],
+ "tabellen": [
+  {
+   "runde": 1,
+   "zeilen": [
+    {
+     "platz": 1,
+     "tlnr": 1,
+     "name": "SG Aschh./F./K.",
+     "kurz": "U16",
+     "sp": 1,
+     "mp": 2,
+     "bp": "4,0",
+     "siege": 1,
+     "gp": 4,
+     "status": "",
+     "eigen": true,
+     "delta": null,
+     "geteilt": true
+    },
+    {
+     "platz": 1,
+     "tlnr": 3,
+     "name": "SK Tarrasch 1945 München",
+     "kurz": "Tarrasch",
+     "sp": 1,
+     "mp": 2,
+     "bp": "4,0",
+     "siege": 1,
+     "gp": 4,
+     "status": "",
+     "eigen": false,
+     "delta": null,
+     "geteilt": true
+    },
+    {
+     "platz": 3,
+     "tlnr": 4,
+     "name": "SC Unterhaching",
+     "kurz": "Unterhaching",
+     "sp": 1,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "",
+     "eigen": false,
+     "delta": null,
+     "geteilt": true
+    },
+    {
+     "platz": 3,
+     "tlnr": 2,
+     "name": "SK München Südost",
+     "kurz": "München Südost",
+     "sp": 1,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "",
+     "eigen": false,
+     "delta": null,
+     "geteilt": true
+    }
+   ]
+  },
+  {
+   "runde": 2,
+   "zeilen": [
+    {
+     "platz": 1,
+     "tlnr": 1,
+     "name": "SG Aschh./F./K.",
+     "kurz": "U16",
+     "sp": 2,
+     "mp": 4,
+     "bp": "8,0",
+     "siege": 2,
+     "gp": 8,
+     "status": "",
+     "eigen": true,
+     "delta": 0,
+     "geteilt": true
+    },
+    {
+     "platz": 1,
+     "tlnr": 3,
+     "name": "SK Tarrasch 1945 München",
+     "kurz": "Tarrasch",
+     "sp": 2,
+     "mp": 4,
+     "bp": "8,0",
+     "siege": 2,
+     "gp": 8,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": true
+    },
+    {
+     "platz": 3,
+     "tlnr": 4,
+     "name": "SC Unterhaching",
+     "kurz": "Unterhaching",
+     "sp": 2,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": true
+    },
+    {
+     "platz": 3,
+     "tlnr": 2,
+     "name": "SK München Südost",
+     "kurz": "München Südost",
+     "sp": 2,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": true
+    }
+   ]
+  },
+  {
+   "runde": 3,
+   "zeilen": [
+    {
+     "platz": 1,
+     "tlnr": 1,
+     "name": "SG Aschh./F./K.",
+     "kurz": "U16",
+     "sp": 3,
+     "mp": 5,
+     "bp": "10,0",
+     "siege": 2,
+     "gp": 10,
+     "status": "",
+     "eigen": true,
+     "delta": 0,
+     "geteilt": true
+    },
+    {
+     "platz": 1,
+     "tlnr": 3,
+     "name": "SK Tarrasch 1945 München",
+     "kurz": "Tarrasch",
+     "sp": 3,
+     "mp": 5,
+     "bp": "10,0",
+     "siege": 2,
+     "gp": 10,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": true
+    },
+    {
+     "platz": 3,
+     "tlnr": 4,
+     "name": "SC Unterhaching",
+     "kurz": "Unterhaching",
+     "sp": 3,
+     "mp": 2,
+     "bp": "4,0",
+     "siege": 1,
+     "gp": 4,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 4,
+     "tlnr": 2,
+     "name": "SK München Südost",
+     "kurz": "München Südost",
+     "sp": 3,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "",
+     "eigen": false,
+     "delta": -1,
+     "geteilt": false
+    }
+   ]
+  },
+  {
+   "runde": 4,
+   "zeilen": [
+    {
+     "platz": 1,
+     "tlnr": 3,
+     "name": "SK Tarrasch 1945 München",
+     "kurz": "Tarrasch",
+     "sp": 4,
+     "mp": 7,
+     "bp": "14,0",
+     "siege": 3,
+     "gp": 14,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 2,
+     "tlnr": 1,
+     "name": "SG Aschh./F./K.",
+     "kurz": "U16",
+     "sp": 4,
+     "mp": 7,
+     "bp": "13,0",
+     "siege": 3,
+     "gp": 13,
+     "status": "",
+     "eigen": true,
+     "delta": -1,
+     "geteilt": false
+    },
+    {
+     "platz": 3,
+     "tlnr": 4,
+     "name": "SC Unterhaching",
+     "kurz": "Unterhaching",
+     "sp": 4,
+     "mp": 2,
+     "bp": "5,0",
+     "siege": 1,
+     "gp": 5,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 4,
+     "tlnr": 2,
+     "name": "SK München Südost",
+     "kurz": "München Südost",
+     "sp": 4,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    }
+   ]
+  },
+  {
+   "runde": 5,
+   "zeilen": [
+    {
+     "platz": 1,
+     "tlnr": 3,
+     "name": "SK Tarrasch 1945 München",
+     "kurz": "Tarrasch",
+     "sp": 5,
+     "mp": 9,
+     "bp": "17,5",
+     "siege": 4,
+     "gp": 17,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 2,
+     "tlnr": 1,
+     "name": "SG Aschh./F./K.",
+     "kurz": "U16",
+     "sp": 5,
+     "mp": 9,
+     "bp": "17,0",
+     "siege": 4,
+     "gp": 17,
+     "status": "",
+     "eigen": true,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 3,
+     "tlnr": 4,
+     "name": "SC Unterhaching",
+     "kurz": "Unterhaching",
+     "sp": 5,
+     "mp": 2,
+     "bp": "5,5",
+     "siege": 1,
+     "gp": 5,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 4,
+     "tlnr": 2,
+     "name": "SK München Südost",
+     "kurz": "München Südost",
+     "sp": 5,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    }
+   ]
+  },
+  {
+   "runde": 6,
+   "zeilen": [
+    {
+     "platz": 1,
+     "tlnr": 3,
+     "name": "SK Tarrasch 1945 München",
+     "kurz": "Tarrasch",
+     "sp": 6,
+     "mp": 11,
+     "bp": "21,0",
+     "siege": 5,
+     "gp": 20,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 2,
+     "tlnr": 1,
+     "name": "SG Aschh./F./K.",
+     "kurz": "U16",
+     "sp": 6,
+     "mp": 9,
+     "bp": "17,5",
+     "siege": 4,
+     "gp": 17,
+     "status": "",
+     "eigen": true,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 3,
+     "tlnr": 4,
+     "name": "SC Unterhaching",
+     "kurz": "Unterhaching",
+     "sp": 6,
+     "mp": 4,
+     "bp": "9,5",
+     "siege": 2,
+     "gp": 9,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    },
+    {
+     "platz": 4,
+     "tlnr": 2,
+     "name": "SK München Südost",
+     "kurz": "München Südost",
+     "sp": 6,
+     "mp": 0,
+     "bp": "0,0",
+     "siege": 0,
+     "gp": 0,
+     "status": "",
+     "eigen": false,
+     "delta": 0,
+     "geteilt": false
+    }
+   ]
+  }
+ ],
+ "kaempfe": [
+  {
+   "runde": 1,
+   "datum": "",
+   "zeit": "",
+   "heim": "SG Aschh./F./K.",
+   "gast": "SC Unterhaching",
+   "heim_kurz": "U16",
+   "gast_kurz": "Unterhaching",
+   "gesp": true,
+   "bh": "4,0",
+   "bg": "0,0",
+   "dh": 1621,
+   "dg": 1504,
+   "eigen": true,
+   "wir_heim": true,
+   "art": "s",
+   "lokal": [],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Dominik Dax",
+     "gast": "Ramsaurya Maddula",
+     "erg": "1 : 0",
+     "dh": 1752,
+     "dg": 1567,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 2,
+     "heim": "Konrad Keblat",
+     "gast": "Aadesh Gowdhaman",
+     "erg": "1 : 0",
+     "dh": 1699,
+     "dg": 1599,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 3,
+     "heim": "Hajun Park",
+     "gast": "Jakob Hinderer",
+     "erg": "1 : 0",
+     "dh": 1578,
+     "dg": 1345,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 4,
+     "heim": "Liam Egersdörfer",
+     "gast": "Chakresh Teddy Sannareddy",
+     "erg": "1 : 0",
+     "dh": 1454,
+     "dg": "",
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    }
+   ]
+  },
+  {
+   "runde": 1,
+   "datum": "",
+   "zeit": "",
+   "heim": "SK München Südost",
+   "gast": "SK Tarrasch 1945 München",
+   "heim_kurz": "München Südost",
+   "gast_kurz": "Tarrasch",
+   "gesp": true,
+   "bh": "0,0",
+   "bg": "4,0",
+   "dh": 1756,
+   "dg": 1639,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [],
+   "bretter": []
+  },
+  {
+   "runde": 2,
+   "datum": "",
+   "zeit": "",
+   "heim": "SC Unterhaching",
+   "gast": "SK Tarrasch 1945 München",
+   "heim_kurz": "Unterhaching",
+   "gast_kurz": "Tarrasch",
+   "gesp": true,
+   "bh": "0,0",
+   "bg": "4,0",
+   "dh": 1504,
+   "dg": 1676,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Ramsaurya Maddula",
+     "gast": "Nikita Tokovinin",
+     "erg": "0 : 1",
+     "dh": 1567,
+     "dg": 1836,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 2,
+     "heim": "Aadesh Gowdhaman",
+     "gast": "Leopold Müllner Vaudé",
+     "erg": "0 : 1",
+     "dh": 1599,
+     "dg": 1515,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 3,
+     "heim": "Jakob Hinderer",
+     "gast": "Ben Philipp Stöferle",
+     "erg": "0 : 1",
+     "dh": 1345,
+     "dg": "",
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 4,
+     "heim": "Chakresh Teddy Sannareddy",
+     "gast": "Enzo Aid",
+     "erg": "0 : 1",
+     "dh": "",
+     "dg": "",
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    }
+   ]
+  },
+  {
+   "runde": 2,
+   "datum": "",
+   "zeit": "",
+   "heim": "SG Aschh./F./K.",
+   "gast": "SK München Südost",
+   "heim_kurz": "U16",
+   "gast_kurz": "München Südost",
+   "gesp": true,
+   "bh": "4,0",
+   "bg": "0,0",
+   "dh": 1676,
+   "dg": 1756,
+   "eigen": true,
+   "wir_heim": true,
+   "art": "s",
+   "lokal": [],
+   "bretter": []
+  },
+  {
+   "runde": 3,
+   "datum": "",
+   "zeit": "",
+   "heim": "SK München Südost",
+   "gast": "SC Unterhaching",
+   "heim_kurz": "München Südost",
+   "gast_kurz": "Unterhaching",
+   "gesp": true,
+   "bh": "0,0",
+   "bg": "4,0",
+   "dh": 1756,
+   "dg": 1688,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [],
+   "bretter": []
+  },
+  {
+   "runde": 3,
+   "datum": "",
+   "zeit": "",
+   "heim": "SK Tarrasch 1945 München",
+   "gast": "SG Aschh./F./K.",
+   "heim_kurz": "Tarrasch",
+   "gast_kurz": "U16",
+   "gesp": true,
+   "bh": "2,0",
+   "bg": "2,0",
+   "dh": 1676,
+   "dg": 1621,
+   "eigen": true,
+   "wir_heim": false,
+   "art": "u",
+   "lokal": [],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Nikita Tokovinin",
+     "gast": "Dominik Dax",
+     "erg": "1 : 0",
+     "dh": 1836,
+     "dg": 1752,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 2,
+     "heim": "Leopold Müllner Vaudé",
+     "gast": "Konrad Keblat",
+     "erg": "0 : 1",
+     "dh": 1515,
+     "dg": 1699,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 3,
+     "heim": "Ben Philipp Stöferle",
+     "gast": "Hajun Park",
+     "erg": "1 : 0",
+     "dh": "",
+     "dg": 1578,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 4,
+     "heim": "Enzo Aid",
+     "gast": "Liam Egersdörfer",
+     "erg": "0 : 1",
+     "dh": "",
+     "dg": 1454,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    }
+   ]
+  },
+  {
+   "runde": 4,
+   "datum": "",
+   "zeit": "",
+   "heim": "SC Unterhaching",
+   "gast": "SG Aschh./F./K.",
+   "heim_kurz": "Unterhaching",
+   "gast_kurz": "U16",
+   "gesp": true,
+   "bh": "1,0",
+   "bg": "3,0",
+   "dh": 1504,
+   "dg": 1676,
+   "eigen": true,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Ramsaurya Maddula",
+     "gast": "Dominik Dax",
+     "erg": "0 : 1",
+     "dh": 1567,
+     "dg": 1752,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 2,
+     "heim": "Aadesh Gowdhaman",
+     "gast": "Konrad Keblat",
+     "erg": "1 : 0",
+     "dh": 1599,
+     "dg": 1699,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 3,
+     "heim": "Jakob Hinderer",
+     "gast": "Hajun Park",
+     "erg": "0 : 1",
+     "dh": 1345,
+     "dg": 1578,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 4,
+     "heim": "Chakresh Teddy Sannareddy",
+     "gast": "Elias Wachsmuth",
+     "erg": "0 : 1",
+     "dh": "",
+     "dg": "",
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    }
+   ]
+  },
+  {
+   "runde": 4,
+   "datum": "",
+   "zeit": "",
+   "heim": "SK Tarrasch 1945 München",
+   "gast": "SK München Südost",
+   "heim_kurz": "Tarrasch",
+   "gast_kurz": "München Südost",
+   "gesp": true,
+   "bh": "4,0",
+   "bg": "0,0",
+   "dh": 1639,
+   "dg": 1756,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "n",
+   "lokal": [],
+   "bretter": []
+  },
+  {
+   "runde": 5,
+   "datum": "",
+   "zeit": "",
+   "heim": "SK München Südost",
+   "gast": "SG Aschh./F./K.",
+   "heim_kurz": "München Südost",
+   "gast_kurz": "U16",
+   "gesp": true,
+   "bh": "0,0",
+   "bg": "4,0",
+   "dh": 1756,
+   "dg": 1676,
+   "eigen": true,
+   "wir_heim": false,
+   "art": "s",
+   "lokal": [],
+   "bretter": []
+  },
+  {
+   "runde": 5,
+   "datum": "",
+   "zeit": "",
+   "heim": "SK Tarrasch 1945 München",
+   "gast": "SC Unterhaching",
+   "heim_kurz": "Tarrasch",
+   "gast_kurz": "Unterhaching",
+   "gesp": true,
+   "bh": "3,5",
+   "bg": "0,5",
+   "dh": 1691,
+   "dg": 1504,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "n",
+   "lokal": [],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Nikita Tokovinin",
+     "gast": "Ramsaurya Maddula",
+     "erg": "1 : 0",
+     "dh": 1836,
+     "dg": 1567,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 2,
+     "heim": "Erik Hakobyan",
+     "gast": "Aadesh Gowdhaman",
+     "erg": "1 : 0",
+     "dh": 1723,
+     "dg": 1599,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    },
+    {
+     "brett": 3,
+     "heim": "Leopold Müllner Vaudé",
+     "gast": "Jakob Hinderer",
+     "erg": "½ : ½",
+     "dh": 1515,
+     "dg": 1345,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.5,
+     "pg": 0.5
+    },
+    {
+     "brett": 4,
+     "heim": "Ben Philipp Stöferle",
+     "gast": "Chakresh Teddy Sannareddy",
+     "erg": "1 : 0",
+     "dh": "",
+     "dg": "",
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 1.0,
+     "pg": 0.0
+    }
+   ]
+  },
+  {
+   "runde": 6,
+   "datum": "",
+   "zeit": "",
+   "heim": "SC Unterhaching",
+   "gast": "SK München Südost",
+   "heim_kurz": "Unterhaching",
+   "gast_kurz": "München Südost",
+   "gesp": true,
+   "bh": "4,0",
+   "bg": "0,0",
+   "dh": 1688,
+   "dg": 1756,
+   "eigen": false,
+   "wir_heim": false,
+   "art": "n",
+   "lokal": [],
+   "bretter": []
+  },
+  {
+   "runde": 6,
+   "datum": "",
+   "zeit": "",
+   "heim": "SG Aschh./F./K.",
+   "gast": "SK Tarrasch 1945 München",
+   "heim_kurz": "U16",
+   "gast_kurz": "Tarrasch",
+   "gesp": true,
+   "bh": "0,5",
+   "bg": "3,5",
+   "dh": 1676,
+   "dg": 1691,
+   "eigen": true,
+   "wir_heim": true,
+   "art": "n",
+   "lokal": [],
+   "bretter": [
+    {
+     "brett": 1,
+     "heim": "Dominik Dax",
+     "gast": "Nikita Tokovinin",
+     "erg": "½ : ½",
+     "dh": 1752,
+     "dg": 1836,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.5,
+     "pg": 0.5
+    },
+    {
+     "brett": 2,
+     "heim": "Konrad Keblat",
+     "gast": "Erik Hakobyan",
+     "erg": "0 : 1",
+     "dh": 1699,
+     "dg": 1723,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 3,
+     "heim": "Hajun Park",
+     "gast": "Leopold Müllner Vaudé",
+     "erg": "0 : 1",
+     "dh": 1578,
+     "dg": 1515,
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    },
+    {
+     "brett": 4,
+     "heim": "Elias Wachsmuth",
+     "gast": "Ben Philipp Stöferle",
+     "erg": "0 : 1",
+     "dh": "",
+     "dg": "",
+     "mh": "",
+     "mg": "",
+     "kampflos": false,
+     "ph": 0.0,
+     "pg": 1.0
+    }
+   ]
+  }
+ ],
+ "spieler": [
+  {
+   "name": "Dominik Dax",
+   "nr": "",
+   "stamm": false,
+   "dwz": "",
+   "mgl": "",
+   "partien": 4,
+   "pkt": "2,5",
+   "proz": 63,
+   "bretter": "1",
+   "niveau": 1702,
+   "leistung": 1792,
+   "runden": {
+    "1": "1",
+    "3": "0",
+    "4": "1",
+    "6": "½"
+   }
+  },
+  {
+   "name": "Konrad Keblat",
+   "nr": "",
+   "stamm": false,
+   "dwz": "",
+   "mgl": "",
+   "partien": 4,
+   "pkt": "2",
+   "proz": 50,
+   "bretter": "2",
+   "niveau": 1609,
+   "leistung": 1609,
+   "runden": {
+    "1": "1",
+    "3": "1",
+    "4": "0",
+    "6": "0"
+   }
+  },
+  {
+   "name": "Hajun Park",
+   "nr": "",
+   "stamm": false,
+   "dwz": "",
+   "mgl": "",
+   "partien": 4,
+   "pkt": "2",
+   "proz": 50,
+   "bretter": "3",
+   "niveau": 1402,
+   "leistung": 1524,
+   "runden": {
+    "1": "1",
+    "3": "0",
+    "4": "1",
+    "6": "0"
+   }
+  },
+  {
+   "name": "Liam Egersdörfer",
+   "nr": "",
+   "stamm": false,
+   "dwz": "",
+   "mgl": "",
+   "partien": 2,
+   "pkt": "2",
+   "proz": 100,
+   "bretter": "4",
+   "niveau": "",
+   "leistung": "",
+   "runden": {
+    "1": "1",
+    "3": "1"
+   }
+  },
+  {
+   "name": "Elias Wachsmuth",
+   "nr": "",
+   "stamm": false,
+   "dwz": "",
+   "mgl": "",
+   "partien": 2,
+   "pkt": "1",
+   "proz": 50,
+   "bretter": "4",
+   "niveau": "",
+   "leistung": "",
+   "runden": {
+    "4": "1",
+    "6": "0"
+   }
+  }
+ ],
+ "brettbeste": [
+  {
+   "brett": 1,
+   "spieler": [
+    {
+     "name": "Nikita Tokovinin",
+     "team": "SK Tarrasch 1945 München",
+     "eigen": false,
+     "dwz": 1836,
+     "pkt": "3,5",
+     "n": 4,
+     "proz": 88,
+     "leistung": 1985
+    },
+    {
+     "name": "Dominik Dax",
+     "team": "SG Aschh./F./K.",
+     "eigen": true,
+     "dwz": 1752,
+     "pkt": "2,5",
+     "n": 4,
+     "proz": 63,
+     "leistung": 1792
+    },
+    {
+     "name": "Ramsaurya Maddula",
+     "team": "SC Unterhaching",
+     "eigen": false,
+     "dwz": 1567,
+     "pkt": "0",
+     "n": 4,
+     "proz": 0,
+     "leistung": ""
+    }
+   ]
+  },
+  {
+   "brett": 2,
+   "spieler": [
+    {
+     "name": "Erik Hakobyan",
+     "team": "SK Tarrasch 1945 München",
+     "eigen": false,
+     "dwz": 1723,
+     "pkt": "2",
+     "n": 2,
+     "proz": 100,
+     "leistung": ""
+    },
+    {
+     "name": "Konrad Keblat",
+     "team": "SG Aschh./F./K.",
+     "eigen": true,
+     "dwz": 1699,
+     "pkt": "2",
+     "n": 4,
+     "proz": 50,
+     "leistung": 1609
+    },
+    {
+     "name": "Leopold Müllner Vaudé",
+     "team": "SK Tarrasch 1945 München",
+     "eigen": false,
+     "dwz": 1515,
+     "pkt": "1",
+     "n": 2,
+     "proz": 50,
+     "leistung": 1649
+    }
+   ]
+  },
+  {
+   "brett": 3,
+   "spieler": [
+    {
+     "name": "Ben Philipp Stöferle",
+     "team": "SK Tarrasch 1945 München",
+     "eigen": false,
+     "dwz": "",
+     "pkt": "2",
+     "n": 2,
+     "proz": 100,
+     "leistung": ""
+    },
+    {
+     "name": "Hajun Park",
+     "team": "SG Aschh./F./K.",
+     "eigen": true,
+     "dwz": 1578,
+     "pkt": "2",
+     "n": 4,
+     "proz": 50,
+     "leistung": 1524
+    },
+    {
+     "name": "Leopold Müllner Vaudé",
+     "team": "SK Tarrasch 1945 München",
+     "eigen": false,
+     "dwz": 1515,
+     "pkt": "1,5",
+     "n": 2,
+     "proz": 75,
+     "leistung": 1653
+    }
+   ]
+  },
+  {
+   "brett": 4,
+   "spieler": [
+    {
+     "name": "Liam Egersdörfer",
+     "team": "SG Aschh./F./K.",
+     "eigen": true,
+     "dwz": 1454,
+     "pkt": "2",
+     "n": 2,
+     "proz": 100,
+     "leistung": ""
+    },
+    {
+     "name": "Ben Philipp Stöferle",
+     "team": "SK Tarrasch 1945 München",
+     "eigen": false,
+     "dwz": "",
+     "pkt": "2",
+     "n": 2,
+     "proz": 100,
+     "leistung": ""
+    },
+    {
+     "name": "Enzo Aid",
+     "team": "SK Tarrasch 1945 München",
+     "eigen": false,
+     "dwz": "",
+     "pkt": "1",
+     "n": 2,
+     "proz": 50,
+     "leistung": ""
+    }
+   ]
+  }
+ ],
+ "kreuz": {
+  "teams": [
+   {
+    "platz": 1,
+    "name": "SK Tarrasch 1945 München",
+    "eigen": false,
+    "mp": 11,
+    "bp": "21,0"
+   },
+   {
+    "platz": 2,
+    "name": "SG Aschh./F./K.",
+    "eigen": true,
+    "mp": 9,
+    "bp": "17,5"
+   },
+   {
+    "platz": 3,
+    "name": "SC Unterhaching",
+    "eigen": false,
+    "mp": 4,
+    "bp": "9,5"
+   },
+   {
+    "platz": 4,
+    "name": "SK München Südost",
+    "eigen": false,
+    "mp": 0,
+    "bp": "0,0"
+   }
+  ],
+  "zellen": [
+   [
+    "X",
+    "3,5",
+    "3,5",
+    "4,0"
+   ],
+   [
+    "0,5",
+    "X",
+    "3,0",
+    "4,0"
+   ],
+   [
+    "0,5",
+    "1,0",
+    "X",
+    "4,0"
+   ],
+   [
+    "0,0",
+    "0,0",
+    "0,0",
+    "X"
+   ]
+  ]
+ },
+ "verlauf": {
+  "runden": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "linien": [
+   {
+    "name": "SK Tarrasch 1945 München",
+    "kurz": "Tarrasch",
+    "eigen": false,
+    "plaetze": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "jetzt": 1
+   },
+   {
+    "name": "SG Aschh./F./K.",
+    "kurz": "U16",
+    "eigen": true,
+    "plaetze": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "jetzt": 2
+   },
+   {
+    "name": "SC Unterhaching",
+    "kurz": "Unterhaching",
+    "eigen": false,
+    "plaetze": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "jetzt": 3
+   },
+   {
+    "name": "SK München Südost",
+    "kurz": "München Südost",
+    "eigen": false,
+    "plaetze": [
+     3,
+     3,
+     4,
+     4,
+     4,
+     4
+    ],
+    "jetzt": 4
+   }
+  ]
+ },
+ "meldenummern": false
+}
