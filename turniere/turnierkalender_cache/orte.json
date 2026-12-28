@@ -149,6 +149,10 @@
    46.7037803,
    13.661408
   ],
+  "ABCD Bridge Centre, Fair Green, Drogheda, Co. Louth, A92 VK16, Irland": [
+   48.7910947,
+   8.4857686
+  ],
   "ACLO sportcentrum Groningen, Niederlande": [
    53.2388141,
    6.5309704
@@ -1140,6 +1144,10 @@
    37.6574267,
    -5.5275818
   ],
+  "Casino de Dolores (Plaza Cardenal Belluga), Dolores, Alicante, Spanien": [
+   38.1394121,
+   -0.769538
+  ],
   "Casino de Lebrija, Spanien": null,
   "Cassis, Frankreich": [
    43.2140359,
@@ -1408,6 +1416,7 @@
    -15.4407759
   ],
   "Complex Esportiu dels Serradells, Andorra": null,
+  "Complex balnear Cerbul & Covasna - Covasna, Rumänien": null,
   "Complex hotelier Mercure & Ibis Styles Arsenal, Bulevardul Victoriei Nr.48 Sibiu, Rumänien": [
    45.7804834,
    24.1368576
@@ -1488,6 +1497,10 @@
   ],
   "Cəlilabad rayonu H.Əliyev Mərkəzi, Aserbaidschan": null,
   "Cəlilabad şəhər H.Əliyev prospekti H.Əliyev mərkəzi, Aserbaidschan": null,
+  "DAS HOF Fürstenfeld, A-8280 Fürstenfeld, Kusmanekstrasse Nr.1, Österreich": [
+   47.0594531,
+   16.0668113
+  ],
   "DDM Beroun, Tschechien": null,
   "DDM Praha 10 - Dům UM, Staroújezdská 2300, Újezd nad Lesy, 190 16 Praha 9, Tschechien": [
    50.0740172,
@@ -1623,6 +1636,10 @@
    43.3224219,
    -1.9838889
   ],
+  "Dortmund, Deutschland": [
+   51.5142273,
+   7.4652789
+  ],
   "Doğa Koleji Bodrum Kampüsü, Türkei": null,
   "Dražice, Kroatien": [
    45.3889312,
@@ -1674,6 +1691,10 @@
   "Durmersheim, Deutschland": [
    48.9328266,
    8.2704865
+  ],
+  "Dvorac Jurjevec, Jurjevac 41, Brežane Lekeničke, Cerje, Peščenica, Kroatien": [
+   45.6030434,
+   16.1662285
   ],
   "Dvorana DVD-a, Josipa Kozarca 53a, 32252 Komletinci, Kroatien": [
    45.1498336,
@@ -1797,6 +1818,10 @@
   "Erribera Kulturgunea - Astigarraga, Spanien": [
    43.2790466,
    -1.9524202
+  ],
+  "Escola Basica Henrique Galvão, Portugal": [
+   38.5615106,
+   -9.0379303
   ],
   "Escola Básica Fernando Caldeira, Portugal": [
    40.5799044,
@@ -2250,6 +2275,7 @@
    51.1563185,
    14.991018
   ],
+  "Göztepe Ticaret Mesleki ve Teknik Anadolu Lisesi Spor Salonu, Türkei": null,
   "H4 Hotel Arcadia, Lungolago G. Motta, CH-6601 LOCARNO, Schweiz": [
    46.1664386,
    8.7926378
@@ -2650,6 +2676,10 @@
    43.0524293,
    17.4360676
   ],
+  "House of Culture (Dom kultúry), Skalica, Slowakei": [
+   48.8461007,
+   17.2287837
+  ],
   "Hrací místnost Šachového klubu Bohnice: Dolákova 537/26, Praha 8, Tschechien": [
    50.1191317,
    14.4551595
@@ -2830,6 +2860,10 @@
    59.5044328,
    17.9210643
   ],
+  "Jonavos sporto centras, Žeimių g. 17, Jonava, Litauen": [
+   55.0737086,
+   24.2756961
+  ],
   "Jose Maria, Spanien": [
    42.8017848,
    -1.0146084
@@ -3006,6 +3040,10 @@
   "Kežmarok, Slowakei": [
    49.1362088,
    20.4308701
+  ],
+  "Khanjyan 50a St., Yerevan, Armenien": [
+   40.1777112,
+   44.5126233
   ],
   "Khmelnitskiy, Ukraine": null,
   "Kielce, Polen": [
@@ -3280,6 +3318,10 @@
    49.9925308,
    20.3154849
   ],
+  "L. Ivinskio g. 5, Rietavas, Litauen": [
+   55.7314469,
+   21.9306903
+  ],
   "LDC De Stip, St Jozefsdreef 8, 8020 Oostkamp, Belgien": [
    51.1193416,
    3.2303403
@@ -3468,6 +3510,7 @@
   ],
   "Local Clubs, Griechenland": null,
   "Local Sociocultural Vega de San Mateo, Spanien": null,
+  "Local de Jogos no Email enviado, Portugal": null,
   "London Mindsports Centre 21 Dalling Road, Hammersmith, London W6 0JD, England": [
    51.4936381,
    -0.2350354
@@ -3587,6 +3630,10 @@
   "Magyar Sakkszövetség, 1055 Budapest, Falk Miksa utca 10., 2. emelet, Ungarn": [
    47.5096402,
    19.0472596
+  ],
+  "Maimonidész Angol-Magyar Kéttannyelvű Gimnázium, 1037 Budapest, Tímár utca 16., Ungarn": [
+   47.5623718,
+   19.0117069
   ],
   "Mainaschaff, Deutschland": [
    49.981916,
@@ -3968,6 +4015,7 @@
    49.6747801,
    18.3442634
   ],
+  "NİŞANTAŞI NURİ AKIN ANADOLU LİSESİ SPOR SALONU - ŞİŞLİ, Türkei": null,
   "Nəcəfqulu Rəfiyev 25a, Aserbaidschan": [
    40.3849336,
    49.876209
@@ -4608,6 +4656,10 @@
    37.4122378,
    -4.4758954
   ],
+  "Real Sociedad Aridane, Plaza de España 1 Los Llanos de Aridane, Spanien": [
+   28.658972,
+   -17.9131515
+  ],
   "Rebstock Wil GmbH, Toggenburgerstrasse 54, 9500 Wil, Schweiz": [
    47.4652644,
    9.0478868
@@ -5043,6 +5095,10 @@
   "Schwäbisch Gmünd, Deutschland": [
    48.7999036,
    9.7977584
+  ],
+  "Scoala Fănuș Neagu Braila nr.2, Scoala Generala Fanus Neagu Nr. 2, Șos. Buzăului, Rumänien": [
+   45.2550788,
+   27.9569413
   ],
   "Scoala G. Tompa Laszlo Odorheiu Secuiesc, Rumänien": null,
   "Scoala Gimnaziala Speciala Constantin Pufan, Rumänien": null,
@@ -5710,6 +5766,10 @@
    48.4202711,
    18.4101132
   ],
+  "Tordesillas, Valladolid, Spanien": [
+   41.500851,
+   -5.00053
+  ],
   "Torgelow, Deutschland": [
    53.6304232,
    14.0113284
@@ -5895,6 +5955,7 @@
    38.4049294,
    -5.3517078
   ],
+  "VILLAFRANCA DE LOS CABALLEROS - Casa de la Cultura \"Juan Calderón\", Spanien": null,
   "VS Sebastian Kneippgasse 20-26, 2380 Perchtoldsdorf, Österreich": [
    48.1187717,
    16.2561459
@@ -6395,6 +6456,7 @@
   "https://maps.app.goo.gl/b7H2h4oNMgcW7MSi6, Spanien": null,
   "https://maps.app.goo.gl/nrhhDgbTNXAbMCcX6, Griechenland": null,
   "https://sahinscoala.org/event/cupa-sah-in-scoala-adservio-editia-a-iv-a/, Rumänien": null,
+  "https://www.google.com/maps/place/Gurea+Udal+Pilotalekua/@43.1781462, -2.3149251, Spanien": null,
   "kiyv, Ukraine": [
    50.4064923,
    30.5195949
@@ -6403,6 +6465,7 @@
    49.4141533,
    14.6587234
   ],
+  "kontxa Etxeberria plaza, 1 - Kultur Etxea, Spanien": null,
   "kuhinja oš Dragutina Lermana Požeška45 Brestovac, Kroatien": null,
   "mun. Chisinau, str. V.Lupu 14, SSS N7, Moldau": null,
   "mun.Chisinau, str.Sciusev 111, Moldau": [
@@ -6432,6 +6495,7 @@
    44.7410032,
    20.423297
   ],
+  "ul. Vidikovacki venac 79 (sprat prodavnice Orasac), Serbien": null,
   "var, Deutschland": [
    50.208842,
    9.6143082
@@ -7133,6 +7197,10 @@
   "Շևչենկո 34, Armenien": [
    40.1570136,
    44.483239
+  ],
+  "Չարենցավան, Armenien": [
+   40.4094705,
+   44.6458543
   ],
   "Սարգիս Բաղդասարյան 128, Armenien": [
    40.1732313,
