@@ -1371,10 +1371,12 @@ def pdf_leiste(d):
     for name, text, info in ((f"{s}-saison.pdf", "Ganze Saison", "Tabelle, Verlauf, Spiele, Bilanz, Brettbeste, Spielplan"),
                              (f"{s}-verlauf.pdf", "Tabellenentwicklung", "Platzverlauf und Tabelle nach jedem Spieltag")):
         if da(name):
-            links.append(f'<a href="{WURZEL}{DATEN_ORDNER}/pdf/{name}" target="_blank" rel="noopener"><b>{text}</b><span>{info}</span></a>')
+            links.append(f'<a href="{WURZEL}{DATEN_ORDNER}/pdf/{name}" target="_blank" rel="noopener" '
+                         f'data-goatcounter-click="pdf-{name[:-4]}"><b>{text}</b><span>{info}</span></a>')
     runden = [r for r in range(1, (d.get("runden") or 0) + 1) if da(f"{s}-runde-{r}.pdf")]
     if runden:
-        knoepfe = "".join(f'<a class="pdf-r" href="{WURZEL}{DATEN_ORDNER}/pdf/{s}-runde-{r}.pdf" target="_blank" rel="noopener">{r}</a>'
+        knoepfe = "".join(f'<a class="pdf-r" href="{WURZEL}{DATEN_ORDNER}/pdf/{s}-runde-{r}.pdf" target="_blank" rel="noopener" '
+                          f'data-goatcounter-click="pdf-{s}-runde-{r}">{r}</a>'
                           for r in runden)
         links.append(f'<div class="pdf-runden"><b>Spieltag</b><span>Unser Kampf, alle Paarungen, Tabelle danach</span>'
                      f'<div>{knoepfe}</div></div>')

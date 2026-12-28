@@ -321,9 +321,9 @@ def seite(events, berichte, ergebnis_zeilen, geburtstage, mitglieder, mannschaft
       <h2>Komm einfach vorbei</h2>
       <p>{UEBER_UNS_TEXT}</p>
       <ul class="st-wann"><li><b>Wann?</b> Jeden Freitag ab 18 Uhr – Jugend bis 19:30, Erwachsene ab 19:30 Uhr</li>
-        <li><b>Wo?</b> Gymnasium Kirchheim, Heimstettner Str. 20, 85551 Kirchheim</li></ul>
+        <li><b>Wo?</b> Gymnasium Kirchheim, Heimstettner Str. 20, 85551 Kirchheim – Eingang Mensa · <a href="spielort.html">Anfahrt &amp; Lageplan</a></li></ul>
       <p class="st-knoepfe"><a class="st-btn voll" href="ueber-uns.html#neu-hier">Über uns &amp; Neu hier →</a>
-        <a class="st-btn" href="mitgliederantrag.pdf" download>Mitgliedsantrag (PDF)</a></p>
+        <a class="st-btn" href="mitgliederantrag.pdf" download data-goatcounter-click="mitgliedsantrag">Mitgliedsantrag (PDF)</a></p>
       {geburtstage_html(geburtstage)}"""
 
     content = f"""

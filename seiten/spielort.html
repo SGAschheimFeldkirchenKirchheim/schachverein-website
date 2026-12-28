@@ -1,0 +1,140 @@
+<style>
+  .so-kopf { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 1.5rem; align-items: stretch; margin: 1.2rem 0 2rem; }
+  .so-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem 1.5rem; }
+  .so-box h2 { margin: 0 0 .7rem; font-size: 1.3rem; color: var(--head); }
+  .so-adresse { font-size: 1.15rem; line-height: 1.5; margin: 0 0 1rem; }
+  .so-adresse b { color: var(--head); }
+  .so-eingang { display: inline-block; background: var(--soft); color: var(--soft-text); font-weight: 700; padding: .25rem .7rem; border-radius: 999px; font-size: .95rem; }
+  .so-zeiten { list-style: none; padding: 0; margin: 0 0 1.1rem; }
+  .so-zeiten li { display: grid; grid-template-columns: 7.5rem 1fr; gap: .6rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+  .so-zeiten li:last-child { border-bottom: 0; }
+  .so-zeiten b { color: var(--head); }
+  .so-knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .so-knoepfe a { display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1.1rem; border-radius: 8px; font-weight: 700; text-decoration: none;
+                  border: 1.5px solid var(--head); color: var(--head); }
+  .so-knoepfe a.voll { background: var(--head); color: var(--bg); }
+  .so-knoepfe a:hover { background: var(--hell); border-color: var(--hell); color: #0e1524; }
+
+  .so-plan { padding: .8rem; display: flex; flex-direction: column; }
+  .so-plan svg { width: 100%; height: auto; display: block; }
+  .so-plan .klein { margin: .4rem .3rem 0; color: var(--muted); font-size: .85rem; }
+  .so-plan .strasse { fill: none; stroke: var(--line); stroke-width: 26; stroke-linecap: round; }
+  .so-plan .strasse-mitte { fill: none; stroke: var(--surface); stroke-width: 2; stroke-dasharray: 10 9; }
+  .so-plan .gebaeude { fill: var(--soft); stroke: var(--muted); stroke-width: 1.2; }
+  .so-plan .mensa { fill: var(--hell); fill-opacity: .35; stroke: var(--head); stroke-width: 2; }
+  .so-plan .park { fill: url(#so-schraffur); stroke: var(--head); stroke-width: 2; }
+  .so-plan .weg { fill: none; stroke: #e67e22; stroke-width: 3.5; stroke-dasharray: 7 6; stroke-linecap: round; }
+  .so-plan text { font-family: inherit; fill: var(--head); font-size: 15px; }
+  .so-plan .t-klein { font-size: 12.5px; fill: var(--muted); }
+  .so-plan .t-fett { font-weight: 700; }
+
+  .so-wege { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1.2rem; margin: 0 0 2rem; }
+  .so-weg { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--hell); border-radius: 10px; padding: 1.1rem 1.3rem; }
+  .so-weg h3 { margin: 0 0 .5rem; display: flex; align-items: center; gap: .5rem; color: var(--head); }
+  .so-weg .linie { display: inline-block; min-width: 2.2rem; text-align: center; font-weight: 800; border-radius: 6px; padding: .05rem .4rem; color: #fff; font-size: .9rem; }
+  .so-weg .s2 { background: #76b82a; } .so-weg .bus { background: #00586a; } .so-weg .auto { background: #5b6577; }
+  .so-weg p { margin: .3rem 0; }
+  .so-weg .dauer { color: var(--muted); font-size: .92rem; }
+
+  .so-bilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1rem; margin: 0 0 2rem; }
+  .so-bilder figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .so-bilder img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .so-bilder figcaption { padding: .55rem .8rem; font-size: .92rem; color: var(--muted); }
+  .so-bild-leer { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--soft); color: var(--muted); font-size: .95rem; text-align: center; padding: 1rem; }
+
+  .so-erstes { background: var(--soft); border-radius: 12px; padding: 1.2rem 1.5rem; margin-bottom: 1rem; }
+  .so-erstes h2 { margin: 0 0 .5rem; font-size: 1.2rem; color: var(--soft-text); }
+  .so-erstes p { margin: .3rem 0; }
+  @media (max-width: 820px) { .so-kopf { grid-template-columns: 1fr; } }
+</style>
+
+<h1>Spielort &amp; Anfahrt</h1>
+<p class="lead">Wir spielen im <strong>Neubau des Gymnasiums Kirchheim</strong> – Eingang über die <strong>Mensa</strong>. Komm einfach an einem Freitag vorbei.</p>
+
+<div class="so-kopf">
+  <section class="so-box" aria-labelledby="so-h-wo">
+    <h2 id="so-h-wo">So findest du uns</h2>
+    <p class="so-adresse"><b>Gymnasium Kirchheim</b><br>Heimstettner Str. 20<br>85551 Kirchheim bei München<br>
+      <span class="so-eingang">Neubau · Eingang Mensa</span></p>
+    <ul class="so-zeiten">
+      <li><b>Freitag 18:00</b><span>Jugendtraining bis 19:30 Uhr</span></li>
+      <li><b>Freitag 19:30</b><span>Spielabend für Erwachsene (Open End) – Einlass schon ab 18 Uhr</span></li>
+      <li><b>Heimspiele</b><span>Freitag 19:30 Uhr, gleicher Ort (<a href="termine.html">Termine</a>)</span></li>
+    </ul>
+    <div class="so-knoepfe">
+      <a class="voll" href="https://www.google.com/maps/dir/?api=1&amp;destination=Gymnasium+Kirchheim%2C+Heimstettner+Str.+20%2C+85551+Kirchheim" target="_blank" rel="noopener" data-goatcounter-click="spielort-route-google">Route planen ↗</a>
+      <a href="https://efa.mvv-muenchen.de/" target="_blank" rel="noopener" data-goatcounter-click="spielort-mvv">MVV-Fahrplan ↗</a>
+      <a href="https://www.openstreetmap.org/search?query=Heimstettner%20Stra%C3%9Fe%2020%2C%2085551%20Kirchheim" target="_blank" rel="noopener" data-goatcounter-click="spielort-osm">OpenStreetMap ↗</a>
+    </div>
+  </section>
+
+  <section class="so-box so-plan" aria-labelledby="so-h-plan">
+    <h2 id="so-h-plan">Lageplan</h2>
+    <svg viewBox="0 0 520 420" role="img" aria-label="Lageplan: Heimstettner Straße verläuft von Nordwest nach Südost. Westlich der Neubau des Gymnasiums, in dem wir spielen, Eingang über die Mensa an der Nordseite; nördlich davon die Turnhalle, östlich der Straße der Altbau. Östlich der Straße der Lehrerparkplatz, im Süden die Bushaltestelle Gymnasium Kirchheim.">
+      <defs>
+        <pattern id="so-schraffur" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="9" height="9" fill="var(--surface)"/>
+          <line x1="0" y1="0" x2="0" y2="9" stroke="var(--muted)" stroke-width="2"/>
+        </pattern>
+      </defs>
+      <!-- Heimstettner Straße -->
+      <path class="strasse" d="M150 -10 C 220 120, 300 230, 330 300 S 330 400, 300 440"/>
+      <path class="strasse-mitte" d="M150 -10 C 220 120, 300 230, 330 300 S 330 400, 300 440"/>
+      <text x="168" y="40" transform="rotate(58 168 40)" class="t-klein">Heimstettner Str.</text>
+      <!-- Schulgebäude -->
+      <rect class="gebaeude" x="300" y="40" width="130" height="90" rx="4" transform="rotate(-28 365 85)"/>
+      <text x="335" y="70" class="t-klein">Gymnasium</text>
+      <text x="350" y="86" class="t-klein">Altbau</text>
+      <rect class="gebaeude" x="70" y="120" width="120" height="70" rx="4" transform="rotate(-28 130 155)"/>
+      <text x="100" y="164" class="t-klein">Turnhalle</text>
+      <!-- Mensa mit Eingang -->
+      <path class="mensa" d="M110 255 L 215 200 L 285 300 L 255 345 L 160 370 L 115 330 Z"/>
+      <text x="140" y="292" class="t-fett">Gymnasium</text>
+      <text x="160" y="310" class="t-klein">Neubau</text>
+      <text x="138" y="326" class="t-klein">hier spielen wir</text>
+      <circle cx="170" cy="228" r="11" fill="#e67e22"/>
+      <text x="166" y="233" fill="#fff" style="fill:#fff;font-weight:800;font-size:13px">E</text>
+      <text x="30" y="222" class="t-fett">Eingang Mensa</text>
+      <!-- Parkplatz -->
+      <rect class="park" x="330" y="160" width="75" height="70" transform="rotate(-28 367 195)"/>
+      <text x="352" y="203" class="t-fett" style="font-size:20px">P</text>
+      <text x="392" y="250" class="t-klein">Lehrerparkplatz</text>
+      <!-- Weg vom Parkplatz zum Eingang -->
+      <path class="weg" d="M335 220 C 300 230, 270 215, 245 205 S 200 215, 182 226"/>
+      <!-- Bushaltestelle -->
+      <rect x="340" y="345" width="26" height="22" rx="5" fill="#00586a"/>
+      <text x="345" y="361" style="fill:#fff;font-weight:800;font-size:12px">H</text>
+      <text x="374" y="352" class="t-fett" style="font-size:13px">Bus 263</text>
+      <text x="374" y="368" class="t-klein">„Gymnasium Kirchheim“</text>
+      <!-- Norden -->
+      <g transform="translate(480 40)"><path d="M0 -18 L 8 6 L 0 1 L -8 6 Z" fill="var(--head)"/><text x="-5" y="24" class="t-klein">N</text></g>
+    </svg>
+    <p class="klein">Schematischer Lageplan, nicht maßstabsgetreu. <span style="color:#e67e22;font-weight:700">- - -</span> Fußweg vom Parkplatz zum Eingang.</p>
+  </section>
+</div>
+
+<h2>Anfahrt</h2>
+<div class="so-wege">
+  <section class="so-weg">
+    <h3><span class="linie s2">S2</span> S-Bahn</h3>
+    <p>Bis <strong>Heimstetten</strong>, von dort ca. <strong>10 Minuten zu Fuß</strong> über die Heimstettner Straße.</p>
+  </section>
+  <section class="so-weg">
+    <h3><span class="linie bus">263</span> Bus</h3>
+    <p>Ab <strong>Messestadt West</strong> (U2) bis Haltestelle <strong>„Gymnasium Kirchheim“</strong>, dann 1 Minute zu Fuß.</p>
+    <p class="dauer">Fahrzeit ca. 30 Minuten</p>
+  </section>
+  <section class="so-weg">
+    <h3><span class="linie auto">P</span> Auto</h3>
+    <p>Reichlich Parkplätze auf dem <strong>Lehrerparkplatz</strong> gegenüber und an der Straße.</p>
+  </section>
+</div>
+
+<h2>Fotos</h2>
+<!-- SPIELORT_BILDER -->
+
+<section class="so-erstes">
+  <h2>Zum ersten Mal da?</h2>
+  <p>Einfach vorbeikommen – Schnuppern ist kostenlos, Bretter und Uhren haben wir. Wenn du uns vorher kurz Bescheid gibst, nimmt sich jemand Zeit für dich.</p>
+  <p><a href="kontakt.html">Kontakt aufnehmen →</a> · <a href="ueber-uns.html#neu-hier">Neu hier? Alles Wichtige →</a></p>
+</section>

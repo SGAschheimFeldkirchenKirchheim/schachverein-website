@@ -105,6 +105,7 @@ PAGE_DESCRIPTIONS = {
     "faq.html": "Häufige Fragen zur SG AFK: Schnuppern, Mitgliedschaft, Beiträge, Mannschaften, DWZ und Jugendtraining.",
     "jugend.html": "Schach für Kinder und Jugendliche bei der SG AFK: Jugendtraining jeden Freitag, Jugendmannschaften, Termine und Ansprechpartner.",
     "kontakt.html": "Kontakt und Anfahrt zur SG Aschheim/Feldkirchen/Kirchheim im Gymnasium Kirchheim.",
+    "spielort.html": "Spielort der SG AFK: Gymnasium Kirchheim, Eingang Mensa – Anfahrt mit S2, Bus 263 oder Auto, Lageplan und Fotos.",
     "ausschreibungen.html": "Ausschreibungen der SG AFK als PDF und der Turnierkalender mit Opens in Bayern, Deutschland und Europa.",
     turnierorte.SEITE: "AFK on Tour: In welchen Städten und Ländern Spieler der SG AFK schon Turniere gespielt haben – mit Karte und Rangliste.",
     turnierkalender.SEITE: "Turnierkalender: Opens in Bayern, Deutschland und Europa mit Filtern nach Zeitraum, Entfernung und Bedenkzeit.",
@@ -132,6 +133,7 @@ FULL_BLEED_CSS = """
 NAV = [
     ("index.html", "Start"),
     ("ueber-uns.html", "Über uns"),
+    ("spielort.html", "Spielort"),
     ("mannschaften.html", "Mannschaften"),
     ("jugend.html", "Jugend"),
     ("termine.html", "Termine"),
@@ -183,6 +185,7 @@ ACTIVE_PARENT = {
 STATIC_PAGES = [
     ("mannschaften", "Mannschaften"),
     ("kontakt", "Kontakt &amp; Anfahrt"),
+    ("spielort", "Spielort &amp; Anfahrt"),
     ("impressum", "Impressum &amp; Datenschutz"),
 ]
 
@@ -253,6 +256,22 @@ def _cache_brecher(html):
     return re.sub(r'((?:src|href)="(?:\.\./)*)([\w-]+\.(?:css|js))"', ersetze, html)
 
 
+# Besucherstatistik mit GoatCounter (goatcounter.com, ohne Cookies, kein Banner nötig).
+# Code = der Teil vor ".goatcounter.com" (z. B. "sgafk"); leer = keine Statistik.
+# Klicks zählen: an Links/Knöpfe data-goatcounter-click="name" schreiben (PDFs, Route, Mitgliedsantrag …).
+GOATCOUNTER = "sgafk"
+GOATCOUNTER_TAG = '<script data-goatcounter="https://{code}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+GOATCOUNTER_DATENSCHUTZ = """
+  <h3>Besucherstatistik (GoatCounter)</h3>
+  <p>
+    Um zu sehen, welche Seiten gelesen werden, nutzen wir GoatCounter (goatcounter.com). Dabei werden weder Cookies gesetzt noch
+    Besucher wiedererkannt: Gezählt werden nur die aufgerufene Seite, die Seite, von der du kommst, Browser, Bildschirmgröße und
+    das Land (aus der IP-Adresse, die nicht gespeichert wird). Rechtsgrundlage ist unser berechtigtes Interesse an einer
+    verbesserten Website (Art. 6 Abs. 1 lit. f DSGVO). Wenn dein Browser „Do Not Track“ sendet oder du Skripte blockierst, wird nichts gezählt.
+  </p>
+"""
+
+
 def render_page(title, content, filename, css_path="", nav_path="", extra_styles="", description=None, og_bild=None):
     """og_bild: Bild für die Link-Vorschau (WhatsApp & Co.), Pfad relativ zur Website, z. B. "berichte/2026/x/bild.jpg"."""
     template_path = os.path.join("templates", "base.html")
@@ -317,6 +336,8 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
 
     if MAIL_UMLEITUNG:
         full_html = re.sub(r"([\w.+-]+)@sg-afk\.de", lambda m: MAIL_UMLEITUNG.get(m.group(1).lower(), m.group(0)), full_html)
+    if GOATCOUNTER:   # Besucherstatistik ohne Cookies (gilt auch für die englischen Seiten)
+        full_html = full_html.replace("</head>", GOATCOUNTER_TAG.format(code=GOATCOUNTER) + "\n</head>", 1)
     full_html = suche.knopf_einbauen(full_html, nav_path)
     full_html = englisch.einbauen(full_html, os.path.relpath(filename).replace(os.sep, "/"), nav_path)   # Sprachumschalter DE/EN
     full_html = _cache_brecher(full_html)
@@ -1604,7 +1625,7 @@ def neu_hier_html():
         <h3>Wo?</h3>
         <p><strong>Gymnasium Kirchheim</strong><br>Heimstettner Str. 20<br>85551 Kirchheim</p>
         {f'<p class="klein">{SPIELORT_HINWEIS}</p>' if SPIELORT_HINWEIS else ''}
-        <a href="https://maps.app.goo.gl/L8YRrvs52HD5cpDCA" target="_blank" rel="noopener" class="btn btn-outline">Auf Google Maps öffnen</a>
+        <a href="spielort.html" class="btn btn-outline">Anfahrt &amp; Lageplan</a>
       </div>
 
       <div class="neu-card">
@@ -4323,6 +4344,27 @@ def build_faq():
     render_page("Häufige Fragen", content, "faq.html", extra_styles=styles)
 
 
+# Fotos für die Spielort-Seite: einfach in bilder/spielort/ legen (Google Drive: Website/Spielort).
+# Dateiname = Bildunterschrift, eine Zahl vorne legt die Reihenfolge fest: "1_Eingang Mensa.jpg".
+SPIELORT_BILDER = "bilder/spielort"
+SPIELORT_PLATZHALTER = ["Neubau Gymnasium", "Eingang Mensa", "Unser Spielraum am Freitag"]
+
+
+def spielort_bilder_html():
+    try:
+        dateien = sorted(f for f in os.listdir(SPIELORT_BILDER) if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))
+    except OSError:
+        dateien = []
+    if not dateien:
+        return '<div class="so-bilder">' + "".join(
+            f'<figure><div class="so-bild-leer">Foto folgt</div><figcaption>{t}</figcaption></figure>' for t in SPIELORT_PLATZHALTER) + "</div>"
+    def text(f):
+        return re.sub(r"^\d+[_\- ]*", "", os.path.splitext(f)[0]).replace("_", " ")
+    return '<div class="so-bilder">' + "".join(
+        f'<figure><img src="{SPIELORT_BILDER}/{quote(f)}" alt="{htmllib.escape(text(f))}" loading="lazy">'
+        f'<figcaption>{htmllib.escape(text(f))}</figcaption></figure>' for f in dateien) + "</div>"
+
+
 def build_static_pages(skip=()):
     """Baut die handgeschriebenen Seiten aus seiten/<name>.html in die Vorlage ein."""
     for name, title in STATIC_PAGES:
@@ -4337,6 +4379,9 @@ def build_static_pages(skip=()):
         style_re = r'<style[^>]*>.*?</style>'
         styles = "".join(re.findall(style_re, raw, re.DOTALL))
         content = re.sub(style_re, '', raw, flags=re.DOTALL).strip()
+        content = content.replace("<!-- STATISTIK -->", GOATCOUNTER_DATENSCHUTZ if GOATCOUNTER else "")
+        if "<!-- SPIELORT_BILDER -->" in content:
+            content = content.replace("<!-- SPIELORT_BILDER -->", spielort_bilder_html())
         if "<!-- VORSTAND -->" in content or "<!-- MANNSCHAFTSFUEHRER -->" in content:
             link = vorstand.spielerseite_wenn_da(spieler.seite, liga.SPIELER_SEITEN)
             teams = {t: liga.SEITE.format(slug=t.lower().replace(" ", "-")) for t in vorstand.MANNSCHAFTSFUEHRER}
