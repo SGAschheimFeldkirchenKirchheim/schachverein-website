@@ -298,8 +298,8 @@ def qr_erzeugen(teams, ueberschreiben=False):
 def _typst(art, datei, ziel, runde=None):
     befehl = ["typst", "compile", "--root", ".", "--input", f"daten=/{datei.replace(os.sep, '/')}",
               "--input", f"art={art}", VORLAGE, ziel]
-    if runde is not None:
-        befehl[5:5] = ["--input", f"runde={runde}"]
+    if runde is not None:   # vor die beiden Dateinamen am Ende
+        befehl[-2:-2] = ["--input", f"runde={runde}"]
     try:
         r = subprocess.run(befehl, capture_output=True, text=True)
     except OSError as e:          # Typst nicht installiert (z. B. lokal): dann eben keine PDFs
