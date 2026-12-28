@@ -12,6 +12,7 @@ import shutil
 from urllib.parse import quote, unquote
 from itertools import groupby
 
+import mannschaft_pdf   # PDFs je Mannschaft (Typst, dokumente/mannschaft.typ)
 import liga   # Mannschaften-Seite + Ergebnis-Ticker (Daten vom Tabellenrechner)
 import jugend  # Jugend-Seite (Einstellungen in jugend.py)
 import senioren  # Senioren-Seite (Einstellungen in senioren.py)
@@ -4217,6 +4218,10 @@ def build_mannschaften(teams, saisons=None):
     nur gesammelt auf der Jugend-Karte. Ohne Daten bleibt die handgeschriebene seiten/mannschaften.html."""
     if not teams:
         return False
+    try:   # PDFs je Mannschaft (Saison, Tabellenentwicklung, Spieltage) – vor den Team-Seiten, die darauf verlinken
+        mannschaft_pdf.alle_bauen(teams)
+    except Exception as e:   # ein PDF-Fehler darf den Build nie aufhalten
+        print(f"Hinweis: Mannschafts-PDFs nicht erstellt ({e})")
     jkurz = jugend_kurznamen()
     content, styles = liga.uebersicht_seite([d for d in teams if d["kurz"] not in jkurz], saisons)
     render_page("Mannschaften", content, "mannschaften.html", extra_styles=styles)

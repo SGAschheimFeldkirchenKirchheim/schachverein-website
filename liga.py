@@ -1357,6 +1357,33 @@ def mf_zeile(d):
     return f'<p class="team-mf">Mannschaftsführer: {name}</p>'
 
 
+PDF_ORDNER = os.path.join(DATEN_ORDNER, "pdf")   # mannschaft_pdf.py legt die PDFs dort ab
+
+
+def pdf_leiste(d):
+    """Knopf "PDF" auf der Team-Seite: Saison, Tabellenentwicklung, einzelne Spieltage (nur vorhandene Dateien)."""
+    if d.get("archiv"):
+        return ""
+    s = d["kurz"].lower().replace(" ", "-")
+    def da(name):
+        return os.path.exists(os.path.join(PDF_ORDNER, name))
+    links = []
+    for name, text, info in ((f"{s}-saison.pdf", "Ganze Saison", "Tabelle, Verlauf, Spiele, Bilanz, Brettbeste, Spielplan"),
+                             (f"{s}-verlauf.pdf", "Tabellenentwicklung", "Platzverlauf und Tabelle nach jedem Spieltag")):
+        if da(name):
+            links.append(f'<a href="{WURZEL}{DATEN_ORDNER}/pdf/{name}" target="_blank" rel="noopener"><b>{text}</b><span>{info}</span></a>')
+    runden = [r for r in range(1, (d.get("runden") or 0) + 1) if da(f"{s}-runde-{r}.pdf")]
+    if runden:
+        knoepfe = "".join(f'<a class="pdf-r" href="{WURZEL}{DATEN_ORDNER}/pdf/{s}-runde-{r}.pdf" target="_blank" rel="noopener">{r}</a>'
+                          for r in runden)
+        links.append(f'<div class="pdf-runden"><b>Spieltag</b><span>Unser Kampf, alle Paarungen, Tabelle danach</span>'
+                     f'<div>{knoepfe}</div></div>')
+    if not links:
+        return ""
+    return (f'<details class="pdf-menue"><summary>PDF</summary><div class="pdf-liste">{"".join(links)}'
+            f'<p class="klein">Zum Drucken oder Weiterschicken – mit QR-Code zu dieser Seite.</p></div></details>')
+
+
 def team_seite(d):
     """Rückgabe: (Titel, Dateiname, content, styles, Beschreibung)"""
     karten_laden(d)
@@ -1375,7 +1402,7 @@ def team_seite(d):
     <p class="zurueck"><a href="{esc(d.get("zurueck_url", "mannschaften.html"))}">← {esc(d.get("zurueck_text", "Alle Mannschaften"))}</a></p>
     <div class="team-kopf">
       <h1>{esc(d["kurz"])} <span class="team-klasse">{esc(d.get("klasse", ""))}</span></h1>
-      <span class="team-platz">{platz}</span>
+      <span class="team-platz">{platz} {pdf_leiste(d)}</span>
     </div>
     {mf_zeile(d)}
     {archiv_banner(d)}
@@ -1509,6 +1536,21 @@ STYLES = """<style>
       .team-kopf h1 { margin: 0; color: var(--navy); display: flex; align-items: center; gap: 0.6rem; }
       .team-platz { font-weight: bold; color: var(--navy); font-size: 1.1rem; }
       .team-mf { margin: -.3rem 0 .8rem; color: var(--muted); }
+      .team-platz { display: inline-flex; align-items: center; gap: .8rem; }
+      .pdf-menue { position: relative; font-size: .95rem; }
+      .pdf-menue summary { list-style: none; cursor: pointer; padding: .3rem .8rem; border: 1.5px solid var(--navy); border-radius: 999px; font-weight: bold; color: var(--navy); }
+      .pdf-menue summary::-webkit-details-marker { display: none; }
+      .pdf-menue summary::after { content: " ▾"; }
+      .pdf-menue[open] summary { background: var(--navy); color: #fff; }
+      .pdf-liste { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 30; width: min(320px, 85vw); background: var(--card, #fff);
+                   border: 1px solid var(--line, #d5dbe6); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.15); padding: .4rem; font-weight: normal; }
+      .pdf-liste > a, .pdf-runden { display: flex; flex-direction: column; padding: .55rem .7rem; border-radius: 8px; text-decoration: none; color: inherit; }
+      .pdf-liste > a:hover { background: var(--soft); }
+      .pdf-liste b { color: var(--navy); } .pdf-liste span { font-size: .82rem; color: var(--muted); }
+      .pdf-runden div { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .4rem; }
+      .pdf-r { min-width: 2rem; text-align: center; padding: .25rem .4rem; border-radius: 6px; background: var(--soft); font-weight: bold; text-decoration: none; color: var(--navy); }
+      .pdf-r:hover { background: var(--navy); color: #fff; }
+      .pdf-liste .klein { margin: .3rem .7rem .2rem; }
 
       /* Reiter in einer Zeile; wenn der Platz nicht reicht, seitlich wischen statt umbrechen */
       .reiter { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; position: relative;

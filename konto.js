@@ -1325,7 +1325,10 @@
     if (a.ich.darf.geburtstage) {
       geburtstage().then(function (g) {
         var m = g && g.liste.filter(function (x) { return x.slug === slug; })[0];
-        if (m && !m.oeffentlich) gbSetzen("Geburtstag", datumText(m.datum), ' <span class="kt-tag admin">nur für Admins</span>');
+        if (m && !m.oeffentlich) {
+          var alt = mlAlter(String(m.datum).slice(0, 10));
+          gbSetzen("Geburtstag", datumText(m.datum) + (alt !== null && !isNaN(alt) ? " (" + alt + ")" : ""), ' <span class="kt-tag admin">nur für Admins</span>');
+        }
       });
     }
     if (a.ich.darf.verwaltung && a.ich.slug !== slug) {
@@ -2388,9 +2391,45 @@
 
   // Verwaltung → Mitgliederdaten → "Liste & PDF": alle Mitglieder (ohne Bankdaten) mit Spaltenwahl, Filtern und
   // PDF (A3 quer, pdf-lib im Browser). Nur mit Recht "mitgliederdaten"; das Laden der Liste wird protokolliert.
-  var ML_ANSICHT = "uebersicht", ML_DATEN = null, ML_WAHL = null, ML_OPT = { aktiv: true, nurbuhl: false, nurdsb: false, unvoll: false, jugend: false, abw: false, gebmonat: "", sort: "name" };
+  var ML_ANSICHT = "uebersicht", ML_DATEN = null, ML_WAHL = null, ML_OPT = { aktiv: true, nurbuhl: false, nurdsb: false, unvoll: false, jugend: false, abw: false, gebmonat: "", klasse: "", sort: "name" };
   var ML_MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
   function mlMonat(m) { return m.geb ? +String(m.geb).slice(5, 7) : 0; }
+  // Altersklassen nach Jahrgang (wie DSJ und Bezirk): Stichtag 1. Januar des Jahres, in dem die Saison endet.
+  //   Jugend U8 … U20: Jahrgang ≥ Saisonende − N (2026/27: U14 = Jahrgang 2013 und jünger)
+  //   Senioren: vor dem 1. Januar des Saisonendes 60 geworden (2026/27: Jahrgang 1966 und älter)
+  //   dazwischen eigene Stufen (20–29, 30–39 …), gleich gerechnet: Alter = Saisonstart − Jahrgang
+  var ML_SAISON_AB_MONAT = 8;                       // ab August zählt die neue Saison
+  var ML_JUGEND = [8, 10, 12, 14, 16, 18, 20];
+  var ML_STUFEN = [[20, 29], [30, 39], [40, 49], [50, 59]];
+  var ML_SENIOREN_AB = 60;
+  function mlSaisonStart() { var h = new Date(); return h.getMonth() + 1 >= ML_SAISON_AB_MONAT ? h.getFullYear() : h.getFullYear() - 1; }
+  function mlKlassen() {
+    var k = ML_JUGEND.map(function (n) { return "U" + n; });
+    return k.concat(ML_STUFEN.map(function (s) { return s[0] + "–" + s[1]; }), ["Senioren"]);
+  }
+  function mlKlasse(m) {                            // -> Index in mlKlassen() oder -1 (ohne Geburtstag)
+    if (!m.geb) return -1;
+    var s = mlSaisonStart(), a = s - +String(m.geb).slice(0, 4);   // Alter am 31.12. des Saisonstarts
+    for (var i = 0; i < ML_JUGEND.length; i++) if (a <= ML_JUGEND[i] - 1) return i;
+    if (a >= ML_SENIOREN_AB) return ML_JUGEND.length + ML_STUFEN.length;
+    for (var j = 0; j < ML_STUFEN.length; j++) if (a >= ML_STUFEN[j][0] && a <= ML_STUFEN[j][1]) return ML_JUGEND.length + j;
+    return -1;
+  }
+  function mlKlasseText(m) { var i = mlKlasse(m); return i < 0 ? "" : mlKlassen()[i]; }
+  // Zwischenüberschriften in der Liste (nur bei Sortierung nach Monat oder Altersklasse)
+  function mlGruppe(m) {
+    if (ML_OPT.sort === "monat") return mlMonat(m) ? ML_MONATE[mlMonat(m) - 1] : "ohne Geburtstag";
+    if (ML_OPT.sort === "klasse") {
+      var i = mlKlasse(m), s = mlSaisonStart();
+      if (i < 0) return "ohne Geburtstag";
+      var k = mlKlassen()[i];
+      if (i < ML_JUGEND.length) return k + " · Jahrgang " + (s + 1 - ML_JUGEND[i]) + " und jünger";
+      if (k === "Senioren") return "Senioren (ab " + ML_SENIOREN_AB + ") · Jahrgang " + (s - ML_SENIOREN_AB) + " und älter";
+      var st = ML_STUFEN[i - ML_JUGEND.length];
+      return k + " Jahre · Jahrgang " + (s - st[1]) + "–" + (s - st[0]);
+    }
+    return null;
+  }
   function mlLeer(s) { return !String(s == null ? "" : s).trim(); }
   function mlDatum(s) { return s ? String(s).slice(0, 10).split("-").reverse().join(".") : ""; }
   function mlAlter(geb, bis) {
@@ -2455,6 +2494,7 @@
     { g: "Person", k: "geschlecht", t: "Geschlecht", w: function (m) { return m.geschlecht === "keine Angabe" ? "" : m.geschlecht; }, p: 1 },
     { g: "Person", k: "geb", t: "Geburtstag", w: function (m) { return mlDatum(m.geb); }, p: 1 },
     { g: "Person", k: "naechster", t: "Nächster Geburtstag", w: mlNaechsterGeb },
+    { g: "Person", k: "klasse", t: "Altersklasse", w: mlKlasseText },
     { g: "Person", k: "alter", t: "Alter", w: function (m) { var a = mlAlter(m.geb); return a === null ? "" : String(a); } },
     { g: "Adresse", k: "str", t: "Straße", s: 1, w: function (m) { return m.str; }, p: 1 },
     { g: "Adresse", k: "plz", t: "PLZ", s: 1, w: function (m) { return m.plz; }, p: 1 },
@@ -2507,11 +2547,13 @@
     if (o.jugend) l = l.filter(mlJung);
     if (o.abw) l = l.filter(function (m) { return mlAbw(m); });
     if (o.gebmonat) l = l.filter(function (m) { return mlMonat(m) === +o.gebmonat; });
+    if (o.klasse !== "") l = l.filter(function (m) { return mlKlasse(m) === +o.klasse; });
     function nameCmp(a, b) { return (a.nachname + " " + a.vorname).localeCompare(b.nachname + " " + b.vorname, "de"); }
     function luecken(m) { return mlFehlend(m).length + mlPruefe(m).length; }
     l.sort(o.sort === "nr" ? function (a, b) { return (+a.nr || 1e9) - (+b.nr || 1e9) || nameCmp(a, b); }
       : o.sort === "fehlt" ? function (a, b) { return luecken(b) - luecken(a) || nameCmp(a, b); }
       : o.sort === "monat" ? function (a, b) { var x = a.geb ? String(a.geb).slice(5, 10) : "99", y = b.geb ? String(b.geb).slice(5, 10) : "99"; return x < y ? -1 : x > y ? 1 : nameCmp(a, b); }
+      : o.sort === "klasse" ? function (a, b) { var x = mlKlasse(a), y = mlKlasse(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y) || String(b.geb || "").localeCompare(String(a.geb || "")) || nameCmp(a, b); }
       : o.sort === "geb" ? function (a, b) { var x = mlBisGeb(a.geb), y = mlBisGeb(b.geb); return (x === null ? 1e4 : x) - (y === null ? 1e4 : y) || nameCmp(a, b); } : nameCmp);
     return l;
   }
@@ -2534,8 +2576,10 @@
       '<div class="kt-karte"><div class="ml-gruppen">' +
       '<div><b class="ml-gtitel">Mitglieder</b>' + check("aktiv", "Aktive (laut DSB)", o.aktiv) + check("nurbuhl", "Nur in Buhl, nicht beim DSB", o.nurbuhl) + check("nurdsb", "Nur beim DSB, nicht in Buhl", o.nurdsb) + "</div>" +
       '<div><b class="ml-gtitel">Filter</b>' + check("unvoll", "nur Unvollständige", o.unvoll) + check("jugend", "nur Jugend (unter 18)", o.jugend) + check("abw", "nur Abweichungen Buhl/DSB", o.abw) + '<div class="ml-monatzeile">Geburtstage im<select class="ml-monatwahl" data-ml-monat><option value="">allen Monaten</option>' +
-        ML_MONATE.map(function (n, i) { return '<option value="' + (i + 1) + '"' + (+o.gebmonat === i + 1 ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></div></div>" +
-      '<div><b class="ml-gtitel">Sortierung</b>' + radio("name", "Name") + radio("nr", "Mitgliedsnummer") + radio("fehlt", "meiste Lücken zuerst") + radio("monat", "Geburtstag nach Monaten") + radio("geb", "nächster Geburtstag") + "</div>" +
+        ML_MONATE.map(function (n, i) { return '<option value="' + (i + 1) + '"' + (+o.gebmonat === i + 1 ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></div>" +
+        '<div class="ml-monatzeile">Altersklasse<select class="ml-monatwahl" data-ml-klasse><option value="">alle</option>' +
+        mlKlassen().map(function (n, i) { return '<option value="' + i + '"' + (o.klasse !== "" && +o.klasse === i ? " selected" : "") + ">" + n + "</option>"; }).join("") + "</select></div></div>" +
+      '<div><b class="ml-gtitel">Sortierung</b>' + radio("name", "Name") + radio("nr", "Mitgliedsnummer") + radio("fehlt", "meiste Lücken zuerst") + radio("monat", "Geburtstag nach Monaten") + radio("klasse", "Altersklasse") + radio("geb", "nächster Geburtstag") + "</div>" +
       '<div><b class="ml-gtitel">Überblick</b><div class="md-zahlen">' +
       '<span class="md-zahl"><b>' + n(function (m) { return m.status === "aktiv"; }) + "</b> aktiv</span>" +
       '<span class="md-zahl ml-rot"><b>' + n(function (m) { return mlFehlend(m).length || mlPruefe(m).length; }) + "</b> unvollständig</span>" +
@@ -2546,7 +2590,7 @@
       '<span class="kt-klein">' + ml.length + " Mitglieder · " + sp.length + " Spalten</span></div>" +
       '<div class="kt-karte kt-tabelle-rahmen ml-rahmen"><table class="kt-tab ml-tab"><thead><tr>' + sp.map(function (s) { return "<th>" + esc(s.t) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       ml.map(function (m, i) {
-        var mk = o.sort === "monat" && (i === 0 || mlMonat(ml[i - 1]) !== mlMonat(m)) ? '<tr class="ml-monat"><td colspan="' + sp.length + '">' + (mlMonat(m) ? ML_MONATE[mlMonat(m) - 1] : "ohne Geburtstag") + "</td></tr>" : "";
+        var gr = mlGruppe(m), mk = gr !== null && (i === 0 || mlGruppe(ml[i - 1]) !== gr) ? '<tr class="ml-monat"><td colspan="' + sp.length + '">' + esc(gr) + "</td></tr>" : "";
         return mk + '<tr class="' + (m.status === "nurdsb" ? "ml-grau" : "") + '">' + sp.map(function (s) {
           var z = mlZelle(s, m), h = esc(z.txt);
           if (ML_LINKS[s.k] && m.id && z.txt) h = '<a href="' + esc(mlBuhl(m, L.club)) + '" target="_blank" rel="noopener" title="in Buhl bearbeiten">' + h + "</a>";
@@ -2558,6 +2602,8 @@
 
     [].forEach.call(teil.querySelectorAll("[data-ml-sp]"), function (c) { c.addEventListener("change", function () { ML_WAHL[c.getAttribute("data-ml-sp")] = c.checked; mlListe(teil, L); }); });
     [].forEach.call(teil.querySelectorAll("[data-ml-opt]"), function (c) { c.addEventListener("change", function () { ML_OPT[c.getAttribute("data-ml-opt")] = c.checked; mlListe(teil, L); }); });
+    var kw = teil.querySelector("[data-ml-klasse]");
+    if (kw) kw.addEventListener("change", function () { ML_OPT.klasse = kw.value; mlListe(teil, L); });
     var mw = teil.querySelector("[data-ml-monat]");
     if (mw) mw.addEventListener("change", function () { ML_OPT.gebmonat = mw.value; mlListe(teil, L); });
     [].forEach.call(teil.querySelectorAll("[data-ml-sort]"), function (c) { c.addEventListener("change", function () { ML_OPT.sort = c.getAttribute("data-ml-sort"); mlListe(teil, L); }); });
@@ -2620,7 +2666,7 @@
         }
         var ZH = fs * 2, KH = fs * 2.3, seiten = [], seite, y;
         var auswahl = [ML_OPT.aktiv && "aktive Mitglieder (DSB)", ML_OPT.nurbuhl && "nur in Buhl", ML_OPT.nurdsb && "nur beim DSB"].filter(Boolean).join(", ");
-        var filter = [ML_OPT.unvoll && "nur Unvollständige", ML_OPT.jugend && "nur Jugend", ML_OPT.abw && "nur Abweichungen", ML_OPT.gebmonat && "Geburtstage im " + ML_MONATE[ML_OPT.gebmonat - 1], ML_OPT.sort === "geb" && "sortiert nach nächstem Geburtstag", ML_OPT.sort === "monat" && "nach Geburtsmonat"].filter(Boolean).join(", ");
+        var filter = [ML_OPT.unvoll && "nur Unvollständige", ML_OPT.jugend && "nur Jugend", ML_OPT.abw && "nur Abweichungen", ML_OPT.gebmonat && "Geburtstage im " + ML_MONATE[ML_OPT.gebmonat - 1], ML_OPT.klasse !== "" && "Altersklasse " + mlKlassen()[+ML_OPT.klasse], ML_OPT.sort === "klasse" && "nach Altersklasse (Saison " + mlSaisonStart() + "/" + String(mlSaisonStart() + 1).slice(2) + ")", ML_OPT.sort === "geb" && "sortiert nach nächstem Geburtstag", ML_OPT.sort === "monat" && "nach Geburtsmonat"].filter(Boolean).join(", ");
         function neueSeite(erste) {
           seite = doc.addPage([W, H]); seiten.push(seite); y = H - R;
           if (erste) {
@@ -2635,10 +2681,11 @@
         }
         neueSeite(true);
         zellen.forEach(function (r, i) {
-          if (ML_OPT.sort === "monat" && (i === 0 || mlMonat(ml[i - 1]) !== mlMonat(ml[i]))) {
+          var gr = mlGruppe(ml[i]);
+          if (gr !== null && (i === 0 || mlGruppe(ml[i - 1]) !== gr)) {
             if (y - 2 * ZH < R + 20) neueSeite(false);
             seite.drawRectangle({ x: R, y: y - ZH, width: tb, height: ZH, color: rgb(0.86, 0.91, 0.97) });
-            seite.drawText(mlAnsi(mlMonat(ml[i]) ? ML_MONATE[mlMonat(ml[i]) - 1] : "ohne Geburtstag"), { x: R + PAD, y: y - ZH + ZH * 0.32, size: fs, font: fb, color: BLAU });
+            seite.drawText(mlAnsi(gr), { x: R + PAD, y: y - ZH + ZH * 0.32, size: fs, font: fb, color: BLAU });
             y -= ZH;
           }
           if (y - ZH < R + 20) neueSeite(false);
