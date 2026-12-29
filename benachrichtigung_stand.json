@@ -18,10 +18,6 @@
 "neujahrsblitz.pdf": {
 "link": "https://mein-afk.net/Ausschreibungen/Neujahrsblitz.pdf",
 "titel": "Neujahrsblitz"
-},
-"the_duke.pdf": {
-"link": "https://mein-afk.net/Ausschreibungen/The_Duke.pdf",
-"titel": "The Duke"
 }
 },
 "berichte": {
@@ -1186,7 +1182,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-29T15:39",
+"stand": "2026-12-29T15:41",
 "termine": {
 "2027-01-06|Verein": {
 "datum": "2027-01-06",
