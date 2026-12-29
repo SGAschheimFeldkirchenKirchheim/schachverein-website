@@ -16,14 +16,6 @@ SUMMARY:Dreikönigsturnier
 URL:https://mein-afk.net/termine.html
 END:VEVENT
 BEGIN:VEVENT
-UID:2027-01-13-20-duke-turnier-jugend@sg-afk
-DTSTAMP:20270113T000000Z
-DTSTART:20270113T190000Z
-DTEND:20270113T220000Z
-SUMMARY:Duke Turnier
-URL:https://mein-afk.net/termine.html
-END:VEVENT
-BEGIN:VEVENT
 UID:2027-01-15-ganztag-neujahrsblitz-jugend@sg-afk
 DTSTAMP:20270115T000000Z
 DTSTART;VALUE=DATE:20270115
