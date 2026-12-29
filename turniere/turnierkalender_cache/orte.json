@@ -46,6 +46,10 @@
    26.5905872
   ],
   "19 MAYIS KAPALI SPOR SALONU, Türkei": null,
+  "1ο ΔΗΜΟΤΙΚΟ ΣΧΟΛΕΙΟ ΠΕΡΙΣΤΕΡΙΟΥ, Griechenland": [
+   38.0075637,
+   23.6992458
+  ],
   "2045, Törökbálint, Munkácsy Mihály utca 83.MMMH épülete, Róth Miksa terem 2. eme, Ungarn": null,
   "22 Papafi Street, P.O. 546 39, Thessaloniki, Griechenland": [
    40.6620693,
@@ -535,6 +539,10 @@
    21.4835512
   ],
   "Banská Bystrica, Stredná Spojená škola Kremnička 10, Slowakei": null,
+  "Bar Galatea en Hotel Bahía Serena, Roquetas de Mar, Spanien": [
+   36.7630203,
+   -2.6115886
+  ],
   "Bar Residencial Aljarasol. Bda residencial Aljarasol, 41927 Mairena del Aljarafe, Spanien": [
    37.3394051,
    -6.0626308
@@ -610,6 +618,10 @@
    46.9484742,
    7.4521749
   ],
+  "Besední dům Vyškov, Tschechien": [
+   49.2780074,
+   16.9981286
+  ],
   "Bexhill, England": [
    50.8419553,
    0.4709063
@@ -674,6 +686,10 @@
   "Bijacovce, Slowakei": [
    49.0227157,
    20.7970117
+  ],
+  "Bijelo Polje, Montenegro": [
+   43.0341595,
+   19.7473559
   ],
   "Bildungszentrum Ruden, Obermitterdorf 50, 9113 Ruden, Österreich": [
    46.6618756,
@@ -1519,6 +1535,10 @@
    43.5077049,
    16.4426256
   ],
+  "Dachau, Deutschland": [
+   48.2595085,
+   11.4346724
+  ],
   "Damarri kalea, 1  Hondarribia (Gipuzkoa), Spanien": [
    43.361517,
    -1.7909673
@@ -1559,6 +1579,7 @@
    41.6915847,
    -0.9101268
   ],
+  "Diversos municipios de Menorca, Spanien": null,
   "Djenovici, Herceg Novi, Montenegro": [
    42.4517622,
    18.5367516
@@ -2621,6 +2642,10 @@
    19.8230916
   ],
   "Hotel NH Iruña Park, Spanien": null,
+  "Hotel Orion, Horvatsko, Kroatien": [
+   46.251863,
+   16.1183681
+  ],
   "Hotel Perinthos, Griechenland": [
    40.7072395,
    22.7975302
@@ -2776,6 +2801,10 @@
   "Ing. Kožucha 10, Spišská Nová Ves, Slowakei": [
    48.940551,
    20.5622672
+  ],
+  "Innsbruck - Spielort: Haus der Begegnung, Rennweg 12, Österreich": [
+   47.2739557,
+   11.3969848
   ],
   "Instituto Cultural da Maia, Portugal": [
    41.2309244,
@@ -3114,6 +3143,7 @@
    18.9705285
   ],
   "Klimtschiff, Atterseerundfahrt, Österreich": null,
+  "Klub Dlažka Přerov, Tschechien": null,
   "Klub Pinocchio Dědice, Tschechien": null,
   "Klub sportu a kultury - Vlčnov, Tschechien": null,
   "Klubovna Lesní 16, Poštorná, Tschechien": [
@@ -3454,6 +3484,10 @@
   "Liceul Tehnologic Forestier, Sighetu Marmatiei, jud. Maramures, Rumänien": [
    45.7786874,
    21.2637747
+  ],
+  "Liceul Tehnologic Marmatia, Str. General Mociulschi nr. 17-19, Sighetu Marmatiei, Rumänien": [
+   47.9283242,
+   23.8915583
   ],
   "Liceul Teoretic George Pop de Basesti Sighetu M., str. Mihai Viteazu 23, jud. MM, Rumänien": null,
   "Liceul cu Program Sportiv Slatina, Complex Comercial Profi, Str. Toamnei nr. 10, Rumänien": [
@@ -4588,6 +4622,10 @@
   ],
   "Prostorije Akademije šaha Banja Luka- Krfska 56, Bosnien": null,
   "Prostorije SK SahArt, Subotica, ul.Bose Milicevica 1 (kod stanice0, Serbien": null,
+  "Prostorije Zagrebačkog šahovskog saveza, Masarykova 22/3, Zagreb, Kroatien": [
+   45.8130967,
+   15.9772795
+  ],
   "Prostorije kluba, Osijek Gundulićeva 5 / 3. kat, Kroatien": null,
   "Prostorije ŠK Brda i ŠK Mornar Šimićeva 52 SPLIT, Kroatien": null,
   "Prostorije ŠK Križevci, Križevci, Potočka 26, Sportska dvorana, Kroatien": [
@@ -4667,6 +4705,10 @@
   "Regensburg, Deutschland": [
    49.0195333,
    12.0974869
+  ],
+  "Reggio Emilia, Italien": [
+   44.6086674,
+   10.5940667
   ],
   "Reichenbach, Deutschland": [
    50.6200492,
@@ -5623,6 +5665,7 @@
    36.954233,
    34.849977
   ],
+  "Tartu Kalev maleklass, Estland": null,
   "Tartu Kalev spordihoone maleklass, Estland": null,
   "Tbilisi, Biltmore Hotel, Georgien": [
    41.7024214,
@@ -6195,6 +6238,7 @@
    21.0711489
   ],
   "Warwick University, Westwood Teaching Centre, England": null,
+  "Waszeta k. Olsztynka, Polen": null,
   "Watergardem Avm 1. Kat Etkinlik Alanı, Türkei": null,
   "Weimar, Deutschland": [
    50.9793301,
@@ -6297,6 +6341,10 @@
    44.5260765
   ],
   "ZARAGOZA.  CAFETERIA DRUNK.  C/ Castelar, 18 (Barrio de San José), Spanien": [
+   42.1364505,
+   -0.4141732
+  ],
+  "ZARAGOZA.  CAFETERÍA DRUNK.  C/ Emilio Castelar, 18 (Barrio San José), Spanien": [
    42.1364505,
    -0.4141732
   ],
@@ -7120,6 +7168,10 @@
   "м.Шептицький, вул.Героїв Майдану, Ukraine": [
    49.8260296,
    24.0191285
+  ],
+  "м.Шептицький, вул.Грицая, 5, Ukraine": [
+   59.913011,
+   10.7062155
   ],
   "с. Ваньовичі, Львівська область, вул. Сонячна, 113, Ukraine": [
    48.1006572,
