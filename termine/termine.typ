@@ -12,7 +12,7 @@
     [* Termin *], [* Verein *], [* AFK 1 *], [* AFK 2 *], [* AFK 3 *], [* AFK 4 *], [* AFK 5 *], [* AFK 6 *], [* Senioren *], [* Jugend *]
   ),
   table.cell(colspan: 10, fill: DeepSkyBlue)[#align(center)[#strong("Januar")]],
-  [06.01. Mi], table.cell(fill: VereinFarbe)[#link("https://schachclub-garching.de/phocadownload/turniere-scg/3koenig/2027/dreikoenigsturnier_2027.pdf")[#underline[Dreikönigsturnier]]], [], [], [], [], [], [], [], [],
+  [06.01. Mi], table.cell(fill: VereinFarbe)[#link("https://mein-afk.net/Ausschreibungen/Dreikoenigsturnier.pdf")[#underline[Dreikönigsturnier]]], [], [], [], [], [], [], [], [],
   [15.01. Fr], table.cell(fill: VereinFarbe)[#link("https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/Ausschreibungen/Neujahrsblitz.pdf")[#underline[Neujahrsblitz]]], [], [], [], [], [], [], [], [],
   [#strong[22.01. Fr \ 19:30~Uhr]], [], [], [], [], [], [], [], [#link("https://mein-afk.net/senioren.html#spiele/gegner-6")[#ha("H", "3") Haar 1]], [],
   [23.01. Sa \ 10:00~Uhr], [], [], [], [], [], [], [], [], [Landesliga Süd Runde 4+5],
