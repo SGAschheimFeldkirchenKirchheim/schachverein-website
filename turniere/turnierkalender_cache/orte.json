@@ -5,6 +5,10 @@
    40.3936294,
    47.7872508
   ],
+  "1.SK Ottakring (Bibliothek HTL Wien West, 2. Stock), Thaliastraße 125, 1160 Wien, Österreich": [
+   48.2154008,
+   16.2995991
+  ],
   "10 Tirgonu street, Victory pub, Riga, Lettland": [
    56.9493977,
    24.1051846
@@ -118,6 +122,10 @@
    17.4398923
   ],
   "6ο Δημοτικό Σχολείο Δάφνης, οδ. Γυμναστηρίου αρ.64, ΤΚ 172 37, Griechenland": null,
+  "71384 Weinstadt, Deutschland": [
+   48.7981426,
+   9.3896054
+  ],
   "74 Kuldigas street Tukums, Lettland": null,
   "8900 Zalaegerszeg, Kispest utca 11., Ungarn": [
    46.8401005,
@@ -479,6 +487,10 @@
    50.2801792,
    9.3704249
   ],
+  "Bad Tölz, Deutschland": [
+   47.7610013,
+   11.559607
+  ],
   "Bad Woerishofen, Deutschland": [
    48.0048187,
    10.5926373
@@ -589,6 +601,7 @@
    4.4595723
   ],
   "Belgrade, Gospodara Vucica Street No.231, Serbien": null,
+  "Belgrade, Ustanička Street 64, 14th floor, Serbien": null,
   "Ben Gurion 44, Rishon LeZion, Israel": [
    31.971376,
    34.791045
@@ -851,6 +864,10 @@
   "Brno, Společenské centrum Bystrc, Odbojářská 1127/2, Tschechien": [
    49.223068,
    16.5297859
+  ],
+  "Brno, Tschechien": [
+   49.1922443,
+   16.6113382
   ],
   "Brühl, Deutschland": [
    50.8291313,
@@ -1143,6 +1160,7 @@
    -6.1460683
   ],
   "Casa do Estudante da Universidade de Aveiro, Portugal": null,
+  "Casa dos clubes, Portugal": null,
   "Casa pepe, Spanien": [
    40.4054052,
    -3.7017888
@@ -1390,6 +1408,7 @@
    50.1483916,
    7.1663195
   ],
+  "Coimbra (Centro Norton de Matos), Portugal": null,
   "Coimbra, Portugal": [
    40.2111874,
    -8.4291478
@@ -3208,6 +3227,7 @@
    44.8678629,
    20.6421088
   ],
+  "Kragujevac, udruženje penzionera Mupa-a, Serbien": null,
   "Krakow, Polen": [
    50.0619474,
    19.9368564
@@ -3622,6 +3642,7 @@
    38.6650767,
    29.4058899
   ],
+  "MENTEŞE ÖĞRETMEN EVİ, Türkei": null,
   "MERSİN SATRANÇ MERKEZİ, Türkei": null,
   "MGM Bastion Timisoara, Rumänien": [
    45.7565436,
@@ -4351,6 +4372,7 @@
    46.8208047,
    6.939126
   ],
+  "Pendiente - (Gran Canaria), Spanien": null,
   "Pensiunea MARGO, loc. Lilieci, Jud Bacau  (km 10, soseaua Bacäu Piatra Neamt ), Rumänien": null,
   "Pensiunea Pusca si Cureaua Lata str.22 Decembrie nr.56 Turda, Rumänien": null,
   "Penzionerski dom, Kac, Serbien": [
@@ -4557,6 +4579,10 @@
    13.0929636
   ],
   "Pozarevac - hotel \"Dunav\", Serbien": null,
+  "Poznań, Polen": [
+   52.4006632,
+   16.9197326
+  ],
   "Praceta Quinta Nova da Telha 6, 2830-498 Barreiro, Portugal": [
    38.6499539,
    -9.0627627
@@ -4651,6 +4677,10 @@
   "Přerov, Tschechien": [
    49.4553775,
    17.4508621
+  ],
+  "Přírodovědecká fakulta UP Olomouc, třída 17. listopadu, Tschechien": [
+   49.8312572,
+   18.1643675
   ],
   "Quartel dos Bombeiros Voluntários de Lagoa, Portugal": null,
   "Qusar İSFA Sporting Şahmat Məktəbi, Aserbaidschan": null,
@@ -5178,6 +5208,10 @@
    35.1580453,
    33.3706242
   ],
+  "Semeli Hotel, Nicosia, Zypern": [
+   35.1580453,
+   33.3706242
+  ],
   "Senjorų Avilys, J.Kubiliaus g. 2, Vilnius, Litauen": [
    54.6870458,
    25.2829111
@@ -5185,6 +5219,10 @@
   "Senta, Hotel Fantastico, Arpadova 1, Serbien": [
    46.1196593,
    19.6729169
+  ],
+  "Serbia, Novi Sad, Garni hotel 11tica, Matice srpske 11a, Serbien": [
+   45.3667983,
+   19.7993444
   ],
   "Serbia, Novi Sad, Hotel Putnik, ul. Ilije ognjanovica 24, Serbien": null,
   "Sevenoaks School, High St, Sevenoaks TN13 1HU, England": [
@@ -5718,6 +5756,7 @@
    47.4924385,
    19.0255643
   ],
+  "Tešanj - Tabačka 3, Bosnien": null,
   "Tg Mures, Str Republicii Nr 47, Rumänien": [
    45.6433577,
    25.5926299
@@ -6124,6 +6163,10 @@
   "Vila Real de Santo António, Portugal": [
    37.1946052,
    -7.4155628
+  ],
+  "Vila-real. Penya Celtic Submari. Dirección: Av. França, 42, Spanien": [
+   41.4291434,
+   2.1532057
   ],
   "Vilkaviškio vaikų ir jaunimo centras, Vytauto g. 26, Vilkaviškis, Litauen": [
    54.6501751,
@@ -6549,6 +6592,10 @@
    9.6143082
   ],
   "various, Tschechien": null,
+  "veľká sála MsKS (1.poschodie), ul. Pavla Križku  391 / 6, Kremnica, Slowakei": [
+   48.7042133,
+   18.9174851
+  ],
   "«Melina Merkouri» Hall, Ano Liosia Town Hall, Municipality of Fyli, Athens, Griechenland": [
    37.9755648,
    23.7348324
@@ -6838,6 +6885,7 @@
   ],
   "Јагодина, Дом ученикад средњих школа, Serbien": null,
   "Јагодина, Спортска хала ЈАССА, Serbien": null,
+  "Јагодина, спортска хала ЈАССА, Serbien": null,
   "Ћуприја, Serbien": [
    43.9335612,
    21.3712355
@@ -6895,6 +6943,10 @@
   "Жмеринка, Ukraine": [
    49.0339506,
    28.1120145
+  ],
+  "ЗЗСО І-ІІІ ст. сщ.Запитів, вулиця Київська, 119 А., Ukraine": [
+   50.3555825,
+   30.602759
   ],
   "Зала Амфибия, хотел Аква., Bulgarien": [
    42.5112084,
@@ -7037,6 +7089,10 @@
   "Стрий, Ukraine": [
    49.255875,
    23.8530863
+  ],
+  "Хала спортова Шабац, Serbien": [
+   44.750147,
+   19.7079794
   ],
   "Харків, Ukraine": [
    49.9923181,
