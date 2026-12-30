@@ -21,7 +21,7 @@
   [28.01. #abw[Do] \ 19:30~Uhr], [], [], [], [#link("https://sg-afk.de/afk-3.html#spiele/gegner-10")[#ha("A", "5") Solln 2]], [], [], [], [], [],
   [29.01. Fr \ #abw[19:00]~Uhr], [], [], [#link("https://sg-afk.de/afk-2.html#spiele/gegner-10")[#ha("A", "5") Forstenried 1]], [], [], [], [], [], [],
   [#strong[29.01. Fr \ 19:30~Uhr]], [], [#link("https://sg-afk.de/afk-1.html#spiele/gegner-4")[#ha("H", "5") Bayern 4]], [], [], [#link("https://sg-afk.de/afk-4.html#spiele/gegner-4")[#ha("H", "5") Bayern 10]], [#link("https://sg-afk.de/afk-5.html#spiele/gegner-4")[#ha("H", "5") Markt Schwaben 2]], [], [], [],
-  [30.01. Sa], [], [], [], [], [], [], [], [], [Schulschach MMM],
+  [30.01. Sa], [], [], [], [], [], [], [], [], [#link("https://sg-afk.de/Ausschreibungen/Schulschach_MMM.pdf")[#underline[Schulschach MMM]]],
   table.cell(colspan: 10, fill: DeepSkyBlue)[#align(center)[#strong("Februar")]],
   [18.02. #abw[Do] \ #abw[19:00]~Uhr], [], [], [], [], [#link("https://sg-afk.de/afk-4.html#spiele/gegner-5")[#ha("A", "6") Allianz München 1]], [], [], [], [],
   [#strong[19.02. Fr \ 19:30~Uhr]], [], [#link("https://sg-afk.de/afk-1.html#spiele/gegner-5")[#ha("A", "6") Münchener SC 3]], [#link("https://sg-afk.de/afk-2.html#spiele/gegner-9")[#ha("H", "6") Unterhaching 2]], [#link("https://sg-afk.de/afk-3.html#spiele/gegner-9")[#ha("H", "6") Bayern 8]], [], [#link("https://sg-afk.de/afk-5.html#spiele/gegner-5")[#ha("A", "6") Münchener SC 5]], [#link("https://sg-afk.de/afk-6.html#spiele/gegner-7")[#ha("H", "5") Unterhaching 3]], [], [],
