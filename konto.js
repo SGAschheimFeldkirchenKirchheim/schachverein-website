@@ -420,7 +420,7 @@
       }
       box.innerHTML =
         '<p class="kt-unter">Angemeldet als <b>' + esc(i.benutzer) + '</b> <span class="kt-tag ' + i.stufe + '">' + stufe + "</span> · " +
-        'Änderungen siehst du sofort, alle anderen ab morgen früh. <a href="' + PFAD + "spieler/" + esc(i.slug) + '.html">Meine Seite ansehen →</a></p>' +
+        'Änderungen siehst du sofort, alle anderen nach ca. 30 Minuten. <a href="' + PFAD + "spieler/" + esc(i.slug) + '.html">Meine Seite ansehen →</a></p>' +
         datenKarte(a.daten) +
         (i.jugend ? '<div class="kt-info">Jugend-Konto: Du kannst alles lesen. Dein Profil (Foto, Text, Links) erscheint erst ab 18 auf der Website – bis dahin siehst nur du es hier.</div>' : "") +
         '<div class="kt-raster"><form class="kt-haupt" novalidate>' +
@@ -465,7 +465,7 @@
           b.disabled = false;
           if (!r.ok) return meldung(box, r.fehler, "schlecht");
           try { localStorage.removeItem(ICH_KEY); localStorage.removeItem(GEB_KEY); } catch (e) {}
-          meldung(box, "Gespeichert. Auf deiner Seite siehst du es sofort, alle anderen ab morgen früh.", "gut");
+          meldung(box, "Gespeichert. Auf deiner Seite siehst du es sofort, alle anderen nach ca. 30 Minuten.", "gut");
         });
       });
       var datei = box.querySelector("input[type=file]");
@@ -1318,7 +1318,7 @@
         if (p.gb === "nichts") gbSetzen("Jahrgang", "");
         else if (p.gb === "oeffentlich") gbSetzen("Geburtstag", datumText(r.ich.geburtstag));
         else gbSetzen("Jahrgang", r.ich.jahr);
-        if (!document.querySelector(".kt-eigen")) oben.parentNode.insertBefore(el('<div class="kt-leiste kt-eigen"><span>Deine Seite – Änderungen sehen andere ab morgen früh.</span>' +
+        if (!document.querySelector(".kt-eigen")) oben.parentNode.insertBefore(el('<div class="kt-leiste kt-eigen"><span>Deine Seite – Änderungen sehen andere nach ca. 30 Minuten.</span>' +
           '<a href="' + PFAD + 'mein-profil.html">Profil bearbeiten</a></div>'), oben);
       });
     }

@@ -24,6 +24,7 @@ import einreichen
 AN = True                                    # Mitgliederbereich (Login-Knopf, Seiten) einschalten
 SKRIPT_URL = einreichen.SKRIPT_URL           # Web-App-URL des Apps Scripts
 DATEN = os.path.join("spieler", "konten.json")          # öffentliche Profildaten (wird mit committet)
+STAND_DATEI = os.path.join("spieler", "profil_stand.txt")   # Prüfsumme der Profile beim letzten Build (Workflow vergleicht alle 15 Min)
 FOTO_ORDNER = os.path.join("spieler", "fotos_konto")    # hochgeladene Profilfotos (wird mit committet)
 SCHLUESSEL_DATEIEN = [os.path.join("..", "konto_schluessel.txt"), os.path.join("..", "..", "konto_schluessel.txt")]
 NUR_OEFFENTLICHE_GEBURTSTAGE = True          # Startseite & Co.: nur Geburtstage, die das Mitglied selbst öffentlich gestellt hat
@@ -147,6 +148,9 @@ def _laden():
         if not a.get("ok"):
             raise ValueError(a.get("fehler"))
         neu = {p["slug"]: p for p in a.get("profile", [])}
+        if a.get("stand"):
+            with open(STAND_DATEI, "w", encoding="utf-8") as f:
+                f.write(a["stand"] + "\n")
         if a.get("raenge") is not None:          # älteres Apps Script ohne Ränge: letzter Stand bleibt
             _raenge_speichern(a["raenge"])
     except Exception as e:

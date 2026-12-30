@@ -7,8 +7,10 @@ on:
   # (bis 5-6 Uhr, manchmal ganz). Deshalb stündlich nachsehen, gebaut wird aber nur einmal am Tag:
   # der Job "pruefen" bricht nach Sekunden ab, wenn gebaut_am.txt schon das heutige Datum hat.
   # Damit sind abgelaufene Termine, "heute/morgen" und die Geburtstage des Tages ab ca. 0:30 Uhr aktuell.
+  # Alle 15 Minuten: Profile im Mitgliederbereich geändert (Prüfsumme vom Apps Script)? -> schneller Build
+  # ohne Turnierkalender, Profiländerungen sind so nach spätestens ca. 30 Minuten für alle sichtbar.
   schedule:
-    - cron: '23 * * * *'
+    - cron: '8,23,38,53 * * * *'
   # Manuell startbar über den Actions-Tab
   workflow_dispatch:
 
@@ -24,22 +26,48 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       los: ${{ steps.g.outputs.los }}
+      voll: ${{ steps.g.outputs.voll }}
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: gebaut_am.txt
+          sparse-checkout: |
+            gebaut_am.txt
+            spieler/profil_stand.txt
+            einreichen.py
           sparse-checkout-cone-mode: false
-      - name: Heute schon gebaut?
+      - name: Heute schon gebaut? Profile geändert?
         id: g
+        env:
+          KONTO_SCHLUESSEL: ${{ secrets.KONTO_SCHLUESSEL }}
         run: |
           heute=$(TZ=Europe/Berlin date +%F)
           gebaut=$(cat gebaut_am.txt 2>/dev/null || echo nie)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$gebaut" = "$heute" ]; then
-            echo "Heute ($heute) schon gebaut, nichts zu tun."
-            echo "los=false" >> "$GITHUB_OUTPUT"
-          else
+          echo "voll=true" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$gebaut" != "$heute" ]; then
             echo "Letzter Build: $gebaut, heute: $heute -> baue."
             echo "los=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Prüfsumme der öffentlichen Profile beim Apps Script abfragen (Fehler -> einfach nicht bauen)
+          neu=$(python3 - <<'PY'
+          import json, os, re, urllib.request
+          try:
+              url = re.search(r'SKRIPT_URL\s*=\s*"([^"]+)"', open("einreichen.py", encoding="utf-8").read()).group(1)
+              daten = json.dumps({"typ": "m_profilstand", "s": os.environ.get("KONTO_SCHLUESSEL", "")}).encode()
+              a = json.load(urllib.request.urlopen(urllib.request.Request(url, data=daten), timeout=60))
+              print(a.get("stand", "") if a.get("ok") else "")
+          except Exception:
+              print("")
+          PY
+          )
+          alt=$(cat spieler/profil_stand.txt 2>/dev/null | tr -d '[:space:]')
+          if [ -n "$neu" ] && [ "$neu" != "$alt" ]; then
+            echo "Profile geändert ($alt -> $neu) -> schneller Build."
+            echo "los=true" >> "$GITHUB_OUTPUT"
+            echo "voll=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Heute ($heute) schon gebaut, Profile unverändert -> nichts zu tun."
+            echo "los=false" >> "$GITHUB_OUTPUT"
           fi
 
   build:
@@ -101,7 +129,7 @@ jobs:
         env:
           # Turnierkalender nur beim nächtlichen bzw. manuellen Build neu abrufen (dauert lange),
           # sonst den gespeicherten Stand nehmen -> normale Builds sind in wenigen Minuten fertig
-          KALENDER_ABRUF: ${{ github.event_name != 'push' }}
+          KALENDER_ABRUF: ${{ github.event_name != 'push' && needs.pruefen.outputs.voll != 'false' }}
           # aktuelle DWZ/Mitgliederzahl von der DSB-Vereinsliste (GitHub: Settings -> Secrets -> Actions)
           DSB_TOKEN: ${{ secrets.DSB_TOKEN }}
           DSB_VKZ: ${{ secrets.DSB_VKZ }}
