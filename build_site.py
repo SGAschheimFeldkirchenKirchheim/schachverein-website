@@ -2894,20 +2894,39 @@ GESCHICHTE_CSS = """<style>
     </style>"""
 
 
+DOKUMENTE_STAND = os.path.join(DOKUMENTE_ORDNER, "_stand.json")   # Prüfsummen der Quellen beim letzten Übersetzen
+
+
 def build_dokumente():
+    """Übersetzt nur Dokumente, deren Quelle (oder die Vorlage) sich seit dem letzten Mal inhaltlich geändert hat.
+    Vergleich per Prüfsumme statt Änderungszeit – nach einem frischen git checkout haben alle Dateien dieselbe Zeit."""
+    import hashlib
     vorlage = os.path.join(DOKUMENTE_ORDNER, "afk-vorlage.typ")
+    try:
+        with open(DOKUMENTE_STAND, encoding="utf-8") as f:
+            stand = json.load(f)
+    except (OSError, ValueError):
+        stand = {}
     for name in DOKUMENTE:
         quelle = os.path.join(DOKUMENTE_ORDNER, f"{name}.typ")
         ziel = os.path.join(DOKUMENTE_ORDNER, f"{name}.pdf")
         if not os.path.exists(quelle):
             continue
-        zeit = max(os.path.getmtime(p) for p in (quelle, vorlage) if os.path.exists(p))
-        if os.path.exists(ziel) and os.path.getmtime(ziel) >= zeit:
+        h = hashlib.sha256()
+        for p in (quelle, vorlage):
+            if os.path.exists(p):
+                with open(p, "rb") as f:
+                    h.update(f.read())
+        summe = h.hexdigest()
+        if os.path.exists(ziel) and stand.get(name) == summe:
             continue   # PDF ist aktuell
         try:
             subprocess.run(["typst", "compile", quelle, ziel], check=True)
+            stand[name] = summe
         except (OSError, subprocess.CalledProcessError) as e:
             print(f"Hinweis: {quelle} konnte nicht übersetzt werden ({e}); das alte PDF bleibt.")
+    with open(DOKUMENTE_STAND, "w", encoding="utf-8") as f:
+        json.dump(stand, f, indent=1, sort_keys=True)
 
 
 MITGLIEDSANTRAG_ORDNER = "Mitgliedsantrag"
