@@ -27,7 +27,8 @@ AEMTER = [
     ("Pressewart / Schriftführer", "Peter Esser", "peteresser@aol.com"),
 ]
 
-# Mannschaft (wie "kurz" auf der Website) -> Mannschaftsführer
+# Mannschaft (wie "kurz" auf der Website) -> Mannschaftsführer (mehrere: als Liste)
+JUGEND_MF = ["Andreas Schwarz", "Anton Mai"]
 MANNSCHAFTSFUEHRER = {
     "AFK 1": "Pierre Tassell",
     "AFK 2": "Korbinian Ruff",
@@ -36,6 +37,10 @@ MANNSCHAFTSFUEHRER = {
     "AFK 5": "Bastian Fischer",
     "AFK 6": "Andreas Schwarz",
     "Senioren": "Andreas Schwarz",
+    "U20 I": JUGEND_MF,
+    "U20 II": JUGEND_MF,
+    "U16": JUGEND_MF,
+    "U14": JUGEND_MF,
 }
 MF_MAIL = "spielleiter@sg-afk.de"    # Kontakt zu den Mannschaftsführern ("" = keiner)
 
@@ -50,11 +55,16 @@ def _norm(name):
     return " ".join(str(name or "").lower().split())
 
 
+def namen(wer):
+    """Eintrag aus MANNSCHAFTSFUEHRER -> Liste von Namen."""
+    return [w for w in (wer if isinstance(wer, (list, tuple)) else [wer]) if w]
+
+
 def abzeichen(name):
     """Abzeichen für die Spielerseite: [{'name', 'farbe'}]."""
     n = _norm(name)
     out = [{"name": amt, "farbe": FARBE_AMT} for amt, wer, _ in AEMTER if _norm(wer) == n]
-    teams = [k for k, wer in MANNSCHAFTSFUEHRER.items() if _norm(wer) == n]
+    teams = [k for k, wer in MANNSCHAFTSFUEHRER.items() if n in (_norm(w) for w in namen(wer))]
     if teams:
         if len(teams) == 1:
             text = teams[0]
@@ -68,7 +78,8 @@ def abzeichen(name):
 
 
 def mannschaftsfuehrer(kurz):
-    return MANNSCHAFTSFUEHRER.get(kurz, "")
+    """-> Liste der Mannschaftsführer (leer, wenn keiner eingetragen)."""
+    return namen(MANNSCHAFTSFUEHRER.get(kurz))
 
 
 def _person(name, link_fn):
@@ -107,7 +118,8 @@ def kontakt_mf_html(link_fn=None, seite_fn=None):
         team = seite_fn(kurz) if seite_fn else None
         t = (f'<a class="mf-team" href="{esc(team)}">{esc(kurz)}</a>' if team
              else f'<span class="mf-team">{esc(kurz)}</span>')
-        chips.append(f'<span class="mf-chip">{t}<span class="mf-name">{_person(wer, link_fn)}</span></span>')
+        personen = " &amp; ".join(_person(w, link_fn) for w in namen(wer))
+        chips.append(f'<span class="mf-chip">{t}<span class="mf-name">{personen}</span></span>')
     mail = (f'<p class="mf-hinweis">Fragen zu Aufstellung und Spieltagen: <a href="mailto:{esc(MF_MAIL)}">{esc(MF_MAIL)}</a></p>'
             if MF_MAIL else "")
     return ('<h2 class="kv-h2" id="h-mf">Mannschaftsführer</h2>\n'

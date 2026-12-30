@@ -47,7 +47,13 @@ BRETTER_STANDARD = 8            # falls die Klasse oben fehlt
 # Eigener (langer) Vereinsname in Tabellen -> kürzer; None = unverändert
 #   {nr}   Mannschaftsnummer aus dem Namen beim Bezirk ("SG Aschheim/... 1" -> "1"; ohne Nummer leer)
 #   {kurz} Name der Mannschaft auf der Website ("AFK 1", "Senioren")
-EIGENER_NAME = "SG AFK {nr}"
+EIGENER_NAME = "SG AFK {nr}"   # AFK 1-6; Jugend/Senioren heißen "AFK U14", "AFK Senioren" (eigen_kurz)
+EIGEN_RE = re.compile(r"aschh|a-f-k|\bafk\b", re.I)   # erkennt die eigene Mannschaft, wenn "eigen" fehlt
+
+
+def eigen_kurz(d):
+    """Name der eigenen Mannschaft in Tabellen: "AFK 1" bzw. "AFK U14"."""
+    return d["kurz"] if d["kurz"].startswith("AFK") else f"AFK {d['kurz']}"
 
 # Reiter auf der Team-Seite (Reihenfolge = Anzeige; Eintrag löschen = Reiter weg)
 REITER = [
@@ -164,11 +170,14 @@ def lade_teams(ordner=DATEN_ORDNER):
             continue
         if d.get("version") != 1 or d.get("tabelle") is None:
             continue
+        if d.get("eigen") is None:                # z. B. Jugend beim Bezirk: "SG Aschh./F./K."
+            d["eigen"] = next((int(t) for t, n in d.get("teams", {}).items() if EIGEN_RE.search(n or "")), None)
         if EIGENER_NAME and d.get("eigen") is not None:
             original = d["teams"].get(str(d["eigen"]), "")
             d["eigen_name"] = original          # Originalname (z. B. für den LigaOrakel-Link)
             nr = re.search(r"(\d+)\s*$", original)
-            d["teams"][str(d["eigen"])] = EIGENER_NAME.format(kurz=d["kurz"], nr=nr.group(1) if nr else "").strip()
+            d["teams"][str(d["eigen"])] = (EIGENER_NAME.format(kurz=d["kurz"], nr=nr.group(1) if nr else "").strip()
+                                           if d["kurz"].startswith("AFK") else eigen_kurz(d))
         d.setdefault("runden_tabellen", {})
         d["bretter"] = bretter_bestimmen(d)
         teams.append(d)
@@ -1349,12 +1358,13 @@ REITER_FUNKTIONEN = {
 # ==========================================
 def mf_zeile(d):
     """'Mannschaftsführer: Name' unter der Überschrift (aus vorstand.py, nur aktuelle Saison)."""
-    wer = "" if d.get("archiv") else vorstand.mannschaftsfuehrer(d["kurz"])
+    wer = [] if d.get("archiv") else vorstand.mannschaftsfuehrer(d["kurz"])
     if not wer:
         return ""
-    pfad = spielerseiten.seite(wer)
-    name = f'<a href="{esc(WURZEL + pfad)}">{esc(wer)}</a>' if (pfad in SPIELER_SEITEN) else esc(wer)
-    return f'<p class="team-mf">Mannschaftsführer: {name}</p>'
+    def person(w):
+        pfad = spielerseiten.seite(w)
+        return f'<a href="{esc(WURZEL + pfad)}">{esc(w)}</a>' if (pfad in SPIELER_SEITEN) else esc(w)
+    return f'<p class="team-mf">Mannschaftsführer: {" &amp; ".join(person(w) for w in wer)}</p>'
 
 
 PDF_ORDNER = os.path.join(DATEN_ORDNER, "pdf")   # mannschaft_pdf.py legt die PDFs dort ab

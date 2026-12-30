@@ -70,7 +70,7 @@ def zahl(x):
 def kurzname(d, tlnr):
     """'SG Schwabing München Nord 1' -> 'Schwabing 1'; eigene Mannschaft -> 'AFK 1'."""
     if tlnr == d["eigen"]:
-        return d["kurz"]
+        return liga.eigen_kurz(d)
     return liga.gegner_kuerzel(liga.name_von(d, tlnr), True)
 
 
@@ -274,7 +274,7 @@ def daten(d):
         "auf": d.get("auf") or 0, "ab": d.get("ab") or 0, "auf_evtl": d.get("auf_evtl") or 0, "ab_evtl": d.get("ab_evtl") or 0,
         "stand": f"{stand.day}. {MONATE[stand.month - 1]} {stand.year}" if stand else "",
         "url": f"{WEBSITE}{liga.seite_datei(d)}", "qr": "/" + qr.replace(os.sep, "/") if os.path.exists(qr) else "",
-        "mf": liga.vorstand.MANNSCHAFTSFUEHRER.get(d["kurz"], "") if hasattr(liga.vorstand, "MANNSCHAFTSFUEHRER") else "",
+        "mf": " & ".join(liga.vorstand.mannschaftsfuehrer(d["kurz"])),
         "tabelle": tabelle, "tabellen": tabellen, "kaempfe": kaempfe,
         "spieler": _spielerbilanz(d), "brettbeste": _brettbeste(d),
         "kreuz": _kreuztabelle(d), "verlauf": _verlauf(d),
