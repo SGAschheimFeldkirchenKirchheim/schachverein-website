@@ -63,6 +63,10 @@
   "jahr": 2027,
   "uhrzeit": "",
   "Jugend": "Schulschach MMM",
+  "links": {
+   "Jugend": "https://sg-afk.de/Ausschreibungen/Schulschach_MMM.pdf"
+  },
+  "ort": "Mensa des Werner-Heisenberg-Gymnasiums Garching",
   "id": "a20270130-10"
  },
  {
