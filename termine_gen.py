@@ -22,13 +22,13 @@ AUTO_TEXT = "{gegner}"                     # Zellentext; davor steht ein kleines
 ORT_TEXT = {True: "H", False: "A"}         # Runde + Heim/auswärts stehen im Tooltip des Etiketts
 GEGNER_IMMER_MIT_NUMMER = True             # "Bayern 6" statt "Bayern" (sonst nur, wenn der Verein mehrfach in der Liga ist)
 HAND_MMM = re.compile(r"^\s*(MMM|MSMM)\s+Runde\s+\d+(\s*[+/&-]\s*\d+)?\s*$", re.I)   # wird durch die Automatik ersetzt
-SITE_URL = "https://mein-afk.net/"
+SITE_URL = "https://sg-afk.de/"
 DATUM_UMBRUCH = True                       # PDF: Uhrzeit in eine eigene Zeile ("12.03. Fr" / "19:30 Uhr"); Website bleibt einzeilig
 NORMAL_TAG, NORMAL_ZEIT = "Fr", "19:30"     # Spielabend fett, Abweichungen orange (#abw in package.typ)
 ABWEICHUNG_SPALTEN = ["AFK 1", "AFK 2", "AFK 3", "AFK 4", "AFK 5", "AFK 6", "Senioren"]
 SPLIT_RICHTUNG = "untereinander"
 ORT_ZEIGEN = False                         # True = Ort aus der Verwaltung hinter den Titel schreiben (" · Ort")
-SPIELORT_URL = "https://mein-afk.net/spielort.html"   # Ort = unser Spielort -> auf die Spielort-Seite statt Google Maps
+SPIELORT_URL = "https://sg-afk.de/spielort.html"   # Ort = unser Spielort -> auf die Spielort-Seite statt Google Maps
 ORT_ALS_KARTENLINK = False                 # True = ohne eigenen Link auf Google Maps (Ort) verlinken
 FILE_MARKER = "// AUTO-GENERATED: termine_db (Website-Build, termine_gen.py)"
 # -----------------------------------

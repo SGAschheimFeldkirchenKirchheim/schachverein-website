@@ -3239,7 +3239,7 @@
       pdf: function (d) {
         return [
           { art: "felder", paare: [["Mitglied", d.name, 1], ["Erziehungsberecht.", d.erz, 1]] },
-          { art: "text", txt: "Bei Turnieren, Mannschaftskämpfen und Vereinsabenden entstehen Fotos. Ich bin damit einverstanden, dass Fotos, auf denen ich (bei Minderjährigen: mein Kind) zu sehen bin, auf der Vereinswebsite mein-afk.net und in Berichten des Vereins veröffentlicht werden. Namen werden nur in Verbindung mit Ergebnissen genannt." },
+          { art: "text", txt: "Bei Turnieren, Mannschaftskämpfen und Vereinsabenden entstehen Fotos. Ich bin damit einverstanden, dass Fotos, auf denen ich (bei Minderjährigen: mein Kind) zu sehen bin, auf der Vereinswebsite sg-afk.de und in Berichten des Vereins veröffentlicht werden. Namen werden nur in Verbindung mit Ergebnissen genannt." },
           { art: "kaestchen", items: [["Ja, einverstanden", d.fotos === "Ja, einverstanden"], ["Nein, bitte keine Fotos von mir / meinem Kind", d.fotos === "Nein, bitte keine Fotos"]] },
           { art: "text", klein: 1, txt: "Die Einwilligung ist freiwillig. Sie kann jederzeit formlos (z. B. per Mail an vorstand@sg-afk.de) widerrufen werden; bereits veröffentlichte Fotos werden dann von der Website entfernt." },
           { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten", ""] }
@@ -3272,8 +3272,8 @@
           { art: "kasten", titel: d.termin || "", zeilen: (d.ort || "").split("\n").filter(function (z) { return z.trim(); }) },
           { art: "text", txt: "Die Tagesordnung umfasst folgende Punkte:" },
           { art: "liste", punkte: (d.top || "").split("\n").map(function (z) { return z.trim(); }).filter(Boolean) },
-          d.vollmacht !== "ohne Hinweis" ? { art: "hinweis", txt: "Wer nicht teilnehmen kann, darf sich mit einer Stimmenvollmacht vertreten lassen – das Formular gibt es im Mitgliederbereich der Website unter „Vereinsunterlagen“: mein-afk.net/unterlagen.html#vollmacht",
-            link: "https://mein-afk.net/unterlagen.html#vollmacht" } : null,
+          d.vollmacht !== "ohne Hinweis" ? { art: "hinweis", txt: "Wer nicht teilnehmen kann, darf sich mit einer Stimmenvollmacht vertreten lassen – das Formular gibt es im Mitgliederbereich der Website unter „Vereinsunterlagen“: sg-afk.de/unterlagen.html#vollmacht",
+            link: "https://sg-afk.de/unterlagen.html#vollmacht" } : null,
           d.zusatz ? { art: "hinweis", txt: d.zusatz } : null,
           { art: "text", txt: "Mit der Bitte um pünktliches Erscheinen und mit schachfreundlichen Grüßen" },
           { art: "gruss", name: d.gruss || "", amt: d.amt || "" }
@@ -3489,7 +3489,7 @@
               y -= 40;
             }
           });
-          var fuss = "Eingetragen im Vereinsregister München unter VR 205610 · Sitz Aschheim · mein-afk.net";
+          var fuss = "Eingetragen im Vereinsregister München unter VR 205610 · Sitz Aschheim · sg-afk.de";
           doc.getPages().forEach(function (pg) { pg.drawText(foAnsi(fuss), { x: W / 2 - F.widthOfTextAtSize(foAnsi(fuss), 7.5) / 2, y: 34, size: 7.5, font: F, color: GRAU }); });
           return doc.save();
         });

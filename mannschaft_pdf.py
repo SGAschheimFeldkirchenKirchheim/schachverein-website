@@ -22,7 +22,7 @@ import spieler as sp
 ORDNER = os.path.join("mannschaften", "pdf")
 QR_ORDNER = os.path.join("mannschaften", "qr")
 VORLAGE = os.path.join("dokumente", "mannschaft.typ")
-WEBSITE = "https://mein-afk.net/"
+WEBSITE = "https://sg-afk.de/"
 ARTEN = ("saison", "verlauf", "spieltag")   # Eintrag löschen = diese PDFs werden nicht mehr gebaut
 BRETTBESTE_JE_BRETT = 3                     # Brettbeste der Liga: so viele Spieler je Brett
 BRETTBESTE_MIN_PARTIEN = 2                  # ... mit mindestens so vielen Partien

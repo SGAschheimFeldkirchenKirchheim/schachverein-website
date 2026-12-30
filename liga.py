@@ -1180,7 +1180,7 @@ def reiter_spiele(d):
 
 
 # Kalender-Abo (die .ics-Dateien schreibt build_site.py aus den Terminen; mit Gegner, Uhrzeit und Spiellokal)
-KALENDER_ABO = "webcal://mein-afk.net/kalender/"
+KALENDER_ABO = "webcal://sg-afk.de/kalender/"
 
 
 def kalender_link(d):

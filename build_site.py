@@ -55,7 +55,7 @@ NEXT_EVENTS_COUNT = 12
 HOME_EVENTS_VISIBLE = 8
 
 # Öffentliche Adresse der Seite (für Kalender-Links)
-SITE_URL = "https://mein-afk.net/"
+SITE_URL = "https://sg-afk.de/"
 # frühere Adressen der Seite: Links darauf (z. B. in alten Berichten/Terminen) werden wie eigene Links behandelt
 ALTE_SITE_URLS = ["https://sgaschheimfeldkirchenkirchheim.github.io/schachverein-website/"]
 
@@ -1319,7 +1319,7 @@ TERMINE_FILTER_JS = """<script>
           var heute = new Date().toLocaleDateString("de-DE");
           seiten.forEach(function (p, i) {
             p.drawText("Seite " + (i + 1) + "/" + seiten.length, { x: W - M - R.widthOfTextAtSize("Seite 10/10", 7), y: 14, size: 7, font: R, color: C.grau });
-            p.drawText(sicher("mein-afk.net/termine.html · erstellt am " + heute), { x: M, y: 14, size: 7, font: R, color: C.grau });
+            p.drawText(sicher("sg-afk.de/termine.html · erstellt am " + heute), { x: M, y: 14, size: 7, font: R, color: C.grau });
           });
           doc.setTitle(sicher(titel + " – " + untertitel));
           return doc.save();
