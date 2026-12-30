@@ -1149,6 +1149,72 @@
 "mannschaft": "Senioren",
 "text": "Runde 2 bei ?"
 },
+"U14|16|1": {
+"ergebnis": "4 : 0",
+"link": "https://sg-afk.de/u14.html",
+"mannschaft": "U14",
+"text": "Runde 1 gegen SC Garching 1980 2"
+},
+"U14|16|2": {
+"ergebnis": "1,5 : 2,5",
+"link": "https://sg-afk.de/u14.html",
+"mannschaft": "U14",
+"text": "Runde 2 gegen FC Bayern München 3"
+},
+"U14|16|3": {
+"ergebnis": "2 : 1",
+"link": "https://sg-afk.de/u14.html",
+"mannschaft": "U14",
+"text": "Runde 3 bei TSV Forstenried"
+},
+"U14|16|4": {
+"ergebnis": "4 : 0",
+"link": "https://sg-afk.de/u14.html",
+"mannschaft": "U14",
+"text": "Runde 4 gegen SK München Südost"
+},
+"U14|16|5": {
+"ergebnis": "0 : 4",
+"link": "https://sg-afk.de/u14.html",
+"mannschaft": "U14",
+"text": "Runde 5 bei SC Unterhaching 2"
+},
+"U16|16|1": {
+"ergebnis": "4 : 0",
+"link": "https://sg-afk.de/u16.html",
+"mannschaft": "U16",
+"text": "Runde 1 gegen SC Unterhaching"
+},
+"U16|16|2": {
+"ergebnis": "4 : 0",
+"link": "https://sg-afk.de/u16.html",
+"mannschaft": "U16",
+"text": "Runde 2 gegen SK München Südost"
+},
+"U16|16|3": {
+"ergebnis": "2 : 2",
+"link": "https://sg-afk.de/u16.html",
+"mannschaft": "U16",
+"text": "Runde 3 bei SK Tarrasch 1945 München"
+},
+"U16|16|4": {
+"ergebnis": "3 : 1",
+"link": "https://sg-afk.de/u16.html",
+"mannschaft": "U16",
+"text": "Runde 4 bei SC Unterhaching"
+},
+"U16|16|5": {
+"ergebnis": "4 : 0",
+"link": "https://sg-afk.de/u16.html",
+"mannschaft": "U16",
+"text": "Runde 5 bei SK München Südost"
+},
+"U16|16|6": {
+"ergebnis": "0,5 : 3,5",
+"link": "https://sg-afk.de/u16.html",
+"mannschaft": "U16",
+"text": "Runde 6 gegen SK Tarrasch 1945 München"
+},
 "U20 II|16|1": {
 "ergebnis": "2,5 : 1,5",
 "link": "https://sg-afk.de/u20-ii.html",
@@ -1186,7 +1252,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-30T19:52",
+"stand": "2026-12-30T20:01",
 "termine": {
 "2027-01-06|Verein": {
 "datum": "2027-01-06",
