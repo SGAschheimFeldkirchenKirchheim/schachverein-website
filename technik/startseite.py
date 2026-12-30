@@ -349,7 +349,7 @@ CSS = """<style>
   /* Startseite: Abschnitte über die volle Bildschirmbreite (main ist sonst schmaler) */
   html, body { overflow-x: clip; }
   main.container { margin-top: 0 !important; }
-  .st-voll { width: 100vw; margin-left: calc(50% - 50vw); }
+  .st-voll { width: 100vw; margin-left: calc(50% - 50vw); box-sizing: border-box; }   /* Innenabstand zählt mit (sonst am Handy breiter als der Bildschirm) */
   .st-kl { font-size: 0.95rem; font-weight: 600; color: var(--hell); margin-bottom: 0.5rem; }
   .st-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.5rem; font-weight: 700; font-size: 1rem;
     border: 1.5px solid currentColor; color: var(--head); text-decoration: none; border-radius: 6px; transition: background .25s, color .25s; }
