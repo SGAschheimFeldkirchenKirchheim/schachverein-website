@@ -14,8 +14,14 @@ on:
   # Manuell startbar über den Actions-Tab
   workflow_dispatch:
 
+# Die fertige Seite geht direkt an GitHub Pages ("Deploy from GitHub Actions") und wird NICHT mehr ins Repo
+# committet. Ins Repo kommen nur noch Daten, die der nächste Build wieder braucht (DWZ-Verlauf, Profile,
+# Übersetzungen, Zwischenspeicher …). Was nur Ausgabe ist (HTML, Mannschafts-PDFs …), steht in .gitignore.
+# Einmalig: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: build-site
@@ -142,16 +148,43 @@ jobs:
       - name: Build-Datum merken
         run: TZ=Europe/Berlin date +%F > gebaut_am.txt
 
-      # 5. Änderungen committen und pushen
-      - name: Commit and Push Changes
+      # 5. Fertige Seite einpacken (ohne .git/.github und ohne Dateien/Ordner mit _ oder . am Anfang – wie früher Jekyll)
+      - name: Seite zusammenstellen
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          ZIEL = "_site"
+          shutil.rmtree(ZIEL, ignore_errors=True)
+          n = 0
+          for wurzel, ordner, dateien in os.walk("."):
+              ordner[:] = [o for o in ordner if not o.startswith((".", "_"))]
+              for d in dateien:
+                  if d.startswith((".", "_")):
+                      continue
+                  quelle = os.path.join(wurzel, d)
+                  ziel = os.path.join(ZIEL, os.path.relpath(quelle, "."))
+                  os.makedirs(os.path.dirname(ziel), exist_ok=True)
+                  shutil.copy2(quelle, ziel)
+                  n += 1
+          print(f"_site: {n} Dateien")
+          PY
+
+      - name: Seite für GitHub Pages hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      # 6. Nur noch Daten committen (Ausgabe steht in .gitignore); früher committete Ausgabe einmalig aus Git nehmen
+      - name: Daten committen und pushen
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git ls-files -ci --exclude-standard -z | xargs -0 -r git rm --cached -q
           git add -A
           if git diff-index --quiet HEAD; then
             echo "Keine Änderungen zum Committen vorhanden."
           else
-            git commit -m "Auto-generate HTML and SVG files"
+            git commit -m "Build-Daten aktualisieren"
             # Falls inzwischen jemand anders gepusht hat (Bericht/Antrag eingereicht, zweiter Build):
             # neuesten Stand holen, unsere frisch gebauten Dateien behalten, bis zu 3 Versuche
             for versuch in 1 2 3; do
@@ -161,3 +194,16 @@ jobs:
             done
             git push   # schlägt fehl (= roter Build), falls es nach 3 Versuchen immer noch nicht ging
           fi  
+
+  # 7. Veröffentlichen (auch wenn das Committen der Daten schiefging – die Seite selbst ist ja fertig)
+  deploy:
+    needs: [pruefen, build]
+    if: ${{ !cancelled() && needs.pruefen.outputs.los == 'true' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.veroeffentlichen.outputs.page_url }}
+    steps:
+      - name: Auf GitHub Pages veröffentlichen
+        id: veroeffentlichen
+        uses: actions/deploy-pages@v4

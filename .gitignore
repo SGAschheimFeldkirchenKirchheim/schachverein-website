@@ -9,3 +9,17 @@ konto_schluessel.txt
 Mitgliedsantrag/ausgefuellt/
 Mitgliedsantrag/*.pdf
 Mitgliedsantrag/antrag_*
+# Ausgabe des Builds: wird direkt auf GitHub Pages veröffentlicht (build.yml), nicht mehr committet.
+# Daten, die der nächste Build braucht (spieler/*.json, uebersetzung/, dwz_liste.json …), bleiben im Repo.
+/*.html
+berichte/*.html
+berichte/bilder/
+saison/**/*.html
+spieler/*.html
+mannschaften/pdf/
+termine/auswahl/*.pdf
+termine/output.svg
+kalender/*.ics
+sitemap.xml
+suche.json
+_site/
