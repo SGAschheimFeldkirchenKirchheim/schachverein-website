@@ -48,7 +48,7 @@ STANDARD = {
     "oben_abzug": 0.0,         # zuletzt in höherer Mannschaft des Vereins gespielt -> Abzug (0 = aus)
     "max_p": 0.97,             # nie 100 %
 }
-PARAMETER_DATEI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prognose_parameter.json")
+PARAMETER_DATEI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "daten", "prognose_parameter.json")
 KEIN_SPIELER = {"", "n.n.", "nn", "-", "spielfrei"}
 
 

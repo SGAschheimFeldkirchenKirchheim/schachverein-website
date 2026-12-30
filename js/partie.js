@@ -4,8 +4,8 @@
    ergebnis = "ende": Ergebnis erst nach dem letzten Zug zeigen (mit kleinem Effekt), sonst steht es oben neben den Namen.
    Wird auch vom Bericht-Editor benutzt (import("./partie.js") -> viewer, partien, lesen).
    Kommentare {…} und Varianten (…) werden angezeigt; Varianten sind anklickbar. */
-import { Chessground } from "./lib/partien/chessground.min.js";
-import { Chess } from "./lib/partien/chess.js";
+import { Chessground } from "../lib/partien/chessground.min.js";
+import { Chess } from "../lib/partien/chess.js";
 
 const DEUTSCH = { S: "N", L: "B", T: "R", D: "Q" };
 const ANZEIGE = { N: "S", B: "L", R: "T", Q: "D" };

@@ -98,7 +98,7 @@ KEIN_TEAM = "spielfrei"
 #   Mannschaftsnummer nur beim eigenen Verein ("AFK 2") und wenn ein Verein mehrfach in der Liga ist
 #   ("Bayern 7" / "Bayern 8").
 #   Feste Kürzel in gegner_kuerzel.json, Verein ohne Nummer: {"SC Roter Turm München": "R. Turm", ...}
-GEGNER_KUERZEL_DATEI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gegner_kuerzel.json")
+GEGNER_KUERZEL_DATEI = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "daten", "gegner_kuerzel.json")
 KUERZEL_VORSAETZE = {"sg", "sc", "sv", "tsv", "fc", "sk", "msa", "tus", "tv", "esv", "psv", "sf", "ssc", "sgem",
                      "schachclub", "schachfreunde", "schachklub", "schachverein", "schachgemeinschaft", "schachtreff"}
 KUERZEL_LAENGE = 12             # max. Buchstaben des Namensteils
@@ -365,7 +365,7 @@ def runden_gegner(d, tlnr):
     return aus
 
 
-FEST_DATEI = "festgespielt.json"   # vom Tabellenrechner (festspielen.py): Einsätze "höher" der Spieler unserer Gegner
+FEST_DATEI = "daten/festgespielt.json"   # vom Tabellenrechner (festspielen.py): Einsätze "höher" der Spieler unserer Gegner
 _FEST = None
 
 

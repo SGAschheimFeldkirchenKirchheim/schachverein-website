@@ -5,7 +5,7 @@ on:
     branches: [ main ]
   # Täglicher Rebuild nach Mitternacht: GitHub verschiebt oder verschluckt den Lauf um Mitternacht oft
   # (bis 5-6 Uhr, manchmal ganz). Deshalb stündlich nachsehen, gebaut wird aber nur einmal am Tag:
-  # der Job "pruefen" bricht nach Sekunden ab, wenn gebaut_am.txt schon das heutige Datum hat.
+  # der Job "pruefen" bricht nach Sekunden ab, wenn daten/gebaut_am.txt schon das heutige Datum hat.
   # Damit sind abgelaufene Termine, "heute/morgen" und die Geburtstage des Tages ab ca. 0:30 Uhr aktuell.
   # Alle 15 Minuten: Profile im Mitgliederbereich geändert (Prüfsumme vom Apps Script)? -> schneller Build
   # ohne Turnierkalender, Profiländerungen sind so nach spätestens ca. 30 Minuten für alle sichtbar.
@@ -37,9 +37,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            gebaut_am.txt
+            daten/gebaut_am.txt
             spieler/profil_stand.txt
-            einreichen.py
+            technik/einreichen.py
           sparse-checkout-cone-mode: false
       - name: Heute schon gebaut? Profile geändert?
         id: g
@@ -47,7 +47,7 @@ jobs:
           KONTO_SCHLUESSEL: ${{ secrets.KONTO_SCHLUESSEL }}
         run: |
           heute=$(TZ=Europe/Berlin date +%F)
-          gebaut=$(cat gebaut_am.txt 2>/dev/null || echo nie)
+          gebaut=$(cat daten/gebaut_am.txt 2>/dev/null || echo nie)
           echo "voll=true" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" != "schedule" ] || [ "$gebaut" != "$heute" ]; then
             echo "Letzter Build: $gebaut, heute: $heute -> baue."
@@ -58,7 +58,7 @@ jobs:
           neu=$(python3 - <<'PY'
           import json, os, re, urllib.request
           try:
-              url = re.search(r'SKRIPT_URL\s*=\s*"([^"]+)"', open("einreichen.py", encoding="utf-8").read()).group(1)
+              url = re.search(r'SKRIPT_URL\s*=\s*"([^"]+)"', open("technik/einreichen.py", encoding="utf-8").read()).group(1)
               daten = json.dumps({"typ": "m_profilstand", "s": os.environ.get("KONTO_SCHLUESSEL", "")}).encode()
               a = json.load(urllib.request.urlopen(urllib.request.Request(url, data=daten), timeout=60))
               print(a.get("stand", "") if a.get("ok") else "")
@@ -131,7 +131,7 @@ jobs:
 
       # 4. Python Build-Skript ausführen
       - name: Run Build Script
-        run: python build_site.py
+        run: python technik/build_site.py
         env:
           # Turnierkalender nur beim nächtlichen bzw. manuellen Build neu abrufen (dauert lange),
           # sonst den gespeicherten Stand nehmen -> normale Builds sind in wenigen Minuten fertig
@@ -146,9 +146,9 @@ jobs:
 
       # 4b. Datum merken (für den stündlichen Check oben)
       - name: Build-Datum merken
-        run: TZ=Europe/Berlin date +%F > gebaut_am.txt
+        run: TZ=Europe/Berlin date +%F > daten/gebaut_am.txt
 
-      # 5. Fertige Seite einpacken (ohne .git/.github und ohne Dateien/Ordner mit _ oder . am Anfang – wie früher Jekyll)
+      # 5. Fertige Seite einpacken (ohne .git/.github, ohne technik/ und ohne Dateien/Ordner mit _ oder . am Anfang)
       - name: Seite zusammenstellen
         run: |
           python3 - <<'PY'
@@ -157,7 +157,8 @@ jobs:
           shutil.rmtree(ZIEL, ignore_errors=True)
           n = 0
           for wurzel, ordner, dateien in os.walk("."):
-              ordner[:] = [o for o in ordner if not o.startswith((".", "_"))]
+              ordner[:] = [o for o in ordner if not o.startswith((".", "_"))
+                           and not (wurzel == "." and o == "technik")]   # Programmcode nicht veröffentlichen
               for d in dateien:
                   if d.startswith((".", "_")):
                       continue

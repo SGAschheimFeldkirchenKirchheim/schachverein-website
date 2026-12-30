@@ -12,7 +12,7 @@ import os
 # ---------- Einstellungen ----------
 SEITE = "dwz-liste.html"
 TITEL = "DWZ-Liste"
-DATEI = "dwz_liste.json"         # letzter Stand vom Schachbund (mit committen)
+DATEI = "daten/dwz_liste.json"         # letzter Stand vom Schachbund (mit committen)
 DSB_LINK = "https://www.schachbund.de/dwz-vereine/22061.html"
 OHNE_DWZ_ZEIGEN = True           # Mitglieder ohne DWZ unten mit "–"
 ELO_ZEIGEN = True

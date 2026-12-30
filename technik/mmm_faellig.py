@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 NACH_STUNDEN = 3          # erst so lange nach Spielbeginn nachsehen (Partien dauern)
 NACHT = (1, 9)            # von 01:00 bis 09:00 nicht nachsehen
 MAX_TAGE = 7              # so lange nach dem Spiel höchstens auf das Ergebnis warten
-ORDNER = Path(__file__).resolve().parent / "mannschaften"
+ORDNER = Path(__file__).resolve().parent.parent / "mannschaften"
 # -----------------------------------
 
 

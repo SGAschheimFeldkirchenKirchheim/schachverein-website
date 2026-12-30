@@ -48,8 +48,8 @@ def kopf_html(pfad="../"):
             f'<link rel="stylesheet" href="{pfad}lib/partien/chessground.cburnett.css">')
 
 
-SKRIPT = '<script type="module" src="../partie.js"></script>'
-AUFGABE_SKRIPT = '<script type="module" src="../aufgabe.js"></script>'
+SKRIPT = '<script type="module" src="../js/partie.js"></script>'
+AUFGABE_SKRIPT = '<script type="module" src="../js/aufgabe.js"></script>'
 
 
 # ==========================================

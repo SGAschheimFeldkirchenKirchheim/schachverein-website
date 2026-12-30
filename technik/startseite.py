@@ -41,7 +41,7 @@ BERICHTE_SEKUNDEN = 9           # Slider rückt so oft eine Karte weiter (Maus d
 TERMINE_ANZAHL = 5              # Termine im Kasten oben
 TAKTIK_ZEIGEN = True            # neueste Taktikaufgabe aus den Berichten + Rangliste auf der Startseite
 TAKTIK_MAX_TAGE = 120           # ältere Aufgaben nicht mehr auf der Startseite zeigen
-TAKTIK_SKRIPT = '<script type="module" src="aufgabe.js"></script>'
+TAKTIK_SKRIPT = '<script type="module" src="js/aufgabe.js"></script>'
 GEBURTSTAG_ALTER = True         # "wird 34" bei den Geburtstagen anzeigen
 GEBURTSTAG_TAGE = 7             # Geburtstage von heute bis in so vielen Tagen
 

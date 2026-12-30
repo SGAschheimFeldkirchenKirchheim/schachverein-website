@@ -156,7 +156,7 @@ def block(css_path=""):
           <noscript><p>Für den Editor wird JavaScript benötigt.</p></noscript>
         </div>
       </div>
-      <script src="{css_path}bericht.js" defer></script>"""
+      <script src="{css_path}js/bericht.js" defer></script>"""
 
 
 def seite():

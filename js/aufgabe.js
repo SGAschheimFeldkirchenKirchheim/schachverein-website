@@ -5,8 +5,8 @@
    Kopfzeilen: [FEN] Stellung, [Aufgabe] Frage (optional), [Erklaerung] Text zur Lösung (optional).
    Lösen dürfen nur angemeldete Mitglieder (Apps Script, typ "a_..."); Gäste sehen Brett und Lösung.
    Wird auch vom Bericht-Editor benutzt (import("./aufgabe.js") -> aufgabe). */
-import { Chessground } from "./lib/partien/chessground.min.js";
-import { Chess } from "./lib/partien/chess.js";
+import { Chessground } from "../lib/partien/chessground.min.js";
+import { Chess } from "../lib/partien/chess.js";
 import { baum, kopfDaten, zeigeSan } from "./partie.js";
 
 // ---------- Einstellungen ----------

@@ -43,7 +43,7 @@ def script_tag(css_path, nav_path):
         return ""
     import html as _h
     import sperre
-    return (f'<script src="{css_path}konto.js" data-skript="{SKRIPT_URL}" data-pfad="{nav_path}" '
+    return (f'<script src="{css_path}js/konto.js" data-skript="{SKRIPT_URL}" data-pfad="{nav_path}" '
             f'data-vorteile="{_h.escape(sperre.vorteile_json(), quote=True)}" defer></script>')
 
 

@@ -555,7 +555,7 @@ def verwalten(spieler, besuche, konf):
 
 
 def main():
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # Website-Hauptordner
     konf = to.einstellungen()
     spieler = to.spieler_laden()
     besuche = to.besuche_laden()

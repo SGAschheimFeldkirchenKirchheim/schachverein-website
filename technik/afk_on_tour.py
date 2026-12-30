@@ -2,7 +2,7 @@
 AFK on Tour – alles an einem Ort.
 
 Starten: im Schach-Ordner  py afk_on_tour.py   (wie update_all.py)
-         oder im Ordner schachverein-website:  py afk_on_tour.py
+         oder im Ordner schachverein-website:  py technik/afk_on_tour.py
 
 Menü:
   [1] Alles aktualisieren   (holt neue Anträge, lädt Änderungen hoch – wie "Alles aktualisieren.bat")
@@ -22,14 +22,14 @@ import sys
 import tempfile
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-os.chdir(HIER)
+os.chdir(os.path.dirname(HIER))   # Website-Hauptordner (Daten liegen relativ dazu)
 sys.path.insert(0, HIER)
 
 import turnierkalender as tk            # noqa: E402
 import turnierorte as to                # noqa: E402
 import turnierorte_pruefen as tp        # noqa: E402
 
-UPDATE_ALL = os.path.join(os.path.dirname(HIER), "update_all.py")
+UPDATE_ALL = os.path.join(os.path.dirname(os.path.dirname(HIER)), "update_all.py")
 BEDENKZEITEN = ("klassisch", "schnell", "blitz")
 
 

@@ -34,7 +34,7 @@ jobs:
       - name: Ist etwas fällig?
         id: check
         working-directory: schachverein-website
-        run: python3 mmm_faellig.py
+        run: python3 technik/mmm_faellig.py
 
       - name: Programme holen (Tabellenrechner)
         if: steps.check.outputs.teams != ''

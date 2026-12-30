@@ -253,7 +253,7 @@ def _cache_brecher(html):
                 _DATEI_VERSION[name] = ""
         v = _DATEI_VERSION[name]
         return f'{m.group(1)}{name}{"?v=" + v if v else ""}"'
-    return re.sub(r'((?:src|href)="(?:\.\./)*)([\w-]+\.(?:css|js))"', ersetze, html)
+    return re.sub(r'((?:src|href)="(?:\.\./)*)((?:js/|css/)?[\w-]+\.(?:css|js))"', ersetze, html)
 
 
 # Besucherstatistik mit GoatCounter (goatcounter.com, ohne Cookies, kein Banner nötig).
@@ -274,7 +274,7 @@ GOATCOUNTER_DATENSCHUTZ = """
 
 def render_page(title, content, filename, css_path="", nav_path="", extra_styles="", description=None, og_bild=None):
     """og_bild: Bild für die Link-Vorschau (WhatsApp & Co.), Pfad relativ zur Website, z. B. "berichte/2026/x/bild.jpg"."""
-    template_path = os.path.join("templates", "base.html")
+    template_path = os.path.join("technik", "templates", "base.html")
     if not os.path.exists(template_path):
         print(f"Fehler: Template {template_path} nicht gefunden!")
         return
@@ -294,8 +294,8 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
         desc = desc[:197].rsplit(" ", 1)[0] + " …"
     desc = htmllib.escape(desc, quote=True)
 
-    # Logo und Favicon: nehmen logo.png (Groß-/Kleinschreibung egal), falls vorhanden
-    logo_file = next((f for f in os.listdir(".") if f.lower() == "logo.png"), None)
+    # Logo und Favicon: nehmen bilder/logo.png (Groß-/Kleinschreibung egal), falls vorhanden
+    logo_file = find_logo()
     if logo_file:
         logo = f'<img src="{css_path}{logo_file}" alt="" class="brand-logo">'
         head_icon = f'<link rel="icon" href="{css_path}{logo_file}">'
@@ -1206,7 +1206,7 @@ TERMINE_FILTER_JS = """<script>
   function libLaden() {
     if (window.PDFLib) return Promise.resolve(window.PDFLib);
     if (!libP) libP = new Promise(function (ok, nein) {
-      var s = document.createElement("script"); s.src = "pdf-lib.min.js";
+      var s = document.createElement("script"); s.src = "js/pdf-lib.min.js";
       s.onload = function () { ok(window.PDFLib); }; s.onerror = function () { libP = null; nein(); }; document.head.appendChild(s);
     });
     return libP;
@@ -2280,7 +2280,7 @@ def _blitz_pdf_teile(main_typ):
 
 # PDF-Auswahl: der Browser schneidet die gewählten Seiten aus dem fertigen PDF (pdf-lib, liegt im Website-Ordner).
 # Beim Aufklappen von "PDF erstellen" werden Bibliothek und PDF schon im Hintergrund geladen -> Klick ist sofort fertig.
-BLITZ_PDF_LIB = "pdf-lib.min.js"
+BLITZ_PDF_LIB = "js/pdf-lib.min.js"
 
 
 def _blitz_pdf_auswahl(pdf, teile, jahr):
@@ -3456,7 +3456,7 @@ HERO_TITLE = "Schach spielen in <br>Aschheim, Feldkirchen &amp; Kirchheim"
 DSB_ZPS = "22061"                        # Vereinskennzahl (kann per DSB_VKZ überschrieben werden)
 DSB_API_URL = "https://www.schachbund.de/wertungsportal-api/vereinsliste"
 DSB_VEREIN_URL = f"https://www.schachbund.de/dwz-vereine/{DSB_ZPS}.html"
-MEMBER_CACHE = "mitglieder_anzahl.txt"   # letzter erfolgreich gelesener Wert (mit committen)
+MEMBER_CACHE = "daten/mitglieder_anzahl.txt"   # letzter erfolgreich gelesener Wert (mit committen)
 MEMBER_FALLBACK = "80+"                  # falls Abruf scheitert und noch kein Cache existiert
 
 # Zahlenleiste: (große Zahl/Wort, Beschriftung, Link oder None); {members} wird ersetzt
@@ -3647,7 +3647,8 @@ def fetch_member_count():
 
 
 def find_logo():
-    return next((f for f in os.listdir(".") if f.lower() == "logo.png"), None)
+    f = next((f for f in os.listdir("bilder") if f.lower() == "logo.png"), None)
+    return f"bilder/{f}" if f else None
 
 
 def _parse_any_date(text):
@@ -3667,7 +3668,7 @@ def _parse_any_date(text):
         return None
 
 
-def read_ausfall(path="ausfall.txt"):
+def read_ausfall(path="termine/ausfall.txt"):
     """
     Liest Tage, an denen KEIN Spielabend stattfindet. Eine Zeile pro Eintrag:
         25.12.2026 = Weihnachten
@@ -4536,7 +4537,7 @@ if __name__ == "__main__":
     # Verwaltung: Box "MMM live" (offene Spiele; welches gerade abgefragt wird, rechnet die Verwaltung selbst)
     try:
         import mmm_faellig
-        mmm_faellig.status_schreiben("mmm_offen.json")
+        mmm_faellig.status_schreiben("daten/mmm_offen.json")
     except Exception as e:
         print(f"mmm_offen.json nicht geschrieben: {e}")
     _uhr("Benachrichtigungen/MMM")

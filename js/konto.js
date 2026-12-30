@@ -653,7 +653,7 @@
     var MMM = null;
     function mmmLaden() {
       MMM = "laedt";
-      fetch(PFAD + "mmm_offen.json?" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+      fetch(PFAD + "daten/mmm_offen.json?" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
         .catch(function () { return null; }).then(function (j) {
           MMM = j || { fehlt: true };
           var el = box.querySelector(".kt-mmm"); if (el) el.innerHTML = mmmHtml();
@@ -2628,7 +2628,7 @@
   function mlPdfLib() {
     if (window.PDFLib) return Promise.resolve();
     return ML_PDFLIB || (ML_PDFLIB = new Promise(function (ok, fehler) {
-      var s = document.createElement("script"); s.src = PFAD + "pdf-lib.min.js"; s.onload = ok; s.onerror = function () { ML_PDFLIB = null; fehler(); };
+      var s = document.createElement("script"); s.src = PFAD + "js/pdf-lib.min.js"; s.onload = ok; s.onerror = function () { ML_PDFLIB = null; fehler(); };
       document.head.appendChild(s);
     }));
   }
@@ -2905,7 +2905,7 @@
   function liveReiter() {
     var nav = document.querySelector(".kopf nav");
     if (!nav) return;
-    fetch(PFAD + "live.json?" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+    fetch(PFAD + "daten/live.json?" + Math.floor(Date.now() / 60000), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; }).then(function (j) {
         if (!j || !j.aktiv) return;
         var heute = new Date(), iso = heute.getFullYear() + "-" + ("0" + (heute.getMonth() + 1)).slice(-2) + "-" + ("0" + heute.getDate()).slice(-2);
@@ -3352,7 +3352,7 @@
   function foPdfLib() {
     if (window.PDFLib) return Promise.resolve();
     return FO_LIB || (FO_LIB = new Promise(function (ok, no) {
-      var s = document.createElement("script"); s.src = PFAD + "pdf-lib.min.js"; s.onload = ok; s.onerror = function () { FO_LIB = null; no(); };
+      var s = document.createElement("script"); s.src = PFAD + "js/pdf-lib.min.js"; s.onload = ok; s.onerror = function () { FO_LIB = null; no(); };
       document.head.appendChild(s);
     }));
   }
@@ -3364,7 +3364,7 @@
     return P.PDFDocument.create().then(function (doc) {
       doc.setTitle(f.titel + " – SG AFK");
       return Promise.all([doc.embedFont(P.StandardFonts.Helvetica), doc.embedFont(P.StandardFonts.HelveticaBold),
-        fetch(PFAD + "Logo.png").then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; })]).then(function (x) {
+        fetch(PFAD + "bilder/Logo.png").then(function (r) { return r.ok ? r.arrayBuffer() : null; }).catch(function () { return null; })]).then(function (x) {
         var F = x[0], FB = x[1];
         return (x[2] ? doc.embedPng(x[2]) : Promise.resolve(null)).then(function (logo) {
           var NAVY = rgb(0.11, 0.18, 0.32), BLAU = rgb(0.44, 0.64, 0.86), GRAU = rgb(0.36, 0.39, 0.46), SCHWARZ = rgb(0.1, 0.1, 0.12);

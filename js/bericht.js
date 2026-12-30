@@ -22,7 +22,7 @@
   function partieModul() {                      // partie.js + Brett-Bibliothek erst laden, wenn sie gebraucht werden
     if (!MODUL) {
       ["chessground.base.css", "chessground.cburnett.css"].forEach(function (f) {
-        var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASIS + "lib/partien/" + f; document.head.appendChild(l);
+        var l = document.createElement("link"); l.rel = "stylesheet"; l.href = BASIS + "../lib/partien/" + f; document.head.appendChild(l);
       });
       MODUL = import(BASIS + "partie.js");
     }

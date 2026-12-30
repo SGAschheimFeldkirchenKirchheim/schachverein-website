@@ -19,8 +19,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            konten.py
-            einreichen.py
+            technik/konten.py
+            technik/einreichen.py
           sparse-checkout-cone-mode: false
 
       - name: Setup Python
@@ -33,6 +33,7 @@ jobs:
           KONTO_SCHLUESSEL: ${{ secrets.KONTO_SCHLUESSEL }}
         run: |
           pip install -q requests
+          cd technik
           python - <<'PY'
           import konten
           s = konten._schluessel()

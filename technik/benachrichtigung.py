@@ -18,7 +18,7 @@ import json
 import os
 import re
 
-STAND = "benachrichtigung_stand.json"
+STAND = "daten/benachrichtigung_stand.json"
 MAX_JE_SPALTE = 6          # mehr neue Termine in einer Spalte (z. B. neue Saison) -> eine Sammelzeile
 
 

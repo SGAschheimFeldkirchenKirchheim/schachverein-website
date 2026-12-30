@@ -30,7 +30,7 @@ ANSPRECHPARTNER = {
 
 # Anzahl Kinder & Jugendliche im Verein. Die Datei schreibt das DWZ-Skript (GetDWZTypst/main.py).
 # Fehlt sie, entfällt der Satz einfach.
-JUGEND_DATEI = "jugend_anzahl.txt"
+JUGEND_DATEI = "daten/jugend_anzahl.txt"
 
 # Spalte in termine/termine.typ, aus der die Jugendtermine kommen
 TERMINE_SPALTE = "Jugend"

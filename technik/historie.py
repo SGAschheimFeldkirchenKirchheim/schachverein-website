@@ -18,7 +18,7 @@ import liga
 # ==========================================
 # EINSTELLUNGEN
 # ==========================================
-DATEI = "mannschaften_historie.json"
+DATEI = "daten/mannschaften_historie.json"
 SEITE = "geschichte.html"          # gemeinsame Seite: Vereinsgeschichte + Mannschaftshistorie
 ALTE_SEITE = "mannschaftshistorie.html"   # leitet auf SEITE weiter (alte Links)
 TITEL = "Geschichte"
