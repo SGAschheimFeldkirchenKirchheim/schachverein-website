@@ -343,8 +343,12 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
     full_html = _cache_brecher(full_html)
     suche.merken(title, content, filename, description or PAGE_DESCRIPTIONS.get(name, ""))
 
+    # Links auf die Startseite ohne "index.html" (sg-afk.de/ statt sg-afk.de/index.html); die englische Fassung
+    # bekommt das Original, damit ihr Umschreiben auf index-en.html weiter greift
+    deutsch = re.sub(r'href="((?:\.\./)*)index\.html(#[^"]*)?"',
+                     lambda m: f'href="{m.group(1) or "./"}{m.group(2) or ""}"', full_html)
     with open(filename, "w", encoding="utf-8") as f:
-        f.write(full_html)
+        f.write(deutsch)
     englisch.merken(full_html, os.path.relpath(filename), nav_path)   # englische Fassung am Ende des Builds
 
 
@@ -4092,7 +4096,7 @@ def build_404():
     <h1>Seite nicht gefunden</h1>
     <p>Diese Seite gibt es leider nicht (mehr). Vielleicht hilft dir einer dieser Links weiter:</p>
     <p>
-      <a href="{SITE_URL}index.html" class="btn">Zur Startseite</a>
+      <a href="{SITE_URL}" class="btn">Zur Startseite</a>
       <a href="{SITE_URL}termine.html" style="margin-left:1rem;">Zu den Terminen →</a>
     </p>
     """

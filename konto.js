@@ -145,7 +145,7 @@
   }
   function abmelden(alle) {
     return api("m_abmelden", { alle: !!alle }).then(function () {
-      setzeToken(""); location.href = PFAD + "index.html";
+      setzeToken(""); location.href = PFAD || "./";
     });
   }
   if (KNOPF) {
@@ -521,7 +521,7 @@
           api("m_loeschen", { pw: g.pw.value }).then(function (r) {
             laedt(g, false);
             if (!r.ok) return fehler(g, r.fehler);
-            setzeToken(""); location.href = PFAD + "index.html";
+            setzeToken(""); location.href = PFAD || "./";
           });
         });
       });
