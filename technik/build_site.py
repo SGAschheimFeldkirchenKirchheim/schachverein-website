@@ -95,8 +95,20 @@ ABBREVIATIONS = {
 # Meta-Beschreibung (Google, WhatsApp-Vorschau). Standard für alle Seiten ohne eigenen Eintrag.
 DEFAULT_DESCRIPTION = "Schachverein in Aschheim, Feldkirchen &amp; Kirchheim – Spielabend jeden Freitag."
 
+# Titel im Browser-Tab und bei Google (blaue Überschrift). Fehlt eine Seite: "<Seitentitel> | SG AFK".
+# Kurz halten (Google zeigt ca. 60 Zeichen) und die Orte nennen, nach denen Leute suchen.
+SEO_TITEL = {
+    "index.html": "Schachverein Aschheim, Feldkirchen & Kirchheim | SG AFK",
+    "jugend.html": "Schach für Kinder & Jugendliche in Kirchheim | SG AFK",
+    "ueber-uns.html": "Über uns – Schachverein in Kirchheim bei München | SG AFK",
+    "spielort.html": "Spielort: Gymnasium Kirchheim | SG AFK Schach",
+    "kontakt.html": "Kontakt & Anfahrt | SG AFK Schachverein",
+    "termine.html": "Termine & Spielplan | SG AFK Schach",
+}
+
 # Eigene Beschreibung pro Seite (Schlüssel = Dateiname). Fehlt eine Seite, gilt der Standard.
 PAGE_DESCRIPTIONS = {
+    "index.html": "Schachverein für Aschheim, Feldkirchen und Kirchheim bei München: Spielabend jeden Freitag im Gymnasium Kirchheim – Jugend ab 18 Uhr, Erwachsene ab 19:30 Uhr. Einsteiger und Gäste willkommen.",
     "termine.html": "Spielplan und Termine der SG Aschheim/Feldkirchen/Kirchheim: Mannschaftskämpfe, Turniere und Vereinsabende, mit Kalender-Abo fürs Handy.",
     "mannschaften.html": "Tabellen, Ergebnisse und Spielerstatistiken unserer Mannschaften – mit Tabellenrechner zum Ausprobieren.",
     "berichte.html": "Aktuelle Berichte und News aus dem Vereinsleben der SG AFK: Turniere, Mannschaftskämpfe und mehr.",
@@ -272,6 +284,34 @@ GOATCOUNTER_DATENSCHUTZ = """
 """
 
 
+# Vereinsdaten für Google (schema.org, als JSON-LD auf der Startseite). Google zeigt damit z. B. Logo und Adresse.
+VEREINSDATEN = {
+    "@context": "https://schema.org",
+    "@type": "SportsClub",
+    "name": "SG Aschheim/Feldkirchen/Kirchheim e.V.",
+    "alternateName": ["SG AFK", "Schachgemeinschaft Aschheim/Feldkirchen/Kirchheim"],
+    "description": "Schachverein für Aschheim, Feldkirchen und Kirchheim bei München. Spielabend jeden Freitag, "
+                   "Jugend ab 18 Uhr, Erwachsene ab 19:30 Uhr.",
+    "sport": "Schach",
+    "foundingDate": "1952",
+    "email": "vorstand@sg-afk.de",
+    "address": {"@type": "PostalAddress", "streetAddress": "Heimstettner Str. 20",
+                "postalCode": "85551", "addressLocality": "Kirchheim bei München",
+                "addressRegion": "Bayern", "addressCountry": "DE"},
+    "location": {"@type": "Place", "name": "Gymnasium Kirchheim (Eingang Mensa)"},
+    "areaServed": ["Aschheim", "Feldkirchen", "Kirchheim bei München"],
+}
+
+
+def vereinsdaten_json():
+    daten = dict(VEREINSDATEN, url=SITE_URL)
+    logo = find_logo()
+    if logo:
+        daten["logo"] = SITE_URL + quote(logo)
+    return ('<script type="application/ld+json">'
+            + json.dumps(daten, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+
+
 def render_page(title, content, filename, css_path="", nav_path="", extra_styles="", description=None, og_bild=None):
     """og_bild: Bild für die Link-Vorschau (WhatsApp & Co.), Pfad relativ zur Website, z. B. "berichte/2026/x/bild.jpg"."""
     template_path = os.path.join("technik", "templates", "base.html")
@@ -313,8 +353,10 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
                         f'  <meta property="og:image:alt" content="{htmllib.escape(plain_text(title), quote=True)}">\n'
                         '  <meta name="twitter:card" content="summary_large_image">')
 
+    seo = SEO_TITEL.get(name) if os.path.dirname(filename) == "" else None
     full_html = template.format(
         title=title,
+        seitentitel=htmllib.escape(seo) if seo else f"{title} | SG AFK",
         content=content,
         css_path=css_path,
         nav_path=nav_path,
@@ -336,6 +378,8 @@ def render_page(title, content, filename, css_path="", nav_path="", extra_styles
 
     if MAIL_UMLEITUNG:
         full_html = re.sub(r"([\w.+-]+)@sg-afk\.de", lambda m: MAIL_UMLEITUNG.get(m.group(1).lower(), m.group(0)), full_html)
+    if name == "index.html" and os.path.dirname(filename) == "":   # Vereinsdaten für Google (unsichtbar)
+        full_html = full_html.replace("</head>", vereinsdaten_json() + "\n</head>", 1)
     if GOATCOUNTER:   # Besucherstatistik ohne Cookies (gilt auch für die englischen Seiten)
         full_html = full_html.replace("</head>", GOATCOUNTER_TAG.format(code=GOATCOUNTER) + "\n</head>", 1)
     full_html = suche.knopf_einbauen(full_html, nav_path)
