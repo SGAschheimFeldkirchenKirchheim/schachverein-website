@@ -610,6 +610,10 @@
    47.4988926,
    7.5566343
   ],
+  "Beograd, Gospodara Vučića  231, Serbien": [
+   44.7921673,
+   20.5006794
+  ],
   "Beograd, Gospodara Vučića broj 231, Serbien": null,
   "Beograd, OS Danilo Kis, Generala Stefanika 6, Serbien": [
    44.7590109,
@@ -2384,6 +2388,10 @@
    46.8281235,
    12.750561
   ],
+  "Hans-Webersdorfer-Straße 27, Salzburg, Österreich": [
+   47.7761339,
+   13.0717451
+  ],
   "Hans-Webersdorferstr. 27, 5020 Salzburg, Österreich": [
    47.8243682,
    13.0453162
@@ -2677,6 +2685,10 @@
    39.9162838,
    -8.6294936
   ],
+  "Hotel Porcel Alixares, Granada, Spanien": [
+   37.1725602,
+   -3.5832041
+  ],
   "Hotel RIN Airport Otopeni, Rumänien": null,
   "Hotel Relax - U Drsů, Tschechien": null,
   "Hotel Relax U Drsů Tábor, Tschechien": null,
@@ -2727,6 +2739,10 @@
   "Hrací místnost Šachového klubu Bohnice: Dolákova 537/26, Praha 8, Tschechien": [
    50.1191317,
    14.4551595
+  ],
+  "Hradec Králové, Rychnov nad Kněžnou, Náchod, Tschechien": [
+   50.4167025,
+   16.1622871
   ],
   "Hradec Králové, Tschechien": [
    50.2092113,
@@ -3236,6 +3252,10 @@
   "Kraków, Polen": [
    50.0619474,
    19.9368564
+  ],
+  "Kralupy nad Vltavou, Tschechien": [
+   50.2415548,
+   14.3106491
   ],
   "Krasta 31, Rēzekne (ARPC \"Zeimuļs\"), Lettland": null,
   "Krasta iela 31, Rēzekne, Lettland": [
@@ -3844,6 +3864,10 @@
    46.5465766,
    15.6498259
   ],
+  "Mladá Boleslav, Tschechien": [
+   50.4116187,
+   14.9031301
+  ],
   "Mlynská 27, Košice, Slowakei": [
    48.7212409,
    21.2623152
@@ -4083,6 +4107,10 @@
   "OC MAX Skalica, Slowakei": [
    48.8392143,
    17.217729
+  ],
+  "ONLINE, Italien": [
+   42.3513021,
+   13.4007407
   ],
   "OOU „Goce Delchev“  - Prilep, Nordmazedonien": [
    41.3430213,
@@ -4677,6 +4705,10 @@
   "Přerov, Tschechien": [
    49.4553775,
    17.4508621
+  ],
+  "Příbram, Tschechien": [
+   49.6901444,
+   14.0103663
   ],
   "Přírodovědecká fakulta UP Olomouc, třída 17. listopadu, Tschechien": [
    49.8312572,
@@ -6311,6 +6343,10 @@
    49.9823773,
    20.0602114
   ],
+  "Wierzchosławice, Polen": [
+   50.0274989,
+   20.8593482
+  ],
   "Wil (SG), Schweiz": [
    47.465266,
    9.0415478
@@ -6434,6 +6470,7 @@
    15.9986167
   ],
   "Zagreb Kelekova 2, Kroatien": null,
+  "Zagreb, Kelekova 2, Kroatien": null,
   "Zagreb, Kroatien": [
    45.8130967,
    15.9772795
@@ -6608,6 +6645,7 @@
   "ÇUBUKLU ANADOLU İMAM HATİP LİSESİ SPOR SALONU, Türkei": null,
   "ÖDEMİŞ GENÇLİK MERKEZİ, Türkei": null,
   "ÖRNEK MİLLET BAHÇESİ, Türkei": null,
+  "ÖZEL ALTINNESİL OKULLARI, Türkei": null,
   "ÖZEL BANDIRMA KOLEJİ KAMPÜSÜ, Türkei": null,
   "ÖZEL BAYRAMLAR KOLEJİ KURTKÖY KAMPÜSÜ - PENDİK/İSTANBUL, Türkei": null,
   "ÖZEL BİLFEN GÜZELBAHÇE İLKÖĞRETİM OKULU, Türkei": null,
@@ -6648,6 +6686,10 @@
   "İzmir küç 5, Aserbaidschan": [
    41.1969731,
    49.0008177
+  ],
+  "Říčany, Tschechien": [
+   49.2151397,
+   16.3933259
   ],
   "Świnoujście, Polen": [
    53.8270329,
@@ -6828,6 +6870,10 @@
   "Λεσχη Κομοτηναιων, Griechenland": [
    41.119779,
    25.3996783
+  ],
+  "ΜΑΚΡΥΝΙΤΣΑΣ 3, Griechenland": [
+   37.9893853,
+   23.7580454
   ],
   "Μακρυνίτσας 3, κάθετος λεωφόρου Πανόρμου έναντι Αγίου Δημητρίου, Griechenland": null,
   "Μακρυνίτσας 3, κάθετος λεωφόρου Πανόρμου έναντι Αγίου Δημητρίου, Αθήνα, Griechenland": [
@@ -7177,6 +7223,7 @@
    33.4959232
   ],
   "м. Луцьк вул. Львівська, 75 на базі ЛНТУ, Ukraine": null,
+  "м. Львів Legenda Event Hall, Ukraine": null,
   "м. Львів, вул. Фредра 1, Ukraine": null,
   "м. Львів, вул. Щирецька, 36, Ukraine": [
    50.7274677,
