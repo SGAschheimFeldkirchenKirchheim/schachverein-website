@@ -4,23 +4,23 @@
 ],
 "ausschreibungen": {
 "blitzserie.pdf": {
-"link": "https://sg-afk.de/Ausschreibungen/Blitzserie.pdf",
+"link": "https://sg-afk.de/dokumente/ausschreibungen/Blitzserie.pdf",
 "titel": "Blitzserie"
 },
 "dreikoenigsturnier.pdf": {
-"link": "https://sg-afk.de/Ausschreibungen/Dreikoenigsturnier.pdf",
+"link": "https://sg-afk.de/dokumente/ausschreibungen/Dreikoenigsturnier.pdf",
 "titel": "Dreikoenigsturnier"
 },
 "ligapokalturnier 2026_27.pdf": {
-"link": "https://sg-afk.de/Ausschreibungen/Ligapokalturnier%202026_27.pdf",
+"link": "https://sg-afk.de/dokumente/ausschreibungen/Ligapokalturnier%202026_27.pdf",
 "titel": "Ligapokalturnier 2026 27"
 },
 "neujahrsblitz.pdf": {
-"link": "https://sg-afk.de/Ausschreibungen/Neujahrsblitz.pdf",
+"link": "https://sg-afk.de/dokumente/ausschreibungen/Neujahrsblitz.pdf",
 "titel": "Neujahrsblitz"
 },
 "schulschach_mmm.pdf": {
-"link": "https://sg-afk.de/Ausschreibungen/Schulschach_MMM.pdf",
+"link": "https://sg-afk.de/dokumente/ausschreibungen/Schulschach_MMM.pdf",
 "titel": "Schulschach MMM"
 }
 },
@@ -1252,7 +1252,7 @@
 "text": "Runde 3 gegen SC Haar"
 }
 },
-"stand": "2026-12-31T11:31",
+"stand": "2026-12-31T11:40",
 "termine": {
 "2027-01-06|Verein": {
 "datum": "2027-01-06",
