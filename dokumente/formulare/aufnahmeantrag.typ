@@ -21,7 +21,8 @@ Ich beantrage die Mitgliedschaft in der *#verein* und erkenne die Satzung
 #klein[Schüler und Studenten über 18: bitte einen Nachweis beilegen (Schüler- oder Studentenausweis).]
 
 #abschnitt("2", "Persönliche Daten")
-#zeile((1fr, 1fr), feld("vorname", "Vorname"), feld("nachname", "Nachname"))
+#zeile((1fr, 1fr, 1.25fr), feld("vorname", "Vorname"), feld("nachname", "Nachname"),
+  auswahl("geschlecht", "Geschlecht", (("m", "männlich"), ("w", "weiblich"), ("d", "divers")), spalten-abstand: 0.8em))
 #zeile((1fr, 1fr, 1fr), feld("geburtsdatum", "Geburtsdatum", hinweis: "TT.MM.JJJJ"), feld("geburtsort", "Geburtsort"), feld("staatsangehoerigkeit", "Staatsangehörigkeit", wert: "deutsch"))
 #zeile((2.2fr, 0.8fr, 1.6fr), feld("strasse", "Straße, Hausnummer"), feld("plz", "PLZ"), feld("ort", "Ort"))
 #zeile((1.4fr, 1fr), feld("email", "E-Mail"), feld("telefon", "Telefon / Handy"))

@@ -72,11 +72,11 @@
 )
 
 // Auswahl, von der nur eins geht (Radio-Knöpfe): auswahl("art", "Art", (("aktiv", "Aktiv"), ("passiv", "Passiv")))
-#let auswahl(name, titel, optionen, nebeneinander: true) = block(below: 0.4em)[
+#let auswahl(name, titel, optionen, nebeneinander: true, spalten-abstand: 1.4em) = block(below: 0.4em)[
   #text(8pt, fill: grau, titel) \
   #form.radio-group(name: name)[
     #let knopf((wert, text-inhalt)) = box[#form.radio(value: wert) #label(name + "_" + wert)#h(0.3em)#form.label(label(name + "_" + wert), text-inhalt)]
-    #if nebeneinander { optionen.map(knopf).join(h(1.4em)) } else { optionen.map(knopf).join(linebreak()) }
+    #if nebeneinander { optionen.map(knopf).join(h(spalten-abstand)) } else { optionen.map(knopf).join(linebreak()) }
   ]
 ]
 
