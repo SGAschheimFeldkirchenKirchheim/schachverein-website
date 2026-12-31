@@ -2,7 +2,6 @@
 
 #show: formular.with(
   titel: "Austrittserklärung",
-  untertitel: "Am PC ausfüllen oder ausdrucken – mit Unterschrift zurück an den Vorstand.",
 )
 
 Hiermit erkläre ich meinen Austritt aus der *#verein*.
