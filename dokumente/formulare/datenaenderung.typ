@@ -33,7 +33,7 @@ Das bisherige Mandat endet mit dem Wechsel; die Mandatsreferenz bleibt gleich.]
 )
 
 #abschnitt("5", "Sonstiges")
-#feld("sonstiges", "Was sich sonst noch ändert (z. B. Namensänderung, Fotos nicht mehr veröffentlichen)", zeilen: 3)
+#feld("sonstiges", "Was sich sonst noch ändert (z. B. Namensänderung, Fotos nicht mehr veröffentlichen)", zeilen: 2)
 
 #unterschrift("unterschrift_mitglied", wer: [Unterschrift Mitglied (bei unter 18: Erziehungsberechtigte/r)])
 #unterschrift("unterschrift_kontoinhaber", wer: [Unterschrift Kontoinhaber/in – nur bei neuem Konto, wenn nicht das Mitglied selbst], ort-name: "konto_ort_datum")
