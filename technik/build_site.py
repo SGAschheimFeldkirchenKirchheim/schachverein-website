@@ -125,6 +125,7 @@ PAGE_DESCRIPTIONS = {
     "blitzjahreswertung.html": "Gesamtwertung der Blitzjahreswertung der SG AFK.",
     "vereinsintern.html": "Vereinsmeister und Sieger der vereinsinternen Turniere: die Hall of Fame der SG AFK.",
     "mannschaftshistorie.html": "Welche Mannschaft der SG AFK spielte wann in welcher Klasse? Auf- und Abstiege und Meilensteine.",
+    "formulare.html": "Formulare der SG AFK zum Ausfüllen am PC oder Ausdrucken: Aufnahmeantrag, Austritt, Datenänderung, Einverständniserklärung für Jugendliche und Auslagenerstattung.",
     "geschichte.html": "Die Geschichte der SG Aschheim/Feldkirchen/Kirchheim von 1952 bis heute.",
 }
 
@@ -166,6 +167,7 @@ SUBNAV = {
     ],
     "ueber-uns.html": [
         ("geschichte.html", "Geschichte"),
+        ("formulare.html", "Formulare"),
         ("dokumente/satzung.pdf", "Satzung (PDF)"),
     ],
     "turniere.html": [
@@ -190,6 +192,7 @@ ACTIVE_PARENT = {
     "vereinsintern.html": "turniere.html",
     "senioren.html": "mannschaften.html",
     "geschichte.html": "ueber-uns.html",
+    "formulare.html": "ueber-uns.html",
     "mannschaftshistorie.html": "mannschaften.html",
 }
 
@@ -2984,6 +2987,10 @@ MITGLIEDSANTRAG_PDF = "mitgliederantrag.pdf"     # verlinkt im Fußbereich jeder
 def build_mitgliedsantrag():
     """Mitgliedsantrag/main.typ -> mitgliederantrag.pdf (bei jedem Build).
     Sicherung: nur das LEERE Formular wird veröffentlicht (ausgefuellt: true -> Abbruch)."""
+    neu = os.path.join(FORMULARE_ORDNER, "aufnahmeantrag.pdf")   # ausfüllbares Formular (dokumente/formulare)
+    if os.path.exists(neu):
+        shutil.copyfile(neu, MITGLIEDSANTRAG_PDF)
+        return
     quelle = os.path.join(MITGLIEDSANTRAG_ORDNER, "main.typ")
     if not os.path.exists(quelle):
         return
@@ -4406,6 +4413,45 @@ def build_senioren(termine):
     render_page("Senioren", content, "senioren.html", extra_styles=styles)
 
 
+# Ausfüllbare Formulare (Quellen: dokumente/formulare/*.typ, übersetzt mit der Typst-Entwicklerversion,
+# weil nur sie Formularfelder kann; die PDFs liegen fertig im Repo). Reihenfolge = Anzeige.
+FORMULARE_ORDNER = "dokumente/formulare"
+FORMULARE = [
+    ("aufnahmeantrag", "Aufnahmeantrag", "Mitglied werden – für Erwachsene, Kinder und Jugendliche, mit SEPA-Lastschriftmandat."),
+    ("datenaenderung", "Änderung meiner Daten", "Neue Adresse, neues Konto, aktiv/passiv oder Fördermitgliedschaft ändern."),
+    ("einverstaendnis", "Einverständniserklärung für Jugendliche", "Für Turniere, Mannschaftskämpfe und Fahrten: Notfallkontakt, Mitfahren, Fotos."),
+    ("auslagen", "Auslagen und Fahrtkosten", "Ausgaben für den Verein erstattet bekommen – Belege bitte beilegen."),
+    ("austritt", "Austrittserklärung", "Wirksam zum Ende des Monats, in dem sie beim Vorstand eingeht (§ 7 der Satzung)."),
+]
+
+
+def build_formulare():
+    karten = "".join(
+        f'<a class="formular-karte" href="{FORMULARE_ORDNER}/{datei}.pdf" download data-goatcounter-click="formular-{datei}">'
+        f'<strong>{titel}</strong><span>{text}</span><em>PDF herunterladen</em></a>'
+        for datei, titel, text in FORMULARE if os.path.exists(os.path.join(FORMULARE_ORDNER, f"{datei}.pdf")))
+    content = f"""
+    <h1>Formulare</h1>
+    <p>Alle Formulare lassen sich direkt am PC ausfüllen (Adobe Reader, Edge, Chrome, Firefox) oder ausdrucken.
+    Bitte unterschreiben und dann per E-Mail an <a href="mailto:vorstand@sg-afk.de">vorstand@sg-afk.de</a>
+    schicken (Auslagen an <a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a>) oder am Spielabend abgeben.</p>
+    <p class="formular-hinweis">Formulare mit Bankverbindung am besten ausgedruckt am Spielabend abgeben statt per E-Mail.</p>
+    <div class="formular-liste">{karten}</div>
+    <p>Die Satzung gibt es <a href="dokumente/satzung.pdf">hier als PDF</a>.</p>
+    """
+    styles = """<style>
+      .formular-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+      .formular-karte { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem; border: 1px solid var(--rand, #d6dbe4);
+                        border-radius: 10px; text-decoration: none; color: inherit; background: var(--karte, transparent); }
+      .formular-karte:hover { border-color: var(--akzent, #6fa3dc); }
+      .formular-karte strong { font-size: 1.08rem; }
+      .formular-karte span { opacity: .85; }
+      .formular-karte em { font-style: normal; margin-top: auto; color: var(--akzent, #2a5fa8); font-weight: 600; }
+      .formular-hinweis { opacity: .8; font-size: .95rem; }
+    </style>"""
+    render_page("Formulare", content, "formulare.html", extra_styles=styles)
+
+
 def build_faq():
     adresse = SPIELORT.split(", ", 1)[-1]
     content, styles = faq.seite(BEITRAEGE, adresse)
@@ -4549,6 +4595,7 @@ if __name__ == "__main__":
         build_senioren(s_termine)
         extra.append(senioren.mannschaften_karte(s_termine))
     build_faq()
+    build_formulare()
     liga.EXTRA_KARTEN = extra + [jugend.mannschaften_karte(j_termine), historie.karte()]
     build_historie(aktuell, teams, archiv)
     _uhr("Jugend/Senioren/FAQ/Historie")
