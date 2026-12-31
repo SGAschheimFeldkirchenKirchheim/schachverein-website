@@ -38,7 +38,8 @@
   // Briefkopf
   grid(columns: (1fr, auto), column-gutter: 1em, align: (left + bottom, right + bottom),
     [
-      #text(15pt, weight: "bold", fill: navy, verein) \
+      #set par(justify: false)
+      #text(14pt, weight: "bold", fill: navy, verein) \
       #v(-0.2em)
       #text(9pt, fill: grau)[#mail #h(0.6em) · #h(0.6em) #website]
     ],
