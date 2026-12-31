@@ -1,5 +1,5 @@
 """
-"Bericht schreiben" – Editor-Block auf berichte.html (Logik in bericht.js, Backend AppsScript/Berichte.gs).
+"Bericht schreiben" – Editor-Block auf berichte.html (Logik in bericht.js, Backend apps-script/Berichte.gs).
 
   - Gäste: Bericht landet als Entwurf (Ordner berichte/<Jahr>/_<Titel>), Admins geben frei.
   - Angemeldet mit Recht "berichte" (Admins automatisch) und eigenem Namen als Autor: sofort online
@@ -140,7 +140,7 @@ CSS = """
 
 SEITE = "bericht-schreiben.html"
 
-# Muss zu B_VERSION in AppsScript/Berichte.gs passen. Sonst sehen Admins im Editor eine Warnung,
+# Muss zu B_VERSION in apps-script/Berichte.gs passen. Sonst sehen Admins im Editor eine Warnung,
 # dass das Apps Script nicht auf dem neuesten Stand ist (Datei ersetzen + "Neue Version" bereitstellen).
 APPS_SCRIPT_VERSION = "2026-11-29.1"
 

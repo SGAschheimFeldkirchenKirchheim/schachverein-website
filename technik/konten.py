@@ -1,7 +1,7 @@
 """
 Mitgliederbereich: Login, eigenes Profil, Verwaltung.
 
-Das Backend ist das Apps Script (AppsScript/Mitglieder.gs, gleiche Web-App wie einreichen.SKRIPT_URL).
+Das Backend ist das Apps Script (apps-script/Mitglieder.gs, gleiche Web-App wie einreichen.SKRIPT_URL).
 Dieser Teil des Builds
   1. schickt die Mitgliederliste (Name, Geburtsdatum, Slug der Spielerseite) ans Script  -> Registrierung prüfen, Austritte erkennen
   2. holt die öffentlichen Profildaten und Fotos der registrierten Mitglieder ab          -> spieler/konten.json, spieler/fotos_konto/

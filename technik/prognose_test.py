@@ -4,7 +4,7 @@ Test der Einsatz-Prognose an alten Saisons (Backtest) + Suche nach den besten Ge
   py prognose_test.py                 Test + Suche, Ergebnis nur anzeigen
   py prognose_test.py --schreiben     ... und die besten Gewichte nach prognose_parameter.json
   py prognose_test.py --ziel 2025     Test-Saison (Standard: neueste im Archiv)
-  py prognose_test.py --daten ..\Tabellenrechner\db\backtest
+  py technik\prognose_test.py --daten ..\tabellen\db\backtest
                                       mit ALLEN Ligen (Tabellenrechner: py backtest_daten.py)
 
 Ablauf:

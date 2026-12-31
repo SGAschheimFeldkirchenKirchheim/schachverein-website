@@ -1,4 +1,4 @@
-/* SG AFK – Bericht-Editor auf berichte.html (Backend: AppsScript/Berichte.gs)
+/* SG AFK – Bericht-Editor auf berichte.html (Backend: apps-script/Berichte.gs)
    Editor-Schreibweise: *fett*, _kursiv_, "= Überschrift", "- Punkt", [Text](https://...), [Bild 2] als eigene Zeile. */
 (function () {
   "use strict";

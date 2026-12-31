@@ -28,7 +28,7 @@ ANSPRECHPARTNER = {
     "mail": "anton.mai92@yahoo.de",   # leer = Kontakt über das Kontaktformular
 }
 
-# Anzahl Kinder & Jugendliche im Verein. Die Datei schreibt das DWZ-Skript (GetDWZTypst/main.py).
+# Anzahl Kinder & Jugendliche im Verein. Die Datei schreibt das DWZ-Skript (dwz/main.py).
 # Fehlt sie, entfällt der Satz einfach.
 JUGEND_DATEI = "daten/jugend_anzahl.txt"
 

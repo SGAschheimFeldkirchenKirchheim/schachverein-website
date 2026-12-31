@@ -2115,7 +2115,7 @@ def _bw_name(s):
 
 def build_blitzjahreswertung():
     """Aktuelles Jahr -> blitzjahreswertung.html, abgeschlossene Jahre (archiv/<Jahr>/, angelegt vom
-    Jahresabschluss im Programm BlitzJahresWertung) -> blitzjahreswertung-<Jahr>.html, mit Jahresleiste."""
+    Jahresabschluss im Programm blitzwertung) -> blitzjahreswertung-<Jahr>.html, mit Jahresleiste."""
     ordner = os.path.join("turniere", "blitzjahreswertung")
     aktuell = None
     if os.path.exists(os.path.join(ordner, "main.typ")):
@@ -3859,12 +3859,12 @@ DIASHOW_JS = """<script>
 
 # ==========================================
 # GEBURTSTAGE auf der Startseite ("Max wird heute 34") + einmal am Tag kurzes Konfetti
-# Quelle: GitHub-Secret GEBURTSTAGE (lädt update_all.py hoch) oder lokal ../Geburtstag/daten/geburtstage.json
+# Quelle: GitHub-Secret GEBURTSTAGE (lädt update_all.py hoch) oder lokal ../geburtstage/daten/geburtstage.json
 # Es landen nur die Geburtstagskinder von heute im HTML, nie die ganze Liste.
 # ==========================================
 GEBURTSTAGE_AN = True                 # False = keine Geburtstage auf der Startseite
 GEBURTSTAG_KONFETTI = True            # False = nur die Karte, kein Konfetti
-GEBURTSTAG_LOKAL = os.path.join("..", "Geburtstag", "daten", "geburtstage.json")
+GEBURTSTAG_LOKAL = os.path.join("..", "geburtstage", "daten", "geburtstage.json")
 GEBURTSTAG_TEXT = "Alles Gute vom ganzen Verein!"
 
 

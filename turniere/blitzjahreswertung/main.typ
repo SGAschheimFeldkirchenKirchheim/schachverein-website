@@ -14,7 +14,7 @@
 #let web = sys.inputs.at("format", default: "pdf") == "web"
 
 // gespielt: false -> Spalte grau "ausstehend", zählt nicht, keine Einzelseite.
-// Setzt das Programm BlitzJahresWertung selbst: mit chess-results-Link = gespielt.
+// Setzt das Programm blitzwertung selbst: mit chess-results-Link = gespielt.
 #let turniere = (
   (name: "Neujahrsblitz",   daten: neujahrsblitz,   url: turnier-links.neujahrsblitz),
   (name: "Osterblitz",      daten: osterblitz,      url: turnier-links.osterblitz),

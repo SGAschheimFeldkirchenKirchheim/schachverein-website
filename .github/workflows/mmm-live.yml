@@ -36,7 +36,7 @@ jobs:
         working-directory: schachverein-website
         run: python3 technik/mmm_faellig.py
 
-      - name: Programme holen (Tabellenrechner)
+      - name: Programme holen (tabellen)
         if: steps.check.outputs.teams != ''
         uses: actions/checkout@v4
         with:
@@ -44,13 +44,16 @@ jobs:
           token: ${{ secrets.LIVE_TOKEN }}
           path: programme
           sparse-checkout: |
+            tabellen
             Tabellenrechner
 
-      - name: Zwischenspeicher (Tabellenrechner/db) laden
+      - name: Zwischenspeicher (tabellen/db) laden
         if: steps.check.outputs.teams != ''
         uses: actions/cache@v4
         with:
-          path: programme/Tabellenrechner/db
+          path: |
+            programme/tabellen/db
+            programme/Tabellenrechner/db
           key: mmm-live-db-${{ github.run_id }}
           restore-keys: mmm-live-db-
 
@@ -65,11 +68,12 @@ jobs:
 
       - name: Offene Ligen laden und pushen
         if: steps.check.outputs.teams != ''
-        working-directory: programme/Tabellenrechner
+        working-directory: programme
         env:
           PYTHONIOENCODING: utf-8
           WEBSITE_REPO: ${{ github.workspace }}/schachverein-website
         run: |
+          cd tabellen 2>/dev/null || cd Tabellenrechner     # Ordner hieß bis 31.12.2026 Tabellenrechner
           git -C "$WEBSITE_REPO" config user.name "SG AFK Ligen"
           git -C "$WEBSITE_REPO" config user.email "sgafk1952@gmail.com"
           python main.py website ${{ steps.check.outputs.teams }}
