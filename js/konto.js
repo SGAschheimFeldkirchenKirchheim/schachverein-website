@@ -3177,7 +3177,7 @@
           { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten, bei abweichendem Konto auch des Kontoinhabers", ""] }
         ];
       } },
-    { id: "austritt", titel: "Austrittserklärung", text: "Kündigung der Mitgliedschaft (wirksam zum Ende des Monats, Satzung § 5).",
+    { id: "austritt", titel: "Austrittserklärung", text: "Kündigung der Mitgliedschaft (wirksam zum Ende des Monats, Satzung § 7).",
       felder: [
         { k: "nachname", t: "Name" }, { k: "vorname", t: "Vorname" }, { k: "geb", t: "Geburtstag", platz: "TT.MM.JJJJ" },
         { k: "strasse", t: "Straße, Hausnr.", breit: 1 }, { k: "plzort", t: "PLZ, Ort", breit: 1 },
