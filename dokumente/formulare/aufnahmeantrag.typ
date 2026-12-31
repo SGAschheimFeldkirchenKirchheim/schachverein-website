@@ -2,7 +2,6 @@
 
 #show: formular.with(
   titel: "Aufnahmeantrag",
-  untertitel: "Am PC ausfüllen (Adobe Reader, Edge, Chrome) oder ausdrucken – unterschreiben nicht vergessen.",
 )
 
 Ich beantrage die Mitgliedschaft in der *#verein* und erkenne die Satzung
@@ -21,18 +20,17 @@ Ich beantrage die Mitgliedschaft in der *#verein* und erkenne die Satzung
 #klein[Schüler und Studenten über 18: bitte einen Nachweis beilegen (Schüler- oder Studentenausweis).]
 
 #abschnitt("2", "Persönliche Daten")
-#zeile((1fr, 1fr, 1.25fr), feld("vorname", "Vorname"), feld("nachname", "Nachname"),
-  auswahl("geschlecht", "Geschlecht", (("m", "männlich"), ("w", "weiblich"), ("d", "divers")), spalten-abstand: 0.8em))
+#zeile((1fr, 1fr, 1fr), feld("vorname", "Vorname"), feld("nachname", "Nachname"),
+  auswahl("geschlecht", "Geschlecht", (("m", "männlich"), ("w", "weiblich"))))
 #zeile((1fr, 1fr, 1fr), feld("geburtsdatum", "Geburtsdatum", hinweis: "TT.MM.JJJJ"), feld("geburtsort", "Geburtsort"), feld("staatsangehoerigkeit", "Staatsangehörigkeit", wert: "deutsch"))
 #zeile((2.2fr, 0.8fr, 1.6fr), feld("strasse", "Straße, Hausnummer"), feld("plz", "PLZ"), feld("ort", "Ort"))
 #zeile((1.4fr, 1fr), feld("email", "E-Mail"), feld("telefon", "Telefon / Handy"))
-#zeile((1.4fr, 1fr), feld("alter_verein", "Bisheriger Schachverein", hinweis: "falls vorhanden"), feld("dwz", "DWZ / Elo / FIDE-ID", hinweis: "falls vorhanden"))
+#zeile((1fr,), feld("alter_verein", "Bisheriger Schachverein", hinweis: "falls vorhanden"))
 
 #abschnitt("3", "Bei Kindern und Jugendlichen unter 18: Erziehungsberechtigte")
 #zeile((1.4fr, 1fr), feld("eltern_name", "Name der/des Erziehungsberechtigten"), feld("eltern_telefon", "Telefon"))
 #zeile((1.4fr, 1fr), feld("eltern_email", "E-Mail"), feld("eltern_anschrift", "Anschrift", hinweis: "nur wenn abweichend"))
 
-#pagebreak()
 #abschnitt("4", "SEPA-Lastschriftmandat")
 #klein[Ich ermächtige die #verein, den Mitgliedsbeitrag (und ggf. den Förderbeitrag) von meinem Konto mittels Lastschrift
 einzuziehen. Zugleich weise ich mein Kreditinstitut an, die von der SG AFK auf mein Konto gezogenen Lastschriften einzulösen.

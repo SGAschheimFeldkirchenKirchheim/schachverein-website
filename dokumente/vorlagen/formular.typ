@@ -35,7 +35,7 @@
       #text(22pt, weight: "bold", fill: navy, titel)
       #if untertitel != none [ \ #text(10.5pt, fill: grau, untertitel)]
     ],
-    image("logo.png", height: 2.1cm),
+    image("logo.png", height: 3cm),
   )
   v(0.3em)
   line(length: 100%, stroke: 2pt + hellblau)
