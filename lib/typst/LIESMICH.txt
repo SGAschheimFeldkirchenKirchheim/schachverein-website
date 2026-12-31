@@ -1,0 +1,4 @@
+Typst im Browser (typst.ts 0.7.0, https://github.com/Myriad-Dreamin/typst.ts, Apache-2.0)
+  typst-all-in-one-lite.js   Bundle (contrib/all-in-one-lite.bundle.js)
+  fonts/                     Libertinus Serif (SIL Open Font License) – Schrift der Vereinsdokumente
+Den Compiler (wasm, ~28 MB) lädt js/typst-vorlage.js von cdn.jsdelivr.net (Version fest, siehe TYPST_WASM dort).

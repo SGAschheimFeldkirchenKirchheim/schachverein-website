@@ -1294,3 +1294,28 @@ input.nl-feld.rg-jahr { width: 5.5rem; min-width: 0; }
 .ml-tab tr.ml-monat td { font-weight: 700; color: var(--link-c); background: rgba(111, 163, 220, .15); }
 .ml-monatzeile { font-size: .9rem; margin-top: .35rem; }
 .ml-monatwahl { display: block; width: 100%; max-width: 190px; min-width: 0; margin-top: .25rem; font: inherit; padding: .3rem .45rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); }
+
+/* Typst-Vorlagen im Browser (js/typst-vorlage.js), z. B. Einladung zur Mitgliederversammlung */
+.fo-typst { max-width: none; }
+.tv { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(340px, 1.1fr); gap: 1.4rem; align-items: start; margin-top: .8rem; }
+.tv-felder { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; }
+.tv-feld { display: flex; flex-direction: column; gap: .3rem; }
+.tv-feld.breit { grid-column: 1 / -1; }
+.tv-titel { font-size: .82rem; font-weight: 700; color: var(--muted); }
+.tv-feld input, .tv-feld textarea, .tv-code { width: 100%; box-sizing: border-box; font: inherit; padding: .5rem .65rem;
+  border: 1.5px solid var(--line); border-radius: 8px; background: transparent; color: var(--text); }
+.tv-code { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+.tv-radio { display: flex; gap: .5rem; align-items: center; justify-content: flex-start; font-weight: 400; }
+.tv-radio input { width: auto; margin: 0; }
+.tv-hilfe { font-size: .85rem; color: var(--muted); margin: .7rem 0; }
+.tv-hilfe code { background: rgba(127, 127, 127, .15); padding: 0 .3em; border-radius: 4px; }
+.tv-quelle summary { cursor: pointer; font-weight: 600; margin: .5rem 0; }
+.tv-knoepfe { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; }
+.tv-fehler { color: #d33; font-size: .9rem; white-space: pre-wrap; }
+.tv-rechts { position: sticky; top: 1rem; }
+.tv-status { font-size: .82rem; color: var(--muted); margin: 0 0 .4rem; }
+.tv-vorschau { width: 100%; max-height: 85vh; overflow: auto; border: 1.5px solid var(--line); border-radius: 8px;
+  background: rgba(127, 127, 127, .12); padding: .6rem; box-sizing: border-box; }
+.tv-vorschau svg { width: 100%; height: auto; display: block; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+@media (max-width: 900px) { .tv { grid-template-columns: 1fr; } .tv-rechts { position: static; } }
+@media (max-width: 600px) { .tv-felder { grid-template-columns: 1fr; } }

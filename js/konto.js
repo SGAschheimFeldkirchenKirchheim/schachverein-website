@@ -3151,37 +3151,8 @@
   var FO_VEREIN = "Schachgemeinschaft Aschheim / Feldkirchen / Kirchheim e.V.";
   var FO_ANSCHRIFT = "Am Gangsteig 19, 85551 Kirchheim · vorstand@sg-afk.de";
   var FO_FORMULARE = [
-    { id: "einladung", titel: "Einladung zur Mitgliederversammlung", vorstand: 1, keinLeer: 1, luftig: 1.5,
-      text: "Nur für den Vorstand: Datum, Ort und Tagesordnung eintragen, PDF erstellen und verschicken.",
-      kopfTitel: function (d) { return "Einladung zur " + (d.art === "außerordentliche" ? "außerordentlichen" : "ordentlichen") + " Mitgliederversammlung"; },
-      felder: [
-        { k: "art", t: "Art der Versammlung", typ: "radio", optionen: ["ordentliche", "außerordentliche"], wert: "ordentliche" },
-        { k: "ortdatum", t: "Ort und Datum des Schreibens", platz: "z. B. Kirchheim, 22.05.2027" },
-        { k: "termin", t: "Termin der Versammlung", platz: "z. B. Freitag, 16. Juli 2027, um 18:30 Uhr" },
-        { k: "ort", t: "Versammlungsort (eine Zeile pro Zeile im PDF)", typ: "textarea", zeilen: 2,
-          wert: "Gymnasium Kirchheim, Heimstettner Str. 3, 85551 Kirchheim\nOberstufengebäude, Räume 081 & 082 (geöffnete Zwischenwand)" },
-        { k: "top", t: "Tagesordnung (ein Punkt pro Zeile)", typ: "textarea", zeilen: 9,
-          wert: ["Begrüßung durch den 1. Vorsitzenden", "Feststellung der ordnungsgemäßen Einberufung und der Beschlussfähigkeit der Mitgliederversammlung",
-            "Bericht der Vorstandsmitglieder", "Bericht des Kassenprüfers", "Aussprache mit dem aktuellen Vorstand", "Neuwahl des Vorstandes",
-            "Verschiedenes", "Schlusswort des neu gewählten Vorstandes"].join("\n") },
-        { k: "zusatz", t: "Zusätzlicher Hinweis (freiwillig)", typ: "textarea", platz: "z. B. Anträge bitte bis 1. Juli schriftlich an den Vorstand" },
-        { k: "gruss", t: "Unterschrift (Name)", wert: "Andreas Schwarz" }, { k: "amt", t: "Amt", wert: "1. Vorsitzender" },
-        { k: "tel", t: "Telefon (freiwillig)", wert: "0179/7533981" }
-      ],
-      pdf: function (d) {
-        var art = d.art === "außerordentliche" ? "außerordentliche" : "ordentliche";
-        return [
-          { art: "zweispaltig", links: ["Geschäftsanschrift: Am Gangsteig 19, 85551 Kirchheim", (d.amt || "1. Vorsitzender") + ": " + (d.gruss || "") + (d.tel ? " · Tel. " + d.tel : "")], rechts: d.ortdatum || "" },
-          { art: "text", txt: "Liebe Schachfreundinnen und Schachfreunde," },
-          { art: "text", txt: "unsere diesjährige " + art + " Mitgliederversammlung findet statt am" },
-          { art: "kasten", titel: d.termin || "", zeilen: (d.ort || "").split("\n").filter(function (z) { return z.trim(); }) },
-          { art: "text", txt: "Die Tagesordnung umfasst folgende Punkte:" },
-          { art: "liste", punkte: (d.top || "").split("\n").map(function (z) { return z.trim(); }).filter(Boolean) },
-          d.zusatz ? { art: "hinweis", txt: d.zusatz } : null,
-          { art: "text", txt: "Mit der Bitte um pünktliches Erscheinen und mit schachfreundlichen Grüßen" },
-          { art: "gruss", name: d.gruss || "", amt: d.amt || "" }
-        ];
-      } }
+    { id: "einladung", titel: "Einladung zur Mitgliederversammlung", vorstand: 1, typst: "js/einladung-mv.js", global: "EINLADUNG_MV",
+      text: "Nur für den Vorstand: Datum, Ort und Tagesordnung eintragen – mit Typst-Vorschau, als PDF herunterladen und verschicken." }
   ];
 
   // ---------- Oberfläche ----------
@@ -3213,7 +3184,28 @@
     if (f.typ === "positionen") return '<div class="fo-f fo-breit"><span class="fo-l">' + esc(f.t) + '</span><div class="fo-pos"></div><button type="button" class="kt-btn leise" data-fo-plus>+ Position</button></div>';
     return '<div class="fo-f' + (f.breit ? " fo-breit" : "") + '">' + kopf + '<input id="' + id + '" type="text" placeholder="' + esc(f.platz || "") + '" value="' + esc(f.wert || "") + '"></div>';
   }
+  function foSkript(src) {
+    return new Promise(function (ok, no) {
+      if (document.querySelector('script[data-fo-src="' + src + '"]')) return ok();
+      var s = document.createElement("script"); s.src = PFAD + src; s.setAttribute("data-fo-src", src);
+      s.onload = function () { ok(); }; s.onerror = function () { no(new Error(src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function foTypst(teil, f) {      // Dokument aus einer Typst-Vorlage (js/typst-vorlage.js)
+    teil.innerHTML = '<button type="button" class="kt-btn leise" data-fo-zurueck>← alle Vereinsunterlagen</button>' +
+      '<div class="kt-karte fo-typst"><h3 class="fo-h">' + esc(f.titel) + '</h3><p class="kt-klein links">' + esc(f.text) + '</p><div data-fo-tv>Lädt …</div></div>';
+    if (/unterlagen(\.html)?$/.test(location.pathname)) history.replaceState(null, "", "#" + f.id);
+    teil.querySelector("[data-fo-zurueck]").addEventListener("click", function () {
+      if (/unterlagen(\.html)?$/.test(location.pathname)) history.replaceState(null, "", location.pathname);
+      foListe(teil);
+    });
+    foSkript("js/typst-vorlage.js").then(function () { return foSkript(f.typst); }).then(function () {
+      window.TypstVorlage.start(teil.querySelector("[data-fo-tv]"), Object.assign({ pfad: PFAD }, window[f.global]));
+    }, function () { teil.querySelector("[data-fo-tv]").textContent = "Konnte nicht geladen werden."; });
+  }
   function foFormular(teil, f) {
+    if (f.typst) return foTypst(teil, f);
     teil.innerHTML = '<button type="button" class="kt-btn leise" data-fo-zurueck>← alle Vereinsunterlagen</button>' +
       '<div class="kt-karte"><h3 class="fo-h">' + esc(f.titel) + '</h3><p class="kt-klein links">' + esc(f.text) + ''+ (f.keinLeer ? "" : " Leer gelassene Felder werden als Linie zum Ausfüllen von Hand gedruckt.") + '</p>' +
       '<div class="fo-form">' + f.felder.map(foFeldHtml).join("") + "</div>" +
