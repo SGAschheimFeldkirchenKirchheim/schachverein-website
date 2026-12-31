@@ -128,7 +128,7 @@
       #v(1pt)
       #text(size: 7.5pt, fill: gray.darken(40%))[www.sg-afk.de]
     ],
-    image("partiezettel-logo.png", height: 90pt),
+    image("../vorlagen/partiezettel-logo.png", height: 90pt),
   )
 
   #v(8pt)

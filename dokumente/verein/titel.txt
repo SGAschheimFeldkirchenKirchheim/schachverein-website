@@ -1,0 +1,4 @@
+# Anzeige auf sg-afk.de/formulare.html:  datei.pdf = Titel | kurze Beschreibung   (Reihenfolge = Anzeige)
+satzung.pdf = Satzung | Fassung vom 11. Juli 2014.
+historie.pdf = Vereinsgeschichte | Von 1952 bis heute (auch als Webseite unter Über uns → Geschichte).
+partiezettel.pdf = Partiezettel | A4 quer, zwei Zettel zum Ausdrucken und Schneiden.

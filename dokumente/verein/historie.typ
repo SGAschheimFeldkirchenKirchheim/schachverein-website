@@ -1,7 +1,7 @@
 // Vereinsgeschichte der SG AFK. Bis 2020 übernommen aus „Historie 1952 bis 2020“, ab 2021 neu geschrieben.
 // Zeilen mit // sind Notizen bzw. offene Fragen: Sie erscheinen weder im PDF noch auf der Website.
 // Neues Jahr ergänzen: einen weiteren #jahr("…")[…]-Block ans Ende setzen.
-#import "afk-vorlage.typ": *
+#import "../vorlagen/vorlage.typ": *
 #show: dokument.with(titel: "Vereinsgeschichte", untertitel: "1952 bis heute")
 
 // Ein Jahr der Zeitleiste: Jahreszahl links, Text rechts

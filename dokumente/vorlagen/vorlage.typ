@@ -1,5 +1,5 @@
 // Gemeinsame Vorlage für Vereinsdokumente der SG AFK (Satzung, Historie, …)
-// Einbinden:  #import "afk-vorlage.typ": *
+// Einbinden:  #import "../vorlagen/vorlage.typ": *
 //             #show: dokument.with(titel: "Satzung", untertitel: "…")
 
 #let navy = rgb("#1c2d52")

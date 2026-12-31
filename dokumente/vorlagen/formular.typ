@@ -1,5 +1,5 @@
-// Gemeinsame Vorlage für die ausfüllbaren Formulare der SG AFK.
-// Braucht Typst mit Formularfeldern (Entwicklerversion, ab 0.15): typst compile <name>.typ
+// Gemeinsame Vorlage für die ausfüllbaren Formulare der SG AFK (dokumente/formulare/*.typ).
+// Braucht Typst mit Formularfeldern (Entwicklerversion). Übersetzt werden die Formulare von update_all.
 // Feldnamen (name: "...") nicht ändern: die Mitgliederprogramme lesen die Felder darüber aus.
 
 #let navy = rgb("#1c2d52")
@@ -17,7 +17,7 @@
       #set text(7.5pt, fill: grau)
       #line(length: 100%, stroke: 0.4pt + grau.lighten(60%))
       #v(-0.4em)
-      Zurück an #zurueck oder am Spielabend abgeben (freitags, Gymnasium Kirchheim)
+      Zurück an #zurueck, per Post (SG AFK, Am Gangsteig 19, 85551 Kirchheim) oder am Spielabend
       #h(1fr) sg-afk.de · Stand #stand#if counter(page).final().first() > 1 [ · Seite #counter(page).display()/#counter(page).final().first()]
     ],
   )

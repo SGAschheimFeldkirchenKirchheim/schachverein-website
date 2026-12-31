@@ -3151,100 +3151,6 @@
   var FO_VEREIN = "Schachgemeinschaft Aschheim / Feldkirchen / Kirchheim e.V.";
   var FO_ANSCHRIFT = "Am Gangsteig 19, 85551 Kirchheim · vorstand@sg-afk.de";
   var FO_FORMULARE = [
-    { id: "antrag", titel: "Mitgliedsantrag", text: "Aufnahme in den Verein – mit SEPA-Lastschrift und Foto-Einwilligung.",
-      felder: [
-        { k: "art", t: "Mitgliedschaft", typ: "radio", optionen: ["Aktives Mitglied", "Passives Mitglied"] },
-        { k: "foerder", t: "Zusätzlich Fördermitglied (monatlicher Betrag)", typ: "text", platz: "z. B. 5 €" },
-        { k: "nachname", t: "Name" }, { k: "vorname", t: "Vorname" },
-        { k: "strasse", t: "Straße, Hausnr.", breit: 1 }, { k: "plz", t: "PLZ" }, { k: "ort", t: "Ort" },
-        { k: "geb", t: "Geburtstag", platz: "TT.MM.JJJJ" }, { k: "geburtsort", t: "Geburtsort" },
-        { k: "staat", t: "Staatsangehörigkeit" }, { k: "tel", t: "Telefon" }, { k: "mail", t: "E-Mail", breit: 1 },
-        { k: "inhaber", t: "Kontoinhaber", breit: 1 }, { k: "iban", t: "IBAN", breit: 1 }, { k: "bic", t: "BIC" },
-        { k: "fotos", t: "Fotos auf der Website und in Berichten", typ: "radio", optionen: ["Ja, einverstanden", "Nein, bitte keine Fotos"] },
-        { k: "ortdatum", t: "Ort, Datum" }
-      ],
-      pdf: function (d) {
-        return [
-          { art: "text", txt: "Ich beantrage die Mitgliedschaft in der " + FO_VEREIN + " und erkenne die Satzung an." },
-          { art: "kaestchen", items: [["Aktives Mitglied", d.art === "Aktives Mitglied"], ["Passives Mitglied", d.art === "Passives Mitglied"],
-            ["Zusätzlich Fördermitglied, monatlich: " + (d.foerder || "________"), !!d.foerder]] },
-          { art: "felder", paare: [["Name", d.nachname], ["Vorname", d.vorname], ["Straße, Hausnr.", d.strasse, 1], ["PLZ", d.plz], ["Ort", d.ort],
-            ["Geburtstag", d.geb], ["Geburtsort", d.geburtsort], ["Staatsangeh.", d.staat], ["Telefon", d.tel], ["E-Mail", d.mail, 1]] },
-          { art: "text", txt: "Bankverbindung: Die Einzugsermächtigung durch Lastschrift für die Mitgliedsbeiträge wird für folgendes Konto widerruflich erteilt:", fett: "Bankverbindung:" },
-          { art: "felder", paare: [["Kontoinhaber", d.inhaber, 1], ["IBAN", d.iban, 1], ["BIC", d.bic]] },
-          { art: "text", klein: 1, fett: "Fotos:", txt: "Fotos: Bei Turnieren und Vereinsabenden entstehen Fotos. Ich bin damit einverstanden, dass Fotos, auf denen ich (bei Minderjährigen: mein Kind) zu sehen bin, auf der Vereinswebsite und in Berichten des Vereins veröffentlicht werden. Die Einwilligung ist freiwillig und kann jederzeit formlos widerrufen werden." },
-          { art: "kaestchen", items: [["Ja, einverstanden", d.fotos === "Ja, einverstanden"], ["Nein, bitte keine Fotos", d.fotos === "Nein, bitte keine Fotos"]] },
-          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten, bei abweichendem Konto auch des Kontoinhabers", ""] }
-        ];
-      } },
-    { id: "austritt", titel: "Austrittserklärung", text: "Kündigung der Mitgliedschaft (wirksam zum Ende des Monats, Satzung § 7).",
-      felder: [
-        { k: "nachname", t: "Name" }, { k: "vorname", t: "Vorname" }, { k: "geb", t: "Geburtstag", platz: "TT.MM.JJJJ" },
-        { k: "strasse", t: "Straße, Hausnr.", breit: 1 }, { k: "plzort", t: "PLZ, Ort", breit: 1 },
-        { k: "zum", t: "Austritt zum", typ: "radio", optionen: ["Ende des laufenden Monats", "Ende des Monats:"] }, { k: "monat", t: "Monat (falls später)", platz: "z. B. Juni 2027" },
-        { k: "grund", t: "Grund (freiwillig)", typ: "textarea", breit: 1 }, { k: "ortdatum", t: "Ort, Datum" }
-      ],
-      pdf: function (d) {
-        var zum = d.zum === "Ende des Monats:" && d.monat ? "zum Ende des Monats " + d.monat : "zum Ende des laufenden Monats";
-        return [
-          { art: "felder", paare: [["Name", d.nachname], ["Vorname", d.vorname], ["Geburtstag", d.geb], ["", ""], ["Straße, Hausnr.", d.strasse, 1], ["PLZ, Ort", d.plzort, 1]] },
-          { art: "text", txt: "Hiermit erkläre ich meinen Austritt aus der " + FO_VEREIN + " " + zum + "." },
-          { art: "text", klein: 1, txt: "Der Austritt wird laut Satzung zum Ende des Monats wirksam, in dem er der Vorstandschaft schriftlich angezeigt wurde. Anteilige Beiträge werden nicht zurückerstattet. Ein erteiltes SEPA-Lastschriftmandat endet mit der Mitgliedschaft." },
-          d.grund ? { art: "text", txt: "Grund: " + d.grund, fett: "Grund:" } : null,
-          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten", ""] },
-          { art: "text", klein: 1, txt: "Bitte unterschrieben an die Vorstandschaft geben oder an " + FO_ANSCHRIFT + "." }
-        ];
-      } },
-    { id: "vollmacht", titel: "Stimmenvollmacht", text: "Vertretung bei der Mitgliederversammlung.",
-      felder: [
-        { k: "gname", t: "Vollmachtgeber: Name" }, { k: "gadr", t: "Vollmachtgeber: Adresse" },
-        { k: "bname", t: "Bevollmächtigte/r: Name" }, { k: "badr", t: "Bevollmächtigte/r: Adresse" },
-        { k: "mvdatum", t: "Datum der Versammlung" }, { k: "mvort", t: "Ort der Versammlung" }, { k: "ortdatum", t: "Ort, Datum" }
-      ],
-      pdf: function (d) {
-        return [
-          { art: "text", txt: "Hiermit bevollmächtige ich" },
-          { art: "felder", paare: [["Name", d.gname, 1], ["Adresse", d.gadr, 1]] },
-          { art: "text", txt: "die nachfolgend genannte Person, mich bei der Mitgliederversammlung der " + FO_VEREIN + " zu vertreten:" },
-          { art: "felder", paare: [["Name", d.bname, 1], ["Adresse", d.badr, 1]] },
-          { art: "felder", paare: [["Datum der Versammlung", d.mvdatum], ["Ort", d.mvort]] },
-          { art: "text", txt: "Die oder der Bevollmächtigte ist berechtigt, mich vollumfänglich zu vertreten, das Wort zu ergreifen, Anträge zu stellen sowie an Abstimmungen und Wahlen teilzunehmen. Diese Vollmacht gilt ausschließlich für die oben genannte Mitgliederversammlung." },
-          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift Vollmachtgeber/in", ""] },
-          { art: "unterschrift", links: ["", ""], rechts: ["Unterschrift Bevollmächtigte/r", ""] }
-        ];
-      } },
-    { id: "auslagen", titel: "Auslagenerstattung", text: "Rechnung an den Verein, z. B. Startgeld, Fahrtkosten, Material.",
-      felder: [
-        { k: "name", t: "Name" }, { k: "anlass", t: "Anlass", platz: "z. B. OIS 2026" },
-        { k: "pos", t: "Positionen", typ: "positionen", breit: 1 },
-        { k: "inhaber", t: "Kontoinhaber", breit: 1 }, { k: "iban", t: "IBAN", breit: 1 }, { k: "ortdatum", t: "Ort, Datum" }
-      ],
-      pdf: function (d) {
-        var zeilen = (d.pos || []).filter(function (p) { return p.grund || p.betrag; });
-        return [
-          { art: "felder", paare: [["Name", d.name], ["Anlass", d.anlass]] },
-          { art: "text", txt: "Ich bitte um Erstattung folgender Auslagen, die ich für den Verein vorgestreckt habe (Belege liegen bei):" },
-          { art: "tabelle", zeilen: zeilen, leer: zeilen.length ? 0 : 5 },
-          { art: "text", txt: "Bitte überweisen an:" },
-          { art: "felder", paare: [["Kontoinhaber", d.inhaber, 1], ["IBAN", d.iban, 1]] },
-          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift", ""] },
-          { art: "text", klein: 1, txt: "Vom Verein auszufüllen:  sachlich richtig ________   genehmigt (Vorstand) ________   ausgezahlt am ________" }
-        ];
-      } },
-    { id: "fotos", titel: "Foto-Einwilligung", text: "Für bestehende Mitglieder: Fotos auf der Website ja oder nein.",
-      felder: [
-        { k: "name", t: "Name des Mitglieds", breit: 1 }, { k: "erz", t: "bei Minderjährigen: Name Erziehungsberechtigte/r", breit: 1 },
-        { k: "fotos", t: "Fotos", typ: "radio", optionen: ["Ja, einverstanden", "Nein, bitte keine Fotos"] }, { k: "ortdatum", t: "Ort, Datum" }
-      ],
-      pdf: function (d) {
-        return [
-          { art: "felder", paare: [["Mitglied", d.name, 1], ["Erziehungsberecht.", d.erz, 1]] },
-          { art: "text", txt: "Bei Turnieren, Mannschaftskämpfen und Vereinsabenden entstehen Fotos. Ich bin damit einverstanden, dass Fotos, auf denen ich (bei Minderjährigen: mein Kind) zu sehen bin, auf der Vereinswebsite sg-afk.de und in Berichten des Vereins veröffentlicht werden. Namen werden nur in Verbindung mit Ergebnissen genannt." },
-          { art: "kaestchen", items: [["Ja, einverstanden", d.fotos === "Ja, einverstanden"], ["Nein, bitte keine Fotos von mir / meinem Kind", d.fotos === "Nein, bitte keine Fotos"]] },
-          { art: "text", klein: 1, txt: "Die Einwilligung ist freiwillig. Sie kann jederzeit formlos (z. B. per Mail an vorstand@sg-afk.de) widerrufen werden; bereits veröffentlichte Fotos werden dann von der Website entfernt." },
-          { art: "unterschrift", links: ["Ort, Datum", d.ortdatum], rechts: ["Unterschrift – bei Minderjährigen eines Erziehungsberechtigten", ""] }
-        ];
-      } },
     { id: "einladung", titel: "Einladung zur Mitgliederversammlung", vorstand: 1, keinLeer: 1, luftig: 1.5,
       text: "Nur für den Vorstand: Datum, Ort und Tagesordnung eintragen, PDF erstellen und verschicken.",
       kopfTitel: function (d) { return "Einladung zur " + (d.art === "außerordentliche" ? "außerordentlichen" : "ordentlichen") + " Mitgliederversammlung"; },
@@ -3258,7 +3164,6 @@
           wert: ["Begrüßung durch den 1. Vorsitzenden", "Feststellung der ordnungsgemäßen Einberufung und der Beschlussfähigkeit der Mitgliederversammlung",
             "Bericht der Vorstandsmitglieder", "Bericht des Kassenprüfers", "Aussprache mit dem aktuellen Vorstand", "Neuwahl des Vorstandes",
             "Verschiedenes", "Schlusswort des neu gewählten Vorstandes"].join("\n") },
-        { k: "vollmacht", t: "Hinweis auf die Stimmenvollmacht", typ: "radio", optionen: ["mit Hinweis", "ohne Hinweis"], wert: "mit Hinweis" },
         { k: "zusatz", t: "Zusätzlicher Hinweis (freiwillig)", typ: "textarea", platz: "z. B. Anträge bitte bis 1. Juli schriftlich an den Vorstand" },
         { k: "gruss", t: "Unterschrift (Name)", wert: "Andreas Schwarz" }, { k: "amt", t: "Amt", wert: "1. Vorsitzender" },
         { k: "tel", t: "Telefon (freiwillig)", wert: "0179/7533981" }
@@ -3272,8 +3177,6 @@
           { art: "kasten", titel: d.termin || "", zeilen: (d.ort || "").split("\n").filter(function (z) { return z.trim(); }) },
           { art: "text", txt: "Die Tagesordnung umfasst folgende Punkte:" },
           { art: "liste", punkte: (d.top || "").split("\n").map(function (z) { return z.trim(); }).filter(Boolean) },
-          d.vollmacht !== "ohne Hinweis" ? { art: "hinweis", txt: "Wer nicht teilnehmen kann, darf sich mit einer Stimmenvollmacht vertreten lassen – das Formular gibt es im Mitgliederbereich der Website unter „Vereinsunterlagen“: sg-afk.de/unterlagen.html#vollmacht",
-            link: "https://sg-afk.de/unterlagen.html#vollmacht" } : null,
           d.zusatz ? { art: "hinweis", txt: d.zusatz } : null,
           { art: "text", txt: "Mit der Bitte um pünktliches Erscheinen und mit schachfreundlichen Grüßen" },
           { art: "gruss", name: d.gruss || "", amt: d.amt || "" }
@@ -3296,9 +3199,8 @@
   function foListe(teil) {
     teil.innerHTML = '<div class="fo-raster">' + FO_FORMULARE.filter(function (f) { return !f.vorstand || FO_VORSTAND; }).map(function (f) {
       return '<button type="button" class="kt-karte fo-karte" data-fo="' + f.id + '"><b>' + esc(f.titel) + '</b><span class="kt-klein">' + esc(f.text) + "</span></button>";
-    }).join("") + '<a class="kt-karte fo-karte" href="' + PFAD + 'dokumente/partiezettel.pdf" target="_blank"><b>Partiezettel</b><span class="kt-klein">A4 quer, zwei Zettel zum Ausdrucken und Schneiden.</span></a>' +
-      '<a class="kt-karte fo-karte" href="' + PFAD + 'dokumente/satzung.pdf" target="_blank"><b>Satzung</b><span class="kt-klein">Fassung vom 11. Juli 2014 (PDF).</span></a></div>' +
-      '<p class="kt-klein links">Alle Formulare kann man online ausfüllen oder leer drucken. Was du hier einträgst, bleibt in deinem Browser – es wird nichts gespeichert oder verschickt.</p>';
+    }).join("") + '<a class="kt-karte fo-karte" href="' + PFAD + 'formulare.html"><b>Formulare &amp; Dokumente</b><span class="kt-klein">Aufnahmeantrag, Datenänderung, Foto-Einwilligung, Auslagen, Austritt, Satzung, Partiezettel – zum Ausfüllen am PC oder Ausdrucken.</span></a></div>' +
+      '<p class="kt-klein links">Was du hier einträgst, bleibt in deinem Browser – es wird nichts gespeichert oder verschickt.</p>';
     [].forEach.call(teil.querySelectorAll("[data-fo]"), function (b) {
       b.addEventListener("click", function () { foFormular(teil, FO_FORMULARE.filter(function (f) { return f.id === b.getAttribute("data-fo"); })[0]); });
     });

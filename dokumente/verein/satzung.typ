@@ -1,6 +1,6 @@
 // Satzung der SG AFK – wortgetreue Übertragung der unterschriebenen Fassung vom 11. Juli 2014.
 // Bitte nur nach einem Beschluss der Hauptversammlung ändern (§ 12).
-#import "afk-vorlage.typ": *
+#import "../vorlagen/vorlage.typ": *
 #show: dokument.with(titel: "Satzung", stand: "11. Juli 2014")
 
 = § 1 Name und Sitz des Vereins

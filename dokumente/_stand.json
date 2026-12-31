@@ -1,5 +1,11 @@
 {
- "historie": "08fef5a2d8bb366a43e3f779c7182ee7478838e83ceab1ecdc4b0e018b54e1d1",
- "partiezettel": "635856ba994aeb933a86157e91a67a0890c654b97022ee8e2826b894e8157d5a",
- "satzung": "1c9ad211a3c8b34e5d551023ca30f1dfb42dbb89e832e69627965bf2e1cc03e4"
+ "formulare/aufnahmeantrag.typ": "e91c712f6f35fb96b90cc4e2798e11feb1fcaa129c1daf93b8a530d94111aa83",
+ "formulare/auslagen.typ": "e59af674e1f37ece9383e88057e14b3bdc013c181c982134c95815c8298f4db4",
+ "formulare/austritt.typ": "a091cac0eba68a64f69bb9981932c4396b95872e4fb30497dbb1e1701dc95cd5",
+ "formulare/datenaenderung.typ": "dc03a9ea56c04cc2f66d531850d07a0f3c481e0f1a1255e6e6fc879ba89cdaa8",
+ "formulare/einverstaendnis.typ": "3baf5540cf17fe5ea2f0cf7c931fcb255200cad2615654527969855724ef2dd8",
+ "formulare/foto-einwilligung.typ": "5ce304ebe5440ca22ef7d34bdd378497c0e9f91150f87e0d31a0176a723e16e3",
+ "verein/historie.typ": "630a838d7c5a5ad8801ec2e4749700097efc0e23b17189131759319a3db1b304",
+ "verein/partiezettel.typ": "049005fbb136629951e7f84945570651f23a7bad567f2d45dbbb0b036cd22ed3",
+ "verein/satzung.typ": "850aa2a26b26d9558a9890bc8c2c773647cf8da4d574f18f83db97444e476692"
 }

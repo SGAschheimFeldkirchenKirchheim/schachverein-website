@@ -1,0 +1,23 @@
+DOKUMENTE – alles, was als PDF auf die Website gehört, liegt hier
+================================================================
+
+  verein\            Satzung, Vereinsgeschichte, Partiezettel …
+  formulare\         ausfüllbare Formulare (Aufnahmeantrag, Austritt, Auslagen …)
+  ausschreibungen\   Turnier-Ausschreibungen
+  vorlagen\          gemeinsames Aussehen + Logos (nichts davon erscheint selbst auf der Website)
+
+SO GEHT'S
+  Neue PDF:        einfach in den passenden Ordner legen  ->  update_all [7]
+  Name/Text:       titel.txt im selben Ordner:   datei.pdf = Titel | kurze Beschreibung
+                   (Reihenfolge in titel.txt = Reihenfolge auf der Website; ohne Eintrag gilt der Dateiname)
+  Typst-Dokument:  .typ in den Ordner legen bzw. ändern  ->  update_all übersetzt es selbst zu PDF
+                   (nur geänderte; braucht die Typst-Entwicklerversion wegen der Formularfelder)
+  Entfernen:       PDF (und .typ) löschen  ->  update_all [7]
+
+Auf der Website:
+  verein + formulare   ->  sg-afk.de/formulare.html  (Über uns → Formulare & Dokumente)
+  ausschreibungen      ->  sg-afk.de/ausschreibungen.html
+  aufnahmeantrag.pdf   ->  zusätzlich als sg-afk.de/mitgliederantrag.pdf (Link unten auf jeder Seite)
+
+Feldnamen in den Formularen (name: "...") nicht umbenennen – mitglieder\antraege.py liest ausgefüllte
+Aufnahmeanträge darüber aus.

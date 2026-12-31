@@ -12,7 +12,7 @@ import shutil
 from urllib.parse import quote, unquote
 from itertools import groupby
 
-import mannschaft_pdf   # PDFs je Mannschaft (Typst, dokumente/mannschaft.typ)
+import mannschaft_pdf   # PDFs je Mannschaft (Typst, technik/templates/mannschaft.typ)
 import liga   # Mannschaften-Seite + Ergebnis-Ticker (Daten vom Tabellenrechner)
 import jugend  # Jugend-Seite (Einstellungen in jugend.py)
 import senioren  # Senioren-Seite (Einstellungen in senioren.py)
@@ -167,8 +167,8 @@ SUBNAV = {
     ],
     "ueber-uns.html": [
         ("geschichte.html", "Geschichte"),
-        ("formulare.html", "Formulare"),
-        ("dokumente/satzung.pdf", "Satzung (PDF)"),
+        ("formulare.html", "Formulare &amp; Dokumente"),
+        ("dokumente/verein/satzung.pdf", "Satzung (PDF)"),
     ],
     "turniere.html": [
         ("oberlandquartett.html", "Oberlandquartett"),
@@ -1570,11 +1570,11 @@ def git_last_date(path):
 
 
 def ausschreibungen_eintraege():
-    """Alle PDFs aus Ausschreibungen/ (neueste zuerst). Anzeigenamen optional in Ausschreibungen/titel.txt."""
-    folder = "Ausschreibungen"
+    """Alle PDFs aus dokumente/ausschreibungen/ (neueste zuerst). Anzeigenamen optional in titel.txt dort."""
+    folder = AUSSCHREIBUNGEN_ORDNER
     files = glob.glob(os.path.join(folder, "*.pdf")) if os.path.isdir(folder) else []
 
-    # Optionale Anzeigenamen: Datei Ausschreibungen/titel.txt, je Zeile "datei.pdf = Anzeigename"
+    # Optionale Anzeigenamen: Datei titel.txt im Ordner, je Zeile "datei.pdf = Anzeigename"
     titles = {}
     titles_path = os.path.join(folder, "titel.txt")
     if os.path.exists(titles_path):
@@ -2927,12 +2927,66 @@ def build_hall_of_fame():
 
 
 # ==========================================
-# VEREINSDOKUMENTE (Satzung, Vereinsgeschichte)
-# Quellen in dokumente/*.typ, gemeinsames Aussehen in dokumente/afk-vorlage.typ.
-# Beim Build werden geänderte Quellen zu PDF übersetzt; die Geschichte wird zusätzlich eine Webseite.
+# DOKUMENTE – alles an einem Ort: dokumente/
+#   verein/           Satzung, Geschichte, Partiezettel … (Typst-Quelle + PDF, oder einfach eine PDF)
+#   formulare/        ausfüllbare Formulare (Typst-Entwicklerversion)
+#   ausschreibungen/  Turnier-Ausschreibungen (PDF)
+#   vorlagen/         gemeinsames Aussehen, Logos (werden nicht selbst übersetzt)
+# Die PDFs übersetzt update_all auf dem PC (GitHub hat keine Typst-Version mit Formularfeldern).
+# Anzeigenamen je Ordner in titel.txt:  datei.pdf = Titel | kurze Beschreibung
 # ==========================================
 DOKUMENTE_ORDNER = "dokumente"
-DOKUMENTE = ["satzung", "historie", "partiezettel"]
+VEREIN_ORDNER = os.path.join(DOKUMENTE_ORDNER, "verein")
+FORMULARE_ORDNER = os.path.join(DOKUMENTE_ORDNER, "formulare")
+AUSSCHREIBUNGEN_ORDNER = os.path.join(DOKUMENTE_ORDNER, "ausschreibungen")
+HISTORIE_TYP = os.path.join(VEREIN_ORDNER, "historie.typ")
+# Frühere Adressen, die noch verlinkt sein können (Bezirk, alte Mails): bekommen beim Build eine Kopie
+ALTE_ADRESSEN = {
+    "dokumente/satzung.pdf": "dokumente/verein/satzung.pdf",
+    "dokumente/historie.pdf": "dokumente/verein/historie.pdf",
+    "dokumente/partiezettel.pdf": "dokumente/verein/partiezettel.pdf",
+    "mitgliederantrag.pdf": "dokumente/formulare/aufnahmeantrag.pdf",
+}
+
+
+def dokumente_liste(ordner):
+    """PDFs eines Ordners -> [(datei, titel, beschreibung)], Reihenfolge wie in titel.txt, Rest nach Name."""
+    if not os.path.isdir(ordner):
+        return []
+    angaben, reihenfolge = {}, []
+    pfad = os.path.join(ordner, "titel.txt")
+    if os.path.exists(pfad):
+        with open(pfad, encoding="utf-8-sig") as f:
+            for zeile in f:
+                if "=" in zeile and not zeile.strip().startswith("#"):
+                    datei, rest = (x.strip() for x in zeile.split("=", 1))
+                    titel, _, text = (x.strip() for x in rest.partition("|"))
+                    angaben[datei.lower()] = (titel, text)
+                    reihenfolge.append(datei.lower())
+    eintraege = []
+    for name in sorted(os.listdir(ordner), key=str.lower):
+        if not name.lower().endswith(".pdf"):
+            continue
+        stamm = os.path.splitext(name)[0]
+        titel, text = angaben.get(name.lower()) or angaben.get(stamm.lower()) or ("", "")
+        titel = titel or re.sub(r"\s+", " ", re.sub(r"[_-]+", " ", stamm)).strip()
+        rang = next((i for i, k in enumerate(reihenfolge) if k in (name.lower(), stamm.lower())), len(reihenfolge))
+        eintraege.append((rang, name, titel, text))
+    return [(n, ti, te) for _, n, ti, te in sorted(eintraege, key=lambda x: (x[0], x[2].lower()))]
+
+
+def alte_adressen_kopieren():
+    """Kopien unter früheren Adressen (nur in der fertigen Seite, nicht im Repo – steht in .gitignore)."""
+    for alt, neu in ALTE_ADRESSEN.items():
+        if os.path.exists(neu):
+            os.makedirs(os.path.dirname(alt) or ".", exist_ok=True)
+            shutil.copyfile(neu, alt)
+    if os.path.isdir(AUSSCHREIBUNGEN_ORDNER):      # früher: Ausschreibungen/<datei>.pdf
+        os.makedirs("Ausschreibungen", exist_ok=True)
+        for name in os.listdir(AUSSCHREIBUNGEN_ORDNER):
+            if name.lower().endswith(".pdf"):
+                shutil.copyfile(os.path.join(AUSSCHREIBUNGEN_ORDNER, name), os.path.join("Ausschreibungen", name))
+
 
 GESCHICHTE_CSS = """<style>
       :root { --afk-navy: #1c2d52; }   /* fest, unabhängig von --navy aus style.css */
@@ -2945,75 +2999,6 @@ GESCHICHTE_CSS = """<style>
     </style>"""
 
 
-DOKUMENTE_STAND = os.path.join(DOKUMENTE_ORDNER, "_stand.json")   # Prüfsummen der Quellen beim letzten Übersetzen
-
-
-def build_dokumente():
-    """Übersetzt nur Dokumente, deren Quelle (oder die Vorlage) sich seit dem letzten Mal inhaltlich geändert hat.
-    Vergleich per Prüfsumme statt Änderungszeit – nach einem frischen git checkout haben alle Dateien dieselbe Zeit."""
-    import hashlib
-    vorlage = os.path.join(DOKUMENTE_ORDNER, "afk-vorlage.typ")
-    try:
-        with open(DOKUMENTE_STAND, encoding="utf-8") as f:
-            stand = json.load(f)
-    except (OSError, ValueError):
-        stand = {}
-    for name in DOKUMENTE:
-        quelle = os.path.join(DOKUMENTE_ORDNER, f"{name}.typ")
-        ziel = os.path.join(DOKUMENTE_ORDNER, f"{name}.pdf")
-        if not os.path.exists(quelle):
-            continue
-        h = hashlib.sha256()
-        for p in (quelle, vorlage):
-            if os.path.exists(p):
-                with open(p, "rb") as f:
-                    h.update(f.read())
-        summe = h.hexdigest()
-        if os.path.exists(ziel) and stand.get(name) == summe:
-            continue   # PDF ist aktuell
-        try:
-            subprocess.run(["typst", "compile", quelle, ziel], check=True)
-            stand[name] = summe
-        except (OSError, subprocess.CalledProcessError) as e:
-            print(f"Hinweis: {quelle} konnte nicht übersetzt werden ({e}); das alte PDF bleibt.")
-    with open(DOKUMENTE_STAND, "w", encoding="utf-8") as f:
-        json.dump(stand, f, indent=1, sort_keys=True)
-
-
-MITGLIEDSANTRAG_ORDNER = "Mitgliedsantrag"
-MITGLIEDSANTRAG_PDF = "mitgliederantrag.pdf"     # verlinkt im Fußbereich jeder Seite
-
-
-def build_mitgliedsantrag():
-    """Mitgliedsantrag/main.typ -> mitgliederantrag.pdf (bei jedem Build).
-    Sicherung: nur das LEERE Formular wird veröffentlicht (ausgefuellt: true -> Abbruch)."""
-    neu = os.path.join(FORMULARE_ORDNER, "aufnahmeantrag.pdf")   # ausfüllbares Formular (dokumente/formulare)
-    if os.path.exists(neu):
-        shutil.copyfile(neu, MITGLIEDSANTRAG_PDF)
-        return
-    quelle = os.path.join(MITGLIEDSANTRAG_ORDNER, "main.typ")
-    if not os.path.exists(quelle):
-        return
-    with open(quelle, encoding="utf-8") as f:
-        code = re.sub(r"//[^\n]*", "", f.read())   # Kommentare ignorieren (dort steht "ausgefuellt: true" als Erklärung)
-        if re.search(r"ausgefuellt\s*:\s*true", code):
-            print("::warning::ACHTUNG: Mitgliedsantrag/main.typ ist ausgefüllt – wird NICHT veröffentlicht. "
-                  "Ausgefüllte Anträge als Mitgliedsantrag/antrag_<Name>.typ anlegen.")
-            return
-    # Immer neu übersetzen (dauert < 1 s): beim Bauen auf GitHub haben alle Dateien dasselbe Datum,
-    # ein Vergleich nach Änderungszeit würde dort nie anschlagen.
-    try:
-        r = subprocess.run(["typst", "compile", quelle, MITGLIEDSANTRAG_PDF], capture_output=True, text=True)
-    except OSError as e:
-        print(f"Hinweis: Typst fehlt ({e}); das alte Mitgliedsantrag-PDF bleibt.")
-        return
-    if r.returncode == 0:
-        print("Mitgliedsantrag-PDF erstellt.")
-    else:   # als gelbe Warnung im GitHub-Lauf sichtbar (Annotations), nicht nur im langen Log
-        fehler = " | ".join(z.strip() for z in (r.stderr or r.stdout).splitlines() if z.strip())[:600]
-        print(f"::warning::Mitgliedsantrag nicht übersetzt (altes PDF bleibt): {fehler}")
-
-
 def typst_absatz_html(text):
     """Einfacher Typst-Text (Zeilenumbrüche mit Backslash, maskierte Zeichen) -> HTML."""
     text = re.sub(r'\s*\\\s*\n\s*', '\n', text.strip())
@@ -3022,8 +3007,8 @@ def typst_absatz_html(text):
 
 
 def geschichte_chronik():
-    """Chronik aus dokumente/historie.typ -> [(Jahr-Überschrift, HTML-Absätze)] (steht auf geschichte.html)."""
-    quelle = os.path.join(DOKUMENTE_ORDNER, "historie.typ")
+    """Chronik aus dokumente/verein/historie.typ -> [(Jahr-Überschrift, HTML-Absätze)] (steht auf geschichte.html)."""
+    quelle = HISTORIE_TYP
     if not os.path.exists(quelle):
         return []
     with open(quelle, "r", encoding="utf-8") as f:
@@ -4390,7 +4375,7 @@ def weiterleitung(alt, neu):
 
 def build_historie(aktuell, teams, archiv):
     """Eine Seite für alles: Vereinsgeschichte (Chronik) + Mannschaftshistorie."""
-    pdf = "dokumente/historie.pdf" if os.path.exists(os.path.join(DOKUMENTE_ORDNER, "historie.typ")) else ""
+    pdf = "dokumente/verein/historie.pdf" if os.path.exists(os.path.join(VEREIN_ORDNER, "historie.pdf")) else ""
     content, styles = historie.seite(aktuell, teams, archiv, lambda d, a: seiten_pfad(d, a), geschichte_chronik(), pdf)
     render_page(historie.TITEL, content, historie.SEITE, extra_styles=styles + GESCHICHTE_CSS,
                 description="Die Geschichte der SG Aschheim/Feldkirchen/Kirchheim von 1952 bis heute: Chronik, "
@@ -4413,34 +4398,29 @@ def build_senioren(termine):
     render_page("Senioren", content, "senioren.html", extra_styles=styles)
 
 
-# Ausfüllbare Formulare (Quellen: dokumente/formulare/*.typ, übersetzt mit der Typst-Entwicklerversion,
-# weil nur sie Formularfelder kann; die PDFs liegen fertig im Repo). Reihenfolge = Anzeige.
-FORMULARE_ORDNER = "dokumente/formulare"
-FORMULARE = [
-    ("aufnahmeantrag", "Aufnahmeantrag", "Mitglied werden – für Erwachsene, Kinder und Jugendliche, mit SEPA-Lastschriftmandat."),
-    ("datenaenderung", "Änderung meiner Daten", "Neue Adresse, neues Konto, aktiv/passiv oder Fördermitgliedschaft ändern."),
-    ("einverstaendnis", "Einverständniserklärung für Jugendliche", "Für Turniere, Mannschaftskämpfe und Fahrten: Notfallkontakt, Mitfahren, Fotos."),
-    ("auslagen", "Auslagen und Fahrtkosten", "Ausgaben für den Verein erstattet bekommen – Belege bitte beilegen."),
-    ("austritt", "Austrittserklärung", "Wirksam zum Ende des Monats, in dem sie beim Vorstand eingeht (§ 7 der Satzung)."),
-]
-
-
 def build_formulare():
-    karten = "".join(
-        f'<a class="formular-karte" href="{FORMULARE_ORDNER}/{datei}.pdf" download data-goatcounter-click="formular-{datei}">'
-        f'<strong>{titel}</strong><span>{text}</span><em>PDF herunterladen</em></a>'
-        for datei, titel, text in FORMULARE if os.path.exists(os.path.join(FORMULARE_ORDNER, f"{datei}.pdf")))
+    """formulare.html: alle Formulare und Vereinsdokumente aus dokumente/ (neue PDF reinlegen genügt)."""
+    def karten(ordner, art):
+        return "".join(
+            f'<a class="formular-karte" href="{quote(ordner.replace(os.sep, "/"))}/{quote(datei)}" '
+            f'{"download " if art == "formular" else ""}data-goatcounter-click="{art}-{os.path.splitext(datei)[0]}">'
+            f'<strong>{htmllib.escape(titel)}</strong>{f"<span>{htmllib.escape(text)}</span>" if text else ""}'
+            f'<em>{"PDF herunterladen" if art == "formular" else "PDF öffnen"}</em></a>'
+            for datei, titel, text in dokumente_liste(ordner))
     content = f"""
-    <h1>Formulare</h1>
-    <p>Alle Formulare lassen sich direkt am PC ausfüllen (Adobe Reader, Edge, Chrome, Firefox) oder ausdrucken.
-    Bitte unterschreiben und dann per E-Mail an <a href="mailto:vorstand@sg-afk.de">vorstand@sg-afk.de</a>
-    schicken (Auslagen an <a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a>) oder am Spielabend abgeben.</p>
+    <h1>Formulare &amp; Dokumente</h1>
+    <p>Die Formulare lassen sich direkt im Browser oder am PC ausfüllen (Chrome, Edge, Firefox, Adobe Reader) – oder ausdrucken.
+    Bitte unterschreiben und per E-Mail an <a href="mailto:vorstand@sg-afk.de">vorstand@sg-afk.de</a> schicken
+    (Auslagen an <a href="mailto:kasse@sg-afk.de">kasse@sg-afk.de</a>) oder am Spielabend abgeben.</p>
     <p class="formular-hinweis">Formulare mit Bankverbindung am besten ausgedruckt am Spielabend abgeben statt per E-Mail.</p>
-    <div class="formular-liste">{karten}</div>
-    <p>Die Satzung gibt es <a href="dokumente/satzung.pdf">hier als PDF</a>.</p>
+    <h2>Formulare</h2>
+    <div class="formular-liste">{karten(FORMULARE_ORDNER, "formular")}</div>
+    <h2>Vereinsdokumente</h2>
+    <div class="formular-liste">{karten(VEREIN_ORDNER, "dokument")}</div>
+    <p>Ausschreibungen unserer Turniere stehen unter <a href="ausschreibungen.html">Ausschreibungen</a>.</p>
     """
     styles = """<style>
-      .formular-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+      .formular-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0 1.6rem; }
       .formular-karte { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.1rem; border: 1px solid var(--rand, #d6dbe4);
                         border-radius: 10px; text-decoration: none; color: inherit; background: var(--karte, transparent); }
       .formular-karte:hover { border-color: var(--akzent, #6fa3dc); }
@@ -4449,7 +4429,7 @@ def build_formulare():
       .formular-karte em { font-style: normal; margin-top: auto; color: var(--akzent, #2a5fa8); font-weight: 600; }
       .formular-hinweis { opacity: .8; font-size: .95rem; }
     </style>"""
-    render_page("Formulare", content, "formulare.html", extra_styles=styles)
+    render_page("Formulare &amp; Dokumente", content, "formulare.html", extra_styles=styles)
 
 
 def build_faq():
@@ -4561,8 +4541,7 @@ if __name__ == "__main__":
     _uhr("chess-results")
     if senioren.LIGA_TEAM_KURZ not in {d["kurz"] for d in teams}:   # Senioren ohne Tabellenrechner-Daten: eigene Seite
         SUBNAV["mannschaften.html"].append(("senioren.html", "Senioren"))
-    build_dokumente()
-    build_mitgliedsantrag()
+    alte_adressen_kopieren()
     termine_gen.erzeugen(teams, liga, _heute_deutsch())   # termine.typ aus termine_db.json + Mannschaftsspiele vom Bezirk
     upcoming = build_termine()
     _uhr("Termine")

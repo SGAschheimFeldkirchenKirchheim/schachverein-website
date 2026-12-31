@@ -23,3 +23,7 @@ kalender/*.ics
 sitemap.xml
 suche.json
 _site/
+# Kopien unter früheren Adressen (baut build_site aus dokumente/)
+/dokumente/*.pdf
+/Ausschreibungen/
+/mitgliederantrag.pdf

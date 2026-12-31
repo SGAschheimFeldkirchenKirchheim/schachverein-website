@@ -1,0 +1,7 @@
+# Anzeige auf sg-afk.de/formulare.html:  datei.pdf = Titel | kurze Beschreibung   (Reihenfolge = Anzeige)
+aufnahmeantrag.pdf = Aufnahmeantrag | Mitglied werden – für Erwachsene, Kinder und Jugendliche, mit SEPA-Lastschriftmandat.
+datenaenderung.pdf = Änderung meiner Daten | Neue Adresse, neues Konto, aktiv/passiv oder Fördermitgliedschaft ändern.
+foto-einwilligung.pdf = Foto-Einwilligung | Für Mitglieder: Fotos auf der Website und in Berichten – ja oder nein.
+einverstaendnis.pdf = Einverständniserklärung für Jugendliche | Für Turniere, Mannschaftskämpfe und Fahrten: Notfallkontakt, Mitfahren, Fotos.
+auslagen.pdf = Auslagen und Fahrtkosten | Ausgaben für den Verein erstattet bekommen – Belege bitte beilegen.
+austritt.pdf = Austrittserklärung | Wirksam zum Ende des Monats, in dem sie beim Vorstand eingeht (§ 7 der Satzung).

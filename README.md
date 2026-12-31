@@ -16,8 +16,10 @@ Die erzeugten HTML-Seiten werden nicht ins Repo committet (siehe `.gitignore`).
 | `berichte/`, `seiten/`, `startseite/` | Inhalte (Typst/Markdown) |
 | `termine/` | Termine (`termine.typ`, `termine_db.json`) und `ausfall.txt` |
 | `mannschaften/`, `spieler/`, `spielerkarten/`, `saison/` | Liga- und Spielerdaten |
-| `turniere/`, `turnierorte/`, `Ausschreibungen/`, `dokumente/` | Turniere und Dokumente |
+| `dokumente/` | alle PDFs: `verein/` (Satzung …), `formulare/`, `ausschreibungen/`, `vorlagen/` – siehe `dokumente/LIESMICH.txt` |
+| `turniere/`, `turnierorte/` | Turniere |
 | `uebersetzung/` | Wörterbuch für die englischen Seiten |
 
 Im Hauptordner bleiben nur `CNAME`, diese Datei und die PDFs mit fester öffentlicher Adresse
-(`mitgliederantrag.pdf`, `termine.pdf`, `blitzjahreswertung.pdf`).
+(`termine.pdf`, `blitzjahreswertung.pdf`). `mitgliederantrag.pdf` und die alten Adressen
+(`dokumente/satzung.pdf`, `Ausschreibungen/…`) erzeugt der Build als Kopie.

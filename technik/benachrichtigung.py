@@ -8,7 +8,7 @@ Vergleicht mit dem letzten Stand in benachrichtigung_stand.json (wird mit commit
   ergebnisse      Mannschaftskampf gespielt (mannschaften/*.json)
   berichte        neuer Bericht
   erwaehnt        neuer Bericht verlinkt ein Profil oder enthält eine Partie des Mitglieds
-  ausschreibungen neue PDF in Ausschreibungen/
+  ausschreibungen neue PDF in dokumente/ausschreibungen/
 Beim allerersten Lauf (oder neuer Kategorie) wird nur der Stand gemerkt, nichts gemeldet.
 Umfragen, Listen und Turnierkalender meldet das Apps Script selbst.
 """

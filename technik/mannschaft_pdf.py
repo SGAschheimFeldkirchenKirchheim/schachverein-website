@@ -4,7 +4,7 @@ Mannschafts-PDFs (Typst): je Mannschaft
   <slug>-verlauf.pdf   nur Tabellenentwicklung (eine Seite)
   <slug>-runde-N.pdf   ein Spieltag (unser Kampf, alle Paarungen, Tabelle danach)
 
-Daten: mannschaften/*.json (Tabellenrechner) -> mannschaften/pdf/<slug>.json -> dokumente/mannschaft.typ.
+Daten: mannschaften/*.json (Tabellenrechner) -> mannschaften/pdf/<slug>.json -> technik/templates/mannschaft.typ.
 build_site.py ruft alle_bauen() auf. QR-Codes liegen fest in mannschaften/qr/<slug>.png (qr_erzeugen()).
 """
 
@@ -21,7 +21,7 @@ import spieler as sp
 # ==========================================
 ORDNER = os.path.join("mannschaften", "pdf")
 QR_ORDNER = os.path.join("mannschaften", "qr")
-VORLAGE = os.path.join("dokumente", "mannschaft.typ")
+VORLAGE = os.path.join("technik", "templates", "mannschaft.typ")
 WEBSITE = "https://sg-afk.de/"
 ARTEN = ("saison", "verlauf", "spieltag")   # Eintrag löschen = diese PDFs werden nicht mehr gebaut
 BRETTBESTE_JE_BRETT = 3                     # Brettbeste der Liga: so viele Spieler je Brett

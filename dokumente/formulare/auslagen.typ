@@ -1,4 +1,4 @@
-#import "formular.typ": *
+#import "../vorlagen/formular.typ": *
 
 #show: formular.with(
   titel: "Auslagen und Fahrtkosten",

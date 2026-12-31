@@ -1,5 +1,5 @@
 // Mannschafts-PDFs der SG AFK – Daten kommen von mannschaft_pdf.py (mannschaften/pdf/<slug>.json).
-//   typst compile --root . --input daten=/mannschaften/pdf/afk-1.json --input art=saison dokumente/mannschaft.typ x.pdf
+//   typst compile --root . --input daten=/mannschaften/pdf/afk-1.json --input art=saison technik/templates/mannschaft.typ x.pdf
 //   art: saison | verlauf | spieltag (dann zusätzlich --input runde=4)
 
 #let d = json(sys.inputs.at("daten", default: "/mannschaften/pdf/afk-1.json"))

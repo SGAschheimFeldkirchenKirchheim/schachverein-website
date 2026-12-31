@@ -1,4 +1,4 @@
-#import "formular.typ": *
+#import "../vorlagen/formular.typ": *
 
 #show: formular.with(
   titel: "Aufnahmeantrag",
@@ -6,7 +6,7 @@
 )
 
 Ich beantrage die Mitgliedschaft in der *#verein* und erkenne die Satzung
-(sg-afk.de/dokumente/satzung.pdf) an. Über die Aufnahme entscheidet die Vorstandschaft (§ 5 der Satzung).
+(sg-afk.de/dokumente/verein/satzung.pdf) an. Über die Aufnahme entscheidet die Vorstandschaft (§ 5 der Satzung).
 
 #abschnitt("1", "Mitgliedschaft")
 #zeile((1fr, 1fr),
