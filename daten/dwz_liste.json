@@ -206,7 +206,7 @@
 "nachname": "Fischer",
 "dwz": 1632,
 "index": null,
-"elo": 1648,
+"elo": 1646,
 "titel": ""
 },
 {
@@ -230,7 +230,7 @@
 "nachname": "Goldbeck",
 "dwz": 2400,
 "index": null,
-"elo": 2406,
+"elo": 2410,
 "titel": "IM"
 },
 {
@@ -286,7 +286,7 @@
 "nachname": "Herold",
 "dwz": 1506,
 "index": null,
-"elo": null,
+"elo": 1667,
 "titel": ""
 },
 {
@@ -574,7 +574,7 @@
 "nachname": "Oberhofer",
 "dwz": 2287,
 "index": null,
-"elo": 2289,
+"elo": 2283,
 "titel": "FM"
 },
 {
@@ -678,7 +678,7 @@
 "nachname": "Röll",
 "dwz": 1653,
 "index": null,
-"elo": 1576,
+"elo": 1566,
 "titel": ""
 },
 {
