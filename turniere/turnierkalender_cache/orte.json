@@ -303,6 +303,10 @@
    46.2804317,
    6.2170496
   ],
+  "Ano Liosia Town Hall: Grigoriou Lampraki 12, Ano Liosia, 133 41, Athens, Griechenland": [
+   37.9755648,
+   23.7348324
+  ],
   "Antalya Spor Salonu, Türkei": null,
   "Apatin, Trg Nikola Tesle 7, Serbien": null,
   "Arad, Rumänien": [
@@ -438,6 +442,7 @@
    40.1825734,
    29.0675039
   ],
+  "BUZ HOKEYİ ANTRENMAN BİNASI SATRANÇ SALONU, Türkei": null,
   "BUZ SPORLARI SALONU, Türkei": [
    38.468054,
    27.2125652
@@ -567,6 +572,7 @@
    40.6409762,
    -8.6553358
   ],
+  "Barbaros Kutlutaş Ortaokulu, Türkei": null,
   "Barcelona (Bcn), Spanien": [
    41.3825802,
    2.177073
@@ -720,6 +726,10 @@
    49.9819529,
    11.6134138
   ],
+  "Binissalem, Spanien": [
+   39.6889279,
+   2.8420532
+  ],
   "Birmingham, England": [
    52.4948994,
    -1.8518439
@@ -865,6 +875,10 @@
    49.2299689,
    16.6455573
   ],
+  "Brno, Pincárna, Božetěchova 97a, 612 00, Tschechien": [
+   49.2261959,
+   16.5955986
+  ],
   "Brno, Společenské centrum Bystrc, Odbojářská 1127/2, Tschechien": [
    49.223068,
    16.5297859
@@ -997,6 +1011,7 @@
    38.3952683,
    -0.5226477
   ],
+  "C.N. HELIOS, Spanien": null,
   "C.Naxçıvanski küçəsi 318A. 250 nömrəli məktəbin yanı., Aserbaidschan": null,
   "C/ Escuderoa 2. nte. Sierra 14012 Córdoba (Club Escuderia Alba), Spanien": null,
   "C/ NERVA 2, BOLLULLOS DEL CONDADO, Spanien": [
@@ -1260,9 +1275,14 @@
    12.9016287
   ],
   "Centro de Convívio e Desportivo Vítor Oliveira - Matosinhos, Portugal": null,
+  "Centro de la Tercera Edad, Calle Real 33, La Aldea de San Nicolás, Spanien": [
+   27.9827393,
+   -15.779715
+  ],
   "Centro del Agua y la Salud de Albox, Spanien": null,
   "Centro diurno Fondazione Vita Serena, Schweiz": null,
   "Centrul Cultural - Academician Eugen Simion - Dumbraveni, Rumänien": null,
+  "Centrul Cultural Pitesti, Rumänien": null,
   "Centrul Multidisciplinar Azami Training Campina, Aleea Verii, Nr. 7, Rumänien": [
    44.41672,
    26.0569497
@@ -1369,6 +1389,7 @@
    39.1505014,
    -0.4376544
   ],
+  "Club Ajedrez Coín, Spanien": null,
   "Club Ajedrez Fundación La Caja. Calle Joaquín Blume, 13. Las Palmas de G.C., Spanien": null,
   "Club Ajedrez Fundación La Caja. Calle Joaquín Blume, 13. Las Palmas de GC, Spanien": [
    27.7669387,
@@ -1464,6 +1485,10 @@
    39.6819591,
    -0.7654406
   ],
+  "Conil de la Frontera, Spanien": [
+   36.277054,
+   -6.0881874
+  ],
   "Continental hotel, Marianske Lazne, Tschechien": [
    49.9673167,
    12.7013542
@@ -1492,6 +1517,10 @@
   "County Arts Club, Norwich, England": [
    52.6285576,
    1.2923954
+  ],
+  "Courage Hall, Brentwood Senior School, Brentwood, CM15 8EE, England": [
+   51.6208843,
+   0.3082633
   ],
   "Cox Green Community Centre, Highfield Lane, Cox Green, Maidenhead, Berks SL6 3AX, England": [
    51.4152417,
@@ -1705,6 +1734,7 @@
    54.0171932,
    23.9772282
   ],
+  "Dubrovnik, Andrije Hebranga 93, prostorije Zajednice teh.kulture Grada Dubrovnika), Kroatien": null,
   "Dubrovnik, Liechtensteinov put 12 (Dvorana za borilačke športove-1.kat), Kroatien": null,
   "Dubrovnik, Liechtensteinov put 12, Kroatien": null,
   "Dubrovnik, Valamar Lacroma Dubrovnik Hotel, Iva Dulčića 34, Kroatien": [
@@ -2078,6 +2108,7 @@
    42.486196,
    1.6037711
   ],
+  "GSB 75. YIL GENÇLİK MERKEZİ GÜZELYURT 45030, Türkei": null,
   "GSB Nilüfer Gençlik Merkezi, Türkei": null,
   "GSİM SATRANÇ MERKEZİ, Türkei": null,
   "GX Alekhine, Portugal": null,
@@ -2833,6 +2864,10 @@
    39.7211448,
    2.9111493
   ],
+  "Inca, Spanien": [
+   39.7211448,
+   2.9111493
+  ],
   "Ing. Kožucha 10, Spišská Nová Ves, Slowakei": [
    48.940551,
    20.5622672
@@ -2948,6 +2983,10 @@
    41.1937099,
    -8.697134
   ],
+  "Jyväskylän kristillinen opisto, Sulkulantie 28, Jyväskylä, Finnland": [
+   62.241672,
+   25.7495806
+  ],
   "JÖSSAS, Stremayrgasse 15, 8010 Graz, Österreich": [
    47.0830503,
    15.4788487
@@ -3004,6 +3043,7 @@
   "KENTPARK SOSYAL KÜTÜPHANE, Türkei": null,
   "KIRIKKALE YENİ SPOR KOMPLEKSİ SATRANÇ SALONU, Türkei": null,
   "KONYA SATRANÇ İL TEMSİLCİLİĞİ SALONU, Türkei": null,
+  "KTC Restoran i catering Zabok, Prilaz Janka Tomića 1/3, Kroatien": null,
   "KVLC klubas \"Želmenėlis\" adresu Vingio g. 14B, Klaipėda, Litauen": [
    55.7127529,
    21.1350469
@@ -3088,6 +3128,7 @@
    24.4122766
   ],
   "Kecskemét (HUN), Neumann János Egyetem, GAMF kar, Deák terem, Ungarn": null,
+  "Keighley Worth Valley Steam Train, England": null,
   "Kelheim, Deutschland": [
    48.91849,
    11.8722777
@@ -3256,6 +3297,10 @@
   "Kralupy nad Vltavou, Tschechien": [
    50.2415548,
    14.3106491
+  ],
+  "Kranenburg, Deutschland": [
+   51.7895581,
+   6.0074359
   ],
   "Krasta 31, Rēzekne (ARPC \"Zeimuļs\"), Lettland": null,
   "Krasta iela 31, Rēzekne, Lettland": [
@@ -3815,6 +3860,10 @@
    46.7672814,
    14.3576981
   ],
+  "Medina de Rioseco, Valladolid, Spanien": [
+   41.8836792,
+   -5.0433596
+  ],
   "Mediterranean Village Hotel & SPA***** Παραλία Κατερίνης, Griechenland": null,
   "Megali Leschi - Great Club (Kyprou Street, no 12, next to Town Hall), Griechenland": null,
   "Mehmet Hüsnü Özyeğin Lisesi, Türkei": null,
@@ -3973,6 +4022,7 @@
    36.7468565,
    -3.8790164
   ],
+  "NEVŞEHİR GENÇLİK MERKEZİ SATRANÇ SALONU, Türkei": null,
   "NOVA TOPOLA  OS PETAR KOCIC, Bosnien": null,
   "NTP Podgorica, Montenegro": null,
   "NURİ PAKDİL KÜLTÜR MERKEZİ ÇOK AMAÇLI SALONU - ARNAVUTKÖY, Türkei": null,
@@ -4060,6 +4110,10 @@
   "Nova, Israel": [
    32.0980175,
    34.7766332
+  ],
+  "Novi Banovci, Serbien": [
+   44.9532153,
+   20.2824281
   ],
   "Novi Pazar, hotel Atlas, Serbien": [
    43.1398839,
@@ -4315,6 +4369,10 @@
   ],
   "Panellinion Cafe, Mitilini/Lesvos, Griechenland": null,
   "Panevezys chess club, Savanorių a.12, Litauen": [
+   55.7266872,
+   24.3645073
+  ],
+  "Panevėžio šachmatų klubas, Savanorių a.12, Litauen": [
    55.7266872,
    24.3645073
   ],
@@ -4866,6 +4924,7 @@
    14.4339299
   ],
   "Rijeka, Šahovski dom, Kroatien": null,
+  "Ritim İstanbul Avm Etkinlik Salonu, Türkei": null,
   "Rivne region, Kolodenka, Zelena st., 53 Restoran \"Ayvengo\", Ukraine": null,
   "Rivne region, Kolodenka, Zelena st., 53, Restoran \"Ayvengo\", Ukraine": null,
   "Robecchetto con Induno, Italien": [
@@ -5401,6 +5460,10 @@
    56.5013572,
    25.8565315
   ],
+  "Sportallee 58, 4501 Neuhofen an der Krems, Österreich": [
+   48.1431798,
+   14.2259122
+  ],
   "Sporthalle Kaserne, Nonnenbodenweg 5, 4410 Liestal, Schweiz": [
    47.4843133,
    7.7336032
@@ -5778,6 +5841,10 @@
   "Ternopil, I. Franka, st.16, Ukraine": [
    49.5548102,
    25.5965004
+  ],
+  "Ternopil, L.Ukrainky st., 3a, Ukraine": [
+   49.7914696,
+   23.9126325
   ],
   "Ternopil, Zluky Avenue., 41, Ukraine": [
    44.5119179,
@@ -6612,6 +6679,10 @@
    49.6061775,
    14.2747738
   ],
+  "pŘEROV, Tschechien": [
+   49.4553775,
+   17.4508621
+  ],
   "sahovski klub - stara charshija, Nordmazedonien": null,
   "sokolovna Buštěhrad, Tschechien": [
    50.1579496,
@@ -6640,6 +6711,10 @@
   "ÇANAKKALE SPORCU GELİŞİM MERKEZİ, Türkei": null,
   "ÇATALCA GENÇLİK MERKEZİ, Türkei": null,
   "ÇAVDIR KAPALI SPOR SALONU, Türkei": null,
+  "ÇOK AMAÇLI SPOR SALONU, Türkei": [
+   38.4691111,
+   27.2140262
+  ],
   "ÇORUM KAPALI SPOR SALONU, Türkei": null,
   "ÇORUM SPOR SALONU, Türkei": null,
   "ÇUBUKLU ANADOLU İMAM HATİP LİSESİ SPOR SALONU, Türkei": null,
@@ -6752,6 +6827,7 @@
    50.4529016,
    14.3747194
   ],
+  "šachová kaviareň Check#Mate! Tolstého 102/3 Humenné, Slowakei": null,
   "Żelków-Kolonia (Siedlce), Polen": [
    52.1408441,
    22.2073273
@@ -6759,6 +6835,10 @@
   "Županja, Kroatien": [
    45.0723677,
    18.694355
+  ],
+  "Županja, MKC, Bana Josipa Jelačića 4, Kroatien": [
+   46.3910144,
+   16.4446787
   ],
   "Županja, Multikulturni centar, Kroatien": null,
   "Žďár nad Sáz. - Hotel Hajčman, Tschechien": null,
@@ -6937,6 +7017,10 @@
    21.3712355
   ],
   "Батајнички друм 14-16, Земун (просторије компаније ''Coca Cola HBC''), Serbien": null,
+  "Београд (Математичка гимназија, Краљице Наталије 37, 2. спрат), Serbien": [
+   43.8572751,
+   19.8419822
+  ],
   "Београд, Serbien": [
    44.8153318,
    20.4456588
@@ -7135,6 +7219,10 @@
   "Стрий, Ukraine": [
    49.255875,
    23.8530863
+  ],
+  "Тернопіль, вул. Л.Українки 3а, ЗОШ №10, Ukraine": [
+   48.7049107,
+   26.5811414
   ],
   "Хала спортова Шабац, Serbien": [
    44.750147,
